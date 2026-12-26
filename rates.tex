@@ -1,0 +1,600 @@
+\documentclass[11pt,a4paper]{article}
+\makeatletter
+% --- reproducible PDF
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+% --- page and fonts
+\usepackage[T1]{fontenc}
+\usepackage[top=25.5mm,bottom=25mm,left=30mm,right=27mm,headheight=24pt,headsep=20pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{newpxtext,newpxmath}
+\newcommand*{\SourceSansPro@scale}{0.94}% select T1 directly, no LY1 encoding needed
+\renewcommand*{\sfdefault}{SourceSansPro-TLF}
+\usepackage{microtype}
+\usepackage{tikz,fancyhdr,needspace,booktabs,array}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{colorlinks=true,urlcolor=jade,linkcolor=jade,citecolor=jade,
+  hypertexnames=false,pdfauthor={Sinity},pdfdisplaydoctitle=true}
+\urlstyle{same}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb{N}}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+% --- colours. jade: links, labels, marked objects. clay: second kind, or "not in Lean".
+\definecolor{ink}{HTML}{152B38}
+\definecolor{bodyink}{HTML}{17232B}
+\definecolor{jade}{HTML}{006F68}
+\definecolor{clay}{HTML}{994925}
+\definecolor{plum}{HTML}{6A4C93}
+\definecolor{muted}{HTML}{4B626B}
+\definecolor{thinrule}{HTML}{B9CDCC}
+\definecolor{sea}{HTML}{D9EFEB}
+\definecolor{paper}{HTML}{F0F5F5}
+\definecolor{warm}{HTML}{F9E5D8}
+\definecolor{amber}{HTML}{FFF4DC}
+\colorlet{lacquer}{clay}\colorlet{wash}{paper}
+% --- paragraphs and displays
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\jot}{4pt}
+\renewcommand{\baselinestretch}{1.04}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\belowdisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\abovedisplayshortskip}{4pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{7pt plus 1.5pt minus 1.5pt}%
+  \color{bodyink}}
+\clubpenalty=10000 \@clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=7500
+\raggedbottom
+% --- small building blocks
+\newcommand{\smallcapline}[1]{{\sffamily\bfseries\fontsize{8.4}{10}\selectfont\textls[120]{#1}}}
+\newcommand{\orient}[1]{\textcolor{jade}{\smallcapline{#1}}}
+\newcommand{\hairline}{\par\nointerlineskip{\color{thinrule}\hrule height .45pt}\nointerlineskip}
+\newcommand{\masthead}[1]{{\color{muted}\sffamily\fontsize{9.2}{11}\selectfont #1}}
+\newcommand{\slashsep}{\hspace{1.2em}\textcolor{thinrule}{/}\hspace{1.2em}}
+\newcommand{\bd}[1]{\textbf{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\noindent\bd{#1}\enspace}
+\newcommand{\word}[1]{\textnormal{\texttt{#1}}}
+\newcommand{\lean}[1]{\leavevmode{\ttfamily\small\detokenize{#1}}}% Lean names, _ allowed
+% material at the end of the last line, or on a line of its own if it does not fit
+\newcommand{\flushend}[1]{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil\hbox{#1}%
+  {\parfillskip=0pt\finalhyphendemerits=0\par}}
+\newcommand{\pmark}{\flushend{\textcolor{jade}{$\blacksquare$}}}
+\let\sq\pmark
+% --- opening block. \papertitle[size]{title, \\ allowed}{credit line}
+\newcommand{\@field}{}\newcommand{\field}[1]{\renewcommand{\@field}{#1}}
+\newcommand{\@short}{}\newcommand{\shorttitle}[1]{\renewcommand{\@short}{#1}}
+\newcommand{\@version}{}\newcommand{\version}[1]{\renewcommand{\@version}{#1}}
+\newcommand{\@pdate}{}\newcommand{\paperdate}[1]{\renewcommand{\@pdate}{#1}}
+\newcommand{\@flinks}{}\newcommand{\footlinks}[1]{\renewcommand{\@flinks}{#1}}
+\newcommand{\papertitle}[3][30]{\thispagestyle{opening}\pdfbookmark[0]{\@short}{title}%
+  {\fontsize{#1}{\fpeval{1.14*#1}}\selectfont\bfseries\color{ink}#2\par}\vspace{8pt}%
+  {\sffamily\color{ink}\large\bfseries Sinity\par}%
+  {\sffamily\small\color{muted}#3\par}\vspace{9pt}}
+\AtEndDocument{\label{lastpage}}
+% --- running heads
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{jade}\smallcapline{SINITY}}
+\fancyhead[R]{\masthead{\@short}}
+\fancyfoot[L]{\masthead{\ifx\@flinks\@empty\else\@flinks\slashsep\fi\@pdate}}
+\fancyfoot[R]{\masthead{\textbf{\textcolor{ink}{\thepage}}\hspace{.6em}/\hspace{.6em}\pageref*{lastpage}}}
+\renewcommand{\headrulewidth}{.4pt}\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{thinrule}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{%
+  \fancyhead[L]{\color{jade}\smallcapline{\@field}}%
+  \fancyhead[R]{\masthead{\ifx\@version\@empty\else\@version\slashsep\fi\@pdate}}%
+  \fancyfoot[L]{\masthead{\@flinks}}}
+% --- headings. \parttitle{number}{title} sets the label sec:number
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt plus -3pt minus -2pt}{2.6pt}%
+  {\color{jade}\sffamily\bfseries\fontsize{12.6}{15.5}\selectfont}}
+\newcommand{\parttitle}[2]{\Needspace{7\baselineskip}\par\addvspace{16pt}%
+  \phantomsection\def\@currentlabel{#1}\label{sec:#1}\pdfbookmark[1]{#1\space\space#2}{sec:#1}%
+  {\color{ink}\fontsize{18}{22}\selectfont\bfseries
+  \noindent\llap{\textcolor{jade}{\fontsize{15}{18}\selectfont #1}\hspace{11pt}}#2\par}%
+  \nobreak\vspace{1.5pt}\@afterheading}
+\let\stitle\parttitle
+% --- statements. Headline results in a box; the others run in, with Lean names at the end
+\newcommand{\thmbox}[2]{\par\vspace{10pt}\hairline\vspace{7pt}\orient{#1}\par\nobreak{#2\par}\vspace{7pt}\hairline\vspace{7pt}}
+\newcommand{\@leansmall}[1]{{\ttfamily\detokenize{#1}}}
+\newcommand{\@endtag}{}
+\newcommand{\stmt}[2][jade]{\par\if@nobreak\vspace{2pt}\nobreak\else\Needspace{3\baselineskip}\addvspace{7pt}\fi\gdef\@endtag{}%
+  \noindent\textcolor{#1}{\smallcapline{#2}}\quad\ignorespaces}
+\newcommand{\thm}[2]{\stmt{THEOREM #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\lem}[2]{\stmt{LEMMA #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\cathm}[1]{\stmt[clay]{COMPUTER-ASSISTED THEOREM #1}}
+\newcommand{\wthm}[1]{\stmt[clay]{THEOREM #1}\gdef\@endtag{\textcolor{clay}{\sffamily written proof, not formalized}}}
+\newsavebox{\@tagbox}
+\newcommand{\upr}{\ifx\@endtag\@empty\par\else
+  \sbox{\@tagbox}{\footnotesize\color{muted}[\@endtag]}%
+  \ifdim\wd\@tagbox>\linewidth\par{\raggedleft\footnotesize\color{muted}[\@endtag]\par}%
+  \else\flushend{\usebox{\@tagbox}}\fi\fi\gdef\@endtag{}\addvspace{3pt}}
+\newcommand{\leanend}[1]{\flushend{\footnotesize\color{muted}[\@leansmall{#1}]}}% inside \thmbox
+\newcommand{\pf}{\par\noindent\textit{Proof.}\ \ignorespaces}
+\newcommand{\pfs}{\par\noindent\textit{Proof sketch.}\ \ignorespaces}
+\renewcommand{\tagform@}[1]{\maketag@@@{\color{jade}\sffamily\small(\ignorespaces#1\unskip\@@italiccorr)}}
+% --- captions, notes, lists
+\newcommand{\figcaption}[2]{\par\vspace{2pt}{\small\bd{Figure #1.}\enspace #2\par}\vspace{5pt}}
+% \fig{number}{picture}{caption}: picture and caption never part. Prefer it to \figcaption.
+\newcommand{\fig}[3]{\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering #2\par}\vspace{7pt}%
+  {\small\bd{Figure #1.}\enspace #3\par}\end{minipage}\par\addvspace{9pt}}
+\newcommand{\tabcap}[2]{\par\nobreak\vspace{2pt}{\small\bd{Table #1.}\enspace #2\par}\vspace{5pt}}
+% what Lean checked: rows  \lean{names} & Theorem 1.1 \\   The option replaces the first heading.
+\newenvironment{leantable}[1][Lean name]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
+  \renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.77\linewidth}@{\hspace{4mm}}l@{}}\toprule
+  {\sffamily\bfseries #1}&{\sffamily\bfseries In this paper}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
+\newcommand{\notebox}[2]{\par\addvspace{4pt}\begingroup\setlength{\fboxsep}{6pt}\noindent
+  \colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small #2}}\endgroup\par\addvspace{4pt}}
+\newcommand{\entry}[2]{\par\noindent\hangindent=1.7em\hangafter=1%
+  \makebox[1.7em][l]{\textcolor{jade}{\sffamily\bfseries #1}}#2\par}
+% --- references. \bibentry{key}{text}; \cite{key}, \cite{a,b} (no spaces), \cite[Section 3]{key} link to it
+\newlength{\bibwidth}\setlength{\bibwidth}{1.7em}
+\newcommand{\references}{\par\addvspace{14pt}\Needspace{6\baselineskip}\hairline\vspace{7pt}%
+  \phantomsection\pdfbookmark[1]{References}{refs}\orient{REFERENCES}\par\nobreak}
+\newcommand{\bibentry}[2]{{\small\emergencystretch=3em\par\noindent\hangindent=\bibwidth\hangafter=1%
+  \hypertarget{bib:#1}{\makebox[\bibwidth][l]{\textcolor{jade}{\sffamily\bfseries #1}}}#2\par}}
+\renewcommand{\cite}[2][]{\textcolor{jade}{[\def\@sep{}\@for\@k:=#2\do{\@sep\def\@sep{,\,}%
+  \hyperlink{bib:\@k}{\@k}}%
+  \if\relax\detokenize{#1}\relax\else, #1\fi]}}
+\newcommand{\provenance}[1]{\par\addvspace{12pt}\Needspace{4\baselineskip}\hairline\vspace{7pt}{\sffamily\small\color{muted}\bd{Provenance.} #1\par}}
+% --- tiles. \pinwheel{x}{y}{cell side}{centre side}
+\newcommand{\pinwheel}[4]{%
+  \pgfmathsetmacro{\ga}{(#3-#4)/2}\pgfmathsetmacro{\gb}{\ga+#4}
+  \draw[white,line width=.9pt] (#1+\gb,#2)--++(0,\ga) (#1+#3,#2+\gb)--++(-\ga,0) (#1+\ga,#2+#3)--++(0,-\ga) (#1,#2+\ga)--++(\ga,0);
+  \fill[ink] (#1+\ga,#2+\ga) rectangle ++(#4,#4);}
+% --- words. \offer{history}{0/x,1/x,2/o}: letters offered after a word; o continues, x completes a forbidden power
+\newcommand{\offer}[2]{\begin{tikzpicture}[x=9mm,y=1mm,baseline=0]
+  \foreach \l/\k [count=\i] in {#2} {\global\let\offern\i}
+  \coordinate (r) at ({(\offern+1)/2},15);
+  \foreach \l/\k [count=\i] in {#2} {\if x\k
+      \draw[clay,line width=.7pt,densely dashed] (r)--(\i,3.2);\draw[clay,line width=.7pt,fill=white] (\i,0) circle[radius=2.5mm];
+      \node[inner sep=0pt,text=clay] at (\i,0) {\small\word{\l}};
+    \else\draw[jade,line width=.8pt] (r)--(\i,3.2);\fill[jade] (\i,0) circle[radius=2.6mm];
+      \node[inner sep=0pt,text=white] at (\i,0) {\small\word{\l}};\fi}
+  \fill[ink] (r) circle[radius=.8mm];\node[anchor=south,inner sep=5pt] at (r) {\word{#1}};
+\end{tikzpicture}}
+\makeatother
+\field{PROBABILITY}
+\shorttitle{Entropy rates of determinantal processes}
+\version{Preprint}
+\paperdate{26 December 2026}
+\hypersetup{pdftitle={Renyi entropy rates of stationary determinantal processes}}
+\newcommand{\FLQtrace}{\operatorname{tr}}
+\newcommand{\FLQexpect}{\mathbb E}
+\newcommand{\TTorus}{\mathbb T}
+\begin{document}
+\papertitle[26]{R\'enyi entropy rates of stationary\\determinantal processes}{Research directed by Sinity. AI systems developed the proofs, Lean code and exposition. No human mathematical review.}
+
+\lead{Abstract.} Every measurable symbol with values in $[0,1]$ gives a stationary
+determinantal process whose one-sided $L^q$-dimension exists for every real
+$q>1$. Yet the proposed submultiplicativity of determinant moments can fail
+on just two sites. These give opposite answers to Remarks 1.3 and 1.4 of
+Fan, Liao and Qiu. The derivative of the finite defect at one is mutual
+information. For the limit, independent bit flips let us cut the kernel
+into cubes at a cost controlled by the squared Fourier tail. This gives
+classical entropy rates in every lattice dimension, uniformly in order
+on $[a,\infty]$ for each $a>0$.
+
+\parttitle{1}{Two questions about the same cylinders}
+Write $\TTorus=\mathbb R/\mathbb Z$ with normalized Haar measure.
+For measurable $f:\TTorus^d\to[0,1]$, $d\ge1$, put
+\[
+ K_{ij}=\widehat f(i-j),\qquad
+ \widehat f(u)=\int f(t)e^{-2\pi i u\cdot t}\,dt,\qquad i,j\in\mathbb Z^d.
+\]
+We study the bits with inclusion probabilities
+$\Pr(X_i=1\ \forall i\in S)=\det K_S$ for finite $S$, where subscripts
+denote principal compressions. For a finite nonempty $F$ let $p_F$ be
+the word law and $R_F(q)=H_q(p_F)/|F|$. With natural logarithms set
+\[
+ Z_q(p)=\sum_{x:p(x)>0}p(x)^q,\qquad H_q(p)=\frac{\log Z_q(p)}{1-q}
+ \quad(0<q<\infty,\ q\ne1).
+\]
+Use $H_1=-\FLQexpect\log p(X)$ and $H_\infty=-\log\max p$. These continuous
+extensions follow by differentiation and comparison with the largest
+summand. Convexity of $\log Z_q$ (its curvature is a variance) gives
+monotonic decrease of $H_q$ by secants from one. Thus $0\le R_F\le\log2$
+by the support bound. These are entropies of the measured words.
+
+\thmbox{THEOREM 1 \quad / \quad WRITTEN PROOF}{
+For each fixed $f$, along every sequence of nonempty finite sets with
+$|(F_n+u)\triangle F_n|/|F_n|\to0$ for every $u\in\mathbb Z^d$,
+\[
+ R_{F_n}(q)\longrightarrow h_q(f),\qquad 0<q\le\infty,
+\]
+with a common limit independent of the sequence and convergence uniform
+on each $[a,\infty]$, $a>0$. For $d=1$ the one-sided law satisfies
+$\dim_q\mu_f^+=h_q(f)/\log2$ for every real $q>1$.}
+
+Indeed, in the prefix metric of \cite[Section 1.4]{1} a ball fixes
+$m=-\log_2 r+O(1)$ bits at radius $r$. Consequently
+$\int\mu_f^+(B(x,r))^{q-1}\,d\mu_f^+(x)=Z_q(p_{[1,m]})$.
+Divide its logarithm by $(q-1)\log r$ and apply the interval limit.
+Either convention at dyadic radii gives the same answer.
+
+Fan, Liao and Qiu \cite[Theorem 1.4]{1} proved existence for integers
+$q\ge2$ when $f$ stays on one side of $1/2$. Their Remark 1.3 asks for
+the general result and announces the real analytic case bounded away
+from zero and one. The earlier numbering is Remark 1.6 of \cite{2}.
+Haydn and Vaienti \cite[Theorem 1]{3} obtain real orders above one
+under weak $\psi$-mixing and subexponential bounds for a nonatomic law.
+Our argument needs neither mixing estimates nor a spectral gap.
+
+For $d=1$, $0\le h\le1$, write $T_n(h)=(\widehat h(i-j))_{i,j=1}^n$,
+$D_\theta=\operatorname{diag}(\theta_i)$ and
+\[
+ \Sigma_n^{(q)}(h)=2^{-n}\sum_{\theta\in\{\pm1\}^n}
+ \det(I+D_\theta T_n(h))^q .
+\]
+Proposition 1.5 of \cite{1} proves $\Sigma_{M+N}\le\Sigma_M\Sigma_N$
+for integer $q\ge2$ even for nonnegative integrable $h$. Remark 1.4
+proposes real $q\ge1$ after interpreting the determinants for $0\le h\le1$.
+
+\thm{2}{FLQ.counterexample}
+For $h(t)=1/4+\cos(2\pi t)/5$ and $q=101/100$,
+\[
+ \Sigma_2^{(q)}(h)>\bigl(\Sigma_1^{(q)}(h)\bigr)^2+1/4000000 .
+\]
+\upr
+
+The link is exact. For $f=(1+h)/2$ the determinant is $2^n$ times
+a word probability, so $\Sigma_n^{(q)}=2^{n(q-1)}Z_q(p_{[1,n]})$.
+Theorem 1 therefore gives a limit of $n^{-1}\log\Sigma_n^{(q)}$ even
+in Theorem 2. A comparison with large blocks whose error per site can
+be made arbitrarily small suffices. Its sign plays no role.
+
+\parttitle{2}{The cost of a cut}
+Every finite compression is a Hermitian positive contraction by integrating
+squared trigonometric polynomials against $f$ and $1-f$. For any such
+matrix $K$ on $N$ sites put $\theta_i=2x_i-1$ and
+\[
+ A_x(K)=\tfrac12(I+D_\theta(2K-I)),\qquad p_K(x)=\det A_x(K).
+\]
+Rows come from $K$ on ones and $I-K$ on zeros. Expansion of zero rows
+expresses the determinant as a real alternating sum of principal minors.
+Summing unspecified rows replaces them by identity rows, giving the
+required inclusion probabilities and total mass one. If
+$\delta I\le K\le(1-\delta)I$, $0<\delta<1/2$, then
+$\|2K-I\|\le1-2\delta$, so $\|A_x(K)v\|\ge\delta\|v\|$.
+Continuity from $I/2$ along a segment gives positive determinants.
+Approximation gives nonnegativity in general. Inclusion probabilities
+determine marginals, hence consistency, and the extension theorem gives
+the process, stationary by translation invariance. This also proves
+the link in Section 1.
+
+\lead{Noise.} Flip each bit independently with probability $\delta$,
+independently of the word. Averaging the row choices by multilinearity
+gives the new kernel $K^\delta=\delta I+(1-2\delta)K$. Write
+$b_q(\delta)=H_q((\delta,1-\delta))$. For every order under consideration,
+\[
+ 0\le H_q(p_{K^\delta})-H_q(p_K)\le N b_q(\delta). \tag{1}
+\]
+The output law averages permutations, so Jensen's inequality gives the
+lower bound (use the maximum at infinity). The output merges atoms of
+the product of the input and noise laws. Entropies add on products and
+decrease under merging by the power inequalities for sums, the Shannon
+chain rule or the maximum bound.
+
+\lead{Comparison.} Delete all entries between different blocks of a
+partition to get another positive contraction $L$. Put
+$B=(1-2\delta)(K-L)$ and $A=A_x(L^\delta+tB)$, $0\le t\le1$.
+Throughout this segment $\|A^{-1}\|\le1/\delta$. Jacobi's formula gives
+\[
+ (\log\det A)'=\FLQtrace M,\qquad
+ (\log\det A)''=-\FLQtrace(M^2),\qquad M=A^{-1}D_\theta B.
+\]
+The initial trace vanishes by block structure. Pairing opposite entries
+gives $|\FLQtrace(M^2)|\le\|M\|_{\rm HS}^2\le\delta^{-2}\|B\|_{\rm HS}^2$.
+Integration against $1-t$ bounds the absolute log error on every word
+by $U=\|B\|_{\rm HS}^2/(2\delta^2)$. This costs at most $qU$ on
+$\log Z_q$ or $U$ on the log maximum. Both noise increments lie in
+the same interval in (1). Thus for $q\ne1$, with $c_q=q/|1-q|$
+and $c_\infty=1$,
+\[
+ \frac{|H_q(p_K)-H_q(p_L)|}{N}
+ \le b_q(\delta)+c_q\frac{(1-2\delta)^2}{2\delta^2}
+                   \frac{\|K-L\|_{\rm HS}^2}{N}. \tag{2}
+\]
+
+\lead{Geometry.} Partition $F_n$ into full grid cubes of side $m$
+and leftover singletons. Write $C_m=\{0,\ldots,m-1\}^d$. For fixed $m$
+the leftover fraction $r_n$ tends to zero since each such site escapes
+$F_n$ under some shift in the finite set $C_m-C_m$. For $K=K_{F_n}$,
+\[
+ \frac{\|K-L\|_{\rm HS}^2}{|F_n|}\le e_m+r_n\|f\|_2^2,\quad
+ e_m=\sum_u|\widehat f(u)|^2
+ \left[1-\prod_{j=1}^d(1-|u_j|/m)_+\right].
+\]
+The product is the fraction of a cube staying inside after shift $u$.
+Count ordered pairs from each cube to its whole exterior and bound each
+leftover row by Parseval. The same summability gives $e_m\to0$ by
+dominated convergence. The block law factors by its determinant, so
+its normalized entropy differs from $R_{C_m}$ by at most $r_n\log2$.
+Hence
+\[
+ \limsup_n |R_{F_n}(q)-R_{C_m}(q)|
+ \le b_q(\delta)+c_q(1-2\delta)^2 e_m/(2\delta^2). \tag{3}
+\]
+Any two limit points, even from different sequences, differ by at most
+twice this bound. Send $m$ to infinity first and then $\delta$ to zero.
+Boundedness proves existence for each $q\ne1$, including infinity.
+This already settles the dimension question.
+
+\parttitle{3}{Uniformity through order one}
+Here we give the finite concentration argument, following the exterior
+algebra of Lyons \cite[Sections 4 and 6]{4} and the stochastic covering
+method of Pemantle and Peres \cite{5}.
+
+\stmt[clay]{Lemma}
+If changing one bit changes $G$ by at most $L$ under a finite
+determinantal law on $N$ bits (with $G$ defined on the whole cube), then
+\[
+ \log\FLQexpect e^{t(G-\FLQexpect G)}\le Nt^2L^2/2\qquad(t\in\mathbb R).
+\]
+\upr
+\pf Adjoin $N$ auxiliary sites and project using the matrix
+\[
+ \begin{pmatrix} K & \sqrt{K(I-K)}\\
+ \sqrt{K(I-K)} & I-K\end{pmatrix}.
+\]
+It squares to itself, and restriction gives the original law by inclusion
+minors. Ignore the auxiliaries in $G$. A projection of rank $k$ has
+exactly $k$ occupied sites since larger minors vanish and the expected
+count is the trace. For an orthonormal column frame $U$ its mass at a
+$k$-set $S$ is $|\det U_S|^2$, the squared coordinate of the unit wedge
+of the columns in the site basis. Use $1$ for the empty wedge.
+
+Expose an original coordinate $i$ with both outcomes possible.
+Let $W$ be the intersection of the current space with $e_i^\perp$.
+Complete an orthonormal basis of $W$ by a unit vector $c e_i+s v$,
+where $v$ is a unit vector perpendicular to $e_i$ and $W$.
+With $w$ the basis wedge of $W$, expansion of $w\wedge(c e_i+s v)$
+separates the two branches. After deleting $i$, the conditional laws
+are projections onto $W$ for a one and $W\oplus\mathbb C v$ for a zero,
+since $|c|^2$ and $|s|^2$ are the respective normalizers.
+A deterministic coordinate lies in the space or its orthogonal
+complement and simply deletes. Thus this argument iterates.
+
+For an increasing family $\mathcal A$ of remaining subsets let $P$
+project onto its coordinate wedges in the exterior algebra.
+The adjoint $T$ of right wedging by $v$ is a contraction with
+$T(w\wedge v)=w$, by using a basis ending in $v$. In the site basis
+$T$ only removes an index, so $PT=PTP$. Therefore
+\[
+ \|Pw\|=\|PTP(w\wedge v)\|\le\|P(w\wedge v)\|.
+\]
+Squaring proves that the zero branch dominates the one branch for
+increasing events, hence for increasing functions by level sets.
+Apply this to $L|S|\pm g(S)$ for any common $L$-Lipschitz statistic
+of the remaining sites. Their counts, including auxiliaries, differ
+by exactly one, so the two means of $g$ differ by at most $L$.
+Changing the exposed bit itself costs at most another $L$.
+
+The conditional expectation martingale for $G$ thus has $N$ increments
+of conditional range at most $2L$. Each conditional log moment generating
+function vanishes with its derivative at zero. Its second derivative
+is a tilted variance bounded by $L^2$ using the interval midpoint.
+Integrate twice and iterate conditional expectations.\pmark
+
+For the noisy law $r=p_{K^\delta}$ take $G(y)=-\log r(y)$.
+The ratio of neighboring probabilities in either direction is at most
+$(1-\delta)/\delta$ conditional on each input, hence also after averaging.
+At $t=1-q$ the uncentered log moment generating function is $\log Z_q(r)$.
+The centered one is nonnegative by Jensen. The lemma and (1) give
+\[
+ |R_F(q)-R_F(1)|\le \max(b_q(\delta),b_1(\delta))+
+ \tfrac12 |q-1|\log^2((1-\delta)/\delta).
+\]
+For $0<s=|q-1|<1/2$ use $\delta=s^2$. Both binary entropies are bounded
+by $b_{1/2}(s^2)=2\log(\sqrt{1-s^2}+s)\le2s$. Thus
+\[
+ |R_F(q)-R_F(1)|\le w(s)=2s(1+\log^2(1/s)). \tag{4}
+\]
+Compare any two Shannon limit points through order $1+s$ and let $s$
+decrease to zero. This proves their equality. In particular the limiting
+pressure $(1-q)h_q(f)$ has derivative $-h_1(f)$ at one.
+
+\lead{A common modulus.} Write $R=R_F$ and $p_q=p_F^q/Z_q(p_F)$.
+Differentiation gives $q(1-q)R'(q)=R(q)-H_1(p_q)/|F|$.
+In $u=1/q$ the absolute derivative is at most $\log2/|u-1|$.
+Near one, for $\sigma=\pm1$ set
+$B(s)=|F|^{-1}\log Z_{1+\sigma s}(p_F)+\sigma sR(1)$.
+This convex function vanishes with its derivative at zero and
+$B(s)/s=|R(1+\sigma s)-R(1)|$. For $0<s<1/4$,
+\[
+ 0\le (B(s)/s)'\le B'(s)/s\le B(2s)/s^2
+ \le 8(1+\log^2(1/s))
+\]
+by convex secants and (4). When $|u-1|<1/6$, $s=|u-1|/u<1/4$
+and $|dq/du|$ is bounded. Integrating the two derivative estimates
+over any interval of length $t<1/2$ therefore costs at most a constant
+times $\int_0^t(1+\log^2(1/v))\,dv=O(t(1+\log^2(1/t)))$,
+by monotonicity on either side of one. Continuity permits passage through
+one and to $u=0$. This absolute modulus passes to the limits. A finite
+net on $[0,1/a]$ now proves the uniform assertion of Theorem 1.\pmark
+
+\lead{Stability in the symbol.} Equation (3) bounds the distance from
+the cube value to the limit. At one use the bound at $1+s$ plus $2w(s)$.
+There is also a uniform comparison between symbols. The trace norm of
+$K_F(f)-K_F(g)$ is at most $|F|\|f-g\|_1$ by integrating
+$(f-g)(t)v_tv_t^*$ with $(v_t)_j=e^{-2\pi i j\cdot t}$.
+Along the segment joining the noisy compressions use the first derivative
+in Section 2 and trace duality. After (1) this gives, for $q\ne1$,
+\[
+ |R_F(q;f)-R_F(q;g)|
+ \le b_q(\delta)+c_q(1-2\delta)\|f-g\|_1/\delta ,
+\]
+where the extra argument names the symbol. Choose a finite net in
+$[0,1/a]$ avoiding $u=1$, then small noise at the net points, then
+small $L^1$ distance. The common modulus gives uniform continuity
+into the uniform norm on $[a,\infty]$, also for the limiting curves.
+
+\parttitle{4}{Why the finite inequality fails}
+Fix adjacent blocks of lengths $M,N$ with word variables $X,Y$ for
+$f=(1+h)/2$. The powers of two cancel from the log defect
+\[
+ G(q)=\log\frac{\Sigma_{M+N}^{(q)}}{\Sigma_M^{(q)}\Sigma_N^{(q)}}
+ =\log Z_q(p_{XY})-\log Z_q(p_X)-\log Z_q(p_Y).
+\]
+Thus $G(1)=0$ and, summing over positive joint atoms,
+\[
+ G'(1)=\sum p_{XY}\log\frac{p_{XY}}{p_Xp_Y}=I(X;Y).
+\]
+Strict convexity of $z\log z$ under the product law gives positivity
+unless the blocks are independent. Distinct signs have covariance
+$-4|\widehat f(i-j)|^2=-|\widehat h(i-j)|^2$ by the two-site inclusion
+minor. Conversely a zero cross matrix gives independence by factorization.
+Thus every interacting split reverses the inequality just above one.
+The neighborhood may depend on the split. Cross distances exhaust
+$1,\ldots,M+N-1$, so by Fourier uniqueness only almost everywhere
+constant $h$ satisfy the inequality for every split and every $q\ge1$.
+
+\lead{Proof of Theorem 2.}
+Put $a=\widehat h(0)$, $d=|\widehat h(1)|^2$,
+$A=(1+a)^2$, $B=1-a^2$, $C=(1-a)^2$. The four determinants are
+$A-d,B+d,B+d,C-d$ and the four products are $A,B,B,C$.
+Four times the difference of the moments is $F_q(d)$, where
+\[
+ F_q(u)=(A-u)^q+2(B+u)^q+(C-u)^q-A^q-2B^q-C^q.
+\]
+If $d>0$, then $0<a<1$ and $d<\min(a^2,(1-a)^2)$ by the strict
+triangle inequality for the first Fourier modes of $h$ and $1-h$.
+Equality would concentrate a nonzero density on one phase.
+For $s=q-1\in(0,1)$ the mean value theorem gives
+\[
+ F_q'(0)=-q[(1+a)^s-(1-a)^s]^2\ge-4qs^2a^2/(1-a)^2.
+\]
+For $0\le u\le d$ the four positive bases average to one. Convexity
+of $x^{s-1}$ gives $F_q''(u)\ge4qs$. Integrating yields
+\[
+ \frac{F_q(d)}4\ge\frac{qsd}4
+ \left(2d-\frac{4sa^2}{(1-a)^2}\right). \tag{5}
+\]
+The cosine symbol lies in $[1/20,9/20]$ and gives $a=1/4$,
+$d=s=1/100$. The parenthesis is $1/50-1/225>1/100$,
+so (5) exceeds $1/4000000$.\pmark
+
+\parttitle{5}{The sharp threshold for two sites}
+\wthm{3}
+For $M=N=1$ the inequality holds for all measurable $0\le h\le1$
+at every $q\ge3/2$. When $\widehat h(1)\ne0$ there is exactly one
+equality order $q_*>1$. It lies below $3/2$, with strict reversal
+for $1<q<q_*$ and strict validity for $q>q_*$. For each $1<q<3/2$
+and each prescribed split $M,N\ge1$ some real analytic $0<h<1$
+reverses the inequality.
+\upr
+\pf First let $s=q-1\in(0,1/2)$. Take
+\[
+ g(t)=\epsilon+\frac{1-\epsilon}{n}
+ \left|\sum_{j=0}^{n-1}e^{2\pi ijt}\right|^2
+\]
+with $n$ large and $0<\epsilon<1$ small so that
+$r=(1-\epsilon)(1-1/n)>\sqrt{2s}$. Its mean is one and its first
+coefficient is $r$. For $h=ag$ with $a>0$ small, $d=r^2a^2$ and
+the parenthesis in (5) is positive. Replacing $h(t)$ by
+$h((M+N-1)t)$ leaves only the two endpoints interacting in the whole
+interval. Both sides of the pair comparison acquire the same positive
+factor $(\Sigma_1^{(q)})^{M+N-2}$.
+
+\lead{The endpoint.} If $d=0$ the two sites are independent. Assume
+$d>0$. We need the Fourier restriction
+\[
+ d\le\sin^2(\pi a)/\pi^2.
+\]
+Translate $h$ so the first coefficient is real positive. The indicator
+of the centered arc of length $a$ maximizes the cosine integral, since
+its difference from $h$ times $\cos(2\pi t)-\cos(\pi a)$ is nonnegative
+pointwise and the two masses agree.
+
+After subtracting the constant and linear terms from $(1-z)^{3/2}$
+and dividing by $z^2$, the quotient on $[0,1]$ is bounded by
+$3/8+z/8$. Indeed its integral form
+$\tfrac34\int_0^1(1-t)(1-tz)^{-1/2}\,dt$ is convex with endpoint
+values $3/8,1/2$. For $(1+z)^{3/2}$ the quotient is at most $3/8$
+for $z\ge0$ by decreasing curvature. Scaling by $A,B,C$ gives
+\[
+ F_{3/2}(d)\le -3(1-\sqrt B)d+Rd^2,\qquad
+ R=\frac34\left(\frac1B+\frac1{\sqrt B}\right)
+   +\frac{d(1+3a^2)}{4B^3}.
+\]
+It suffices to bound the quadratic contribution by a coefficient
+satisfying $Rd<3a^2/2$, since $1-\sqrt B\ge a^2/2$.
+
+For $0<a\le1/2$ use $B\ge3/4$ and $d\le a^2$ to obtain
+\[
+ R\le\frac{3}{2B}+\frac{28}{27}a^2
+ \le\frac32+(2+28/27)a^2<\frac32(1+9a^2/4).
+\]
+For $x=\pi a\le\pi/2$ the alternating Taylor bound gives
+$\sin x/x\le1-x^2/6+x^4/120\le1-x^2/8$.
+Multiplication gives $(1-x^2/8)^2(1+x^2/4)\le1$ in this range.
+Thus $d\le a^2/(1+9a^2/4)$ as needed.
+
+For $a\ge1/2$ use $1/2$ for both negative-shift quotients instead.
+The replacement coefficient is $1/B+3/(4\sqrt B)\le7/(4B)$.
+On $[1/2,2/3]$, $a^2B\ge3/16$ and $d\le1/\pi^2<1/9$, so
+$d/(a^2B)<16/27<6/7$. On $[2/3,1)$ the ratio is at most
+$(1-a)/(a^2(1+a))\le9/20<6/7$. This proves strict negativity.
+
+\lead{One crossing.} For $s=q-1>0$,
+\[
+ F_q(d)/q=2\int_B^{B+d}x^s\,dx-\int_{C-d}^{C}x^s\,dx
+                       -\int_{A-d}^{A}x^s\,dx .
+\]
+The first interval lies strictly between the other two since
+$C<B$ and $2d<2a^2<A-B$. At some $s_0\in(0,1/2)$ this expression
+vanishes by Section 4 and the endpoint estimate. The two sides then
+have equal mass and equal first moment in $z=x^{s_0}$. Subtract
+the secant line of $z^{s/s_0}$ through the endpoints of the middle
+interval in $z$. Its integrals cancel. For $s>s_0$ strict convexity
+leaves a negative integrand inside and a positive one outside, giving
+$F_q(d)<0$. For $0<s<s_0$ strict concavity gives the reverse.\pmark
+
+The upper threshold proof uses the three ordered intervals. It gives
+no universal upper threshold for larger blocks.
+
+\parttitle{6}{What Lean checked}
+The file \lean{Pair.lean} specializes the matrices to one and
+two sites. It computes the Fourier coefficients on the unit circle,
+takes actual complex determinants, verifies positivity for all signs
+and enumerates their real parts in the two averages.
+\begin{leantable}
+\lean{FLQ.modes}, \lean{FLQ.positive} & Section 4\\
+\lean{FLQ.certificate}, \lean{FLQ.counterexample} & Theorem 2\\
+\end{leantable}
+For the joint bases $(621,379,379,221)/400$ and the product bases
+$(25,15,15,9)/16$, Lean compares rational bounds on the powers by
+raising to the hundredth power and comparing with integer powers
+of exponent 101. This proof is independent of estimate (5).
+Lean 4.37.1 reported only \lean{propext}, \lean{Classical.choice}
+and \lean{Quot.sound} for the four declarations above. There was no
+independent kernel replay. The formal claim here covers Theorem 2 only.
+The rate theorem, the general defect argument and Theorem 3 are written
+proofs.
+
+\references
+\bibentry{1}{S. Fan, L. Liao and Y. Qiu.
+\href{https://doi.org/10.1016/j.spa.2022.05.009}{\emph{Stationary determinantal processes: $\psi$-mixing property and correlation dimensions}}.
+Stochastic Processes and their Applications 151 (2022), 1--22.}
+\bibentry{2}{S. Fan, L. Liao and Y. Qiu.
+\href{https://arxiv.org/abs/1911.04718v1}{\emph{Stationary determinantal processes: $\psi$-mixing property and $L^q$-dimensions}}.
+arXiv:1911.04718v1 (2019).}
+\bibentry{3}{N. Haydn and S. Vaienti.
+\href{https://www.cpt.univ-mrs.fr/~vaienti/RENIY_HAYDN.pdf}{\emph{The R\'enyi entropy function and the large deviation of short return times}}.
+Ergodic Theory and Dynamical Systems 30 (2010), 159--179.}
+\bibentry{4}{R. Lyons.
+\href{https://arxiv.org/abs/math/0204325}{\emph{Determinantal probability measures}}.
+Publications Math\'ematiques de l'IH\'ES 98 (2003), 167--212.}
+\bibentry{5}{R. Pemantle and Y. Peres.
+\href{https://arxiv.org/abs/1108.0687}{\emph{Concentration of Lipschitz functionals of determinantal and other strong Rayleigh measures}}.
+Combinatorics, Probability and Computing 23 (2014), 140--160.}
+\provenance{Sinity directed the research. AI systems developed the mathematical
+arguments, wrote the exposition and Lean formalization, and reviewed the
+proofs. No human mathematical review is claimed.}
+\end{document}
