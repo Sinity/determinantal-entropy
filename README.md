@@ -1,4 +1,25 @@
-# Rényi entropy rates of stationary determinantal processes
+# Entropy and common words of determinantal processes
+
+Papers about stationary determinantal processes on the integer lattice with
+two states.
+
+| Paper | Result | Proof |
+| --- | --- | --- |
+| [Rényi entropy rates](rates.pdf) ([source](rates.tex)) | The rates exist for every measurable symbol; a proposed determinant inequality fails on two sites | Written; Theorem 2 also in [Lean](Pair.lean) |
+| [Common words with unequal sampling](common-words.pdf) ([source](common-words.tex)) | The growth constant of the longest word shared by *k* sampled positions, for every measurable symbol | Written |
+
+## Common words along determinantal processes
+
+Choose *k* starting points, each from its own list, and look for the longest
+word that can be read at all of them. If the lists have sizes about
+*n*^*a*₁, …, *n*^*a*ₖ, the longest word has length about *C* log *n*. The
+constant is an explicit minimum over real Rényi orders between 1 and *k*. The
+lists may lie in the same realization, and no mixing is assumed.
+Convergence holds in probability. The paper gives a condition for almost sure
+convergence and shows by example that it can fail without one. It compares the
+result with earlier work on sequence matching in Section 7.
+
+## Rényi entropy rates of stationary determinantal processes
 
 The one-sided Rényi dimension exists for every measurable symbol with values
 in [0, 1] and every real order *q* > 1. Yet the proposed inequality for
@@ -7,7 +28,7 @@ Remarks 1.3 and 1.4 of [Fan, Liao and Qiu](https://doi.org/10.1016/j.spa.2022.05
 
 [Read the paper (PDF, 7 pages)](rates.pdf) · [LaTeX source](rates.tex) · [Lean proof of Theorem 2](Pair.lean)
 
-## Two sites suffice
+### Two sites suffice
 
 Take *h(t)* = 1/4 + cos(2π*t*)/5 and *q* = 101/100. Raise each entry in a
 row to the power *q*, then average the four results.
@@ -29,13 +50,15 @@ with *a* > 0.
 ## Proof status
 
 Sinity directed the research. AI systems developed and reviewed the
-arguments and wrote the paper and Lean proof. No human mathematical
+arguments and wrote the papers and the Lean proof. No human mathematical
 review is claimed.
 
-Lean checks **Theorem 2** from the Fourier coefficients through the strict
+In `rates.pdf`, Lean checks **Theorem 2** from the Fourier coefficients
+through the strict
 inequality above. The entropy rates, the mutual information argument and
 the sharp two-site threshold rely on written proofs. There was no
-independent kernel replay.
+independent kernel replay. The proofs in `common-words.pdf` are written
+proofs only.
 
 ## Reproduce the checks
 
@@ -55,5 +78,6 @@ The file prints the statement of `FLQ.counterexample` and the axioms of
 that theorem, `FLQ.certificate`, `FLQ.modes` and `FLQ.positive`. Each
 reports only `propext`, `Classical.choice` and `Quot.sound`.
 
-To build the paper from the repository root with TeX Live 2025, run
-`pdflatex -halt-on-error rates.tex` three times.
+To build a paper from the repository root with TeX Live 2025, run
+`pdflatex -halt-on-error` three times on `rates.tex` or `common-words.tex`.
+The text of `common-words` is available under CC BY 4.0.

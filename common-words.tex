@@ -1,0 +1,221 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[colorlinks,allcolors=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Common words along determinantal processes with unequal sampling},pdfauthor={Sinity}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\emergencystretch}{2em}
+\title{Common words along determinantal processes\\with unequal sampling}
+\author{Sinity}
+\date{27 December 2026\\[2pt]\small Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+Choose $k$ starting points, each from its own list, in realizations of a stationary determinantal process on the integers with two states, and look for the longest word that can be read at all of them. The lists have sizes $n^{a_1+o(1)},\dots,n^{a_k+o(1)}$, may lie in the same realization, and may change with $n$. For every measurable symbol that is not almost surely constant $0$ or $1$ we show that the longest common word, divided by $\log n$, converges in probability to an explicit constant, a minimum over real R\'enyi orders. The constant is also the almost sure lower limit. The probability that the longest word falls short of the constant by a fixed factor is stretched exponentially small, uniformly over the placement of the lists. No mixing is assumed. The almost sure upper limit can depend on how the lists change with $n$, and for two lists in independent fair bits we determine it exactly.
+\end{abstract}
+\paragraph{How this was made.} AI systems developed the arguments and the text under the author's direction. The proofs were checked by other AI systems and have had no independent human review. They are written proofs and are not formally verified. A literature search on the date above found no earlier version of these results. The search was not exhaustive and we make no claim of priority. Section~\ref{sec:earlier} compares the results with earlier work.
+
+\section{Sampling and conclusions}
+
+All logarithms are natural unless a base is shown. On the circle with normalized Haar measure let $0\le f\le1$ be measurable, $0<\rho=\int f<1$. The binary process on $\mathbb Z$ has inclusion probabilities
+\[\Pr(X_j=1\ \forall j\in S)=\det K_S,\qquad
+ K_{ij}=\widehat f(i-j),\quad \widehat f(h)=\int f(x)e^{-2\pi ihx}\,dx\]
+for finite $S$. The subscript denotes principal compression. These matrices are Hermitian positive contractions by integration of squared trigonometric polynomials against $f$ and $1-f$. The law is stationary. Constant symbols strictly between zero and one give independent bits. The excluded means give deterministic constant trajectories.
+
+Take fixed $k\ge2$ and assign each label $i$ to a fixed copy among finitely many independent copies of this law. For integer $n\ge2$ give label $i$ a deterministic finite set $E_i(n)\subset\mathbb Z_{\ge0}$ with
+\[N_i=|E_i(n)|=n^{a_i+o(1)},\qquad 0<a_1\le\cdots\le a_k<\infty\]
+after relabeling. A position includes its copy identity. Choose one start per label, with \emph{distinct positions}. Let $M_n$ be the supremum of lengths of common forward words at those starts, over all such choices, zero if none. For $M_n^*$ require also that the chosen intervals in each copy be pairwise disjoint. Both events of attaining length at least $m$ can be tested at length $m$ by shortening.
+
+Write $p_m$ for the length $m$ law. Define
+\[A(q)=-\lim_{m\to\infty}m^{-1}\log\sum_w p_m(w)^q,\qquad 1\le q\le k.\]
+Let $B$ interpolate linearly between $B(j)=\sum_{i=1}^j a_i$, $0\le j\le k$, including $B(0)=0$. Put
+\[{ C=\min_{1<q\le k}\frac{B(q)}{A(q)}.} \tag{1}\]
+Section 2 establishes existence and positivity where needed.
+
+\begin{theorem}\label{main} For $m=c\log n+O(1)$ integral and $c>0$, there is a $\delta>0$ in each strict regime such that eventually
+\[\begin{aligned}
+ c>C&\quad\Longrightarrow\quad\Pr(M_n\ge m)\le n^{-\delta},\\
+ c<C&\quad\Longrightarrow\quad\Pr(M_n^*<m)\le\exp(-n^\delta).
+ \end{aligned} \tag{2}\]
+The bounds are uniform over placements for given sizes. The exponent can be fixed using the source, $k,c$ and the limiting size exponents. The onset can depend on the size errors and rounding.
+
+For either maximum $V_n$, $V_n/\log n\to C$ in probability and
+\[\liminf_n V_n/\log n=C\qquad\text{almost surely}.\]
+Almost sure convergence holds if for every label
+\[\left|\bigcup_{2^j\le n<2^{j+1}}E_i(n)\right|\le 2^{j(a_i+o(1))}. \tag{3}\]
+In particular each label may take the first $N_i(n)$ starts of any fixed injective list, even if the counts decrease at times. Ordinary strings of lengths $N_i(n)$ with occurrences required to fit inside the strings have the same almost sure limit.
+\end{theorem}
+
+Indeed the lower failures in (2) are summable over all $n$, the upper ones over $n=2^j$. This gives both sides of the liminf. Under (3) apply the upper bound once to the union sets at scale $2^j$ and length $\lfloor cj\log 2\rfloor$. They have the prescribed exponents since they include the first sets in the range. Every witness in that range is covered. Apply Borel–Cantelli and take countably many $c$ approaching $C$. For lists the union size is the maximum count. For strings use consecutive starts in the first half for the lower bound since $m=o(\min_i N_i)$, and all starts for the upper bound. Individual maxima are almost surely finite too. Any fixed tuple can be included in increasing lists and an infinite match would contradict the upper bound there. Take the countable union over tuples.
+
+For $a_i=a$, (1) gives $ka/((k-1)h_k)$ with $h_q=A(q)/(q-1)$ for $q>1$, since $A(q)/q$ is nondecreasing by finite $\ell^q$ norm comparison. In particular a self-repeat has the two-copy constant $2/h_2$ at unit growth. For the metric $2^{-\mathrm{LCP}}$ on one-sided sequences, the minimum diameter of an admissible tuple of shifted trajectories is $2^{-M_n}$ whenever tuples exist. Thus the logarithmic distance exponent follows by multiplication by $\log 2$.
+
+\section{Cutting the kernel and obtaining the required rates}
+
+For a pattern $x$ on finitely many sites let $D_x=\operatorname{diag}(2x_i-1)$ and
+\[H_x(K)=D_xK+(I-D_x)/2 .\]
+The pattern probability is $\det H_x(K)$. Expand each zero row as an identity row minus a kernel row to obtain inclusion-exclusion. These formulas also construct the law. For $\epsilon I\le K\le(1-\epsilon)I$ the Hermitian part of $H_x$ is at least $\epsilon I$, since the mixed blocks cancel and the diagonal blocks are compressions of $K,I-K$. Its determinant is real by $H_x^*=D_xH_xD_x$, and positive by continuity along the segment to $I/2$. Approximation gives nonnegativity in general. Summing over a bit replaces its row by the identity row, giving consistency and normalization, hence a process by extension.
+
+Hadamard on the at least $m/2$ sites carrying a majority symbol, using $I-K$ for all zeros, gives
+\[\max_w p_m(w)\le \exp(-dm),\qquad d=-\tfrac12\log\max(\rho,1-\rho)>0. \tag{4}\]
+Here the hole kernel follows by the same row expansion.
+
+Flip each bit independently with probability $0<\epsilon<1/2$. The kernel becomes $K^\epsilon=\epsilon I+(1-2\epsilon)K$, by expanding the expectation of the product of $\epsilon+(1-2\epsilon)X_i$ on inclusion sites. For two such regularized kernels the absolute log probability difference for any pattern is bounded by the trace norm of their difference divided by $\epsilon$. Indeed along the segment the inverse pattern matrix has operator norm at most $1/\epsilon$ by the Hermitian part bound. Apply Jacobi's derivative formula and trace duality, using that $D_x$ is unitary.
+
+Cutting means replacing all cross entries between specified blocks by zero. This preserves the spectral bounds and makes the block laws independent. Write
+\[T_L=\sum_{h\in\mathbb Z}|\widehat f(h)|^2\min(1,|h|/L)\longrightarrow0\]
+by Parseval and dominated convergence. In a tiling of $m$ sites by consecutive $L$-blocks and a shorter remainder, the squared Frobenius norm deleted is at most $mT_L+L$. At displacement $h$ each full block loses at most $\min(L,|h|)$ entries and the remainder loses at most $L$, with $\sum_h|\widehat f(h)|^2\le1$. For at most $k$ arbitrary disjoint intervals of lengths at most $m$ the cost is at most $kmT_m$ by the same count. Independent copies have zero cross entries. Noise can only decrease the deleted norms. Multiplying Frobenius norm by the square root of the dimension bounds trace norm.
+
+Put $P_m(q)=m^{-1}\log\sum_w p_m(w)^q$. For $q\ge1$ noise changes this by a quantity in $[q\log(1-\epsilon),0]$, by keeping the no-flip outcome and by convexity under mixtures of bit permutations. The same interval applies to the cut law. The cut power sum factors, with a bounded remainder at fixed $L,q$. The log comparison therefore gives
+\[\limsup_{m\to\infty}|P_m(q)-P_L(q)|
+ \le q[-\log(1-\epsilon)+\sqrt{T_L}/\epsilon].\]
+First take $L$ large at fixed noise, then let the noise tend to zero to see that the oscillation vanishes. Convergence to $-A$ is uniform on $[1,k]$, since $P_m$ is convex, decreasing and has right derivative at one equal to minus block entropy per site, at least $-\log 2$. By (4) and the support bound,
+\[d(q-1)\le A(q)\le(q-1)\log 2 .\]
+This proves the assertions about (1), including divergence of its quotient at one. Only this one-dimensional finite range of orders is needed here.
+
+\section{How many words can contribute?}
+
+Fix $m\sim c\log n$, write $p=p_m$, $b_i=a_i/c$, and set
+\[g(z)=\prod_i\min(1,N_i z),\qquad F(u)=\sum_w g(u_w)\]
+for a law on $m$-words. A long search can already be likely to encounter a word. Counting all its possible occurrences at full weight can then overstate the chance of any match.
+
+\begin{lemma}\label{count} Above $C$, $F(r)\le\exp(-\eta m)$ for some $\eta>0$, uniformly for the bit-noised law $r$ including zero noise. Below $C$, $F(p)\ge\exp(\eta m)$ for some $\eta>0$.
+\end{lemma}
+
+\begin{proof} For $0\le\lambda_i\le1$ of sum $q>1$, bound each factor by $(N_i z)^{\lambda_i}$ on positive atoms. Filling the smallest $a_i$ first gives
+\[F(r)\le\exp\{m[B(q)/c-A(q)+o(1)]\}\]
+by noise contraction. Above $C$ choose a strictly negative exponent.
+
+For $c<C$, first consider a product of length $L$ block laws $u=p_L$. For a distribution $\nu$ on the support of $u$ put $s(\nu)=L^{-1}\sum_x\nu_x\log u_x$, and write $H$ for Shannon entropy. We claim
+\[\begin{aligned}
+ D_L&=\max_\nu\left\{H(\nu)/L+\sum_i\min(0,b_i+s(\nu))\right\}\\
+ &=\min_{0\le q\le k}\left\{B(q)/c+L^{-1}\log\sum_{u_x>0}u_x^q\right\}.
+ \end{aligned}\tag{5}\]
+To see this directly, the sum of minima equals $\min_{0\le q\le k}(B(q)/c+qs(\nu))$ by the same filling rule. For fixed $q$, maximizing $H(\nu)/L+qs(\nu)$ gives the normalized log sum, at $\nu_q\propto u^q$ by nonnegativity of relative entropy. This gives the upper inequality. At a minimizer $q_0$ on the right, the smooth log sum term has derivative $s(\nu_{q_0})$. Replacing it by its tangent leaves $q_0$ a minimizer by the left and right slope conditions for a convex function, including the one-sided endpoint conditions. Thus $\nu_{q_0}$ attains equality. Order zero here counts support only at finite $L$.
+
+On $[0,1]$ the objective is at least $qb_1+(1-q)d$ by (4). On $[1,k]$ its uniform limit is strictly positive by (1) and $B(1)>0$. Fix $D>0$ strictly below both eventual bounds. Let $Q$ be the product of the original full block laws and the remainder law. At fixed sufficiently large $L$, take empirical frequencies tending to the maximizer in (5) among the $\lfloor m/L\rfloor$ blocks. Their multinomial class has size $\exp(mH(\nu)/L+o(m))$ by Stirling's formula. Append a most probable remainder, costing at most $L\log 2$ in negative log probability. Each resulting word has log probability $ms(\nu)+o(m)$. Hence $\liminf m^{-1}\log F(Q)\ge D_L$.
+
+For fixed noise the cut estimate and the no-flip outcome on the cut law give pointwise
+\[r_w\ge Q_w\exp\{-m[-\log(1-\epsilon)+\sqrt{T_L+L/m}/\epsilon]\}.\]
+Since $g(tz)\ge t^k g(z)$ for $0\le t\le1$, the exponent loss in $F$ is at most $k$ times the bracket.
+
+We must pass back to the original law. Fix $R>3+\sum_i b_i$, then $0<\theta<1/2$ with binary entropy $H_{\rm bin}(\theta)<D/4$. Choose $\epsilon$ so small that $2^m\epsilon^{\theta m}\le\exp(-Rm)$ and $k[-\log(1-\epsilon)]<D/8$. Now choose $L$ large enough for $k\sqrt{T_L}/\epsilon<D/8$ and $D_L>D$. Thus $\liminf m^{-1}\log F(r)\ge3D/4$.
+
+Let $h_w$ be the maximum original mass within Hamming distance $\theta m$ of $w$. The mask tail gives $r_w\le h_w+\exp(-Rm)$. Where $h_w<\exp(-Rm)$, the aggregate contribution is bounded by $2^m2^k(\prod_i N_i)\exp(-kRm)=o(1)$. Else $g(r_w)\le2^k g(h_w)$. Each maximizing word can serve at most $\exp(mH_{\rm bin}(\theta))$ neighbors, by the binomial ball bound (sum the Bernoulli-$\theta$ probabilities on the ball). Consequently
+\[F(r)\le 2^k\exp(mH_{\rm bin}(\theta))F(p)+o(1).\]
+This proves the lemma. No derivative of the limiting pressure was used.\end{proof}
+
+\section{The upper tail with overlaps}
+
+Let $c>C$. For at most $k$ disjoint intervals of lengths at most $m$, the original probability of prescribed words is at most their product of noisy marginal probabilities times
+\[U_m=\exp\{km[-\log(1-\epsilon)+\sqrt{T_m}/\epsilon]\}.\]
+Indeed keep the no-flip event on the full law and then cut as in Section 2. Fix $0<\gamma<\eta/(2k)$ from Lemma~\ref{count} and choose fixed noise small enough that eventually $\log U_m<\gamma m/2$.
+
+In a witnessing tuple keep intervals greedily in order of increasing actual $N_i$, breaking ties by label. Skip an interval only if it meets a kept interval in its copy. For a fixed kept set $I$ and word $w$, one may ignore any subset of the kept labels. A union bound over the remaining disjoint choices and minimization over the retained labels gives the bound
+\[U_m\prod_{i\in I}\min(1,N_i r_w).\]
+If all skipped labels satisfy $N_j r_w\ge\exp(-\gamma m)$, summing over words and kept sets costs at most $2^k U_m\exp(k\gamma m)F(r)$.
+
+Otherwise a skipped $j$ meets a kept $i$ with $N_i r_w\le N_j r_w<\exp(-\gamma m)$. Fix these labels and the signed offset $\pm t$, $1\le t<m$. For each start of $i$ there is at most one corresponding start of $j$. Equality forces $w_\ell=w_{\ell+t}$ whenever both indices are in the word. Retain the entire $i$ interval and only the $t$ outside bits of $j$. These disjoint pieces carry $w$ and its suffix or prefix of length $t$. Either fragment determines a $t$-periodic word uniquely, since it meets every residue class modulo $t$. Thus with $r_t$ the noisy length $t$ law, summing over eligible words costs at most
+\[U_m\sum_w N_i r_w\,r_t(\mathrm{fragment}(w))
+ \le U_m\exp(-\gamma m).\]
+Only $O_k(m)$ label and shift choices remain. Both bounds decay exponentially in $m$, proving the first half of (2). The distinctness rule excludes shift zero, which would allow identical lists to match themselves forever.
+
+\section{The lower tail}
+
+Fix $0<c<C$. We select many disjoint trials, each admitting a weighted second moment estimate under an auxiliary independent law. To multiply the failure bounds under the actual law we will use the principal minors of a single determinant.
+
+\subsection{Words with controlled inverses}
+
+For $p_x>0$ put $H=H_x(K)$ on the block and $T=H^{-1}-I$. Replacing rows $J$ of $H$ by their identity rows minus the original rows flips those bits. Right multiplication by $H^{-1}$ leaves identity rows elsewhere, so
+\[r_J:=p_{x\mathbin{\mathrm{xor}}J}/p_x=\det T_{J,J}.\]
+Since $T^*=D_xTD_x$, for distinct $i,j$
+\[r_{\{i,j\}}=r_{\{i\}}r_{\{j\}}-(D_x)_{ii}(D_x)_{jj}|T_{ij}|^2 .\]
+In either sign case $|T_{ij}|^2\le r_{\{i\}}r_{\{j\}}+r_{\{i,j\}}$.
+
+Discard atoms below $\exp(-Rm)$ with $R$ as in Section 3, at total $g$-cost $o(1)$ by the same product bound. From each remaining word repeatedly flip one or two bits whenever this increases its probability by a factor greater than $m^4$, choosing one such move deterministically. There are at most $Rm/(4\log m)$ moves. At endpoints all these ratios are at most $m^4$, so $\|H^{-1}\|_F=O(m^5)$ including the diagonal. Each endpoint receives only $\exp(o(m))$ starting words by the ball bound with radius $o(m)$. Since $g$ is increasing, the set $G$ of endpoints satisfies for some $\alpha>0$
+\[\sum_{w\in G}g(p_w)\ge\exp(\alpha m). \tag{6}\]
+
+\subsection{Selecting positions}
+
+Choose $s>0$ with $5s<\min_i b_i$ and $5ks<\alpha$. Within each copy forbid shifts $|h|<m$ and shifts for which the cross matrix $K_{[0,m),[h,h+m)}$ has Frobenius norm greater than $\exp(-sm)$. Summing squared norms over all shifts gives $m^2\sum_h|\widehat f(h)|^2\le m^2$, by summing first for each ordered pair of local coordinates. Thus the symmetric forbidden set has size at most $D_m=\lceil\exp(3sm)\rceil$ eventually. Set
+\[t=\lfloor\exp(sm/4)\rfloor,\qquad L_i=\lfloor N_i/(2ktD_m)\rfloor .\]
+In increasing order of actual sizes choose $tL_i$ positions per label avoiding every forbidden shift from every previously selected position in its copy, including within the current label. Before any choice at most $ktL_iD_m\le N_i/2$ entries are excluded. Partition each selection into $t$ trials of $L_i$ positions each. No position is reused and all selected intervals within each copy are disjoint.
+
+\subsection{A normalized count}
+
+Put
+\[z_i(w)=L_i p_w,\qquad v_w=\prod_i\min(1,z_i(w)),\qquad W=\sum_{w\in G}v_w .\]
+Eventually $L_i/N_i\ge\exp(-4sm)$, so (6) gives $W\ge\exp((\alpha-4ks)m)$. In trial $h$ let $X_h$ count matching tuples of word $w\in G$ with weight $v_w/\prod_i z_i(w)$ per tuple. Under the auxiliary law making all selected blocks independent with law $p$, $\mathbb E_0 X_h=W$. Pairs with no common position contribute at most $W^2$ to $\mathbb E_0 X_h^2$. For a nonempty exact set $J$ of shared labels the two words must coincide. There are at most $\prod_i L_i^2/\prod_{i\in J}L_i$ pairs, each with assignment probability $p_w^{2k-|J|}$. Hence their contribution is bounded by
+\[\sum_{w\in G}\frac{v_w^2}{\prod_{i\in J}z_i(w)}\le W\]
+since $v_w\le\prod_{i\in J}z_i(w)$. Cross-label sharing is impossible. It follows that
+\[Y_h=(1-X_h/W)^2,\qquad
+ \mathbb E_0Y_h\le (2^k-1)/W=:u . \tag{7}\]
+
+\subsection{Cancellation across trials}
+
+Expand $Y_h$ into signed coefficients times indicators of assignments to at most $2k$ blocks, allowing the empty assignment. Drop inconsistent assignments and merge repeated blocks within each term. Multiply each coefficient by its auxiliary assignment probability to form a signed mass $\mu_h(\tau_h)$ for term $\tau_h$. Then
+\[\sum_{\tau_h}\mu_h(\tau_h)=\mathbb E_0Y_h,\qquad
+ \sum_{\tau_h}|\mu_h(\tau_h)|\le 1+2+\mathbb E_0X_h^2/W^2\le5\]
+eventually.
+
+For one chosen term in each trial form the pattern matrix $H$ on just the specified blocks, ordered by trial and then by a fixed order of positions. Let $H_0$ be its block diagonal part with one block per position. The true joint assignment probability divided by its auxiliary probability is
+\[\det(I+E),\qquad E=H_0^{-1}(H-H_0).\]
+The diagonal blocks of $E$ vanish. Each off-diagonal block has Frobenius norm at most $O(m^5)\exp(-sm)$ by Sections 5.1–5.2. Every row thus has Euclidean norm bounded by $r=O_k(m^5\sqrt t)\exp(-sm)$, since there are at most $2kt$ blocks.
+
+Expand $\det(I+E)=\sum_J\det E_{J,J}$, with empty minor one. Group the minors by the set $S$ of trials touched by $J$. For a given $S$ the grouped sum depends only on terms in $S$. Indeed the entry between two retained indices uses only their blocks and the inverse of the row block. Deleting all other trials preserves every such entry and the indexing of the retained subsets up to simultaneous permutation. Thus in
+\[\mathbb E\prod_h Y_h
+ =\sum_{\tau_1,\ldots,\tau_t}\left(\prod_h\mu_h(\tau_h)\right)\det(I+E)\]
+the untouched masses can be summed \emph{with their signs} before taking absolute values. They give a factor at most $u^{t-|S|}$.
+
+For fixed touched terms Hadamard bounds each minor by $r^{|J|}$. Each touched trial contributes a nonempty subset of at most $2km$ rows, so the sum of these bounds for support $S$ is at most $v^{|S|}$, where
+\[(1+r)^{2km}-1\le\exp(-sm/2)=:v\]
+eventually by the choice of $t$. Taking absolute masses only on $S$ now gives
+\[\Pr(M_n^*<m)\le\mathbb E\prod_hY_h
+ \le\sum_{S\subseteq\{1,\ldots,t\}}u^{t-|S|}(5v)^{|S|}
+ =(u+5v)^t .\]
+The first inequality holds because the product is nonnegative and equals one on failure. Both $u,v$ decrease exponentially in $m$ and $t$ grows exponentially in $m$. This proves (2). A single relative error bound on the determinant before expansion would instead face a total absolute mass as large as $5^t$.
+
+\section{Exactly when replacement matters for two fair-bit searches}
+
+\begin{theorem}\label{replace} Suppose $f\equiv1/2$, $k=2$, with one or two copies. For the dyadic range $2^j\le n<2^{j+1}$ form a simple graph on the positions used in that range. Include an unordered edge if its distinct endpoints are eligible together at some \emph{same} $n$ in the range, in either label order. Write $e_j$ for the number of edges and put
+\[\beta=\limsup_{j\to\infty}\frac{\log_2 e_j}{j}.\]
+For $V_n=M_n$ or $M_n^*$, almost surely
+\[\liminf_n\frac{V_n}{\log_2 n}=a_1+a_2,\qquad
+ \limsup_n\frac{V_n}{\log_2 n}=\beta. \tag{8}\]
+Thus (3) is necessary and sufficient for almost sure convergence in this case.
+\end{theorem}
+
+\begin{proof} The first equality follows from Theorem~\ref{main} and $A(q)=(q-1)\log 2$. One observation contributes at least $(N_1N_2-\min(N_1,N_2))/2$ edges and at most $N_1N_2$. Hence $a_1+a_2\le\beta\le1+a_1+a_2$. A fixed edge matches at length $m$ with probability $2^{-m}$, even for a shift $0<h<m$ on one copy. There are exactly $2^h$ periodic assignments on the $m+h$ bits. For $m=\lceil(\beta+\xi)j\rceil$, $\xi>0$, the union bound $e_j2^{-m}$ is summable. This proves the upper inequality.
+
+For $0<\xi<\beta$ use the infinitely many $j$ with $e_j\ge2^{j(\beta-\xi/2)}$ and set $m=\lfloor(\beta-\xi)j\rfloor$. Every vertex has degree at least $\min_{n,i}N_i(n)-1=2^{j(a_1+o(1))}$, the minimum being over this range, since at one appearance it can pair with all but at most one opposite start. At most $2m$ neighbors of a vertex have overlapping intervals. Deleting these edges therefore leaves at least $e_j/2$ edges eventually.
+
+Extract a vertex subset with disjoint intervals retaining many edges. Give each vertex an independent continuous uniform mark and retain it if its mark is least among all vertices whose intervals meet its own, including itself. For any surviving candidate edge, the union of the two neighborhoods contains at most $4m$ vertices. If its endpoints have the two smallest marks there, both are retained, an event of probability at least $1/(8m^2)$. By averaging there is a deterministic choice retaining at least $e_j/(16m^2)$ edges. Fix this choice independently of the bits.
+
+The retained words are independent and uniform. Distinct edge equalities are pairwise independent, including edges sharing a vertex by conditioning on that word. The match count has mean at least $e_j2^{-m}/(16m^2)$ and variance at most its mean. Chebyshev bounds the probability of no match by $16m^2 2^{-j\xi/2}$, summable along these ranges. Each success gives some $n$ in the range with $M_n^*\ge m$. Divide by at most $j+1$ and let $\xi\downarrow0$ through a countable sequence. No independence across ranges is needed.
+
+Finally let $U_i(j)$ denote the union in (3). We have $e_j\le |U_1(j)||U_2(j)|$ and
+\[2e_j\ge |U_i(j)|\big(\min_{n\text{ in range}}N_{3-i}(n)-1\big)\]
+by summing degrees. Thus $\beta=a_1+a_2$ is equivalent to (3).\end{proof}
+
+\paragraph{Sharp failure.} On one fair trajectory take the same $n$ consecutive starts for both labels, using disjoint ranges of starts for different $n$, for example starting at $n^2$. Then $e_j=\sum_{2^j\le n<2^{j+1}}\binom n2=2^{3j+O(1)}$. The lower and upper limits in (8) are 2 and 3. Even densely overlapping candidate intervals allow this discrepancy.
+
+\paragraph{Quantifiers.} Almost surely every finite zero run occurs arbitrarily far out in fair bits, by disjoint independent tests for each length. On such a realization one can choose an increasing list whose $j$-th start begins at least $j$ zeros, leaving these runs disjoint. Using the list twice gives $M_n^*\ge n-1$ from the last two starts. Thus the probability-one set for fixed lists cannot be made common to all lists. The theorem does not cover schedules chosen after seeing the trajectory.
+
+\section{Relation to earlier results}\label{sec:earlier}
+
+\paragraph{Unequal sizes.} Arratia and Waterman, \href{https://dornsife.usc.edu/msw/wp-content/uploads/sites/236/2023/09/msw-063.pdf}{\emph{Critical Phenomena in Sequence Matching}}, Ann. Probab. 13 (1985), \S6, Theorems 4–5, already give unequal-length laws for independent letter sequences, including several sequences and different letter laws. Their type optimization and truncation anticipate (5). For a common Bernoulli law of parameter $p$, our block optimization reduces to $L=1$ since the product is exact. For two labels
+\[A(q)=-\log(p^q+(1-p)^q),\qquad B(q)=a_1+(q-1)a_2\quad(1\le q\le2).\]
+For biased bits $A''<0$ by strict variance of the tilted log probabilities. The derivative of $B/A$ has numerator $a_2 A-BA'$, strictly increasing from a negative value at one. Since $A(2)>A'(2)>0$, taking $a_2/a_1$ sufficiently large makes this numerator positive at two. The unique optimum is then interior. Even for independent bits the raw collision threshold $(a_1+a_2)/A(2)$ can be too large.
+
+\paragraph{Equal sizes and sampling.} Barros, Liao and Rousseau \href{https://arxiv.org/pdf/1808.00078v2}{arXiv:1808.00078v2, Theorem 7} and Barros and Rousseau \href{https://arxiv.org/pdf/1912.07516v1}{arXiv:1912.07516v1, Theorem 4.1} give the independent two- and $k$-trajectory symbolic laws with positive existing Rényi rate and exponential $\alpha$-mixing or polynomial $\psi$-mixing for the lower bound. Liu and Shi, \href{https://www.aimsciences.org/article/doi/10.3934/dcdss.2026064}{\emph{Shortest distance between partial orbits}}, DCDS-S 30 (2026), 487–494, describe two points sampled along a common subsequence under mixing, with logarithmic density entering the limit. For that paper we have only seen the abstract. For self-repetition see Zhao \href{https://arxiv.org/pdf/2306.01628v3}{arXiv:2306.01628v3, Theorem 1.1 and \S2} in the Gibbs setting and Shaabanian \href{https://arxiv.org/pdf/2612.01436v1#page=8}{arXiv:2612.01436v1, Corollary 2.11} for a stated exponential $\phi$-mixing version with existing Rényi entropy. Corollary 2.7 of the same paper treats two sequences of lengths $n$ and $\kappa(n)\lesssim n$ for an increasing map $\kappa$ of the integers. The two sizes then have the same growth exponent, and the limit agrees with (1) for $a_1=a_2$.
+
+\paragraph{Determinantal symbols.} Fan, Liao and Qiu, \href{https://www.sciencedirect.com/science/article/pii/S0304414922001235}{\emph{Stationary determinantal processes: $\psi$-mixing property and correlation dimensions}}, Stochastic Processes Appl. 151 (2022), Corollary 1.8, give the two-independent-copy law for $f\in H^{1/2+\epsilon}$ with $\tau\le f\le1/2$ or $1/2\le f\le1-\tau$, $\epsilon,\tau>0$. Their dimension is $h_2/\log 2$ by the cylinder metric, giving $2/h_2$ here. For the half-circle indicator, $|\widehat f(h)|=1/(\pi|h|)$ at odd lags. This violates the necessary $H^{1/2}$ condition for $\psi$-mixing in their Theorem 1.3. The two-site determinant gives covariance $-|\widehat f(h)|^2$ at nonzero lags, excluding exponential $\alpha$- and $\phi$-mixing as well. Even a polynomial singleton bound can fail. The uniformly convergent symbol
+\[f(x)=\tfrac12+\tfrac18\sum_{\ell\ge1}\ell^{-2}\cos(2\pi 2^{\ell^2}x)\]
+lies strictly between zero and one and has absolute covariance $1/(256\ell^4)$ at lag $2^{\ell^2}$. The proof here uses only square summability of the Fourier coefficients and no mixing hypothesis.
+
+\paragraph{Scope.} The dependence of the constant on unequal sizes is classical for independent letters. What the results above add to the works listed here is that they allow every measurable determinantal symbol, repeated and independent realizations in one search, unequal sizes, and tail estimates that are uniform in the placement. We have no general criterion for almost sure convergence beyond Theorem~\ref{replace}, and no results for the critical length, for different source laws, or for lists of size $n^{o(1)}$.
+
+\paragraph{Files.} The source is in the public repository \href{https://github.com/Sinity/determinantal-entropy}{\texttt{Sinity/determinantal-entropy}} on GitHub. The text is available under CC BY 4.0.
+\end{document}
