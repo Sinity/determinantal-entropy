@@ -1,0 +1,133 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[colorlinks,allcolors=blue!45!black]{hyperref}
+\hypersetup{pdftitle={The discrete sine process maximizes entropy among processes with the same count variances},pdfauthor={Sinity}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\Var}{\operatorname{Var}}
+\setlength{\emergencystretch}{2em}
+\title{The discrete sine process maximizes entropy\\among processes with the same count variances}
+\author{Sinity}
+\date{27 December 2026\\[2pt]\small Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $X$ be a stationary sequence of bits with density $p$, and let $V_j$ be the variance of the number of ones among $j$ consecutive bits. We bound the entropy per bit of $X$ by an explicit linear combination $\cE(X)$ of the numbers $V_1,V_2,\dots$ with positive coefficients. Equality holds for the discrete sine process of density $p$, and we obtain its entropy as an explicit series. So the sine process has the largest entropy among all stationary processes of the same density whose count variances are not larger. The bound is stable: the difference $\cE(X)-h(X)$ is at least half the square of the $\bar d$-distance from $X$ to the sine process. Neither mixing nor a determinantal structure is assumed for $X$.
+\end{abstract}
+
+\section{Result}
+Let $X=(X_i)_{i\in\Z}$ be a stationary process with values in $\{0,1\}$ and density $p=\P(X_0=1)\in(0,1)$. Let $h(X)$ be its entropy per site, in natural logarithms, and
+\[
+ V_j=\Var(X_1+\dots+X_j),\qquad \cE(X)=V_1\log\pi+\sum_{j=2}^\infty V_j\log\frac{j^2}{j^2-1}\in(0,\infty].
+\]
+The sine process $S_p$ is the stationary determinantal process with $\P(X_i=1\text{ for }i\in A)=\det(K(i-j))_{i,j\in A}$ for finite $A\subset\Z$, where $K(0)=p$ and $K(j)=\frac{\sin\pi pj}{\pi j}$. The distance $\bar d(X,Y)$ of two stationary processes is the smallest value of $\P(X_0\ne Y_0)$ in a stationary joint realization.
+
+\begin{theorem}\label{main}
+For every stationary process $X$ of density $p\in(0,1)$
+\begin{equation}\label{bound}
+ h(X)+\tfrac12\bar d(X,S_p)^2\le\cE(X),
+\end{equation}
+and
+\begin{equation}\label{series}
+ h(S_p)=\cE(S_p)=2\sum_{j\ge1}\frac{\sin^2(\pi pj)}{\pi^2j^2}\log(2\pi j).
+\end{equation}
+\end{theorem}
+For $p=\frac12$ the series is $0.54419\dots$, compared with $\log2=0.69314\dots$ for independent bits.
+\begin{corollary}
+Let $X$ be stationary with density $p$. If $\cE(X)\le\cE(S_p)$, then $h(X)\le h(S_p)$, with equality only for $X=S_p$. This applies if every count variance $V_j$ of $X$ is at most that of $S_p$, and in particular if $X$ and $S_p$ have the same two-point correlations. If $X^{(n)}$ have density $p$, $\cE(X^{(n)})\le\cE(S_p)$ and $h(X^{(n)})\to h(S_p)$, then $\bar d(X^{(n)},S_p)\to0$.
+\end{corollary}
+\begin{proof}
+The coefficients in $\cE$ are positive, and the two-point correlations determine all $V_j$. The rest is \eqref{bound}.
+\end{proof}
+The bound says nothing if $\sum V_j/j^2=\infty$, for example for independent bits. It is useful for processes whose counts fluctuate little. A second example is the word $\dots0101\dots$ with a random phase. It has $V_j=\frac14$ for odd $j$ and $V_j=0$ for even $j$, and Wallis' product gives $\cE=\frac12\log2$, while the entropy is $0$.
+
+\paragraph{Earlier work.} Lyons and Steif \cite{LS} study the entropy of stationary determinantal processes. The probabilities of the cyclic processes used below are those of a lattice log-gas and of the ground state of the XX spin chain. Their Shannon entropy in finite volume can be read off from this form, which St\'ephan, Furukawa, Misguich and Pasquier \cite{SFMP} use, and we do not claim this calculation as new. M\'esz\'aros \cite{M} shows that the entropy per site of determinantal processes given by projections converges when the kernels converge locally to a projection, which also gives the passage from the cycle to $\Z$ in \eqref{series}. For point processes on the line Erbar, Huesmann and Lebl\'e \cite{EHL} prove that the free energy of the one-dimensional log-gas has only one minimizer. Pemantle and Peres \cite{PP} prove concentration for determinantal processes by a similar martingale argument. In \cite{E} we show that among all sets $A$ of measure $p$ the entropies of the determinantal processes with symbol $\mathbf 1_A$ have the supremum $-p\log p-(1-p)\log(1-p)$. The process $S_p$ belongs to an interval. By Theorem~\ref{main}, a set whose process has larger entropy than $S_p$ must have some larger count variance $V_j$.
+
+\paragraph{How this was made.} AI systems developed the arguments and the text under the author's direction. The proofs were checked by other AI systems and have had no independent human review. They are written proofs and are not formally verified. A literature search on the date above found no earlier version of Theorem~\ref{main}. The search was not exhaustive and we make no claim of priority.
+
+\section{Comparison with cyclic processes}
+For $0\le r\le N$ let $Q_r$ be the determinantal process on $\{0,\dots,N-1\}$ given by the projection to the span of the vectors $N^{-1/2}(e^{2\pi iaj/N})_{0\le j<N}$ with $0\le a<r$. It is supported on sets with $r$ elements. By Vandermonde's determinant, for every $A$ with $r$ elements
+\begin{equation}\label{vandermonde}
+ Q_r(A)=N^{-r}\prod_{\substack{a,b\in A\\a<b}}\Big(2\sin\frac{\pi(b-a)}N\Big)^2>0 .
+\end{equation}
+Let $P$ be the law of $(X_0,\dots,X_{N-1})$, let $R$ be its number of ones, and let $Q$ be the mixture of $Q_0,\dots,Q_N$ in which $Q_r$ has weight $\P(R=r)$. With $C_N=-\frac1N\E\log Q_R(X_0,\dots,X_{N-1})$ we have, for the relative entropy $D$ and the Shannon entropy $H$,
+\begin{equation}\label{identity}
+ \frac1ND(P\|Q)=C_N-\frac{H(P)}N+\frac{H(R)}N,\qquad 0\le H(R)\le\log(N+1).
+\end{equation}
+\begin{lemma}\label{energy}
+If $\cE(X)<\infty$, then $C_N\to\cE(X)$ and $V_N\frac{\log N}N\to0$ along some sequence $N\to\infty$. For $X=S_p$ this holds for the sequence of all $N$, and $\cE(S_p)$ is the series in \eqref{series}.
+\end{lemma}
+\begin{proof}
+Put $\ell_j=\log(2\sin(\pi j/N))$ for $1\le j<N$ and $\Delta^2V_j=V_{j+1}-2V_j+V_{j-1}$ with $V_0=0$. Then $\E X_0X_j=p^2+\frac12\Delta^2V_j$ for $j\ge1$. There are $N-j$ pairs at distance $j$. From $\sum_{j=1}^{N-1}\ell_j=\log N$ and the symmetry $\ell_j=\ell_{N-j}$ we get $2\sum_j(1-\frac jN)\ell_j=\log N$. So \eqref{vandermonde} gives
+\[
+ C_N=(p-p^2)\log N-\sum_{j=1}^{N-1}\Big(1-\frac jN\Big)\ell_j\,\Delta^2V_j .
+\]
+Here $p-p^2=V_1$. Let $A_j=(1-\frac jN)(\ell_j+\log N)$ and $A_0=A_N=0$. Since $V_1+\sum_{j=1}^{N-1}(1-\frac jN)\Delta^2V_j=\frac{V_N}N$,
+\begin{equation}\label{parts}
+ C_N=V_N\frac{\log N}N-\sum_{j=1}^{N-1}A_j\,\Delta^2V_j
+ =\sum_{j=1}^{N-1}V_j\,(-\Delta^2A_j)+V_N\Big(\frac{\log N}N-A_{N-1}\Big).
+\end{equation}
+For fixed $j\ge1$ and $N\to\infty$ we have $A_j\to\log(2\pi j)$, while $A_0=0$. So $-\Delta^2A_j$ tends to the coefficient of $V_j$ in $\cE(X)$. For $j=1$ this is $2\log(2\pi)-\log(4\pi)=\log\pi$.
+
+Now let $\cE(X)<\infty$, that is, $\sum_jV_j/j^2<\infty$. As $\sum1/(N\log N)=\infty$, there is a sequence of $N$ with $V_N\log N/N\to0$, and we only consider these $N$. The function $\log(2N\sin(\pi x/N))$ has a first derivative $O(1/m)$ and a second derivative $O(1/m^2)$, where $m=\min(x,N-x)$. Hence $|\Delta^2A_j|=O(j^{-2})$ for $2\le j\le N/2$, and $|\Delta^2A_{N-k}|=O(\frac1{Nk})$ for $1\le k<N/2$. For $k=1$ one uses $A_{N-1},A_{N-2}=O(1/N)$ instead. By the triangle inequality for standard deviations $V_{N-k}\le2V_N+2V_k$. So the terms of \eqref{parts} with $j>N/2$ contribute at most
+\[
+ O\Big(V_N\frac{\log N}N\Big)+O\Big(\sum_{k<N/2}\frac kN\cdot\frac{V_k}{k^2}\Big)\longrightarrow0
+\]
+by dominated convergence. The last term of \eqref{parts} vanishes in the limit since $A_{N-1}=O(1/N)$. The terms with $j\le N/2$ converge to $\cE(X)$ by dominated convergence.
+
+For $S_p$ let $s_j=K(j)^2$. Then $\Delta^2V_j=-2s_j$, and $V_1=2\sum_{j\ge1}s_j$ by Parseval. So $V_N=2\sum_{j\ge1}\min(j,N)s_j=O(\log(2N))$ and $V_N\log N/N\to0$ for all $N$. The first form of \eqref{parts} is $C_N=V_N\frac{\log N}N+2\sum_{j<N}s_jA_j$ with $0\le A_j\le\log(2\pi j)$, and dominated convergence gives the series.
+\end{proof}
+
+\section{Proof of the inequality}
+\begin{lemma}\label{transport}
+Let $P'$ be a law on the sets $A\subset\{0,\dots,N-1\}$ with $r$ elements. Then $P'$ and $Q_r$ have a coupling in which the mean number of sites where the two differ is at most $\sqrt{2ND(P'\|Q_r)}$.
+\end{lemma}
+\begin{proof}
+More generally let $\mu_W$ be the determinantal process of the orthogonal projection to a subspace $W$ of $\mathbb C^n$. If $w$ is a unit vector in $\wedge^{\dim W}W$, then $\mu_W(A)=|w_A|^2$ for the coordinates $w_A$ of $w$.
+
+\emph{Nested subspaces.} Let $W\subset W'$ with $\dim W'=\dim W+1$, and let $u\in W'$ be a unit vector orthogonal to $W$. We claim that $\mu_W$ and $\mu_{W'}$ have a coupling in which the first set is contained in the second. Contraction with $u$ maps $u\wedge w$ to $w$ and has norm at most $1$. The coordinate $w_A$ of the image depends only on the coordinates of $u\wedge w$ at sets that contain $A$. So for each family $\mathcal A$ of sets, $\mu_W(\mathcal A)$ is at most the measure under $\mu_{W'}$ of the family of all sets of size $\dim W'$ that contain a member of $\mathcal A$. By Hall's theorem with weights this is sufficient for the coupling.
+
+\emph{One revealed bit.} Let $e$ be the first unit vector of $\mathbb C^n$. If both values of the first bit have positive probability under $\mu_W$, then the conditional law of the other bits is $\mu_{W\cap e^\perp}$ if the bit is $1$, and that of the projection of $W$ to $e^\perp$ if it is $0$. The first of these spaces is contained in the second one with codimension $1$. So these two laws have a coupling with one difference. If the bit is determined, the remaining bits again form a process of this kind.
+
+\emph{Concentration.} Let $f$ be a function of sets that changes by at most $1$ when one site is changed. Reveal the bits of $Q_r$ one after another. At each step the two possible values of the conditional mean of $f$ differ by at most $2$. By Hoeffding's lemma, $\log\E_{Q_r}e^{t(f-\E_{Q_r}f)}\le Nt^2/2$ for real $t$. By the variational formula for relative entropy, $\E_{P'}f-\E_{Q_r}f\le\frac1t\big(D(P'\|Q_r)+\frac{Nt^2}2\big)$ for $t>0$, and the best $t$ gives $\sqrt{2ND(P'\|Q_r)}$. The claim follows from the duality theorem for optimal transport.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{bound}]
+We may assume $\cE(X)<\infty$. Take $N$ from the sequence in Lemma~\ref{energy}. By \eqref{identity} and since $H(P)/N\to h(X)$,
+\[
+ \frac1ND(P\|Q)\longrightarrow\cE(X)-h(X).
+\]
+Apply Lemma~\ref{transport} to the conditional laws of $P$ given $R=r$. As $R$ has the same law under $P$ and $Q$, the relative entropy $D(P\|Q)$ is the mean of the conditional ones. So by the Cauchy--Schwarz inequality $P$ and $Q$ have a coupling in which the mean proportion of different sites is at most $\sqrt{2D(P\|Q)/N}$.
+
+Continue the two coupled words periodically with period $N$ and shift both by the same uniformly random element of $\{0,\dots,N-1\}$. This gives a stationary pair $(X',Y')$, and $\P(X'_0\ne Y'_0)$ is the mean proportion above. Pass to a weakly convergent subsequence. A window of fixed length $m$ meets the seam of $X'$ with probability at most $m/N$ and otherwise has the law of a window of $X$. So $X'$ converges to $X$. The process $Y'$ is a mixture of the cyclic processes $Q_r$, which are invariant under cyclic shifts, with the random parameter $r=R$. Since $V_N/N^2\to0$, $R/N\to p$ in probability. The entries of the kernel of $Q_r$ are the sums $\frac1N\sum_{a<r}e^{2\pi iaj/N}$, which converge for $r/N\to p$ to $\int_0^pe^{2\pi ixj}\,dx=e^{\pi ipj}K(j)$. The phases cancel in the determinants. So $Y'$ converges to $S_p$. The limit is a stationary joint realization of $X$ and $S_p$, and
+\[
+ \bar d(X,S_p)^2\le\lim\frac2ND(P\|Q)=2(\cE(X)-h(X)).\qedhere
+\]
+\end{proof}
+
+\section{Entropy of the sine process}
+By \eqref{bound}, $h(S_p)\le\cE(S_p)$, and by Lemma~\ref{energy} it remains to show that $h(S_p)$ is at least the series in \eqref{series}. Let $r=\lfloor pN\rfloor$, let $c_j$ be the entry of the kernel of $Q_r$ at two sites with difference $j$, and let $\ell_j$ be as above. Two sites with difference $j$ are both occupied with probability $(r/N)^2-|c_j|^2$ under $Q_r$, and $\sum_{j=1}^{N-1}|c_j|^2=\frac rN-(\frac rN)^2$ since the kernel is a projection. So \eqref{vandermonde} and $\sum\ell_j=\log N$ give
+\[
+ \frac{H(Q_r)}N=\frac rN\log N-\sum_{j=1}^{N-1}\Big(\frac{r^2}{N^2}-|c_j|^2\Big)\ell_j=\sum_{j=1}^{N-1}|c_j|^2\log\Big(2N\sin\frac{\pi j}N\Big).
+\]
+The terms for $j$ and $N-j$ are equal, and for $j\le N/2$ we have $|c_j|=\frac{|\sin(\pi rj/N)|}{N\sin(\pi j/N)}\le\frac1{2j}$. By dominated convergence the sum tends to the series in \eqref{series}. On the other hand, divide the cycle into blocks of length $m$ and a rest. By subadditivity and since $Q_r$ is invariant under cyclic shifts, $H(Q_r)/N$ is at most $\frac1m$ times the entropy of a block, up to an error $O(m/N)$. The law of a block converges to that of $S_p$. So the series is at most $\frac1mH(S_p|_{\{1,\dots,m\}})$ for every $m$, and hence at most $h(S_p)$.\qed
+
+\paragraph{Files.} The source and a numerical check, which is not part of the proof, are on GitHub in \href{https://github.com/Sinity/determinantal-entropy}{\texttt{Sinity/determinantal-entropy}}. The text is available under CC BY 4.0.
+
+\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{EHL} M. Erbar, M. Huesmann and T. Lebl\'e, The one-dimensional log-gas free energy has a unique minimiser, \href{https://arxiv.org/abs/1812.06929}{arXiv:1812.06929}.
+\bibitem{LS} R. Lyons and J. E. Steif, Stationary determinantal processes: phase multiplicity, Bernoullicity, entropy, and domination, \emph{Duke Math. J.} 120 (2003), 515--575, \href{https://arxiv.org/abs/math/0204324}{arXiv:math/0204324}.
+\bibitem{M} A. M\'esz\'aros, Limiting entropy of determinantal processes, \emph{Ann. Probab.} 48 (2020), \href{https://arxiv.org/abs/1905.11459}{arXiv:1905.11459}.
+\bibitem{PP} R. Pemantle and Y. Peres, Concentration of Lipschitz functionals of determinantal and other strong Rayleigh measures, \href{https://arxiv.org/abs/1108.0687}{arXiv:1108.0687}.
+\bibitem{E} Sinity, \href{https://github.com/Sinity/determinantal-entropy/blob/master/entropy-extremes.pdf}{Entropy extremes of determinantal processes with a prescribed value distribution}, preprint, 2026.
+\bibitem{SFMP} J.-M. St\'ephan, S. Furukawa, G. Misguich and V. Pasquier, Shannon and entanglement entropies of one- and two-dimensional critical wave functions, \href{https://arxiv.org/abs/0906.1153}{arXiv:0906.1153}.
+\end{thebibliography}
+\end{document}

@@ -8,6 +8,7 @@ two states, and one paper about one-dependent sequences of bits.
 | [Rényi entropy rates](rates.pdf) ([source](rates.tex)) | The rates exist for every measurable symbol; a proposed determinant inequality fails on two sites | Written; Theorem 2 also in [Lean](Pair.lean) |
 | [Common words with unequal sampling](common-words.pdf) ([source](common-words.tex)) | The growth constant of the longest word shared by *k* sampled positions, for every measurable symbol | Written |
 | [Entropy extremes for a prescribed value distribution](entropy-extremes.pdf) ([source](entropy-extremes.tex)) | The maximum in a question of Lyons and Steif, and the minimum close to a constant | Written |
+| [The sine process maximizes entropy](sine-variance.pdf) ([source](sine-variance.tex)) | Among stationary processes whose counts vary no more, the discrete sine process has the largest entropy; a formula for it | Written, with a [numerical check](sine_check.py) |
 | [Predicting one-dependent bits with a short memory](short-memory.pdf) ([source](short-memory.tex)) | The worst extra loss from remembering only the last *w* bits decays like 1/*w* | Written, with one [certified constant](enclose.py) |
 
 ## Common words along determinantal processes
@@ -31,6 +32,15 @@ A sequence of rearrangements approaches it exactly if its largest nonzero
 Fourier coefficient tends to 0. Near a constant, the smallest entropy belongs
 to indicators of intervals pulled back by a character. The minimum among
 indicator functions themselves remains open.
+
+## The sine process
+
+Let *V*ⱼ be the variance of the number of ones among *j* consecutive bits of
+a stationary process. The entropy per bit is at most
+*V*₁ log π + Σ *V*ⱼ log(*j*²/(*j*² − 1)), where the sum starts at *j* = 2.
+Equality holds for the discrete sine process of the same density, and
+processes close to equality are close to it. This gives its entropy as an
+explicit series, 0.54419… nats per bit at density 1/2.
 
 ## Short memory
 
@@ -82,7 +92,8 @@ through the strict
 inequality above. The entropy rates, the mutual information argument and
 the sharp two-site threshold rely on written proofs. There was no
 independent kernel replay. The proofs in `common-words.pdf`,
-`entropy-extremes.pdf` and `short-memory.pdf` are written proofs only.
+`entropy-extremes.pdf`, `sine-variance.pdf` and `short-memory.pdf` are
+written proofs only.
 
 ## Reproduce the checks
 
@@ -98,11 +109,12 @@ lake env lean -j1 ../Pair.lean
 ```
 
 The expected commit is `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`.
-The file prints the statement of `FLQ.counterexample` and the axioms of
+`sine_check.py` needs NumPy; `enclose.py` only the standard library.
+The Lean file prints the statement of `FLQ.counterexample` and the axioms of
 that theorem, `FLQ.certificate`, `FLQ.modes` and `FLQ.positive`. Each
 reports only `propext`, `Classical.choice` and `Quot.sound`.
 
 To build a paper from the repository root with TeX Live 2025, run
 `pdflatex -halt-on-error` three times on its `.tex` file.
-The texts of `common-words`, `entropy-extremes` and `short-memory` are
-available under CC BY 4.0.
+The texts of `common-words`, `entropy-extremes`, `sine-variance` and
+`short-memory` are available under CC BY 4.0.
