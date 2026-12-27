@@ -1,0 +1,219 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[colorlinks,allcolors=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Entropy extremes of determinantal processes with a prescribed value distribution},pdfauthor={Sinity}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\emergencystretch}{2em}
+\title{Entropy extremes of determinantal processes\\with a prescribed value distribution}
+\author{Sinity}
+\date{27 December 2026\\[2pt]\small Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+A measurable function $g:\T^d\to[0,1]$ defines a stationary determinantal process on $\Z^d$ with two states. Lyons and Steif asked which functions with the same distribution as a given $f$ have the largest and the smallest entropy. We answer the question about the maximum. The supremum is the entropy of independent bits with density $\int f$. It is attained only by constants, and a sequence of functions approaches it exactly if its largest nonzero Fourier coefficient tends to $0$. For the minimum we treat functions that are close to a constant. Among all functions $q+t(a-p)$ with $0\le a\le1$ and $\int a=p$, the entropy is smallest, for all small $t\ne0$, exactly if $a$ is the indicator of an interval pulled back by a character. This includes the case of two values. The minimum for indicator functions themselves remains open.
+\end{abstract}
+
+\section{Results}
+Let $\T^d=(\mathbb R/\Z)^d$ carry the probability Haar measure, $d\ge1$, and let $g:\T^d\to[0,1]$ be measurable. The process $\P^g$ on $\{0,1\}^{\Z^d}$ is given by
+\[
+ \P^g(X_i=1\ \text{for all }i\in S)=\det\big(\widehat g(i-j)\big)_{i,j\in S}\qquad(S\subset\Z^d\text{ finite}).
+\]
+It is stationary, see \cite{LS}. Let $H(\P^g)$ be its entropy per site, in natural logarithms, and $h(q)=-q\log q-(1-q)\log(1-q)$. The density is $q=\int g$. So $H(\P^g)\le h(q)$, with equality for independent bits, that is, for constant $g$.
+
+\begin{theorem}\label{max}
+Let $q=\int g\in(0,1)$, $v=q(1-q)$, $b=\sup_{k\ne0}|\widehat g(k)|$ and $R=\sum_{k\ne0}|\widehat g(k)|^4$. Then $R\le vb^2$ and for every $u\in(0,1]$
+\[
+ \max\Big(8b^4,\frac Rv\Big)\ \le\ h(q)-H(\P^g)\ \le\ u\log2+\frac R{11}\big(u^{-11/v}-1\big).
+\]
+\end{theorem}
+\begin{corollary}\label{sup}
+Let $f:\T^d\to[0,1]$ be measurable with mean $q$. The supremum of $H(\P^g)$ over all $g$ with the same distribution as $f$ is $h(q)$. It is attained only if $f$ is constant almost everywhere. A sequence $g_j$ of such functions satisfies $H(\P^{g_j})\to h(q)$ if and only if $\sup_{k\ne0}|\widehat{g_j}(k)|\to0$.
+\end{corollary}
+For indicators of sets of measure $\frac12$ the supremum is $\log2$ and there is no largest entropy.
+
+For the minimum fix $p,q\in(0,1)$ and let $a:\T^d\to[0,1]$ be measurable with $\int a=p$. For small real $t$ consider the function $q+t(a-p)$, let $h_t(a)$ be the entropy per site of its process, and let $E(a)=\sum_k|\widehat a(k)|^4$. An \emph{interval function} is $b=1_I\circ\chi$, where $\chi:\T^d\to\T$ is a nonzero character and $I$ an interval of length $p$. All interval functions have the same $E(b)$ and the same $h_t(b)$.
+
+\begin{theorem}\label{min}
+There are $t_0>0$ and $C,c>0$, depending only on $p$ and $q$, such that for all $0<|t|<t_0$ and all $a$ as above
+\[
+ h_t(a)-h_t(b)=\frac{t^4}{4v^2}\big(E(b)-E(a)\big)(1+\theta),\qquad|\theta|\le C|t|,\quad v=q(1-q),
+\]
+and $h_t(a)-h_t(b)\ge ct^4\inf_{b'}\|a-b'\|_1^2$, where $b'$ runs over the interval functions. So the interval functions are the only minimizers of $h_t$, up to null sets.
+\end{theorem}
+If $a$ is an indicator, $q+t(a-p)$ takes two values. So Theorem~\ref{min} answers the question of Lyons and Steif about the minimum for distributions on two points that are close together, where closeness may depend on the weights and the mean. For other distributions near a constant it gives a lower bound for the entropy, but an interval function need not have the required distribution. For $p=q=\frac12$ and $0<t<1$ the process of $\frac12+t(a-\frac12)$ arises from that of $a$ by flipping every bit independently with probability $(1-t)/2$. In this case $E(b)=\frac1{12}$, and the minimum is $\log2-t^4/12+O(|t|^5)$.
+
+\paragraph{Context.} The question is \cite[Question~9.3]{LS}. It first asks about indicators of sets of measure $\frac12$. Lyons \cite{L} conjectures in slides of a talk that for given density some indicator function has the smallest entropy, and asks which sets are extremal. By Theorem~\ref{max} no set of given measure in $(0,1)$ gives the largest entropy. Theorem~\ref{min} suggests intervals for the smallest one, but its proof breaks down for $t$ of order $1$ and we have no result for the minimum among indicators. Theorem~\ref{min} rests on the stability theorem for the Riesz--Sobolev inequality of Christ and Iliopoulou \cite{CI}.
+
+\paragraph{How this was made.} AI systems developed the arguments and the text under the author's direction. The proofs were checked by other AI systems and have had no independent human review. They are written proofs and are not formally verified. A literature search on the date above found no earlier answer. The search was not exhaustive and we make no claim of priority.
+
+\section{Proof of Theorem \ref{max}: lower bounds}
+By Parseval $\sum_{k\ne0}|\widehat g(k)|^2=\int g^2-q^2\le v$, so $R\le vb^2$. The determinant for two sites gives covariance $-|\widehat g(i-j)|^2$ for $i\ne j$. Order $\Z^d$ lexicographically. By the chain rule, $h(q)-H(\P^g)$ is the mean relative entropy of the law of $X_0$ given its past with respect to its marginal law. By convexity it is at least the same quantity when only a finite set of past sites is observed.
+
+For one site at offset $k$ this is the mutual information of $X_0$ and $X_k$. Their joint law differs from the product law by $\pm|\widehat g(k)|^2$ in four entries, and Pinsker's inequality gives $8|\widehat g(k)|^4$. For a finite set $A$ of past sites put $d_k=|\widehat g(k)|^2$ and $Y=\sum_{k\in A}d_kX_k$. The covariance of $X_0$ and $Y$ is $-\sum_Ad_k^2$, and $\Var Y\le v\sum_Ad_k^2$ since all covariances are at most $0$. By Cauchy--Schwarz, the conditional mean of $X_0$ has variance at least $\sum_Ad_k^2/v$. The relative entropy of a bit with mean $x$ with respect to one with mean $q$ is at least $2(x-q)^2$. As $A$ exhausts the past, half of all nonzero $k$, we obtain $2\cdot\frac12R/v$.\qed
+
+\section{Proof of Theorem \ref{max}: upper bound}
+Consider $n$ sites and a Hermitian matrix $K$ with $0\le K\le I$ and constant diagonal $q$, the kernel of a determinantal law $X$. Reveal the bits in a uniformly random order. After some steps the remaining sites have a determinantal law with a kernel that depends on the past, again called $K$. If site $k$ is revealed next, put
+\[
+ p=K_{kk},\qquad w=p(1-p),\qquad d_i=|K_{ik}|^2,\qquad r_k=\sum_{i\ne k}d_i^2 .
+\]
+From $K^2\le K$ we get $\sum_{i\ne k}d_i\le w$. If $w=0$ the site is independent of the others and is just removed. Otherwise the new kernel on the other sites is
+\[
+ K'_{ij}=K_{ij}+ZK_{ik}K_{kj},\qquad Z=-\frac1p\ \text{ if }X_k=1,\qquad Z=\frac1{1-p}\ \text{ if }X_k=0 .
+\]
+So $\E Z=0$, $\E Z^2=1/w$ and $\E Z^4=(1-3w)/w^3$. Let
+\[
+ F=\sum_{i\ne j}|K_{ij}|^4,\qquad D=\sum_i(K_{ii}-q)^2,\qquad W=F+D .
+\]
+\begin{lemma}
+If $m$ sites remain and the next one is uniform among them, then the conditional mean of the next value of $W$ is at most $(1+c/m)W$, where $c=11/v$.
+\end{lemma}
+\begin{proof}
+Expand $|K_{ij}+ZK_{ik}K_{kj}|^4$. The term linear in $Z$ has mean $0$, the quadratic coefficient is at most $6|K_{ij}|^2d_id_j$, the cubic one at most $4|K_{ij}|(d_id_j)^{3/2}$ and the quartic one is $d_i^2d_j^2$. Put
+\[
+ U=\frac1w\sum_{i\ne j}|K_{ij}|^2d_id_j\le\frac{r_k}{4w},\qquad V=\E Z^4\sum_{i\ne j}d_i^2d_j^2\le\frac{r_k^2}{w^3}\le\frac{r_k}w .
+\]
+The first bound uses $2d_id_j\le d_i^2+d_j^2$ and $\sum_{j\ne i}|K_{ij}|^2\le\frac14$, the last one $r_k\le w^2$. By Cauchy--Schwarz the mean increase of the off-diagonal terms is at most $6U+4\sqrt{UV}+V\le\frac92r_k/w$. The diagonal terms increase by $\sum_id_i^2/w=r_k/w$ in the mean. The removed terms are $2r_k+(p-q)^2$. So the mean increase of $W$ is at most $\frac{11}2r_k/w-(p-q)^2$. If $w\ge v/2$, this is at most $11r_k/v$. If $w<v/2$, then $|p-q|\ge v-w>v/2$, and $r_k/w\le w<v/2<2(p-q)^2/v$. In both cases the increase is at most $\frac{11}v(r_k+(p-q)^2)$. The mean over $k$ is $\frac{11}{vm}W$.
+\end{proof}
+Let $F_n$ be the initial value of $W$, which equals $\sum_{i\ne j}|K_{ij}|^4$. When $m$ sites remain, $\E W\le F_n\prod_{j=m+1}^n(1+c/j)\le F_n(n/m)^c$. The relative entropy of the next bit with respect to a bit of mean $q$ is at most $(p-q)^2/v$. Its mean is at most $\E D/(mv)$. The conditional means of the next bit average to $q$. Therefore the relative entropies of all steps add up to $nh(q)-H(X)$. We use the bound just found while more than $l$ sites remain, and $h(q)\le\log2$ for each of the last $l\ge1$ steps. Comparing the sum with an integral,
+\[
+ h(q)-\frac{H(X)}n\le\frac ln\log2+\frac{F_n}{nvc}\Big(\Big(\frac nl\Big)^c-1\Big).
+\]
+For the restriction of $\P^g$ to a cube with $n$ sites, $F_n/n\le R$. Take $l=\lceil un\rceil$ and let the cube grow.\qed
+
+\paragraph{Proof of Corollary \ref{sup}.} The last two statements follow from Theorem~\ref{max}. For the upper bound put $u=R^{v/(11+v)}$ if $R>0$. If the entropy is $h(q)$, all nonzero Fourier coefficients vanish. It remains to find functions with the distribution of $f$ for which $R$ is small.
+
+Let $Q:(0,1)\to[0,1]$ be the quantile function of $f$, let $N\ge2$, and let $\pi$ be a uniformly random permutation of $0,\dots,N-1$. Put $g(x)=Q((\pi(j)+Nx_1-j)/N)$ for $j/N\le x_1<(j+1)/N$. This has the distribution of $f$. Let $a_i$ be the mean of $Q$ on $[i/N,(i+1)/N]$. Replacing $g$ by the step function $\bar g$ with values $a_{\pi(j)}$ costs at most $1/N$ in $L^1$, because $Q$ is monotone. For the difference $e=g-\bar g$ we have $\sum|\widehat e(k)|^4\le\|e\|_1^2\|e\|_2^2\le N^{-3}$. For $k\in\Z\setminus\{0\}$ (other frequencies do not occur) the coefficient of $\bar g$ has modulus $|S_k|\,|\sin(\pi k/N)/(\pi k/N)|$ with $S_k=\frac1N\sum_ja_{\pi(j)}e^{-2\pi ikj/N}$. It vanishes if $N$ divides $k$. Otherwise $\E S_k=0$. Reveal $\pi$ step by step. Exchanging two values changes the real and the imaginary part of $S_k$ by at most $2/N$, so by Azuma's inequality $\P(|S_k|>s)\le4e^{-Ns^2/16}$, and $\E|S_k|^4\le2048/N^2$. The squares of the factors $\sin(\pi k/N)/(\pi k/N)$ over a residue class modulo $N$ sum to $1$ by Parseval. So the fourth powers sum to at most $1$, and the coefficients of $\bar g$ contribute at most $2048/N$ to $\E R$. Hence some $\pi$ gives $R\le8(2048/N+N^{-3})$.\qed
+
+\section{A second derivative estimate}\label{sec:hessian}
+We now turn to Theorem~\ref{min}. In this section consider a finite abelian group with $N$ elements, the sites, and a translation invariant Hermitian matrix $U$ on them with zero diagonal and norm at most $1$. Fix $q$, and let $t$ be real with $|t|$ small in terms of $q$. Constants $C$ depend only on $q$ and may change. Let $P$ be the determinantal law with kernel $qI+tU$, and $P_0$ the law of independent bits of mean $q$. Put
+\[
+ F=\sum_XP(X)\log\frac{P(X)}{P_0(X)},\qquad G=\frac{t^4}{2v^2}\sum_{i<j}|U_{ij}|^4 .
+\]
+A \emph{direction} is a difference $V=uu^*-u'u'^*$, where $u,u'$ are normalized characters of the group. So all entries of $u$ have modulus $N^{-1/2}$, and $V$ has zero diagonal. We differentiate functions of $U$, with $t$ fixed.
+\begin{lemma}\label{hess}
+For any two directions $V,W$, $\quad|\partial_V\partial_W(F-G)|\le C|t|^5/N.$
+\end{lemma}
+Let $d_i=(X_i-q)/v$. This is $1/q$ or $-1/(1-q)$. Let $D=\operatorname{diag}(d_i)$. Expanding the determinant for a pattern row by row gives
+\[
+ P(X)=P_0(X)\det(I+tDU)=(-1)^{\#\{i:X_i=0\}}\det(D^{-1}+tU).
+\]
+Let $\ell=\log(P/P_0)=\log\det(I+tDU)$, and for complex $z$ in a fixed small disc
+\[
+ L_z=U(I+zDU)^{-1},\qquad R_z=(D^{-1}+zU)^{-1}=(I+zDU)^{-1}D .
+\]
+These have norm at most $C$. This remains true if the $d_i$ are replaced by any numbers between their two values. Changing $d_j$ by $s$ replaces $L=L_z$ by $L-zs\,L_{\cdot j}L_{j\cdot}/(1+zsL_{jj})$.
+
+\paragraph{A variance inequality.} Let $X^j$ be $X$ with bit $j$ flipped and $\delta_jY=Y(X^j)-Y(X)$. We claim
+\begin{equation}\label{var}
+ \Var_PY\le C\sum_j\E|\delta_jY|^2 .
+\end{equation}
+For real $z=t$ the matrix $L_t$ is Hermitian and $\partial_{d_i}\partial_{d_j}\ell=-t^2|(L_t)_{ij}|^2$ for $i\ne j$. If only $d_i$ and $d_j$ vary, the entry $(L_t)_{ij}$ changes by bounded factors. So the mixed difference of $\ell$ in the bits $i,j$ is at most $Ct^2|(L_t(X))_{ij}|^2$, where $X$ may be any of the four corners. The same is then true for the change of the conditional probability of $X_i=1$ given the other bits when bit $j$ is flipped. Summed over $i$ with $X$ fixed this is at most $Ct^2\le\frac12$. Consider the chain that resamples a uniformly chosen bit given the others. Couple two copies started at $X$ and $X^j$ by choosing the same site and resampling optimally. The mean Hamming distance after one step is at most $1-\frac1N+\frac1{2N}$. So the chain contracts the Lipschitz seminorm by $1-\frac1{2N}$, and all its nontrivial eigenvalues are at most $1-\frac1{2N}$. This is a spectral gap, and its Dirichlet form is the mean over sites of the conditional variances, which gives \eqref{var}.
+
+\paragraph{Delocalization.} Let $u$ be a normalized character and $y=(I+zUD)^{-1}u$. We claim that for $z$ in a smaller disc
+\begin{equation}\label{deloc}
+ \E\sum_i|y_i|^4\le C/N,\qquad\Var(u^*R_zu)\le C/N .
+\end{equation}
+The law $P$ is invariant under translations, which multiply $u$ by phases. So $\E|y_i|^2$ does not depend on $i$ and is at most $C/N$. Flipping bit $j$ changes $y_i$ by at most $C|z||L_{ij}||y_j|$. Apply \eqref{var} to $|y_i|^2$ and sum over $i$. As the squares in each row and column of $L$ sum to at most $C$, and $2|y_i|^2|y_j|^2\le|y_i|^4+|y_j|^4$,
+\[
+ \sum_i\Var|y_i|^2\le C|z|^2\,\E\sum_i|y_i|^4 .
+\]
+The left side is at least $\E\sum|y_i|^4-C/N$. For small $|z|$ this proves the first claim. Flipping bit $j$ changes $u^*R_zu$ by at most $C|y_j(z)||y_j(\bar z)|$. So the second claim follows from the first and \eqref{var}.
+
+\paragraph{Proof of Lemma \ref{hess}.} Let $b_{ij}=|U_{ij}|^2$, and denote derivatives in directions $V$, $W$ by subscripts. Since $\sum_XP_V=0$ and $\sum_XP\,\ell_V=0$,
+\begin{equation}\label{two}
+ F_{VW}=\E\,\ell_V\ell_W+\sum_XP_{VW}\,\ell .
+\end{equation}
+
+\emph{First term.} We have $\ell_V=t\tr(R_tV)$. The function $\varphi(z)=\tr(R_zV)-\E\tr(R_zV)$, with $\E$ for the fixed law $P$, is analytic with values in $L^2(P)$ and has norm at most $C/\sqrt N$ by \eqref{deloc}. It vanishes at $z=0$, since $V$ has zero diagonal. Its linear coefficient is the centred version of $-\sum_{i<j}b_{ij,V}\,d_id_j$. As $\E\ell_V=0$, Cauchy's estimate gives in $L^2(P)$
+\[
+ \ell_V=-t^2\Big(\sum_{i<j}b_{ij,V}\,d_id_j-\E(\cdots)\Big)+O(|t|^3/\sqrt N),\qquad\|\ell_V\|_2=O(t^2/\sqrt N).
+\]
+From $\E d_id_j=-t^2b_{ij}/v^2$ we get $\E\,\ell_Vd_id_j=\partial_V\E d_id_j=-t^2b_{ij,V}/v^2$. Hence
+\[
+ \E\,\ell_V\ell_W=\frac{t^4}{v^2}\sum_{i<j}b_{ij,V}b_{ij,W}+O(|t|^5/N).
+\]
+
+\emph{Second term.} Let $Q=-t^2\sum_{i<j}b_{ij}d_id_j$, with coefficients that are not differentiated below. We show that replacing $\ell$ by $Q$ in the last sum of \eqref{two} costs $O(|t|^5/N)$. By bilinearity consider the directions $uu^*$ and $ww^*$. Expand the second derivative of $\det(D^{-1}+tU)$ in pairs of replaced columns $i\ne j$. The summand is
+\[
+ \pm\,t^2\bar u_i\bar w_j\det(\cdots)=P(X)\,t^2\bar u_i\bar w_j\big((R_tu)_i(R_tw)_j-(R_tw)_i(R_tu)_j\big),
+\]
+where the matrix on the left no longer contains $d_i$ and $d_j$. So its modulus does not depend on the bits $i,j$, and its sign alternates in each of them. Its sum with $\ell-Q$ over these two bits only sees the mixed difference of $\ell-Q$. This is at most $Ct^2B_{ij}$ with
+\[
+ B_{ij}=\big||(L_t)_{ij}|^2-|U_{ij}|^2\big|+|t|\,|(L_t)_{ij}|^2
+\]
+at any corner. Since $\|L_t-U\|\le C|t|$, all row and column sums of $B$ are at most $C|t|$. Also $|u_iw_j|=1/N$, and $x=R_tu$, $x'=R_tw$ have norm at most $C$. So $\sum_{ij}B_{ij}|x_i||x'_j|\le C|t|$, and the total cost is $O(|t|^5/N)$. Finally
+\[
+ \sum_XP_{VW}\,Q=-t^2\sum_{i<j}b_{ij}\,\partial_V\partial_W\E d_id_j=\frac{t^4}{v^2}\sum_{i<j}b_{ij}b_{ij,VW}.
+\]
+The two main terms add up to $G_{VW}$.\qed
+
+\section{From finite groups to the torus}
+Let $J(a)=h(q)-h_t(a)-\frac{t^4}{4v^2}(E(a)-p^4)$. We show that for every $a$ and every interval function $b=1_I\circ\chi$
+\begin{equation}\label{J}
+ |J(a)-J(b)|\le C|t|^5\Big(\|a-b\|_1^2+\int|a(x)-b(x)|\dist(\chi(x),\partial I)\,dx\Big).
+\end{equation}
+
+\emph{Discretization.} Take the group $(\Z/n)^d$, $N=n^d$. Its dual is the grid of points of $\T^d$ with coordinates in $\frac1n\Z$. Let $U$ have as eigenvalue at a grid point the mean of $a-p$ over the cube of side $1/n$ centred there. Then $U$ is translation invariant, has norm at most $1$, and its diagonal is the mean of the eigenvalues, $0$. Let $J_n(a)=(F-G)/N$, a function of the eigenvalues. Moving mass between two eigenvalues is a multiple of a direction. A function $\varphi$ on the grid with mean $0$ is a combination of such moves with total weight $\frac N2\|\varphi\|_1$, for the normalized $L^1$ norm. So by Lemma~\ref{hess}, along segments between admissible functions,
+\begin{equation}\label{Jn}
+ |J_n''(\varphi,\psi)|\le C|t|^5\|\varphi\|_1\|\psi\|_1 .
+\end{equation}
+
+\emph{Limit.} We claim $J_n(a)\to J(a)$ for fixed $a$ and $t$. Let $U_n$ be the matrix just defined and $T_n$ the restriction of $(\widehat{a-p}(i-j))$ to the cube $\{0,\dots,n-1\}^d$. The maps $a-p\mapsto U_n/\sqrt N$ and $a-p\mapsto T_n/\sqrt N$ are bounded by $1$ from $L^2$ to the Hilbert--Schmidt norm. For a fixed trigonometric polynomial the difference tends to $0$, since only finitely many offsets occur and only $o(N)$ rows wrap around. So $\|U_n-T_n\|_{HS}=o(\sqrt N)$ for every $a$. This gives the limit of $G/N$. For $F$, let $V=uu^*$ for an arbitrary unit vector $u$. As in the proof of Lemma~\ref{hess}, but with one replaced column $i$, the derivative of $F$ in direction $V$ is a sum of terms bounded by $\E|t||u_i||(R_tu)_i|\cdot C|t|$. So it is at most $C$, and the values of $F$ at $U_n$ and $T_n$ differ by at most $C\|U_n-T_n\|_1\le C\sqrt N\,\|U_n-T_n\|_{HS}=o(N)$. At $T_n$ we have $F=Nh(q)-H$, where $H$ is the entropy of the process of $q+t(a-p)$ on the cube.
+
+\emph{Gradient at $b$.} Translating $a$ and $b$ multiplies the kernels by characters and changes nothing in \eqref{J}. So let $I=[-\frac p2,\frac p2]$. Let $\gamma$ be the gradient of $J_n$ at the discretization of $b$, with mean $0$, for the normalized inner product on the grid. Reflection $x\mapsto-x$ replaces $U$ by its transpose and preserves $J_n$, so $\gamma$ is even. Translation of the grid by $s$ also preserves $J_n$. So by \eqref{Jn} $\gamma(\cdot+s)-\gamma$ oscillates by at most
+\[
+ C|t|^5\|b(\cdot+s)-b\|_1\le2C|t|^5\|\chi(s)\|_\T ,
+\]
+and since it has mean $0$ this also bounds its maximum. Choose a grid point $x_0$ with $\chi(x_0)$ as close as possible to $\frac p2$. Then $\gamma(-x_0)=\gamma(x_0)$, and so
+\[
+ |\gamma(x)-\gamma(x_0)|\le2C|t|^5\big(\dist(\chi(x),\partial I)+o(1)\big)\qquad(n\to\infty).
+\]
+As $a-b$ has mean $0$ we may subtract the constant $\gamma(x_0)$ in the linear term of Taylor's formula at $b$. The quadratic remainder is bounded by \eqref{Jn}. Letting $n\to\infty$ proves \eqref{J}.
+
+We also need that $h_t(b)$ is the same for all interval functions. The Fourier coefficients of $b$ are supported on the multiples of some $k_0\ne0$ in $\Z^d$. So the process is independent on different cosets of $\Z k_0$, and on each of them it is the process on $\Z$ for an interval of length $p$. The entropy per site is that of the latter, and the same argument applies to $E$.
+
+\section{Comparison with the loss of energy}
+Replacing $(a,p,t)$ by $(1-a,1-p,-t)$ changes neither the functions $q+t(a-p)$ nor $E(a)-p^4$. So let $p\le\frac12$. Put $\Delta=E(b)-E(a)$. By Theorem~\ref{min}'s claim and \eqref{J} it suffices to find an interval function $b$ with
+\begin{equation}\label{goal}
+ \|a-b\|_1^2\le C_p\Delta,\qquad\int|a-b|\dist(\chi(x),\partial I)\,dx\le C_p\Delta .
+\end{equation}
+Indeed, by the definition of $J$, $h_t(a)-h_t(b)=\frac{t^4}{4v^2}\Delta-(J(a)-J(b))$, and \eqref{goal} bounds the last term by $C|t|^5\Delta$.
+
+\emph{Distance.} Let $c(x)=\int a(x+y)a(y)\,dy$, so $E(a)=\int c^2$. Let $c^\downarrow$ be its decreasing rearrangement on $[0,1]$, and $c_*^\downarrow(s)=\max(p-\frac s2,0)$ the one for $b$. By the Riesz--Sobolev inequality on $\T^d$ \cite[Theorem~1.5]{CI}, applied to $a$, its reflection and a set of measure $s$ on which $c$ is largest,
+\[
+ \mathcal D(s)=\int_0^s(c_*^\downarrow-c^\downarrow)\ge0,\qquad\mathcal D(0)=\mathcal D(1)=0 .
+\]
+The last equation holds since both functions have integral $p^2$. Integrating by parts,
+\[
+ \Delta=\int_0^1(c_*^\downarrow-c^\downarrow)(c_*^\downarrow+c^\downarrow)=\int\mathcal D\,d(-c_*^\downarrow-c^\downarrow)\ge\frac12\int_0^{2p}\mathcal D(s)\,ds .
+\]
+So $\Delta\ge0$, and there is $s\in[\frac p2,p]$ with $\mathcal D(s)\le4\Delta/p$. For intervals of lengths $p,p,s$ the conditions of the stability theorem \cite[Theorem~1.6]{CI} hold with a parameter depending only on $p$. It provides, if $\Delta$ is small in terms of $p$, an interval function $b'$, of some length, with $\|a-b'\|_1\le C_p\Delta^{1/2}$. (A trivial character is excluded for small $\Delta$, since $a$ has mean $p$ and hence distance at least $p$ from the constants $0$ and $1$.) Changing the length to $p$ with the same centre at most doubles the distance. If $\Delta$ is not small, any $b$ will do. This proves the first part of \eqref{goal}, and with it the last claim of Theorem~\ref{min} once the first one is known. In particular $\Delta=0$ only for interval functions.
+
+\emph{Weighted distance.} Let $r=a-b$ for this $b$, and centre $I$ at $0$. Since $E(a)=\int a(x_1)a(x_2)a(x_3)a(x_4)$ over $x_1+x_2=x_3+x_4$, and any two of the four variables are independent and uniform, the terms with at least two factors $r$ contribute at most $11\|r\|_1^2$. Hence
+\[
+ \Delta=-4\int r(x)\,\mathsf T(\chi(x))\,dx+O(\|r\|_1^2),\qquad\mathsf T=1_I*1_I*1_I .
+\]
+As $\int r=0$, we may replace $\mathsf T$ by $\mathsf T-\mathsf T(\frac p2)$. The function $\mathsf T$ is even, and $\mathsf T'(x)=\kappa(x+\frac p2)-\kappa(x-\frac p2)$ with $\kappa(x)=\max(p-\|x\|_\T,0)$. So $\mathsf T'\le0$ on $[0,\frac12]$, and $\mathsf T'(x)=-2x$ on $[0,\frac p2]$. For $x=\frac p2+y\le\frac12$ we have $-\mathsf T'(x)=\max(p-y,0)-\max(2p+y-1,0)$. This is at least $p-2y$ for $y\le\frac p2$, because $p\le\frac12$. Hence $|\mathsf T(x)-\mathsf T(\frac p2)|\ge c_p\dist(x,\partial I)$ for all $x$. Now $r\le0$ where $\chi(x)\in I$, there $\mathsf T-\mathsf T(\frac p2)\ge0$, and outside $I$ both signs are reversed. So the integrand $-r(\mathsf T-\mathsf T(\frac p2))$ is nonnegative and at least $c_p|r|\dist(\chi,\partial I)$. With the bound for $\|r\|_1^2$ this gives the second part of \eqref{goal} and completes the proof of Theorem~\ref{min}.
+
+For $p=q=\frac12$ we have $E(b)=\int_0^1c_*^\downarrow(s)^2ds=\frac23p^3=\frac1{12}$ and $E(b)-p^4=\frac1{48}$, $v=\frac14$. As $J_n$ and its first derivative vanish at $U=0$, \eqref{Jn} gives $|J|\le C|t|^5$, and $h_t(b)=\log2-t^4/12+O(|t|^5)$.\qed
+
+\paragraph{Files.} The source is in the public repository \href{https://github.com/Sinity/determinantal-entropy}{\texttt{Sinity/determinantal-entropy}} on GitHub. The text is available under CC BY 4.0.
+
+\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{CI} M. Christ and M. Iliopoulou, Inequalities of Riesz--Sobolev type for compact connected Abelian groups, \href{https://arxiv.org/abs/1808.08368}{arXiv:1808.08368}.
+\bibitem{L} R. Lyons, \href{https://rdlyons.pages.iu.edu/pdf/PTtalkhrz.pdf}{Stationary determinantal processes (fermionic lattice gases)}, slides.
+\bibitem{LS} R. Lyons and J. E. Steif, Stationary determinantal processes: phase multiplicity, Bernoullicity, entropy, and domination, \emph{Duke Math. J.} 120 (2003), 515--575, \href{https://arxiv.org/abs/math/0204324}{arXiv:math/0204324}.
+\end{thebibliography}
+\end{document}
