@@ -1,0 +1,156 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[colorlinks,allcolors=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Determinantal processes of finite range forget exponentially fast},pdfauthor={Sinity}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\re}{\operatorname{Re}}
+\setlength{\emergencystretch}{2em}
+\title{Determinantal processes of finite range\\forget exponentially fast}
+\author{Sinity}
+\date{28 December 2026\\[2pt]\small Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider a determinantal process on a finite or infinite interval of integers whose Hermitian kernel $K$ vanishes at distances larger than $b$. We show that predicting a coordinate from the last $w$ coordinates instead of the whole past costs at most $(1-\frac1{40b^2})^{\lfloor w/2b\rfloor}$ in entropy. The bound depends on nothing but $b$. In particular it needs no spectral gap, and $K$ may be a projection. It follows that the conditional mutual information of two blocks of any lengths, given $w$ coordinates between them, decays exponentially in $w$. For stationary processes whose symbol is a trigonometric polynomial the entropies of finite blocks determine the entropy rate with an exponentially small error. The exponential order cannot be improved. The proof shows that revealing $2b$ coordinates contracts, on average, the part of the kernel that connects the present to the past.
+\end{abstract}
+
+\section{Results}
+Let $V$ be an interval of integers and $K=(K_{ij})_{i,j\in V}$ a Hermitian matrix with $0\le K\le I$. The determinantal process with kernel $K$ is the law of a random vector $X\in\{0,1\}^V$ with $\P(X_i=1\text{ for }i\in S)=\det(K_{ij})_{i,j\in S}$ for all finite $S$. Suppose that $K_{ij}=0$ for $|i-j|>b$, where $b\ge1$. Entropies $H$ and mutual informations $I$ are in natural logarithms. Put
+\[
+ \rho=1-\frac1{40b^2}.
+\]
+\begin{theorem}\label{main}
+Let $w\ge0$, let $i\in V$, and let $W$ be the set of the last $w$ elements of $V$ before $i$, or of all of them if there are fewer. Then
+\[
+ 0\ \le\ H(X_i\mid X_W)-H(X_i\mid X_j,\ j<i)\ \le\ \rho^{\lfloor w/2b\rfloor}.
+\]
+\end{theorem}
+\begin{corollary}\label{cmi}
+Let $A$, $B$, $C$ be consecutive intervals in $V$, in this order, and let $B$ have $w$ elements. Then $I(X_A;X_C\mid X_B)\le80\,b^3\rho^{\lfloor w/2b\rfloor}$, for arbitrary lengths of $A$ and $C$.
+\end{corollary}
+\begin{proof}
+By the chain rule the left side is the sum over $k\ge1$ of the conditional mutual informations of $X_A$ and the $k$-th element of $C$, given $X_B$ and the first $k-1$ elements of $C$. By Theorem~\ref{main} the $k$-th term is at most $\rho^{\lfloor(w+k-1)/2b\rfloor}$. The sum is at most $2b\rho^{\lfloor w/2b\rfloor}/(1-\rho)$.
+\end{proof}
+\begin{corollary}
+Let $f:\mathbb R/\Z\to[0,1]$ be a trigonometric polynomial of degree at most $b$ and $X$ the stationary process with $K_{ij}=\widehat f(i-j)$. Let $H_n$ be the entropy of $n$ consecutive coordinates and $h$ the entropy rate. Then $0\le H_{w+1}-H_w-h\le\rho^{\lfloor w/2b\rfloor}$ for all $w\ge0$.
+\end{corollary}
+\begin{proof}
+The middle term is the difference in Theorem~\ref{main}.
+\end{proof}
+\begin{theorem}\label{lower}
+For the stationary process with $f(x)=\cos^2(\pi x)$, that is, $K_{ii}=\frac12$ and $K_{i,i\pm1}=\frac14$, the difference in Theorem~\ref{main} is at least $\dfrac{4^{-w}}{32(w+1)^3}$ for every $w\ge0$.
+\end{theorem}
+So for every $b$ the number of past coordinates that are needed for an error $\epsilon$ is of the order $\log(1/\epsilon)$ in the worst case, with constants that depend on $b$. For $b=1$ a different argument gives much more: the largest average loss over the coordinates of a finite path is of the order $4^{-w}/(w+1)$ \cite{P}. We do not know the best constant in the exponent for $b\ge2$, and the factor $b^{-3}$ in the exponent of our bound is probably not optimal.
+
+\paragraph{Context.} If the spectrum of $K$ is contained in $[\eta,1-\eta]$ with $\eta>0$, exponential bounds with constants that depend on $\eta$ can be expected from the decay of inverses of banded matrices. The point here is that no such assumption is needed. This is not obvious. The process describes the occupation numbers of a free fermion state with correlation matrix $K$. Newsom and Levin \cite{NL} give a translation invariant state of free fermions whose correlation matrix has finite range and a zero in its spectrum, for which the \emph{quantum} conditional mutual information decays only algebraically. By Corollary~\ref{cmi} the occupation numbers of a state of finite range always have exponentially decaying conditional mutual information. Aragon\'es-Soria, \AA berg, Park and Kastoryano \cite{AAPK} show such a decay for measured matrix product states under a purity condition. Lyons and Steif \cite{LS} study the entropy of stationary determinantal processes and bound it by entropies of cylinders. The variance bound in Section~\ref{end} is a finite case of a lemma of Bufetov, Qiu and Shamov \cite{BQS}.
+
+\paragraph{How this was made.} AI systems developed the arguments and the text under the author's direction. The proofs were checked by other AI systems and have had no independent human review. They are written proofs and are not formally verified. A literature search on the date above found no earlier version of these results. The search was not exhaustive and we make no claim of priority.
+
+\section{Revealing a block}
+We may assume that $V$ is finite, since conditional entropies given an infinite past are limits. We may also assume that $0<K<I$. For the general case replace $K$ by $(1-\epsilon)K+\frac\epsilon2I$ and let $\epsilon\to0$. Then all patterns have positive probability, and this remains true after conditioning on some of the coordinates.
+
+Let $Q$ be a set of $m$ coordinates, $M$ the restriction of $K$ to $Q$, and $F=M-M^2$. Let $Z$ be the random diagonal matrix with entries $1$ at the coordinates in $Q$ where $X=0$, and $0$ at the others. Let $Y$ be the number of ones in $Q$. By inclusion and exclusion a pattern on $Q$ has probability $(-1)^{m-Y}\det(M-Z)$. The matrix $2(M-Z)$ is the sum of a diagonal matrix with entries $\pm1$ and the matrix $2M-I$ of norm less than $1$. So $N=(M-Z)^{-1}$ exists. Given the pattern on $Q$, the other coordinates form a determinantal process with the kernel
+\begin{equation}\label{update}
+ K_{ij}-\sum_{k,l\in Q}K_{ik}N_{kl}K_{lj}\qquad(i,j\notin Q),
+\end{equation}
+by the determinant formula for block matrices.
+\begin{lemma}\label{moments}
+$\E[(Y-\E Y)N]=I$ and $\E[NFN]=I$. For complex $z$ let $C=I+(z-1)M$ and $\phi=\E z^Y$. If $C$ is invertible, then $\phi=\det C$ and
+\[
+ \E[z^YNFN]=\phi\,\big((z+1)C^{-1}-I\big).
+\]
+\end{lemma}
+\begin{proof}
+We claim that
+\begin{equation}\label{three}
+ \E z^Y=\det C,\qquad\E[z^YN]=(z-1)\phi\,C^{-1},\qquad\E[z^YNZ]=\E[z^YZN]=-\phi\,C^{-1}.
+\end{equation}
+In $\sum z^Y(-1)^{m-Y}\det(M-Z)$ over all patterns, the row with index $k$ contributes $zM_{k*}$ if there is a one at $k$, and $-(M_{k*}-e_k^*)$ if there is a zero. The sum is the row of $C$. This proves the first formula. The entry $N_{ij}\det(M-Z)$ is, up to sign, a minor without the row $j$ and the column $i$. It does not depend on the pattern at $j$. So the sum over this pattern contributes the factor $z-1$, and the sums over the other patterns give the corresponding minor of $C$. This is the second formula. For $NZ$ only patterns with a zero at $j$ count, and the factor is $-1$. For $ZN$ argue in the same way with columns.
+
+From $M=N^{-1}+Z$ and $Z^2=Z$ we get $F=N^{-1}-N^{-2}-N^{-1}Z-ZN^{-1}$ and
+\[
+ NFN=N-I-ZN-NZ .
+\]
+With \eqref{three} this gives the last formula of the lemma. For $z=1$ we have $C=I$, so $\E[NFN]=I$ and $\E N=0$. The derivative of the second formula in \eqref{three} at $z=1$ is $\E[YN]=I$.
+\end{proof}
+
+\section{Contraction}
+Let now $x\in\mathbb C^Q$ be a vector, $L$ a matrix with rows indexed by $Q$, and suppose that
+\begin{equation}\label{assumption}
+ LL^*\le F,\qquad L^*x=0 .
+\end{equation}
+\begin{lemma}\label{contraction}
+If $m\ge2$, then $\displaystyle\E\|L^*Nx\|\le\Big(1-\frac1{10m^2}\Big)\|x\|$.
+\end{lemma}
+\begin{proof}
+Let $\|x\|=1$, $\gamma=x^*Fx$, $S=F-LL^*\ge0$ and $T=x^*NFNx\ge0$. Then $\|L^*Nx\|^2=T-\|S^{1/2}Nx\|^2$, and $\E T=1$ by Lemma~\ref{moments}.
+
+\emph{First case: $\gamma\ge\frac1{20m}$.} By Lemma~\ref{moments}, $\E[(Y-\E Y)\,S^{1/2}Nx]=S^{1/2}x$, and $\|S^{1/2}x\|^2=\gamma$ since $L^*x=0$. The Cauchy--Schwarz inequality gives $\gamma\le\Var(Y)\,\E\|S^{1/2}Nx\|^2$. By \eqref{three}, $Y$ is distributed like a sum of $m$ independent bits, whose means are the eigenvalues of $M$. So $\Var Y\le\frac m4$, and
+\[
+ \E\|L^*Nx\|\le\sqrt{1-4\gamma/m}\le1-\frac{2\gamma}m\le1-\frac1{10m^2} .
+\]
+
+\emph{Second case: $\gamma<\frac1{20m}$.} Choose $z$ with $|z|=1$ and $\re z=1-\frac2m$. For $\lambda\in[0,1]$
+\[
+ |1-\lambda+\lambda z|^2=|\lambda+(1-\lambda)z|^2=1-\frac{4\lambda(1-\lambda)}m\ge1-\frac1m .
+\]
+So $|\phi|^2\ge(1-\frac1m)^m\ge\frac14$. By Lemma~\ref{moments}, $\E[z^YT]/\phi$ is a weighted mean of the numbers
+\[
+ r_\lambda=\frac{z+1}{1-\lambda+\lambda z}-1=\frac{\lambda+(1-\lambda)z}{1-\lambda+\lambda z}
+\]
+over the eigenvalues $\lambda$ of $M$. The weights are the squares of the coefficients of $x$ in an orthonormal basis of eigenvectors. Since $|r_\lambda|=1$,
+\[
+ 1-\re r_\lambda=\frac{|1-r_\lambda|^2}2=\frac{(1-2\lambda)^2|1-z|^2}{2|1-\lambda+\lambda z|^2}\ge\frac{2(1-2\lambda)^2}m .
+\]
+The weighted mean of $(1-2\lambda)^2=1-4\lambda(1-\lambda)$ is $1-4\gamma$. Therefore
+\[
+ \E|T-1|\ge\big|\E[z^Y(T-1)]\big|=|\phi|\cdot\Big|\frac{\E[z^YT]}\phi-1\Big|\ge\frac12\cdot\frac{2(1-4\gamma)}m\ge\frac{0.9}m .
+\]
+On the other hand, by the Cauchy--Schwarz inequality and $\E T=1$
+\[
+ (\E|T-1|)^2\le\E(\sqrt T-1)^2\,\E(\sqrt T+1)^2=4\big(1-(\E\sqrt T)^2\big)\le8\big(1-\E\sqrt T\big).
+\]
+So $\E\|L^*Nx\|\le\E\sqrt T\le1-\frac{0.81}{8m^2}\le1-\frac1{10m^2}$.
+\end{proof}
+
+\section{Proof of Theorem \ref{main}}\label{end}
+The difference in Theorem~\ref{main} is nonnegative, and it is $0$ if $W$ is the whole past. So let there be more than $w$ coordinates before $i$. Reveal the past of $i$ in blocks of $m=2b$ consecutive coordinates, beginning with the block next to $i$. After some blocks have been revealed, let $K'$ be the conditional kernel on $i$ and the remaining past, and let $a$ be the column of $i$ in $K'$, restricted to the remaining past.
+
+By induction $K'$ again vanishes at distances larger than $b$, if we now number $i$ and the remaining past consecutively. Indeed let $Q$ be the next block, $x$ the restriction of $a$ to $Q$, and $L$ the part of $K'$ with rows in $Q$ and columns in the past beyond $Q$. Only the $b$ coordinates of $Q$ next to $i$ occur in $x$, and only the other $b$ rows of $L$ are not $0$. So $L^*x=0$. By \eqref{update} the new column is $a'=-L^*Nx$, whose entries are $0$ except at the $b$ coordinates next to $Q$. The kernel on the past beyond $Q$ changes only at pairs of these $b$ coordinates. This proves the claim on the range. From $K'^2\le K'$, restricted to $Q$, we get $M^2+LL^*\le M$, that is, $LL^*\le F$. Here $\|x\|=\|a\|$ since $a$ is $0$ beyond the first $b$ coordinates. So Lemma~\ref{contraction} applies and shows that the conditional mean of $\|a'\|$ is at most $(1-\frac1{40b^2})\|a\|=\rho\|a\|$.
+
+At the beginning $\|a\|^2\le K_{ii}-K_{ii}^2\le\frac14$, because $K^2\le K$. After $k=\lfloor w/2b\rfloor$ blocks we have $\E\|a\|\le\frac12\rho^k$. Let $p$ be the conditional probability of $X_i=1$ at this moment, and $P$ the one given the entire past. Apply Lemma~\ref{moments} to the entire remaining past $Q$, with its restriction $M$ of $K'$. By \eqref{update} $P=p-a^*Na$, and $\E N=0$. From $K'^2\le K'$ we get $aa^*\le F$. So for the conditional variance
+\[
+ s^2:=\Var P=\E(a^*Na)^2=\E\,a^*N\,aa^*Na\le\E\,a^*NFNa=\|a\|^2 .
+\]
+The loss of entropy, conditionally on the revealed blocks, is $\E\big[P\log\frac Pp+(1-P)\log\frac{1-P}{1-p}\big]$. By Jensen's inequality for the probability weight $P/p$ and $\log(1+t^2)\le t$ for $t\ge0$
+\[
+ \E\Big[P\log\frac Pp\Big]\le p\log\E\frac{P^2}{p^2}=p\log\Big(1+\frac{s^2}{p^2}\Big)\le s .
+\]
+The second term is at most $s$ for the same reason. So the loss is at most $2\,\E\|a\|\le\rho^k$. If more coordinates than these $k$ blocks are known, the loss does not increase.\qed
+
+\section{Proof of Theorem \ref{lower}}
+The probability $q_w$ that $w$ consecutive coordinates are $1$ satisfies $q_w=\frac12q_{w-1}-\frac1{16}q_{w-2}$ with $q_0=1$ and $q_1=\frac12$. So $q_w=(w+1)4^{-w}$. Let $i$ be the coordinate to be predicted and $j=i-w-1$. The difference in Theorem~\ref{main} is at least $I(X_i;X_j\mid X_W)$. Condition on the event that all coordinates in $W$ are $1$. The product of the $w+1$ entries $\frac14$ along the path from $j$ to $i$, divided by $q_w$, is the absolute value of the entry of the conditional kernel at $(j,i)$. So the conditional covariance of $X_i$ and $X_j$ is
+\[
+ -\Big(\frac{4^{-(w+1)}}{(w+1)4^{-w}}\Big)^2=-\frac1{16(w+1)^2} .
+\]
+The total variation distance of the law of $(X_i,X_j)$ from the product of its marginals is twice the absolute covariance. By Pinsker's inequality the conditional mutual information is at least $2\cdot\big(\frac1{8(w+1)^2}\big)^2=\frac1{32(w+1)^4}$. Multiply by $q_w$.\qed
+
+\paragraph{Files.} The source and a numerical check, which is not part of the proof, are on GitHub in \href{https://github.com/Sinity/determinantal-entropy}{\texttt{Sinity/determinantal-entropy}}. The text is available under CC BY 4.0.
+
+\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{AAPK} Y. Aragon\'es-Soria, J. \AA berg, C.-Y. Park and M. J. Kastoryano, Classical restrictions of generic matrix product states are quasi-locally Gibbsian, \emph{J. Math. Phys.} 62 (2021), 093511, \href{https://arxiv.org/abs/2010.11643}{arXiv:2010.11643}.
+\bibitem{BQS} A. I. Bufetov, Y. Qiu and A. Shamov, Kernels of conditional determinantal measures and the Lyons--Peres completeness conjecture, \emph{J. Eur. Math. Soc.} 23 (2021), 1477--1519, \href{https://arxiv.org/abs/1612.06751}{arXiv:1612.06751}.
+\bibitem{LS} R. Lyons and J. E. Steif, Stationary determinantal processes: phase multiplicity, Bernoullicity, entropy, and domination, \emph{Duke Math. J.} 120 (2003), 515--575, \href{https://arxiv.org/abs/math/0204324}{arXiv:math/0204324}.
+\bibitem{NL} D. C. Newsom and M. Levin, An instability of the quantum Markov length, \href{https://arxiv.org/abs/2610.12929}{arXiv:2610.12929}.
+\bibitem{P} Sinity, \href{https://sinity.github.io/math/preprints/history/path.pdf}{The cost of limited history on a determinantal path}, preprint, 2026.
+\end{thebibliography}
+\end{document}

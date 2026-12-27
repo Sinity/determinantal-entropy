@@ -1,0 +1,754 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[colorlinks,allcolors=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Total correlation of a determinantal process from its pairs},pdfauthor={Sinity}}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks
+\title{Total correlation of a determinantal process\\from its pairs}
+\author{Sinity}
+\date{28 December 2026\\[2pt]\small Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $D$ be the relative entropy of a finite determinantal process on $\{0,1\}^n$ with respect to the product of its marginals, and let $I_2$ be the sum of the mutual informations of all pairs of coordinates. We prove $I_2\le D\le CI_2(1+\log_+(s/I_2))$ with an absolute constant $C$, where $s$ is the sum of the variances of the coordinates. The kernel is an arbitrary Hermitian contraction, and the bound does not depend on the dimension, the rank or the size of the marginals. The constant $1$ in the lower bound is best possible, and the logarithm in the upper bound is necessary. The proof of the upper bound reveals the coordinates in an adaptive random order and controls the growth of dependence among the others by a weighted fourth trace.
+\end{abstract}
+
+\section{Statement and outline}
+
+On a finite label set let $X_i\in\{0,1\}$ satisfy
+$\Pr(X_i=1\ \forall i\in T)=\det K_T$ for every subset $T$, where
+$K_T$ denotes principal restriction and $0\le K=K^*\le I$ over
+$\mathbb C$. Use natural logarithms, $0\log0=0$, Shannon entropy
+$H$, binary entropy $h$, and mutual information
+$I(U;V)=H(U)+H(V)-H(U,V)$. Put \[
+ x_i=K_{ii},\qquad a_i=x_i(1-x_i),\qquad s=\sum_i a_i,\qquad
+ I_2=\sum_{i<j}I(X_i;X_j),\qquad D=\sum_i h(x_i)-H(X).
+\] Thus $D$ is the relative entropy of the law against the product of
+its marginals, and $s$ is the count variance \emph{under that
+product}.
+
+\begin{theorem}\label{main}
+There is an absolute constant $C$ such that \[
+ I_2\ \le\ D\ \le\ C I_2\bigl(1+\log_+(s/I_2)\bigr),\qquad
+ \log_+ t=\max(0,\log t).                                      \tag{1}
+\] The right side is defined to be zero for $I_2=0$.
+\end{theorem}
+The constant one
+on the left is best possible. On the right the logarithm cannot be
+replaced by any function of smaller order at infinity. No lower bound on
+positive marginals, homogeneity, or rank condition is required. In
+particular along any sequence with $s>0$, $D=o(s)$ exactly when
+$I_2=o(s)$, since $u(1+\log_+(1/u))\to0$ as $u\downarrow0$.
+
+\paragraph{Meaning.} The number $D$ is called the total correlation, and $I_2$ is the information in the pairs. For general random variables $D$ can be positive although all pairs are independent. For determinantal processes the theorem says that the pairs determine the order of $D$ up to a logarithm, which cannot be avoided. The lower bound adds the mutual information of all pairs, not only of disjoint ones.
+
+\paragraph{Related work.} Lyons \cite{L} describes the general theory. Anzai and Hino \cite{AH} study how well determinantal processes approximate a given law. They use the mutual information of disjoint pairs to bound the improvement over independent coordinates. That a determinantal process has negative correlations, and stronger forms of negative dependence, is well known. We do not know an earlier bound of the total correlation by the pairs.
+
+\paragraph{How this was made.} AI systems developed the arguments and the text under the author's direction. The proofs were checked by other AI systems and have had no independent human review. They are written proofs and are not formally verified. The constant $C$ is not computed. A literature search on the date above found no earlier version of the theorem. The search was not exhaustive and we make no claim of priority.
+
+\paragraph{Outline.} Section~2 proves the lower bound and replaces $I_2$
+by an ordered sum $\Phi$ of edge weights. For the upper bound we
+expose coordinates adaptively. A reveal can increase the dependence of
+the survivors. We control the sum of the incident weights at the times
+of exposure, always measured in the largest active set. This sum in
+expectation is denoted by $R$.
+
+\begin{itemize}
+\item
+  Sections 3--4 give the schedule and one-step bounds. The energy pays
+  for the pivot except for triangles through it. We weight the labels
+  between adjacent levels by one half. This creates a definite loss in a
+  fourth trace exactly where a triangle can disappear on passing to the
+  smaller set.
+\item
+  Section~5 combines these bounds to give $\Phi+R=O(L\Phi)$ for
+  $L=1+\log_+(s/\Phi)$. The strictest set runs for time $L$.
+  Successively relaxing the tolerance keeps the mass left over small
+  without multiplying the cost by $L$ again.
+\item
+  Sections 6--8 bound the entropy by $O(\Phi+R)$. A label removed from
+  the largest set is frozen, still receiving updates. Keeping its
+  \emph{current} probability in edge denominators makes the estimate
+  uniform even after a large posterior jump.
+\item
+  Section~9 proves sharpness.
+\end{itemize}
+
+All double sums are ordered unless otherwise specified. The symbols
+$\lesssim,\asymp$ allow absolute multiplicative constants, with
+subscripts for dependence on fixed parameters. We use $\|\cdot\|$ for
+operator norm and $\|\cdot\|_F$ for Frobenius norm.
+
+\section{Pairs and the lower bound}
+
+Drop deterministic coordinates. They contribute nothing and their
+off-diagonal entries vanish by $K^2\le K$. Write $d_{ij}=|K_{ij}|^2$
+for $i\ne j$, $d_{ii}=0$. For $g(t)=(1+t)\log(1+t)-t$ on
+$[-1,\infty)$, \[
+ g(t)\asymp |t|\log(1+|t|).
+\] Indeed the ratio has positive finite limits at zero and infinity, and
+$g(-1)=1$. By the two-point determinant the four product cell
+probabilities $u$ change by $\pm d_{ij}$. Their linear changes sum
+to zero, so the pair divergence is the sum of $u g(\pm d_{ij}/u)$. The
+smallest $u$ lies in $[a_i a_j,4a_i a_j]$ since
+$y_i=\min(x_i,1-x_i)$ lies in $[a_i,2a_i]$. Using this cell below
+and its bound for every cell above gives \[
+ \Phi:=\sum_{i,j}d_{ij}\log(1+d_{ij}/(a_i a_j))\asymp I_2.       \tag{2}
+\] If $\Phi=0$, $K$ is diagonal and inclusion-exclusion gives the
+product law. Henceforth $\Phi>0$.
+
+For an earlier set $E$ in any fixed order and real $b_j$ of one
+sign, expansion in principal minors gives \[
+ \mathbb E e^{\sum_{j\in E} b_jX_j}
+ =\det(I\pm W K_E W)\le\prod_{j\in E}(1-x_j+x_j e^{b_j}),
+ \qquad W_{jj}=\sqrt{|e^{b_j}-1|}
+\] with $W$ diagonal. Hadamard's inequality applies since in the minus
+case $W\le I$. For a later bit $X_i$, conditional means $m_j$ on
+$E$ all decrease on inclusion and increase on exclusion, by
+$\operatorname{Cov}(X_i,X_j)=-d_{ij}$. For conditional law $P$ on
+$E$ against unconditional law $Q$, subtracting the divergence to the
+normalized tilt $e^f Q/\mathbb E_Q e^f$ gives
+$\mathrm{KL}(P\|Q)\ge\mathbb E_P f-\log\mathbb E_Q e^f$. Use
+$f=\sum b_jX_j$ with $b_j=\log(m_j/(1-m_j))-\log(x_j/(1-x_j))$,
+taking limits at endpoints. These have one sign. Substitution gives at
+least the sum of the Bernoulli divergences. Averaging over $X_i$
+proves $I(X_i;X_E)\ge\sum_{j\in E}I(X_i;X_j)$. Summation by the
+entropy chain rule proves the lower bound. Equality holds for every
+two-bit example, including nonproduct ones. This argument uses the
+original inclusion variables throughout.
+
+\section{Revelation and nested sets}
+
+Reuse $K,d$ for the current conditional kernel and edges on
+\emph{all} unrevealed labels. Designate an initially rarer outcome per
+bit, fixing ties. Its current probability is $p_i$, its initial
+probability $y_i$, and $v_i=p_i(1-p_i)$. The weights $a_i$ stay
+fixed. Revealing an interior bit $k$ changes surviving entries by \[
+ h_{ij}=Z K_{ik}K_{kj},\qquad
+ Z=-1/K_{kk}\ \text{on inclusion},\qquad Z=1/(1-K_{kk})\ \text{on exclusion}.
+\] Inclusion follows by Schur complementation in each inclusion minor.
+Subtracting that joint probability from the unrestricted one gives
+exclusion by affinity of a determinant along a rank-one perturbation.
+Schur complementation in $K$ or $I-K$ preserves the respective lower
+bound, and monotonicity gives the opposite bound. Thus, conditionally on
+the past and the pivot identity, \[
+ \mathbb E_k Z=0,\quad\mathbb E_k Z^2=1/v_k,\quad
+ p_i'=p_i\pm Z d_{ik},\qquad \sum_j d_{ij}\le v_i\le p_i.          \tag{3}
+\] The row inequality is the diagonal of $K^2\le K$. Each branch
+probability times $|Z|$ is one.
+
+Write \[
+ z_{ij}=d_{ij}/(a_i a_j),\quad w_{ij}=d_{ij}\log(1+z_{ij}),\quad
+ r_i(S)=\sum_{j\in S} w_{ij},\quad W(S)=\sum_{i\in S}r_i(S).
+\] Call $ij$ low for $z_{ij}\le1/16$, high otherwise. A set $S$ is
+good at tolerance $\eta$ if for each member \[
+ |p_i-y_i|\le\eta a_i,\qquad r_i(S)\le\eta^2a_i.                   \tag{4}
+\] For small $\eta$, $|v_i-a_i|\le\eta a_i$, $a_i/2\le p_i\le3a_i$
+and $1-p_i\ge1/3$. Thus a pivot in $S$ has $|Z|\le2/a_k$,
+$\mathbb E_k|Z|^l\lesssim_l a_k^{1-l}$ for $l\ge2$, and $|Z|\le3$
+on the designated common branch.
+
+Set $L=1+\log_+(s/\Phi)$, $m=\lceil\log_2 L\rceil$,
+$\eta_j=c2^{-j}$ for $0\le j\le m$, with $c$ a sufficiently small
+absolute constant. Maintain $S_0\supseteq\cdots\supseteq S_h$ in
+phases $h=m,m-1,\ldots,0$ of lengths \[
+ T_m=L,\qquad T_h=4(h+1)\quad(h<m).
+\] Start all sets full. Sweep from level zero inward, intersecting each
+set with its parent when present and deleting individual violators of
+(4) at tolerance $\eta_j$ until good, using fixed ties. In phase $h$
+only $P=S_h$ is eligible. Each member rings independently at rate one.
+At a ring reveal the pivot, remove it everywhere and update every
+survivor. On its designated rare branch immediately delete from each
+maintained set every old high neighbor of the pivot in that set. Repeat
+the sweep, never readmitting a deleted label to that level. At phase end
+forget just the innermost set and restart clocks. Empty phases may run
+to their end. Only a nonpivot exit from $S_0$ freezes a label.
+
+Use $[Y]=\mathbb E\int Y\,dt$ with phase restrictions indicated by
+subscripts. A predictable charge at a ring has expected sum equal to the
+bracket of its sum over $k\in P$. With $n$ eligible labels the next
+ring at a particular label has density $e^{-nt}$ up to the phase
+boundary, equal to the probability of still waiting at $t$. Iteration
+gives the identity, also for conditional mean charges. There are
+finitely many reveals and possible conditional states. Define \[
+ R=[\sum_{k\in P}r_k(S_0)],\qquad Q=\Phi+R.
+\]
+
+\section{Energy and weighted fourth trace for one pivot}
+
+Work in any good $S$ containing $k$ and suppress $S$ in row sums.
+Write $s_{ij}=\sqrt{a_i a_j}$ and define real symmetric matrices \[
+ M_{ij}=s_{ij}z_{ij},\qquad B_{ij}=s_{ij}(1-e^{-z_{ij}}),\qquad
+ V=\operatorname{tr}B^4,\qquad g_k=(\rho B^4-B^5)_{kk},\quad \rho=1+\eta .
+\] Both norms are at most $\rho$ by (3), since multiplying by the
+positive vector $(\sqrt{a_i})$ gives at most $\rho$ times that
+vector componentwise (conjugate to a row sum bound). Hence $g_k\ge0$.
+Also \[
+ (B^2)_{ii}\lesssim r_i,\qquad |(G^l)_{ij}|\lesssim\eta^2s_{ij}
+ \quad(l=2,3)                                                     \tag{5}
+\] for every principal compression $G$ of $B$, by
+$(1-e^{-t})^2\lesssim t\log(1+t)$ and Cauchy on the endpoint rows.
+
+Let $\Delta W$ include pivot removal and update, and $\Delta_*W$
+also include immediate deletions. For traces zero the pivot row and
+column of $B$ to get $U$. Form $U+E$ from the updated entries
+except that entries touching immediate deletions keep their values in
+$U$. This padding lets us estimate trace losses separately. Take any
+diagonal $\Lambda$ of weights in $[0,1]$ chosen before the branch,
+with $\Lambda_{kk}=1$. Put $B^\lambda=\Lambda B\Lambda$,
+$U^\lambda=\Lambda U\Lambda$, $E^\lambda=\Lambda E\Lambda$ and
+$g_k^\lambda=((B^\lambda)^4(\rho I-B^\lambda))_{kk}\ge0$. We claim \[
+ \mathbb E_k\Delta W\le C r_k,\qquad
+ \mathbb E_k\Delta_*W\le-r_k+C(B^3)_{kk},                         \tag{6}
+\] \[
+ \mathbb E_k\bigl(\operatorname{tr}(U^\lambda+E^\lambda)^4-
+ \operatorname{tr}(B^\lambda)^4\bigr)\le-4g_k^\lambda+C\eta r_k.   \tag{7}
+\] The triangle in (6) must be retained for the comparison below. For
+any column $k$ the crucial consequence of $B\le\rho I$ is \[
+ g_k^\lambda\ge\rho\|(I-\Lambda^2)^{1/2}(B^\lambda)^2 e_k\|_2^2,  \tag{8}
+\] where $e_k$ is the coordinate vector. Indeed sandwich
+$\rho I-B^\lambda\ge\rho(I-\Lambda^2)$ between copies of
+$(B^\lambda)^2$.
+
+\subsection{Energy}
+
+Abbreviate $a=a_k$, $r=r_k$, $d_i=d_{ik}$ and let $N,H$ be low
+and high neighbors, excluding $k$. The function $t\log(1+t)$
+controls $t^2$ on low inputs, $1+t$ on high inputs, and
+$\log^2(1+t)$ everywhere up to absolute factors. Hence \[
+ A_N=\sum_N d_i^2/a_i\lesssim ar,\qquad
+ \sum_H d_i\lesssim r,\qquad \sum_H a_i\lesssim r/a.
+\] For symmetric nonnegative $T$ with $\sum_j a_j T_{ij}\le b$,
+averaging the squares of $d_i/a_i,d_j/a_j$ gives \[
+ \sum_{i,j\in N} T_{ij}d_i d_j\le b A_N.                          \tag{9}
+\]
+
+For $f_b(w)=|w|^2\log(1+|w|^2/b)$, $b>0$, the real differential on
+$\mathbb C$ satisfies, with $c_0=2e^5$, \[
+ f_b(w+h)-f_b(w)-Df_b(w)[h]\le
+ |h|^2\{\log(1+c_0|w|^2/b)+\log(1+c_0|h|^2/b)\}.                 \tag{10}
+\] Indeed for $t=|w|^2/b$ the largest eigenvalue of half the Hessian
+is $\log(1+t)+t/(1+t)+2t(2+t)/(1+t)^2\le\log(1+e^5t)$, since
+$\log(1+(e^5-1)u)\ge5u$ for $u=t/(1+t)$. Integrate on the segment
+and use $|w+\lambda h|^2\le2(|w|^2+|h|^2)$. If the new entry is
+discarded, replacing $f_b(w+h)$ by zero only improves this upper
+bound. Thus the same differential cancels across outcomes.
+
+Apply (10) with $b=a_i a_j$. Pivot removal loses $2r$. The first
+logarithm costs at most a constant times
+$\sum d_i d_j\log(1+z_{ij})/a$ over surviving indices before
+deletions.
+
+\begin{itemize}
+\item
+  For two low legs and low $ij$, comparison of $1-e^{-t}$ with $t$
+  gives at most $C(B^3)_{kk}$. For high $ij$ use (9) with $T=z$
+  restricted to high edges, of weighted row sums $O(\eta^2)$ by (4).
+\item
+  For $i\in H,j\in N$,
+  $\sum_N a_j z_{jk}\log(1+z_{ij})\lesssim\eta^2$ by weighted Cauchy
+  and (4). Sum against $d_i$ and include the reverse orientation.
+\item
+  For two high legs and low $ij$ the cost is $O(r^2/a)$. For high
+  $ij$ bound the log by
+  $\log(1+z_{ik})+\log(1+z_{jk})+z_{ij}/(z_{ik}z_{jk})$ by multiplying
+  out the first two factors. The logs cost $O(r^2/a)$, and the last
+  summand after weighting is $a d_{ij}$. Its sum is
+  $O(a\eta^2\sum_H a_i)$.
+\end{itemize}
+
+On two low legs the second logarithm costs $O(A_N^2/a^3)$ by
+$\log(1+t)\le t$ and the fourth moment of $Z$. With a high leg
+$i$, for the immediate-deletion bound we can drop the second log on
+the rare branch by using $-f_b(w)-Df_b(w)[h]\le4|h|^2\log(1+|w|^2/b)$
+there, from $-|w|^2+4|w||h|\le4|h|^2$. On the common branch
+$|h_{ij}|^2\lesssim d_i d_j$ and
+$|h_{ij}|^2/(a_i a_j)\lesssim a z_{jk}$ since $d_i\le v_i$. This
+costs $O(r\sum_H d_i)$. Without deletions use
+$|h_{ij}|^2/(a_i a_j)\le4z_{ik}z_{jk}$, splitting the log into a
+constant times the two input logs, for $O(r\sum_j d_j/a)=O(r)$. Before
+deletion use $(B^3)_{kk}\le\rho(B^2)_{kk}\lesssim r$ by the norm
+bound. Through immediate deletion retain the triangle and use
+$r\le\eta^2 a$ to absorb $O(\eta^2r)$ into the loss of $2r$. This
+gives both parts of (6).
+
+\subsection{Trace fluctuations}
+
+Write $G=U^\lambda$ and in this subsection alone abbreviate
+$E^\lambda$ by $E$. We show \[
+ \|E\|_F^2\lesssim\eta^2\ \text{on each branch},\qquad
+ \mathbb E_k\|E\|_F^2\lesssim r,\qquad
+ \mathbb E_k\|GE\|_F^2\lesssim\eta r.                             \tag{11}
+\] Write $H_0$ for the off-diagonal part of $K_S$,
+$D_u=\operatorname{diag}(u_i)$ with
+$u_i=\Lambda_{ii}K_{ik}/\sqrt{a_i}$ on low neighbors and zero
+elsewhere. The raw first variation of $\Lambda M\Lambda$ on two low
+legs is $J=2Z\Re(D_u^*H_0D_u)$, since the real part is unchanged by
+conjugating the product. By (9) with $T=z$,
+$\|J\|_F^2\lesssim Z^2 A_N$.
+
+The map $f(w)=1-e^{-|w|^2}$ has gradient $2we^{-|w|^2}$ and Hessian
+$e^{-|w|^2}(2I-4ww^\top)$ in real coordinates. For distinct low
+neighbors apply Taylor at $K_{ij}/s_{ij}$ and multiply back by
+$\Lambda_{ii}\Lambda_{jj}s_{ij}$. Dropping weights at most one from
+the error bound gives \[
+ |(E-J)_{ij}|^2\lesssim z_{ij}\min(1,z_{ij})^2 |h_{ij}|^2+
+ |h_{ij}|^4/s_{ij}^2.
+\] This sums to $O(Z^2\eta^2 A_N+Z^4 A_N^2)$ by (9), since
+$t\min(1,t)^2\lesssim t\log(1+t)$. Rare high-leg entries have zero
+change. On common high-low pairs use the same bound for $E$ with first
+coefficient $\min(1,z_{ij})$ from the gradient. Here
+$\sum_N d_j\min(1,z_{ij})\lesssim a\eta^2$ by weighted Cauchy and (4),
+so the first part costs $O(a\eta^2 r)$ and the quartics $O(r A_N)$
+by $d_i/a_i\lesssim1$. Common high-high pairs cost $O(r^2)$ by
+bounded gradient. Using the branch bounds and moments of $Z$ gives the
+first two parts of (11) and $\mathbb E_k\|E-J\|_F^2\lesssim\eta^2 r$.
+
+For the last part retain the complex phases. Trace Cauchy applied to
+$(GD_u^*)(H_0D_u)$ gives \[
+ \|GD_u^*H_0D_u\|_F^2\le
+ \|D_u G^2D_u^*\|_F\,\|D_u^*H_0^2D_u\|_F
+\] since the two Gram matrices of $H_0D_u$ have equal Frobenius norms.
+For $T=G,H_0$ the corresponding squared factor is at most
+$\sum_i |u_i|^4(T^4)_{ii}$ by averaging $|u_i|^4$ and $|u_j|^4$
+against $|(T^2)_{ij}|^2$. Now $-I\le H_0\le I$ by subtracting the
+diagonal, so $(H_0^4)_{ii}\le(H_0^2)_{ii}\le v_i$, while
+$(G^4)_{ii}\lesssim\eta^2 a_i$ by (5). The product is $O(\eta A_N)$.
+Real $G$ commutes with taking real parts. Averaging $Z^2$ and using
+the error estimate proves (11).
+
+\subsection{Mean of the clipped entries}
+
+Return to the unweighted $E$. Take $T=\Lambda (U^\lambda)^3\Lambda$,
+which satisfies the entry bound (5) by nonnegativity and has bounded
+norm. We need the estimate \[
+ |\operatorname{tr}(T\mathbb E_k E)-(BTB)_{kk}|\lesssim\eta r.    \tag{12}
+\] On distinct low neighbors the raw mean increment of $M$ is
+$d_i d_j/(v_k s_{ij})$. The Hessian of $f(w)-|w|^2$ is
+$O(\min(1,|w|^2))$ by the formula above. The first derivative cancels
+in expectation. Along the normalized segment the Hessian is
+$O(\min(1,z_{ij})+|h_{ij}|^2/s_{ij}^2)$. Contracting with
+$|T_{ij}|\lesssim\eta^2 s_{ij}$ leaves total error at most \[
+ C\eta^2\left(\sum_{i,j\in N}\min(1,z_{ij})d_i d_j/v_k+A_N^2/a^3\right)
+ \lesssim\eta^2r
+\] by (9). Adding the fictitious raw diagonal costs
+$O(\eta^2 A_N/v_k)$ since $a_i\le1$.
+
+For $i\in H$ only the common branch changes. Taylor with bounded
+Hessian and gradient bounded by $2|w|$ gives absolute contracted cost
+over $j$ at most \[
+ C\eta^2\left(\sqrt{a_i d_i}\sum_j\sqrt{a_j z_{ij}d_j}+d_i\sum_j d_j\right)
+ \lesssim\eta^2(\sqrt{a_i d_i a}+a d_i)\lesssim\eta^2d_i
+\] by (3) and $d_i>a_i a/16$. Inserting raw means on high legs
+including diagonals costs
+$O(\eta^2\sum_H d_i\sum_j d_j/v_k)=O(\eta^2r)$. The full raw
+contraction is $(a/v_k)(MTM)_{kk}$. The weighted column sums
+$\sum_i\sqrt{a_i} M_{ik}$ and $\sum_i\sqrt{a_i}(M-B)_{ik}$ are
+$O(\sqrt a)$ and $O(r/\sqrt a)$ respectively by (3) and
+$t-1+e^{-t}\lesssim t\log(1+t)$. Thus (5) permits both replacements by
+$B$ at cost $O(\eta^2 r)$. Removing $a/v_k$ costs $O(\eta r)$ by
+bounded $\|T\|$ and (5). This proves (12).
+
+\subsection{Closing the trace estimate}
+
+For $G=U^\lambda$, $X=\|GE^\lambda\|_F$, $Y=\|E^\lambda\|_F$,
+cyclicity and Frobenius Cauchy bound the six quadratic, four cubic and
+one quartic terms of the fourth trace expansion by $6X^2+4XY^2+Y^4$ in
+absolute sum. For example
+$|\operatorname{tr}(GE^\lambda GE^\lambda)|\le X^2$ and
+$|\operatorname{tr}(G(E^\lambda)^3)|\le XY^2$. By (11) their expected
+cost is $O(\eta r)$ since $\mathbb E_k Y^4\lesssim\eta^2 r$.
+Removing $k$ loses exactly
+$4((B^\lambda)^4)_{kk}-2((B^\lambda)^2)_{kk}^2$ by counting closed
+walks through $k$ and subtracting the two possible opposite repeats
+(adjacent repeats have zero weight). The linear term is
+$4\operatorname{tr}(G^3 E^\lambda)=4\operatorname{tr}(TE)$ by
+cyclicity, with $T$ from §4.3. By (12) its expectation is \[
+ 4(BTB)_{kk}+O(\eta r)
+ =4(B^\lambda G^3 B^\lambda)_{kk}+O(\eta r)
+ \le4((B^\lambda)^5)_{kk}+O(\eta r).
+\] Here the equality uses unit weight at $k$, and the inequality uses
+entrywise nonnegativity. Both $((B^\lambda)^2)_{kk}^2$ and
+$(\rho-1)((B^\lambda)^4)_{kk}$ are $O(\eta r)$ by (5) and the norm
+bound. This proves (7). The weights were held fixed throughout the
+update.
+
+\section{Integrating over the nested sets}
+
+Use $B_j,V_j$ for $B,\operatorname{tr}B^4$ at level $j$ and let
+$P$ also denote the matrix including eligible columns into the set in
+question. Write \[
+ D_j=\Phi+\eta_j R,\qquad Z_0=[\sum_{k\in P}(B_0^3)_{kk}].
+\] The level exists through phases $h\ge j$. All bounds include the
+initial sweep.
+
+For actual updated entries every sequential nonpivot deletion loses
+$2r_i$ at that instant. The first bound in (6) thus gives, separately
+for each level, \[
+ \sup_t\mathbb E W(S_j)+\mathbb E\sum_{\rm deletions}r_i(S_j)\lesssim Q.
+                                                                    \tag{13}
+\] Indeed $r_k(S_j)\le r_k(S_0)$ and the initial energy is $\Phi$.
+Separately, the second bound in (6) on the outer level gives \[
+ R\le\Phi+C Z_0.                                                    \tag{14}
+\]
+
+First apply (7) with all weights one. Initially $\|B\|\le1$ by (3) and
+$\operatorname{tr}B^2\lesssim\Phi$ by (5). For traces start each
+update with the padded matrix, delete immediate rows first, then use
+actual entries. Deletions decrease the trace by nonnegativity of closed
+walk weights. Hence $\sup_t\mathbb E V_j\lesssim D_j$ over the
+lifetime of level $j$.
+
+\paragraph{Weighted comparison of adjacent levels.} For $h>j$ let
+$F=S_j\setminus S_{j+1}$ and give $F$ weight $1/2$ and $S_{j+1}$
+weight one in $B_j$. Every eligible pivot has weight one. After the
+padded update, deletions from the parent remove vertices, and exits from
+the child that remain in the parent decrease weights. Both operations
+only decrease the weighted fourth trace. Across phase boundaries this
+weighting persists until just before forgetting $S_{j+1}$, when we
+stop this estimate. In particular no increase to unit weight is charged.
+Telescoping (7) with (8) gives \[
+ [\|\Pi_F(B_j^\lambda)^2 P\|_F^2]_{h>j}\lesssim D_j,                \tag{15}
+\] where $\Pi_F$ projects onto the difference rows. There is one
+initial trace for this entire interval, bounded by the initial
+unweighted trace. Explicitly, (7) gives
+$4[\sum_{k\in P}g_k^\lambda]_{h>j}\le C\Phi+C\eta_j R$ at this level,
+while (8) bounds each $g_k^\lambda$ below by $3\rho/4$ times the
+squared projected column norm. This is separate from the all-unit
+estimate.
+
+For $k\in P$ the difference of triangle sums counts walks with at
+least one of the two intermediate vertices in $F$. By symmetry and
+nonnegativity, \[
+ 0\le (B_j^3)_{kk}-(B_{j+1}^3)_{kk}
+ \le2\sum_{i\in F}(B_j)_{ik}(B_j^2)_{ik}
+ \le16\sum_{i\in F}(B_j)_{ik}((B_j^\lambda)^2)_{ik}.
+\] Each two-step path has endpoint factor $1/2$ and intermediate
+factor at least $1/4$. Thus (5), (15) and Cauchy on rows, pivots, time
+and probability give \[
+ [\sum_{k\in P}((B_j^3)_{kk}-(B_{j+1}^3)_{kk})]_{h>j}
+ \lesssim\sqrt{R D_j}.                                             \tag{16}
+\] This holds even when only a small fraction of the child can ring.
+
+In phase $h$ the innermost triangle sum is the full trace
+$\operatorname{tr}B_h^3\le\sqrt{\operatorname{tr}B_h^2\,V_h}$. Its
+first factor under the root is at most $C\sum_{k\in P}r_k(S_0)$.
+Telescoping triangles down to this level in each phase and applying
+Cauchy again yields \[
+ Z_0\lesssim\sqrt{R\sum_h T_hD_h}+\sum_{j<m}\sqrt{R D_j}
+ \lesssim \sqrt{RL\Phi}+\sqrt c\, R+m\sqrt{R\Phi}.
+\] Indeed $\sum T_h\lesssim L$, $\sum T_h\eta_h\lesssim c$,
+$\sum_j\sqrt{\eta_j}\lesssim\sqrt c$ by geometric summation and
+$m^2\lesssim L$, including $m=0$. Choose $c$ small in (14) and use
+Young's inequality on $\sqrt{RL\Phi}$. We have proved \[
+ Q=\Phi+R\lesssim L\Phi.                                           \tag{17}
+\] All constants here are uniform for sufficiently small $c$, so it
+may be further decreased below.
+
+\section{Scalar divergences and remaining mass}
+
+Write $b_i(p)=p\log(p/y_i)-p+y_i$. At a pivot $k\ne i$, for
+$p_i>0$ the conditional mean increment equals
+$\mathbb E_k[p_i g((p_i'-p_i)/p_i)]$ by centering. By (3) and the
+scalar bound of §2 this is at most \[
+ C d_{ik}\log(1+2d_{ik}/(p_i a_k)),                                \tag{18}
+\] since each branch probability cancels $|Z|$. Zero rows stay zero.
+At each level separately, stop each member's scalar value just before
+its own exposure, just after the update on nonpivot deletion, or at the
+end of the level, whichever comes first. Initial deletions have value
+zero. While live, $p_i\ge a_i/2$ before the step, so the sum of (18)
+over other members is $O(r_k(S_j))$. Telescoping live plus stopped
+values proves that the expected sum of stopped values is $O(R)$ per
+level, including any overshoot.
+
+At a diagonal violation $a_i\lesssim\eta_j^{-2} b_i(p_i)$ since
+$b_i(p)\ge(p-y_i)^2/(2\max(p,y_i))$ by integrating $b_i''(p)=1/p$,
+and $b_i$ increases away from $y_i$ on either side. Evaluate at the
+threshold. At a row violation $a_i\le\eta_j^{-2}r_i$. Immediate
+deletions have conditional expected weight at most
+$p_k\sum_{i:\,ik\ {\rm high},\,i\in S_j}a_i\lesssim r_k(S_j)$ by §4.1.
+Thus (13) and the scalar bound pay $O(\eta_j^{-2}Q)$ in expectation
+for direct nonpivot removals. Each inherited removal traces to one at
+some level $l\le j$, and
+$\sum_{l\le j}\eta_l^{-2}\lesssim\eta_j^{-2}$. The same bound holds
+including inherited removals.
+
+Within phase $h$ each initial member surviving in $S_h$ must avoid
+its clock, of probability $e^{-T_h}$. At transition to $h-1$, newly
+eligible weight comes only from nonpivot removals at level $h$ and is
+attenuated by at least the next phase of length $4h$. Iterating
+conditional expectations gives final expected active weight at most \[
+ s e^{-L}+C Q\sum_{h=1}^m\eta_h^{-2}e^{-4h}\lesssim_c Q .
+\] Here $s e^{-L}\le\Phi$. Frozen original weight costs $O_c(Q)$ by
+level zero. Thus $\mathbb E\sum_{\rm unrevealed}a_i\lesssim_c Q$ at
+the end. To control the remaining $p_i$ it suffices to continue the
+scalar estimates after freezing, since $p_i\lesssim a_i+b_i(p_i)$
+(split at $p_i=e^2y_i$).
+
+\section{Edges with frozen endpoints}
+
+Let $A=S_0$ and let $F$ now denote all frozen labels. For a fixed
+small $\beta\in(0,1)$ put \[
+ C_A=\sum_{i\in F,j\in A}d_{ij}\log(1+d_{ij}/(\beta p_i a_j)),\qquad
+ C_F=\sum_{i,j\in F}d_{ij}\log(1+d_{ij}/(\beta^2p_i p_j)).
+\] Zero probability rows have zero edges and contribute zero throughout.
+At a particular eligible pivot $k$ write $a=a_k$, $d_i=d_{ik}$,
+$r=r_k(A)$, $e_k=r/a$ and for frozen $i$ put \[
+ q_i=d_i/(p_i a),\qquad S_k^*=\sum_{i\in F}d_i\log(1+q_i/\beta).
+\] Here $S_k^*$ is the column lost from $C_A$ on revealing $k$. We
+prove, before any freezes, \[
+ \mathbb E_k\Delta C_A\le-\gamma S_k^*+C_\beta r,\qquad
+ \mathbb E_k\Delta C_F\lesssim_\beta S_k^*                         \tag{19}
+\] for some absolute $\gamma>0$. These are bounds at a single pivot,
+even if other active columns cannot ring.
+
+\subsection{Moving a denominator}
+
+Fix frozen $i$, abbreviate $p=p_i$, $d=d_i$, $q=q_i$. Use either
+surviving active endpoints $j$ with $b_j=\beta p a_j$, or other
+frozen endpoints with $b_j=\beta^2 p p_j$. Omit zero rows. Write \[
+ R_i=\sum_j (d_j/v_k)\log(1+c_0d_{ij}/b_j).
+\] After the entries update, the expected increase from replacing
+$b_j$ by $b_j(p_i'/p)^l$, $l=1,2$, is at most $l d$, and for
+$q\le1/4$ at most \[
+ C d\bigl(q+\sqrt{qR_i}\bigr)                                      \tag{20}
+\] with $C$ independent of $\beta$. Indeed only a decrease of $p$
+can cost anything. The new row sum bounds its cost by
+$l p_i'\log(p/p_i')\le l(p-p_i')$, taken as zero at $p_i'=0$ for the
+log product. Averaging the decreasing branch gives the coarse bound.
+
+For the finer bound $u=(p_i'-p)/p$ is centered and $|u|\le2q\le1/2$.
+Taylor in $u$ at zero for $d'_{ij}\log(1+d'_{ij}/(b_j(1+u)^l))$
+gives linear term $-lu G_{b_j}(K_{ij}+h_{ij})$ with
+$G_b(w)=|w|^4/(b+|w|^2)$, and summed remainder $O(u^2p_i')$. Indeed
+the first derivative is $-l (d'_{ij})^2/((1+u)(b_j(1+u)^l+d'_{ij}))$,
+whose derivative is $O(d'_{ij})$ on this interval. Subtract the old
+$G$ in expectation. Writing $G_b(w)=b\,\psi(|w|^2/b)$ gives
+$\psi'(t)=1-(1+t)^{-2}$, $\psi''(t)=2(1+t)^{-3}$. Thus the Hessian
+is bounded and the gradient is $O(|w|\min(1,|w|^2/b))$. The sum of
+absolute changes in $G$ is at most \[
+ C\left(|Z|\sqrt{d p v_k R_i}+|Z|^2 d v_k\right)
+\] by Cauchy, (3) and $\min(1,t)^2\lesssim\log(1+c_0t)$. Multiply by
+$|Z|d/p$, use $\mathbb E_k|Z|^3\le2/(a v_k)$ and
+$\mathbb E_k u^2 p_i'\lesssim d^2/(p v_k)$. This proves (20).
+
+When both endpoints change, for positive posterior ratios $x,y$ use
+$1+t/(xy)\le\sqrt{(1+t/x^2)(1+t/y^2)}$ with $t$ the updated edge
+divided by its old denominator. Taking logs and using symmetry in the
+ordered sum reduces the correction to the $l=2$ estimate. A vanishing
+ratio forces a zero new edge and the term is zero directly.
+
+\subsection{Recovering the full mixed column}
+
+Use active endpoints in $R_i$. First keep $p$ fixed. In (10) the
+differential cancels, the first log costs $d R_i$, and the second uses
+$|h_{ij}|^2/b_j\le4(q/\beta)z_{jk}$. Put $\theta=\exp(-4)$. Bound
+its log by $\log(1+\theta q/\beta)+\log(1+4c_0z_{jk}/\theta)$. The
+coefficient of the first term is at most $d\sum_j d_j/v_k\le d$ by the
+\emph{unit coefficient} in (10). The second costs $O(d e_k)$.
+Including removal of the pivot, this gives at most \[
+ -d\ell(q)+C d(R_i+e_k),\qquad
+ \ell(q)=\log\frac{1+q/\beta}{1+\theta q/\beta}.                   \tag{21}
+\] Choose $q_0\in(0,1/4)$ sufficiently small, then $\beta$ small
+enough that $\ell(q_0)\ge2$, possible since the limit is four. The
+derivative of $\ell$ is positive decreasing. For $q\ge q_0$ the
+coarse denominator correction leaves at least $d$ loss. For
+$q\le q_0$ use $\ell(q)\ge2q/q_0$ and $2\sqrt{qR_i}\le q+R_i$ in
+(20), leaving at least $dq/q_0$ loss up to $C d R_i$. On any fixed
+bounded interval these losses dominate a positive multiple of
+$d\log(1+q/\beta)$.
+
+For unbounded $q$ we need more. When $q>3$ the designated rare
+branch must increase $p$ because $d/p_k>p$. There $p'=p+d/p_k$.
+Use (10) with \emph{new} denominator $\beta p'a_j$ on this branch,
+dropping the nonpositive change of the base value at $K_{ij}$. On the
+common branch use the old denominator and then pay at most $d$ in
+expectation for the decrease. The squared increment divided by the
+denominator in use is now $O_\beta(z_{jk})$ on both branches. Indeed
+on rare use $d/p'\le p_k$ and $|Z|=1/p_k$, while on common
+$d/p\le1$ and $|Z|\le3$. Hence the two logs cost at most
+$dR_i+C_\beta d e_k$.
+
+The old differential cancels across branches. Its mismatch on rare costs
+at most \[
+ C\log(1+2q)\sqrt d\sum_j |K_{ij}||K_{kj}|
+ \lesssim d\,\log(1+2q)/\sqrt q.
+\] In fact the gradient of $f_b(w)$ is $2w(\log(1+t)+t/(1+t))$ for
+$t=|w|^2/b$, with scalar coefficient Lipschitz in $\log t$. Use
+$p'/p\le1+2q$, rare probability times $|Z|$ equal to one, and (3)
+for the row product. For sufficiently large fixed $q$ this error and
+$d$ together cost at most half the removed $d\log(1+q/\beta)$. Use
+(21) up to this cutoff. Summing yields for some $\gamma_0>0$ \[
+ \mathbb E_k\Delta C_A\le-\gamma_0 S_k^*+
+ C_\beta\sum_{i\in F}d_i(R_i+e_k).                               \tag{22}
+\]
+
+\subsection{Summing the mixed errors}
+
+The $e_k$ part costs $O(r)$ by (3). Write
+$t_{ij}=d_{ij}/(\beta p_i a_j)$. Uniformly $R_i\lesssim_\beta c$.
+Indeed $R_i\lesssim\sum_j a_j z_{jk}\log(1+c_0t_{ij})$. On low legs
+use Cauchy with $\sum_{\rm low}a_j z_{jk}^2\lesssim e_k\le c^2$ and
+$\log^2(1+c_0t)\lesssim t$, $\sum_j a_j t_{ij}\le1/\beta$. On high
+legs split the log into at most
+$\log(1+z_{jk})+\log(1+c_0 t_{ij}/z_{jk})$. The first costs $O(e_k)$
+and the second $O_\beta(\sqrt{e_k})$ by $\log(1+w)\lesssim\sqrt w$
+and $\sum_{\rm high}a_j z_{jk}\lesssim e_k$. Hence the part of
+$\sum_i d_i R_i$ with $q_i>1$ costs $O_\beta(c S_k^*)$.
+
+For $q_i\le1$ linearize the log from above. The measure
+$\mu_{ij}=p_i a_j t_{ij}$ has row sums at most $p_i/\beta$ and
+column sums at most $v_j/\beta\lesssim_\beta a_j$. On low legs the
+cost is at most \[
+ C a\sum_{q_i\le1,\,jk\ {\rm low}}\mu_{ij}q_i z_{jk}
+ \lesssim_\beta a\left(\sum_{q_i\le1}p_i q_i^2\right)^{1/2}
+ \left(\sum_{jk\ {\rm low}}a_j z_{jk}^2\right)^{1/2}
+ \lesssim_\beta\sqrt{S_k^* r}.
+\] For high legs use $q_i\le1$ and the column bound, for
+$O_\beta(a\sum_{\rm high}a_j z_{jk})=O_\beta(r)$. Young's inequality
+and sufficiently small $c$ after fixing $\beta,\gamma_0$ give the
+first part of (19) with $\gamma=\gamma_0/2$.
+
+\subsection{Two frozen endpoints}
+
+Use frozen endpoints in $R_i$. The first log of (10) summed at fixed
+denominators costs \[
+ \sum_i d_i R_i\lesssim a\sum_{i,j\in F} p_i p_j q_i q_j
+ \log(1+C_\beta d_{ij}/(p_i p_j))\lesssim_\beta S_k^*.             \tag{23}
+\] To see the last step, if both $q$'s are at most one, bound the log
+linearly and average their squares. The row bound pays
+$O_\beta(a\sum_{q_i\le1}p_iq_i^2)$. Otherwise by symmetry take
+$q_i>1$ and bound the log by
+$\log(1+q_i)+C_\beta d_{ij}/(p_i p_j q_i)$. The first term uses
+$\sum_j p_j q_j\le v_k/a$. The remainder costs at most \[
+ C_\beta a\sum_{i:q_i>1,j} d_{ij}q_j
+ \le C_\beta a\left(\sum_{q_i>1}p_i+\sum_{q_j>1}p_jq_j\right)
+ \lesssim_\beta S_k^*
+\] by summing over $j$ when $q_j\le1$ and over $i$ otherwise.
+
+The second log uses $|h_{ij}|^2/(\beta^2 p_i p_j)\le4q_iq_j/\beta^2$.
+Split it into a constant times $\log(1+q_i/\beta)+\log(1+q_j/\beta)$,
+then sum the factors $d_i d_j/v_k$ by (3). For denominator changes
+apply §7.1 with $l=2$, using the coarse bound above $1/4$, and (20)
+with $2\sqrt{q_iR_i}\le q_i+R_i$ below. Equation (23) pays the $R_i$
+terms, and $d_i\min(q_i,1)\lesssim d_i\log(1+q_i/\beta)$ pays the
+rest. This proves (19).
+
+\subsection{Freezes}
+
+At each sequential transfer of $i$ from $A$ to $F$ write $c_i$
+for the column removed from $C_A$. Using actual post-update edges,
+including at immediate freezes, gives \[
+ \Delta C_A\le-c_i+C_\beta(r_i(A)+b_i(p_i)),\qquad
+ \Delta C_F\le C_\beta(c_i+b_i(p_i)).
+\] Indeed the new mixed row comes from active edges, and the two new
+frozen orientations come from the old mixed column. If $p_i\ge a_i/2$,
+changing $a_i$ to $\beta p_i$ multiplies the old log by at most
+$2/\beta$. Otherwise the extra cost per orientation is at most
+$p_i\log(a_i/(\beta p_i))\lesssim_\beta a_i\lesssim b_i(p_i)$ by (3)
+and $p_i<y_i/2$.
+
+Both potentials start at zero before the initial sweep. Telescope first
+$C_A$, using (13), the stopped scalar estimate of §6 and (19). This
+bounds its expected terminal value, $\mathbb E\sum c_i$ and
+$[\sum_{k\in P}S_k^*]$ by $O(Q)$. Now telescope $C_F$ using those
+bounds. Finally (18) summed over frozen labels costs $O(S_k^*)$ per
+pivot. Thus \[
+ \mathbb E\left[(C_A+C_F)_{\rm end}+\sum_i b_i(p_i^{\rm last})\right]
+ \lesssim Q,                                                       \tag{24}
+\] where the last probability is taken just before exposure or at the
+terminal state if unrevealed. All parameters are now fixed absolute
+constants.
+
+\section{From the transcript to entropy}
+
+Fix the independent clock seeds. At every node, all completions of the
+revealed values induce the same history so far. Hence each leaf is a
+cylinder and under the reference product the remaining coordinates
+retain their original independent marginals. One may define the schedule
+arbitrarily off the support of the true law. Factoring likelihoods along
+the tree, the divergence is the expected sum of binary divergences at
+revelations plus the expected divergence of the terminal conditional law
+against the remaining product. Average this identity over seeds. A
+revealed bit costs at most $C b_i(p_i)$ since its complementary
+centered term is at most $(p_i-y_i)^2/(1-y_i)$ by $\log u\le u-1$,
+and $b_i(p_i)\ge(p_i-y_i)^2/2$.
+
+At a leaf use the designated events, complementing individual bits as
+necessary. For an occurring set $T$ of these events its exact
+probability is bounded above by the probability of inclusion of $T$.
+The latter is a determinant on $T$ with rows of $K$ on inclusion
+labels and rows of $I-K$ on exclusion labels. Indeed multilinearity in
+the exclusion rows, expanding each as identity minus kernel, gives
+inclusion-exclusion. Its diagonal is $p_i$ and off-diagonal squared
+magnitudes are $d_{ij}$. Divide row and column $i$ by $\sqrt{p_i}$
+(zero rows never occur). Hadamard's row norm bound, valid also for this
+possibly non-Hermitian matrix, and $1+\sum u_j\le\prod(1+u_j)$ for
+$u_j\ge0$ give \[
+ \log\Pr(\text{exactly }T\mid\text{leaf})
+ \le\sum_{i\in T}\log p_i+
+ \tfrac12\sum_{i,j\in T}\log(1+d_{ij}/(p_i p_j)).
+\] The pair inclusion probability is at most $p_i p_j+d_{ij}$ by the
+same determinant. Subtract the product log likelihood and take
+conditional expectation. Using $-\log(1-y_i)\le2y_i$, the result is at
+most \[
+ \sum_i [p_i\log(p_i/y_i)+2y_i]+
+ \tfrac12\sum_{i,j}\left[d_{ij}+d_{ij}\log(1+d_{ij}/(p_i p_j))\right]
+\] over the remainder, with zero rows omitted in the logs. The first sum
+is at most $\sum_i(b_i(p_i)+p_i+2a_i)$, and
+$\sum d_{ij}\le\sum p_i$. The weighted logarithms cost
+$O(W(A)+C_A+C_F)$ by $p_i\ge a_i/2$ on $A$. Applying (13), §6 and
+(24) yields \[
+ D\lesssim Q\lesssim \Phi(1+\log_+(s/\Phi)).
+\] By (2) the log changes by at most an absolute additive constant on
+replacing $\Phi$ by $I_2$. This proves (1).
+
+\section{Sharpness with arbitrary marginal scales}
+
+For $n\ge4$ put $u=n^{-1/2}$ and let $U$ be the flat unitary with
+entries $n^{-1/2}\exp(2\pi i j k/n)$, unitary by the geometric sum.
+For each of $n$ directions choose any finite positive weights
+$w_{ib}$ summing to one in that direction. Let $V$ send the $i$th
+basis vector to amplitudes $\sqrt{w_{ib}}$ on its own disjoint group.
+The vertical stack \[
+ T=\begin{pmatrix}\sqrt u\,VU\\ \sqrt{1-u}\,I_n\end{pmatrix}
+\] has orthonormal columns. Take $K=TT^*$. For completeness, the law
+putting mass $|\det T_J|^2$ on each $n$-row set $J$ exists by
+Cauchy--Binet. Its generating polynomial at variables $1+t_i$ is
+$\det(T^*\operatorname{diag}(1+t_i)T)=\det(I+\operatorname{diag}(t_i)K)$
+by the rectangular determinant identity, so its inclusion minors are the
+required ones. Its count is exactly $n$.
+
+The lower block has diagonal $1-u$ and zero off-diagonal entries. The
+upper block has diagonal $uw$ for each weight $w$ and edges only
+within groups, with $d=u^2ww'$ and $z=1/((1-uw)(1-uw'))\le4$. Hence
+its total cost in (2) is $O(nu^2)$. Across blocks each edge has \[
+ d=u(1-u)w/n,\qquad z=1/(nu(1-uw)).
+\] Summing $d$ in one orientation gives $nu(1-u)$, and
+$\log(1+z)\asymp1/(nu)$. Thus $I_2\asymp1$, while
+$s=2nu-nu^2-u^2\sum w^2\sim2\sqrt n$ uniformly in all profiles.
+Singletons suffice, or the groups may include arbitrarily disparate
+positive weights.
+
+Under the reference product, the characteristic function of the count
+has modulus \[
+ \prod_i(1-4a_i\sin^2(t/2))^{1/2}\le\exp(-2s\sin^2(t/2)).
+\] Integrating against $e^{-int}$ over $[-\pi,\pi]$ with factor
+$1/(2\pi)$ selects its mass at $n$, at most $C/\sqrt s$ by
+$\sin(|t|/2)\ge |t|/\pi$. Conditioning the reference on count $n$
+subtracts the negative log of that mass from the divergence, leaving a
+nonnegative divergence. Consequently $D\ge\tfrac12\log s-O(1)$. This
+proves sharpness in order. The optimal universal upper coefficient is
+not determined here.
+
+\paragraph{Files.} The source and a numerical check, which is not part of the proof, are on GitHub in \href{https://github.com/Sinity/determinantal-entropy}{\texttt{Sinity/determinantal-entropy}}. The text is available under CC BY 4.0.
+
+\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{AH} S. Anzai and H. Hino, Determinantal point process approximation under positive and negative dependence, \href{https://arxiv.org/abs/2607.18849}{arXiv:2607.18849}.
+\bibitem{L} R. Lyons, Determinantal probability measures, \href{https://arxiv.org/abs/math/0204325}{arXiv:math/0204325}.
+\end{thebibliography}
+\end{document}

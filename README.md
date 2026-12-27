@@ -10,6 +10,8 @@ two states, and one paper about one-dependent sequences of bits.
 | [Entropy extremes for a prescribed value distribution](entropy-extremes.pdf) ([source](entropy-extremes.tex)) | The maximum in a question of Lyons and Steif, and the minimum close to a constant | Written |
 | [The sine process maximizes entropy](sine-variance.pdf) ([source](sine-variance.tex)) | Among stationary processes whose counts vary no more, the discrete sine process has the largest entropy; a formula for it | Written, with a [numerical check](sine_check.py) |
 | [Random exponentials at critical density](random-sampling.pdf) ([source](random-sampling.tex)) | Exponentials with independently chosen random frequencies of density *t* are complete in *L*²(*E*) exactly if *t* ≥ \|*E*\|; the Rényi entropy rates at orders near 0 | Written |
+| [Pair information of determinantal processes](pair-information.pdf) ([source](pair-information.tex)) | The dependence among all coordinates is at least the sum over pairs, and at most that sum times a logarithm | Written, with a [numerical check](pairs_check.py) |
+| [Finite range forgets exponentially fast](banded-history.pdf) ([source](banded-history.tex)) | If the kernel has range *b*, the last *w* coordinates predict the next one up to an error exponentially small in *w*, without a spectral gap | Written, with a [numerical check](banded_check.py) |
 | [Predicting one-dependent bits with a short memory](short-memory.pdf) ([source](short-memory.tex)) | The worst extra loss from remembering only the last *w* bits decays like 1/*w* | Written, with one [certified constant](enclose.py) |
 
 ## Common words along determinantal processes
@@ -53,6 +55,25 @@ process with symbol *f* has about exp(*MN*) words of length *N* whose
 probability is not smaller than exponential. Here *M* is the maximum of the
 binary entropy between the measures of {*f* = 1} and {*f* > 0}. It is also the
 limit of the Rényi entropy rates as the order decreases to 0.
+
+## Pair information
+
+Let *D* measure how far a finite determinantal process is from independent
+bits with the same means (relative entropy), and let *I*₂ be the sum of the
+mutual informations of all pairs. Then
+*I*₂ ≤ *D* ≤ *C* *I*₂ (1 + log₊(*s*/*I*₂)), where *s* is the sum of the
+variances of the bits and *C* is an absolute constant. The kernel is any
+Hermitian matrix between 0 and *I*, of any size. The constant 1 on the left
+is best possible, and the logarithm on the right cannot be omitted.
+
+## Finite range
+
+If the Hermitian kernel vanishes at distances larger than *b*, predicting a
+coordinate from the last *w* ones instead of the whole past costs at most
+(1 − 1/(40*b*²))^⌊*w*/2*b*⌋ nats. Nothing is assumed about the spectrum. The
+conditional mutual information of two blocks, given *w* coordinates between
+them, decays exponentially in *w* as well, for blocks of any lengths. The
+example cos²(π*x*) shows that the exponential order cannot be improved.
 
 ## Short memory
 
@@ -104,8 +125,8 @@ through the strict
 inequality above. The entropy rates, the mutual information argument and
 the sharp two-site threshold rely on written proofs. There was no
 independent kernel replay. The proofs in `common-words.pdf`,
-`entropy-extremes.pdf`, `sine-variance.pdf`, `random-sampling.pdf` and
-`short-memory.pdf` are written proofs only.
+`entropy-extremes.pdf`, `sine-variance.pdf`, `random-sampling.pdf`,
+`pair-information.pdf`, `banded-history.pdf` and `short-memory.pdf` are written proofs only.
 
 ## Reproduce the checks
 
@@ -121,7 +142,7 @@ lake env lean -j1 ../Pair.lean
 ```
 
 The expected commit is `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`.
-`sine_check.py` needs NumPy; `enclose.py` only the standard library.
+`sine_check.py`, `pairs_check.py` and `banded_check.py` need NumPy; `enclose.py` only the standard library.
 The Lean file prints the statement of `FLQ.counterexample` and the axioms of
 that theorem, `FLQ.certificate`, `FLQ.modes` and `FLQ.positive`. Each
 reports only `propext`, `Classical.choice` and `Quot.sound`.
@@ -129,4 +150,4 @@ reports only `propext`, `Classical.choice` and `Quot.sound`.
 To build a paper from the repository root with TeX Live 2025, run
 `pdflatex -halt-on-error` three times on its `.tex` file.
 The texts of `common-words`, `entropy-extremes`, `sine-variance`,
-`random-sampling` and `short-memory` are available under CC BY 4.0.
+`random-sampling`, `pair-information`, `banded-history` and `short-memory` are available under CC BY 4.0.
