@@ -1,13 +1,14 @@
 # Entropy of determinantal processes
 
 Papers about stationary determinantal processes on the integer lattice with
-two states.
+two states, and one paper about one-dependent sequences of bits.
 
 | Paper | Result | Proof |
 | --- | --- | --- |
 | [Rényi entropy rates](rates.pdf) ([source](rates.tex)) | The rates exist for every measurable symbol; a proposed determinant inequality fails on two sites | Written; Theorem 2 also in [Lean](Pair.lean) |
 | [Common words with unequal sampling](common-words.pdf) ([source](common-words.tex)) | The growth constant of the longest word shared by *k* sampled positions, for every measurable symbol | Written |
 | [Entropy extremes for a prescribed value distribution](entropy-extremes.pdf) ([source](entropy-extremes.tex)) | The maximum in a question of Lyons and Steif, and the minimum close to a constant | Written |
+| [Predicting one-dependent bits with a short memory](short-memory.pdf) ([source](short-memory.tex)) | The worst extra loss from remembering only the last *w* bits decays like 1/*w* | Written, with one [certified constant](enclose.py) |
 
 ## Common words along determinantal processes
 
@@ -30,6 +31,17 @@ A sequence of rearrangements approaches it exactly if its largest nonzero
 Fourier coefficient tends to 0. Near a constant, the smallest entropy belongs
 to indicators of intervals pulled back by a character. The minimum among
 indicator functions themselves remains open.
+
+## Short memory
+
+A stationary sequence of bits is one-dependent if its past and its future
+are independent once one bit is left out. How much is lost if one predicts
+the next bit from the last *w* bits instead of the whole past? For sequences
+in which each bit is a function of two neighbouring independent variables,
+the worst loss is (*C* + O(*w*^(−1/2)))/(*w* + 2) with *C* = 0.345897….
+Every stationary one-dependent sequence of bits has loss at most
+0.7923/(2⌊(*w* + 2)/2⌋). `enclose.py` encloses the constant *C* in rational
+arithmetic with the Python standard library.
 
 ## Rényi entropy rates of stationary determinantal processes
 
@@ -69,8 +81,8 @@ In `rates.pdf`, Lean checks **Theorem 2** from the Fourier coefficients
 through the strict
 inequality above. The entropy rates, the mutual information argument and
 the sharp two-site threshold rely on written proofs. There was no
-independent kernel replay. The proofs in `common-words.pdf` and
-`entropy-extremes.pdf` are written proofs only.
+independent kernel replay. The proofs in `common-words.pdf`,
+`entropy-extremes.pdf` and `short-memory.pdf` are written proofs only.
 
 ## Reproduce the checks
 
@@ -92,4 +104,5 @@ reports only `propext`, `Classical.choice` and `Quot.sound`.
 
 To build a paper from the repository root with TeX Live 2025, run
 `pdflatex -halt-on-error` three times on its `.tex` file.
-The texts of `common-words` and `entropy-extremes` are available under CC BY 4.0.
+The texts of `common-words`, `entropy-extremes` and `short-memory` are
+available under CC BY 4.0.
