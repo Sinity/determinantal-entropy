@@ -1,0 +1,173 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[colorlinks,allcolors=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Random exponentials at critical density and the words of a determinantal process},pdfauthor={Sinity}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\bil}[2]{\langle #1,#2\rangle}
+\setlength{\emergencystretch}{2em}
+\title{Random exponentials at critical density\\and the words of a determinantal process}
+\author{Sinity}
+\date{27 December 2026\\[2pt]\small Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $E$ be a measurable subset of the torus $\T^d$ and let $S\subset\Z^d$ be a random set that contains each point independently with probability $t$. We show that the exponentials with frequencies in $S$ are almost surely complete in $L^2(E)$ if and only if $t\ge|E|$. In particular they are complete at the critical density $t=|E|$, for every measurable $E$. We apply this to the stationary determinantal process on $\{0,1\}^{\Z^d}$ with symbol $f:\T^d\to[0,1]$. We determine the exponential growth rate of the number of words whose probability is not smaller than exponential. It is the maximum of the binary entropy on the interval from $|\{f=1\}|$ to $|\{f>0\}|$. This is also the limit of the R\'enyi entropy rates as the order decreases to $0$. If the interval does not contain $\frac12$ and the process is not deterministic, the limit is less than $\log2$, although every word has positive probability.
+\end{abstract}
+
+\section{Results}
+Let $\T^d=(\mathbb R/\Z)^d$ carry the probability Haar measure $|\cdot|$, $d\ge1$. We identify $L^2(\T^d)$ with $\ell^2(\Z^d)$ by Fourier coefficients. For measurable $E\subset\T^d$ let $P_E$ be multiplication by $\one_E$, regarded as a projection of $\ell^2(\Z^d)$. For $S\subset\Z^d$ let $D_S$ be the projection to $\ell^2(S)$.
+
+\begin{theorem}\label{sampling}
+Let $S$ be a random subset of $\Z^d$ that contains each point independently with probability $t\in[0,1]$, and let $E\subset\T^d$ be measurable. If $t\ge|E|$, then almost surely the functions $e^{2\pi ij\cdot x}$, $j\in S$, span a dense subspace of $L^2(E)$. If $t<|E|$, then almost surely they do not. If $t\le|E|$, then almost surely the restrictions to $S$ of the Fourier coefficients of functions in $L^2(E)$ are dense in $\ell^2(S)$.
+\end{theorem}
+The set of probability $0$ depends on $E$. More generally, let $S$ be stationary with trivial tail $\sigma$-field, that is, events that do not depend on any finite part of $S$ have probability $0$ or $1$. For a random projection $Q$ on $\ell^2(\Z^d)$ whose law is invariant under shifts put $\tau(Q)=\E\bil{e_0}{Qe_0}$, and for projections let $Q\wedge Q'$ be the projection to the intersection of the ranges.
+\begin{theorem}\label{trace}
+Let $S$ be a stationary random subset of $\Z^d$ with trivial tail and density $t=\P(0\in S)$, and let $p=|E|$. Then
+\[
+ \tau\big(D_S\wedge(I-P_E)\big)=\max(t-p,0),\qquad\tau\big((I-D_S)\wedge P_E\big)=\max(p-t,0).
+\]
+\end{theorem}
+
+Now let $f:\T^d\to[0,1]$ be measurable and $\widehat f$ its Fourier coefficients. Let $X$ be the stationary process on $\{0,1\}^{\Z^d}$ with $\P(X_i=1\text{ for }i\in J)=\det(\widehat f(i-j))_{i,j\in J}$ for finite $J$. For finite nonempty $F\subset\Z^d$ let $p_F$ be the law of $(X_i)_{i\in F}$, and for $0<q<1$
+\[
+ R_F(q)=\frac1{(1-q)|F|}\log\sum_wp_F(w)^q .
+\]
+We consider F\o lner sequences $F_n$, that is, $|(F_n+j)\triangle F_n|/|F_n|\to0$ for every $j\in\Z^d$. Along such a sequence $R_{F_n}(q)$ has a limit $h_q$ that depends only on $f$ and $q$ \cite[Theorem~1]{Ra}. Let $B(x)=-x\log x-(1-x)\log(1-x)$ and
+\[
+ a=|\{f=1\}|,\qquad b=|\{f>0\}|,\qquad M=\max_{a\le x\le b}B(x).
+\]
+\begin{theorem}\label{words}
+\begin{enumerate}
+\item For every $\eta>0$ there are $C$ and $N_0$ such that for every $F\subset\Z^d$ with $|F|=N\ge N_0$ at least $e^{N(M-\eta)}$ words have probability at least $e^{-CN}$.
+\item For every $\eta,C>0$ and every F\o lner sequence, for large $n$ at most $e^{|F_n|(M+\eta)}$ words have probability at least $e^{-C|F_n|}$.
+\item $\lim_{q\downarrow0}h_q=M$.
+\end{enumerate}
+\end{theorem}
+If $f$ is not almost everywhere $0$ and not almost everywhere $1$, then every word has positive probability (Lemma~\ref{pattern}). So at order $0$ the entropy rate is $\log2$. Hence the entropy rate as a function of the order jumps at $0$ exactly if $\frac12\notin[a,b]$. For indicators $f=\one_E$ we have $M=B(|E|)$.
+
+\paragraph{Remarks.} (1) Some mixing is necessary in Theorem~\ref{trace}. Let $S$ be the set of even or the set of odd integers, each with probability $\frac12$, and $E=[0,\frac14)\cup[\frac12,\frac34)$. This $S$ is ergodic and $t=p=\frac12$. The odd Fourier coefficients of $\one_E$ vanish, so $D_S$ and $P_E$ commute. The first trace in Theorem~\ref{trace} is then $t(1-p)=\frac14$, not $0$.
+
+(2) Completeness in Theorem~\ref{sampling} is not stable. If $0<t<1$ and $|E|>0$, there is almost surely no $c>0$ with $\sum_{j\in S}|\widehat g(j)|^2\ge c\|g\|^2$ for all $g\in L^2(E)$, because $S$ misses arbitrarily large cubes and one can shift most of the mass of $\widehat g$ into such a cube.
+
+(3) The limit in part 3 is not uniform in $f$. For constant $f=e^{-1/q^2}$ the bits are independent and $h_q\to0$ as $q\downarrow0$, but $M=\log2$ for each of these symbols.
+
+\paragraph{Earlier work.} Lyons \cite{L} shows that the exponentials with frequencies in a sample of the determinantal process with symbol $\one_E$ itself span $L^2(E)$. Ghosh \cite{G} proves completeness at the critical density for the sine process on the line and for other processes given by projections. There the random set is adapted to $E$. Here $S$ has independent points and only its density is related to $E$. Bertolini, Florit-Simon, Liehr and Taylor \cite{B} construct sets of integers of density $t$ whose exponentials are complete in $L^2(E)$ for all $E$ with $|E|<t$ simultaneously. They quote a result of Olevskii and Ulanovskii that random sets almost surely do not have this universal property. This does not contradict Theorem~\ref{sampling}, where $E$ is fixed first. For the entropy rates of orders $q>1$ see Fan, Liao and Qiu \cite{F}.
+
+\paragraph{How this was made.} AI systems developed the arguments and the text under the author's direction. The proofs were checked by other AI systems and have had no independent human review. They are written proofs and are not formally verified. A literature search on the date above found no earlier version of these results. The search was not exhaustive and we make no claim of priority.
+
+\section{Proof of Theorems \ref{sampling} and \ref{trace}}
+Write $D=D_S$, $D'=I-D$ and $P=P_E$. We consider bounded random operators that depend measurably on $S$ and are covariant, that is, shifting $S$ by $j$ conjugates the operator with the shift by $j$. For a covariant operator $T$ of bounded norm we have
+\begin{equation}\label{covariant}
+ \E\|Te_0\|^2=\sum_j\E|\bil{e_j}{Te_0}|^2=\sum_j\E|\bil{e_0}{Te_{-j}}|^2=\E\|T^*e_0\|^2 .
+\end{equation}
+Apply this to the partial isometry in the polar decomposition of $T$, the strong limit of $T(T^*T+u)^{-1/2}$ for $u\downarrow0$. We get
+\begin{equation}\label{polar}
+ \tau(\text{projection to }(\ker T)^\perp)=\tau(\text{projection to the closure of the range of }T).
+\end{equation}
+Spectral projections and products of covariant operators are covariant, and $Q\wedge Q'$ is the strong limit of $(QQ'Q)^n$. If $\tau(Q)=0$, then $Q=0$ almost surely.
+
+We use \eqref{polar} twice. For $T=PD$ the two projections are $D-D\wedge(I-P)$ and $P-P\wedge D'$. Hence
+\begin{equation}\label{difference}
+ \tau(D\wedge(I-P))-\tau(D'\wedge P)=t-p .
+\end{equation}
+For a covariant projection $Q$ and measurable $H\subset\T^d$, apply \eqref{polar} to $P_HQ$. The range is contained in that of $P_H$. So
+\begin{equation}\label{constraint}
+ \tau(Q\wedge(I-P_H))\ge\tau(Q)-|H| .
+\end{equation}
+
+\begin{proof}[Proof of Theorem \ref{trace}]
+By \eqref{difference} we have to show that the two traces are not both positive. Suppose they are. Choose compact sets $A\subset E^c$ and $L\subset E$ such that $|E^c\setminus A|$ is less than the first trace and $|E\setminus L|$ less than the second. By \eqref{constraint} the projections $D\wedge P_A$ and $D'\wedge P_L$ have positive trace. The sets $A$ and $L$ have a positive distance $g$.
+
+So with positive probability there is a $v\in\ell^2(S)$ with spectrum in $A$, that is, with $v=P_Av$, and $v(0)\ne0$. Let $\mathcal V$ be the set of all configurations that agree with one of this kind outside a finite set. It is measurable, being a countable union, and it does not depend on any finite part of $S$. So $\P(\mathcal V)=1$. In the same way, almost every configuration agrees outside a finite set with one for which there is a $w\in\ell^2(S^c)$ with spectrum in $L$ and $w(0)\ne0$. Take a configuration in both sets of probability $1$. We get $v$ and $w$ as above whose supports have only finitely many points in common, and $0$ is one of them.
+
+For each other common point $j$ choose $\xi_j\in\mathbb R^d$ with $\xi_j\cdot j\notin\Z$ and so small that $\sum_j|\xi_j|<g$. Let $v'$ be the product of $v$ with the functions
+\[
+ n\longmapsto\frac{e^{2\pi i\xi_j\cdot n}-e^{2\pi i\xi_j\cdot j}}{1-e^{2\pi i\xi_j\cdot j}} .
+\]
+Then $v'(0)=v(0)$, and $v'$ vanishes at the other common points. So $\bil{v'}w$ has exactly one nonzero term and is not $0$. On the other hand, multiplication by $e^{2\pi i\xi\cdot n}$ shifts the spectrum by $\xi$. So the spectrum of $v'$ is contained in the set of points at distance less than $g$ from $A$, which is disjoint from $L$. Thus $\bil{v'}w=0$, a contradiction.
+\end{proof}
+\begin{proof}[Proof of Theorem \ref{sampling}]
+The tail of independent bits is trivial by Kolmogorov's law. A function in $L^2(E)$ is orthogonal to all exponentials with frequencies in $S$ exactly if it lies in the range of $D'\wedge P$. An element of $\ell^2(S)$ is orthogonal to all restrictions exactly if it lies in the range of $D\wedge(I-P)$. Theorem~\ref{trace} gives the statements for $t\ge|E|$ and for $t\le|E|$. If $t<|E|$, then $D'\wedge P\ne0$ with positive probability. This event is invariant under shifts, so its probability is $1$ by ergodicity.
+\end{proof}
+
+\section{Many words are exponentially likely}
+Let $K$ be the operator on $\ell^2(\Z^d)$ given by multiplication by $f$, and $K_J$ its compression to $\ell^2(J)$. Then $0\le K\le I$ and $\P(X=1\text{ on }J)=\det K_J$.
+\begin{lemma}\label{pattern}
+For disjoint finite sets $J,G\subset\Z^d$
+\[
+ \P(X=1\text{ on }J,\ X=0\text{ on }G)\ge\det K_J\,\det(I-K)_G .
+\]
+If $f$ is not almost everywhere $0$ and not almost everywhere $1$, the right side is positive.
+\end{lemma}
+\begin{proof}
+By inclusion and exclusion the probability is the determinant of $\begin{pmatrix}K_J&K_{JG}\\-K_{GJ}&(I-K)_G\end{pmatrix}$. We may assume $\det K_J\ne0$. The Schur complement of $K_J$ is $(I-K)_G+K_{GJ}K_J^{-1}K_{JG}\ge(I-K)_G$, which proves the inequality. For $v\in\ell^2(J)$, $v\ne0$, the form $\bil v{K_Jv}$ is the integral of $f|\widetilde v|^2$ for a nonzero trigonometric polynomial $\widetilde v$, whose zeros have measure $0$. So $\det K_J>0$ if $f$ is not almost everywhere $0$. The same holds for $1-f$.
+\end{proof}
+
+Fix $x\in[a,b]$, let $S$ contain each point independently with probability $x$, and let $D,D'$ be as before. Consider the operators $T=DKD$ on the range of $D$ and $T'=D'(I-K)D'$ on the range of $D'$. For $y>0$ let $c(y)$ be the sum of the traces $\tau$ of the spectral projections of $T$ and of $T'$ for $[0,y)$, where these projections are extended by $0$ to the complements.
+\begin{lemma}\label{low}
+$c(y)\to0$ as $y\downarrow0$.
+\end{lemma}
+\begin{proof}
+By dominated convergence $c(y)$ converges to the sum of the traces for the kernels of $T$ and $T'$. The kernel of $T$ consists of the elements of $\ell^2(S)$ with spectrum in $\{f=0\}$. It is $0$ almost surely by Theorem~\ref{trace} with $E=\{f>0\}$, since $x\le b$. The kernel of $T'$ consists of the elements of $\ell^2(S^c)$ with spectrum in $\{f=1\}$. It is $0$ almost surely since $x\ge a$.
+\end{proof}
+\begin{lemma}\label{many}
+Let $0<\epsilon<\frac12$, and let $0<z<\frac12$ be such that $4c(2z)\le\epsilon$. For every $\delta>0$ there is an $N_0$ such that for every $F$ with $|F|=N\ge N_0$ at least $\frac14\exp(N(B(x)-B(\epsilon)-\delta))$ words have probability at least $(z/4)^N$. For every finite nonempty $F$ and $0<q<1$
+\begin{equation}\label{lower}
+ R_F(q)\ge\frac{B(x)-B(\epsilon)-q\log(4/z)}{1-q} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{Few small eigenvalues.} Let $m$ be the number of eigenvalues less than $z$ of $K_{S\cap F}$ and $(I-K)_{F\setminus S}$ together. An orthonormal system of eigenvectors for these eigenvalues, extended by $0$, consists of unit vectors $\psi$ with $\bil\psi{T\psi}<z$ or $\bil\psi{T'\psi}<z$. So more than half of $\|\psi\|^2$ belongs to the spectral projection for $[0,2z)$. By Bessel's inequality the sum over $\psi$ is at most the sum over $j\in F$ of the diagonal entries of these projections. Taking means, $\E m\le2Nc(2z)\le N\epsilon/2$. So $m\le\epsilon N$ with probability at least $\frac12$.
+
+\emph{A word near $S$.} Suppose $m\le\epsilon N$. If an $l\times l$ matrix $A\ge0$ has $k$ eigenvalues that are at least $z$, then the sum of its principal $k$-minors, which is the elementary symmetric function of the eigenvalues, is at least $z^k$. So one of them is at least $z^k/\binom lk$. Apply this to both matrices. We get sets $J\subset S\cap F$ and $G\subset F\setminus S$ that contain all but at most $\epsilon N$ points of $F$ together. By Lemma~\ref{pattern}, $X=1$ on $J$ and $X=0$ on $G$ with probability at least $z^N/2^N$. One of the at most $2^N$ words that extend this pattern has probability at least $(z/4)^N$. It differs from the word $\one_S$ on $F$ in at most $\epsilon N$ places.
+
+\emph{Counting.} By the law of large numbers, for large $N$ the words $\one_S$ on $F$ whose own probability (for independent bits with density $x$) is larger than $e^{-N(B(x)-\delta)}$ have total probability at most $\frac14$. So at least $\frac14e^{N(B(x)-\delta)}$ words $\one_S$ lead to a word of probability at least $(z/4)^N$. At most $e^{NB(\epsilon)}$ words differ from a given one in at most $\epsilon N$ places. This proves the first claim.
+
+\emph{Every $F$.} Take $l$ independent copies of $X$ and of $S$ on $F$. The proof above applies to words of length $lN$. Indeed the mean number of small eigenvalues is $l$ times as large, and Lemma~\ref{pattern} holds for the product, since the matrices are direct sums. So for large $l$ at least $\frac14\exp(lN(B(x)-B(\epsilon)-\delta))$ words have probability at least $(z/4)^{lN}$ for the product law. The sum of the $q$-th powers for the product law is the $l$-th power of the sum for $p_F$. Take logarithms, divide by $(1-q)lN$, and let $l\to\infty$ and $\delta\downarrow0$.
+\end{proof}
+\begin{proof}[Proof of Theorem \ref{words}, part 1, and of $\liminf_{q\downarrow0}h_q\ge M$]
+Choose $x\in[a,b]$ with $B(x)=M$, then $\epsilon$ and $\delta$ small, and then $z$ by Lemma~\ref{low}. The first claim of Lemma~\ref{many} gives part 1 with $C=\log(4/z)$. In \eqref{lower} let first $q\downarrow0$ and then $\epsilon\downarrow0$.
+\end{proof}
+
+\section{Not more words are exponentially likely}
+Let $F_n$ be a F\o lner sequence and $N=|F_n|$. The number of ones $Y=\sum_{i\in F_n}X_i$ has the generating function $\E s^Y=\det(I+(s-1)K_{F_n})$. So $Y$ is distributed like a sum of independent bits whose means are the eigenvalues of $K_{F_n}$. Let $H_1=\{f=1\}$ and $H_2=\{f>0\}$. From $P_{H_1}\le K\le P_{H_2}$ and the monotonicity of eigenvalues we see that $Y$ lies stochastically between the corresponding variables $Y_1$ and $Y_2$ for the indicators of $H_1$ and $H_2$.
+
+Let $H$ be one of these two sets and $\lambda_1,\dots,\lambda_N$ the eigenvalues of the compression of $P_H$ to $\ell^2(F_n)$. Then $\sum\lambda_i=N|H|$ and
+\[
+ \frac1N\sum_i\lambda_i(1-\lambda_i)=|H|-\sum_{j\in\Z^d}|\widehat{\one_H}(j)|^2\,\frac{|F_n\cap(F_n+j)|}N\longrightarrow0
+\]
+by Parseval and dominated convergence. Round each $\lambda_i$ to the nearest integer. Because of $\min(\lambda,1-\lambda)\le2\lambda(1-\lambda)$, the sum of the rounded values is $N|H|+o(N)$, and the number of independent bits that differ from their rounded means is a sum of independent bits with total mean $o(N)$. For every constant $\theta>0$ its exponential moment of order $\theta$ is at most $\exp((e^\theta-1)o(N))$. As $\theta$ is arbitrary, for all $\gamma,A>0$ and large $n$ the corresponding variable differs from $N|H|$ by more than $\gamma N$ with probability at most $e^{-AN}$. We conclude
+\begin{equation}\label{count}
+ \P\big(Y/N\notin[a-\gamma,b+\gamma]\big)\le2e^{-AN}\qquad(n\ge n_0(\gamma,A)).
+\end{equation}
+
+\begin{proof}[Proof of Theorem \ref{words}, part 2, and of $\limsup_{q\downarrow0}h_q\le M$]
+Let $M_\gamma$ be the maximum of $B$ on $[a-\gamma,b+\gamma]\cap[0,1]$. At most $(N+1)e^{NM_\gamma}$ words have a proportion of ones in this interval, because $\binom Nk\le e^{NB(k/N)}$. Take $A>C$ in \eqref{count}. For large $n$ no other word has probability $e^{-CN}$ or more. This proves part 2 since $M_\gamma\to M$ as $\gamma\downarrow0$.
+
+A set of $k$ words with total probability $\omega$ contributes at most $k^{1-q}\omega^q$ to $\sum_wp(w)^q$, by concavity. So
+\[
+ \sum_wp_{F_n}(w)^q\le\big((N+1)e^{NM_\gamma}\big)^{1-q}+2^{N(1-q)}\big(2e^{-AN}\big)^q .
+\]
+For fixed $q$ choose $A>\log2/q$. Then the second term tends to $0$, and $h_q\le M_\gamma$ for every $\gamma>0$. So $h_q\le M$ for all $q\in(0,1)$.
+\end{proof}
+
+\paragraph{Files.} The source is on GitHub in \href{https://github.com/Sinity/determinantal-entropy}{\texttt{Sinity/determinantal-entropy}}. The text is available under CC BY 4.0.
+
+\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{B} S. Bertolini, E. Florit-Simon, L. Liehr and M. A. Taylor, Universal completeness of exponentials, \href{https://arxiv.org/abs/2609.20805}{arXiv:2609.20805}.
+\bibitem{F} S. Fan, L. Liao and Y. Qiu, Stationary determinantal processes: $\psi$-mixing property and $L^q$-dimensions, \href{https://arxiv.org/abs/1911.04718}{arXiv:1911.04718}.
+\bibitem{G} S. Ghosh, Determinantal processes and completeness of random exponentials: the critical case, \emph{Probab. Theory Related Fields} (2015), \href{https://arxiv.org/abs/1211.2435}{arXiv:1211.2435}.
+\bibitem{L} R. Lyons, Determinantal probability measures, \href{https://arxiv.org/abs/math/0204325}{arXiv:math/0204325}.
+\bibitem{Ra} Sinity, \href{https://github.com/Sinity/determinantal-entropy/blob/master/rates.pdf}{R\'enyi entropy rates of stationary determinantal processes}, preprint, 2026.
+\end{thebibliography}
+\end{document}

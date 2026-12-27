@@ -9,6 +9,7 @@ two states, and one paper about one-dependent sequences of bits.
 | [Common words with unequal sampling](common-words.pdf) ([source](common-words.tex)) | The growth constant of the longest word shared by *k* sampled positions, for every measurable symbol | Written |
 | [Entropy extremes for a prescribed value distribution](entropy-extremes.pdf) ([source](entropy-extremes.tex)) | The maximum in a question of Lyons and Steif, and the minimum close to a constant | Written |
 | [The sine process maximizes entropy](sine-variance.pdf) ([source](sine-variance.tex)) | Among stationary processes whose counts vary no more, the discrete sine process has the largest entropy; a formula for it | Written, with a [numerical check](sine_check.py) |
+| [Random exponentials at critical density](random-sampling.pdf) ([source](random-sampling.tex)) | Exponentials with independently chosen random frequencies of density *t* are complete in *L*²(*E*) exactly if *t* ≥ \|*E*\|; the Rényi entropy rates at orders near 0 | Written |
 | [Predicting one-dependent bits with a short memory](short-memory.pdf) ([source](short-memory.tex)) | The worst extra loss from remembering only the last *w* bits decays like 1/*w* | Written, with one [certified constant](enclose.py) |
 
 ## Common words along determinantal processes
@@ -41,6 +42,17 @@ a stationary process. The entropy per bit is at most
 Equality holds for the discrete sine process of the same density, and
 processes close to equality are close to it. This gives its entropy as an
 explicit series, 0.54419… nats per bit at density 1/2.
+
+## Random frequencies and likely words
+
+Choose each point of the lattice independently with probability *t*, and let
+*E* be a fixed measurable subset of the torus. Almost surely the exponentials
+with the chosen frequencies are complete in *L*²(*E*) if and only if *t* is at
+least the measure of *E*. Equality is allowed. It follows that a determinantal
+process with symbol *f* has about exp(*MN*) words of length *N* whose
+probability is not smaller than exponential. Here *M* is the maximum of the
+binary entropy between the measures of {*f* = 1} and {*f* > 0}. It is also the
+limit of the Rényi entropy rates as the order decreases to 0.
 
 ## Short memory
 
@@ -92,8 +104,8 @@ through the strict
 inequality above. The entropy rates, the mutual information argument and
 the sharp two-site threshold rely on written proofs. There was no
 independent kernel replay. The proofs in `common-words.pdf`,
-`entropy-extremes.pdf`, `sine-variance.pdf` and `short-memory.pdf` are
-written proofs only.
+`entropy-extremes.pdf`, `sine-variance.pdf`, `random-sampling.pdf` and
+`short-memory.pdf` are written proofs only.
 
 ## Reproduce the checks
 
@@ -116,5 +128,5 @@ reports only `propext`, `Classical.choice` and `Quot.sound`.
 
 To build a paper from the repository root with TeX Live 2025, run
 `pdflatex -halt-on-error` three times on its `.tex` file.
-The texts of `common-words`, `entropy-extremes`, `sine-variance` and
-`short-memory` are available under CC BY 4.0.
+The texts of `common-words`, `entropy-extremes`, `sine-variance`,
+`random-sampling` and `short-memory` are available under CC BY 4.0.
