@@ -1,0 +1,91 @@
+% Copyright 2026 Sinity. CC BY 4.0
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=27mm,vmargin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,xcolor,booktabs}
+\definecolor{ink}{HTML}{135675}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Which order statistics preserve a determinantal law?},pdfauthor={Sinity}}
+\title{Which order statistics preserve a determinantal law?}
+\author{Sinity}
+\date{Research preprint \quad 28 December 2026}
+\raggedbottom
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\begin{document}
+\maketitle
+\begin{abstract}
+Sort a sample from an orthogonal polynomial ensemble on an interval, keep a fixed set of ranks and forget the order. The resulting process is determinantal precisely when we keep none, one or all of the points. The obstruction holds even for complex nonsymmetric scalar kernels. It comes from a rank bound on the pair density after fixing the other selected points.
+\end{abstract}
+
+\section{Selecting ranks}
+Let \(J\) be an open real interval, bounded or not, and \(w:J\to(0,\infty)\) continuous with finite moments through order \(2N-2\). Use the \(N\)-point law whose ordered density is proportional to
+\[
+  \prod_{i=1}^N w(x_i)\prod_{i<j}(x_j-x_i)^2,\quad x_1<\cdots<x_N,\quad x_i\in J.
+\]
+It is a real orthogonal projection process. Indeed take \(\sqrt w\) times the first \(N\) orthonormal polynomials in \(L^2(w\,dx)\) as the frame, extended by zero off \(J\). Its evaluation determinant is a constant times the Vandermonde times \(\prod\sqrt{w(x_i)}\) by triangular change of basis. Squaring gives the projection density and integration using orthonormality gives its correlation minors.
+
+\paragraph{Theorem.}
+\emph{For each fixed $I\subseteq\{1,\ldots,N\}$, the unordered set of the $I$-indexed order statistics has a scalar correlation kernel with respect to Lebesgue measure if and only if $|I|\in\{0,1,N\}$.}
+
+Here a kernel is a complex measurable function $K$ on the original space squared, with a specified measurable diagonal, such that for each $j\ge1$ the factorial moment density satisfies
+\[
+  \rho_j(x_1,\ldots,x_j)=\det[K(x_a,x_b)]_{a,b=1}^j
+\]
+almost everywhere. We impose no symmetry or projection requirement on the proposed kernel. In particular, keeping the even ranks of the eigenvalues of a finite Gaussian unitary ensemble fails for every $N\ge4$. The theorem concerns a single ensemble. It does not address superpositions, Pfaffian formulas or limiting processes.
+
+\paragraph{The original question.}
+\href{https://mathoverflow.net/questions/87686}{MathOverflow 87686} asks about extracting particles from a projection process. An earlier \href{https://github.com/lefttosolve2/open-math-agents/blob/2cf7d72a545f8fce1cda01582753b9859a32234c/proofs/mo-87686.lean}{counterexample credited to @pq321} rules out a real rank-two biorthogonal formula for the extremes of three points, using a five-by-five rank test. We first derive the rank test for arbitrary scalar correlation kernels. We then handle every nontrivial selection within the family above. We make no such assertion for every projection input. For instance, independent points with densities supported on disjoint ordered intervals retain a projection kernel under any rank selection, by taking a direct sum of the corresponding rank-one kernels.
+
+\newpage
+\section{A rank test after fixing points}
+Suppose exactly two points remain, with two-point intensity \(p(x,y)>0\) a.e. on distinct points of an interval, and with one-point intensity positive and finite a.e. there. If all correlations are minors of a scalar kernel, then every rectangular sample \([p(x_i,y_j)]\) has rank at most four for almost every choice of arguments.
+
+Take any finite number of distinct sample locations and one extra pivot in the interval. Almost every such tuple satisfies all the required correlation identities simultaneously by Fubini, including one-site identities on the diagonal. In the kernel matrix take the Schur complement of the pivot. Its diagonal is strictly positive by the two-site minors. Its principal minors of orders two and three vanish by the three- and four-site minors of the original matrix. This forces rank one. Scale rows to put ones on the diagonal, so opposite entries multiply to one. Diagonal similarity makes the first row and column all ones. Any remaining opposite entries \(b,1/b\) then give a principal triple of determinant \(b+1/b-2\). Thus \(b=1\). This works over \(\mathbb C\). The original matrix has rank at most two. Factor it as \(K_{ij}=a_i c_j+b_i d_j\). Its principal pairs are
+\[
+           (a_i b_j-b_i a_j)(c_i d_j-d_i c_j).
+\]
+Expanding gives four separated terms. In particular every five-by-five cross determinant vanishes a.e. No spectral assumption on a hypothetical new kernel was used.
+
+For \(k=|I|\ge2\), pin all but two consecutive \emph{selected} positions at distinct ordered anchors. More precisely choose \(k-2\) ordinary locations and take the reduced Palm correlations \(\rho_{k-2+j}(\text{anchors},\cdot)/\rho_{k-2}(\text{anchors})\), with \(\rho_0=1\). For almost every such tuple the denominator is finite and positive because the sorted selected density is positive on the whole open simplex. If a kernel existed, its Schur complement at these anchors would represent all the ratios. Restrict both remaining variables to the open interval between the appropriate consecutive anchors, allowing the two outside intervals as well. This forces the chosen two selected positions. The ratio for the pair is a positive constant times their ordered marginal density, symmetrized. It is continuous there off the diagonal by dominated convergence and the moment hypothesis. The one-site ratio is positive a.e. there by integrating the pair. Thus the four-dimensional obstruction applies on that interval even though the residual points need not always both land there. On disjoint samples all five-by-five determinants must vanish \emph{everywhere} by continuity. Equivalently, one can work directly with the finite minors before and after the anchor Schur complement.
+
+\section{A missed rank between selections}
+
+Suppose two consecutive selected positions have \(r\ge1\) omitted ranks between them. Use this pair in the preceding reduction. Near an interior point \(t\) of their allowed interval take \(x=t+\epsilon u,\ y=t+\epsilon v\), \(u<v\), with \(\epsilon\downarrow0\). Then
+\[
+ \epsilon^{-s} p(t+\epsilon u,t+\epsilon v)\longrightarrow C_t (v-u)^s,\qquad
+ s=(r+2)(r+1)+r=(r+2)^2-2,\qquad 0<C_t<\infty .
+\]
+Indeed rescale the \(r\) intervening integrations to the unit ordered simplex between \(x\) and \(y\). Their Jacobian gives \((y-x)^r\), and the squared Vandermonde on the \(r+2\) points gives \((y-x)^{(r+2)(r+1)}\). All cross factors and weights have a limit independent of \(u,v\) in the remaining integral. They are dominated by a constant times \(\prod (1+|z|)^{2N-2}w(z)\) over the other integrated variables. The limiting integral is positive by choosing distinct positions strictly inside their gaps.
+
+Choose five distinct \(u_i<0\). The polynomials \((v-u_i)^s\) are independent since their five highest coefficients form a rescaled Vandermonde (\(s\ge7\)). Evaluations at five distinct \(v_j>0\) can therefore be chosen invertible, for otherwise the evaluation vectors would lie in a proper subspace and a nonzero combination would vanish on a half-line. The scaled limit contradicts the vanishing cross determinants.
+
+\section{A consecutive selection with an omitted tail}
+
+Now \(I\) is a proper consecutive block with \(k\ge2\). By reflection we may assume at least one rank is omitted above it. Pin its first \(k-2\) positions. For \(x<y\) above the last anchor, the other integrations are over the lower omitted tail and the upper omitted tail. The lower tail is ordered below the first anchor, or below \(x\) if there is no anchor. The upper tail is ordered above \(y\).
+
+Define \(E(x,y)\) by this very formula for \emph{all} \(x,y\) in the interval, without imposing \(x<y\) and without adding comparisons between the two tails. This kernel has finite separated rank. Expand the squared Vandermonde as a finite polynomial. Each term integrates over a product of the lower domain depending at most on \(x\) and the upper domain depending only on \(y\), times individual factors in \(x,y\). All such integrals converge by the moment bound.
+
+For \(x>y\), the actual symmetrized density uses the upper tail above \(x\) and any unanchored lower tail below \(y\). Its domain is strictly smaller than that of \(E(x,y)\). The integrand is unchanged by swapping the two points and is positive off coincidences. There is positive volume with one upper-tail point strictly between \(y\) and \(x\) and all others in their interiors. Consequently \(E-p\) vanishes for \(x<y\) and is strictly positive for \(x>y\). It has arbitrarily large cross rank by taking
+\[
+                     y_1<x_1<y_2<x_2<\cdots<y_m<x_m.
+\]
+The cross matrix is lower triangular with positive diagonal. This contradicts the finite rank of \(E\) and the bound four for \(p\). This second argument covers \(k=2\) even if both tails are nonempty.
+
+\section{The positive cases and a single rank}
+The empty and full choices have kernels zero and the given projection. For a single rank with density $r_j$, take the rank-one kernel $\sqrt{r_j(x)r_j(y)}$.
+
+For any finite orthogonal projection process of rank $N$, let $D_s$ be the compression of the original projection to $(s,\infty)$. The classical formula for the $j$th smallest point is
+\[
+ \PP(x_j\le s)=\sum_{\ell=0}^{N-j}[z^\ell]\det(I+(z-1)D_s).
+\]
+Indeed, expanding the expectation of $\prod_i(1+(z-1)\mathbf1_{\{x_i>s\}})$ using correlation functions gives the finite Fredholm expansion on the right before coefficient extraction. The product is $z$ raised to the number of points above $s$, which must be at most $N-j$. For $j=N$ we recover the usual gap determinant. See Hough, Krishnapur, Peres and Vir\'ag, \href{https://arxiv.org/abs/math/0503110}{\emph{Determinantal Processes and Independence}}, for the Bernoulli description of counts.
+
+\paragraph{Checks.}
+The accompanying program integrates the squared Vandermonde exactly for $N=3$ with constant weight on $(0,1)$. It finds nonsingular five-by-five cross matrices for each pair of ranks. It also checks examples of the collision and triangular arguments. The proof above is independent of these calculations.
+
+\smallskip\noindent{\small AI systems developed and checked this note under Sinity's direction. No human peer review or priority claim.}
+\end{document}
