@@ -1,0 +1,178 @@
+% Copyright 2026 Sinity. CC BY 4.0
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=27mm,vmargin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,xcolor,booktabs}
+\definecolor{ink}{HTML}{135675}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={One discrete draw for a continuous determinantal process},pdfauthor={Sinity}}
+\title{One discrete draw for a continuous\\determinantal process}
+\author{Sinity}
+\date{Research preprint \quad 28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Draw a pool of independent points from the reference distribution. Can one discrete determinantal sample from that pool approximate a continuous determinantal point process? We prove convergence in total variation after averaging over the pool. Clipping the eigenvalues of the sampled correlation matrix suffices. A correction estimated from five subpools gives error of order at most \(1/m\) for pool size \(m\) when the diagonal is square integrable. This rate is sharp for the corrected rule. With access to the resolvent and the unit eigenspace, a different rule gives an explicit bound by counting overlaps.
+\end{abstract}
+
+\section{Two rules using only sampled kernel entries}
+The question comes from \href{https://mathoverflow.net/questions/451077}{MathOverflow 451077}. We consider a spectral representative so that the diagonal values used by the algorithm agree with the point intensities. All three rules below use a single discrete draw, conditional on the pool.
+
+Let \(\mu\) be an atomless probability measure on a standard Borel space. Let \(K\) be a positive self-adjoint trace-class contraction on \(L^2(\mu)\) with its spectral Gram representative, in particular on the diagonal. Let \(\Pi\) be its DPP. Draw \(m\) iid locations \(X_i\sim\mu\) and form
+\[
+                  M=[K(X_i,X_j)]_{i,j=1}^m/m .
+\]
+Here and below clip means to replace eigenvalues above 1 by 1. Use one of the following discrete DPP kernels on the pool.
+
+\begin{enumerate}
+\item Simply clip \(M\).
+\item For \(m\ge5\), split the indices deterministically into five groups as evenly as possible. Within each group of size \(l\) count the eigenvalues of its kernel matrix \emph{divided by \(l\)} which exceed \(1-m^{-1/4}\). Take the median of these counts, \(\hat q\). Set the largest \(\hat q\) eigenvalues of \(M\) to 1 and clip the others. If a tie straddles the boundary, just clip the entire tied block. For \(m<5\) use rule 1.
+
+\end{enumerate}
+Draw \emph{one} discrete DPP and return the selected locations. Denote the law averaged over the pool by \(Q_m\). Both rules satisfy \(\|Q_m-\Pi\|_{\rm TV}\to0\). For rule 2,
+\[
+   \|Q_m-\Pi\|_{\rm TV}=O_K(m^{-1})
+       \quad\text{if}\quad A=\int K(x,x)^2\,d\mu(x)<\infty .
+\]
+TV is the supremum of absolute event differences. This order is attained for a bounded rank-two example. Even for a bounded projection, rule 1 can have error of order \(m^{-1/2}\). The guarantee concerns the mixture after resampling. A nonempty diffuse projection process and a fixed finite pool have disjoint supports.
+
+The input assumption matters. A merely a.e. specification on the product space does not specify the values on the diagonal. The theorem covers ordinary spectral kernels, including continuous positive kernels with their canonical diagonal. No smoothness assumption or prior knowledge of a spectral separation parameter or even the trace is needed. The rate constant need not be uniform as nonmandatory eigenvalues approach 1.
+
+\section{Factorial measures}
+
+Write \(K(x,y)=\langle \xi(x),\xi(y)\rangle\) with feature vector of square-root weighted eigenfunctions, \(d(x)=\|\xi(x)\|^2\), \(C=\int \xi\xi^*d\mu\), \(\tau=\operatorname{tr}C=\int d\). The nonzero spectra of \(K\) and \(C\) agree. Likewise \(M\) and \(S=m^{-1}\sum_i\xi(X_i)\xi(X_i)^*\) have the same nonzero spectrum. We use \(\delta_r=\det[K(x_i,x_j)]_{i,j\le r}\), including \(\delta_0=1\). These are the densities of the factorial measures of \(\Pi\) for \emph{ordered} distinct tuples. Their masses are at most \(\tau^r\) by Hadamard.
+
+For any finite configuration law or subprobability, one recovers its integral of an event indicator \(F\) from its factorial measures by integrating
+\[
+ \frac1{r!}\sum_{J\subseteq[r]}(-1)^{r-|J|} F(\{x_j:j\in J\})
+\]
+against measure \(r\) and summing over \(r\ge0\), whenever the absolute bound is summable. Indeed for any realized configuration the contributions of a proper subset cancel by inclusion-exclusion. Thus differences of event probabilities are bounded by the sum of \(2^r/r!\) times the total absolute differences of the factorial measures. For \(\Pi\) the sum is finite by the mass bound. For fixed \(m\) the pool has finite size.
+
+\section{Consistency without a second moment}
+
+For rule 1 every principal determinant decreases weakly under clipping by the positive semidefinite order. The expected raw \(r\)-tuple measure has density \((m)_r m^{-r}\delta_r\), by independence, zero for \(r>m\). Thus the averaged factorial measures of rule 1 are dominated by those of \(\Pi\).
+
+The empirical covariance \(S\) converges to \(C\) in probability in trace norm. For example truncate to finitely many feature coordinates. For the orthogonal projection \(P\) onto these, the trace norm loss in each rank-one summand is at most \(2\|\xi\|\|(1-P)\xi\|\), with arbitrarily small expectation by Cauchy--Schwarz. In finite dimension use the integrable law of large numbers. Hence each leading eigenvalue converges in probability, also after clipping. The total \(r\)-tuple mass conditional on a pool is \(r!\) times the elementary symmetric polynomial in its clipped eigenvalues, by summing principal minors. Retaining only a fixed finite number of leading eigenvalues gives a lower bound whose expectation tends to the corresponding partial sum for \(C\). Increasing that number recovers \(\int\delta_r\), by Cauchy--Binet and orthonormality (or the Bernoulli count law in \href{https://arxiv.org/abs/math/0503110}{HKPV}). Domination now gives convergence in total absolute difference, then summability gives TV convergence.
+
+Let \(q\) be the multiplicity at 1 in \(C\), with projector \(P_1\). Trace class gives a fixed positive gap between 1 and the rest, also for \(q=0\). For each subpool the probability of counting more than \(q\) tends to zero by the same convergence. Missing some of the first \(q\) eigenvalues in the estimate costs \(o(1)\) in TV. Indeed the conditional laws under the two rules have a common eigenbasis. Couple their independent Bernoulli choices and then the same projection draw when these choices agree. On \(\hat q\le q\) the probability of different outcomes is at most the sum of the deficits from 1 of the first \(q\) clipped eigenvalues, which tends to zero in expectation. This proves consistency of rule 2.
+
+\section{The rate from centering before taking absolute values}
+
+Suppose \(A<\infty\). For a pool of size \(l\), the mean squared Hilbert--Schmidt error of its covariance is \((A-\|C\|_{\rm HS}^2)/l\). For large \(m\) a group therefore miscounts \(q\) with probability \(O_K(m^{-1/2})\), by the eigenvalue perturbation bound and Markov at \(m^{-1/4}\) (take half this tolerance). The five groups are independent. The median errs with probability \(O_K(m^{-3/2})\). Replacing \(\hat q\) by \(q\) everywhere in the output rule costs at most this much in TV. We now analyze this oracle rule without conditioning on the estimate.
+
+Fix a small \(\eta>0\), less than \(1/4\) and one quarter the gap below 1. Discard, \emph{only in the proof}, pools with \(\|S-C\|\ge\eta\), using operator norm. This removes a subprobability of mass \(O_K(1/m)\). The retained subprobability is exchangeable in pool indices. We may take \(m\ge q\), since the claim is asymptotic. On good pools let \(Q\) be the leading \(q\)-dimensional spectral projector of \(S\) and put
+\[
+                 U(S)=I-Q+Q(S|_{\mathrm{ran}\,Q})^{-1}Q.
+\]
+Use zero for the last term when \(q=0\). The discrete kernel is the Gram matrix of the features with inner product modified by \(U(S)\), divided by \(m\). Indeed in the singular value decomposition this replaces each of the top \(q\) eigenvalues by 1 and leaves the others unchanged. Here all the others are below 1.
+
+For \(E=S-C\) on good pools,
+\[
+                   U(S)=I-P_1 E P_1+O_K(\|E\|^2)                         \tag{1}
+\]
+in operator norm. To verify this, \(\|Q-P_1\|=O_K(\|E\|)\) follows by integrating the resolvent identity on the circle about 1 of radius half the gap. On \(\mathrm{ran}\,Q\) invert \(I+Q(S-I)Q\) to first order, with remainder at most \(2\|E\|^2\) by the leading eigenvalue bound. Then \(Q(C-I)Q=(Q-P_1)(C-I)(Q-P_1)\), and \(QEQ=P_1EP_1+O_K(\|E\|^2)\).
+
+Hold \(r\le m\) sampled locations fixed, say the first \(r\), and write
+\[
+ H=m^{-1}\sum_{i>r}(\xi_i\xi_i^*-C),\quad
+ J=m^{-1}\sum_{i\le r}(\xi_i\xi_i^*-C),\quad E=H+J.
+\]
+Conditionally, \(\mathbb EH=0\), \(\mathbb E\|H\|^2\le A/m\), and
+\(\|J\|\le m^{-1}\sum_{i\le r}(d(x_i)+\tau)\).
+Write \(D_r(H)\) for the linear part of \(\bigwedge^r(I-P_1 H P_1)\) in \(H\), of norm at most \(r\|H\|\). For \(r\ge1\) and a fixed \(B_K\) we have the deterministic estimate
+\[
+ \left\|{\bf1}_{\rm good}\bigwedge^r U(S)-I-D_r(H)\right\|
+        \le B_K^r\big(\|H\|^2+\|J\|\big).                               \tag{2}
+\]
+The term with indicator is defined as zero off the good set. On the good set expand the tensor power of (1) and restrict to the alternating tensors. Terms of second or higher order in \(E\) have total norm at most a constant to the \(r\) times \(\|E\|^2\). Use \(\|E\|^2\le 2\|H\|^2+2\|J\|\) when \(\|J\|\le1\), and \(\|E\|<1\) otherwise. Dropping the linear term in \(J\) costs at most \(r\|J\|\). Off the good set, either \(\|H\|\ge\eta/2\) or \(\|J\|\ge\eta/2\), so the right side also pays for \(1+r\|H\|\). This proves (2).
+
+
+Take conditional expectation first. The linear part vanishes. Pair (2) with the exterior vector \(\xi_1\wedge\cdots\wedge \xi_r\), of squared norm \(\delta_r\le\prod_{i\le r}d(x_i)\). The resulting quadratic form on the left before subtraction is exactly the conditional expected modified determinant with the good indicator. The averaged factorial density of the retained subprobability is this quantity times \((m)_r/m^r\). Thus its integrated absolute difference from \(\delta_r\) is at most
+\[
+  \frac{\binom r2}{m}\tau^r+
+  \frac{B_K^r}{m}
+       \big(A\tau^r+r(A+\tau^2)\tau^{r-1}\big).                        \tag{3}
+\]
+Here \(1-(m)_r/m^r\le\binom r2/m\) by uniform address collisions. The first term alone suffices when \(r>m\). The empty law case \(\tau=0\) is immediate. The zeroth difference is the discarded mass. Summing (3) against \(2^r/r!\) proves the announced rate, including the oracle replacement and bad-pool losses. In particular we never require a third moment of the diagonal. Keeping the held-out term \(J\) only to first order in the bound is important.
+
+\newpage
+\section{Sharp examples and related work}
+
+On two equal halves of \([0,1]\) take orthonormal features \(\sqrt2\) times each half's indicator, with both eigenvalues \(1/2\). The Gram kernel equals 1 within each half and 0 across. For rule 1 the probability of two outputs is \(\mathbb E[(B/m)(1-B/m)]=(1-1/m)/4\), \(B\sim\mathrm{Bin}(m,1/2)\). The target gives \(1/4\). For rule 2 the probability of changing this outcome relative to rule 1 is \(O(m^{-3/2})\) by the median bound with \(q=0\). Thus the order is sharp for this rule. For rule 1 alone use instead a single mandatory feature \(\sqrt2\) times the left indicator. The target gives one uniform point there. The discrete law assigns the empty set probability \(\mathbb E(1-2B/m)_+=\Theta(m^{-1/2})\), by symmetry and the binomial central limit theorem with bounded second moments of the normalized variable. Given nonemptiness the point is uniform on the left.
+
+The \href{https://mathoverflow.net/questions/451077/discrete-approximation-of-continuous-determinantal-point-processes}{original question and Nystr\"om update} allow a kernel depending on the pool. \href{https://arxiv.org/abs/1311.2971}{Affandi et al.} use approximate continuous features. \href{https://arxiv.org/abs/2603.01670}{Statistical Consistency of Discrete-to-Continuous Limits} studies concentration of statistics under weak coherency. The estimates here are for annealed TV of a single discrete sample using the original correlation Gram matrix. The overlap argument in Section~6 gives a different, explicit bound with access to the resolvent and mandatory space. Both arguments average before estimating an event difference. The Bernoulli and projection representation is classical. No claim of exhaustive priority, numerical robustness of eigensolvers or formal verification.
+
+
+\section{An explicit bound with spectral access}
+We now use a different input model. The law of the pool stays the same, but the algorithm uses the population eigenspace at one and a resolvent on its complement. We give the assumptions again to make the bound self-contained.
+
+Let \(\mu\) be an atomless probability on a standard Borel space. Let \(K\) be a positive self-adjoint trace-class contraction on \(L^2(\mu)\), with the usual spectral representative including its diagonal. Write \(\Phi\) for a row of orthonormal eigenfunctions of eigenvalue 1, of dimension \(q\), and
+\[
+ L(x,y)=\sum_{0<\lambda_i<1}\frac{\lambda_i}{1-\lambda_i}
+                    \phi_i(x)\overline{\phi_i(y)}.
+\]
+Use the orthonormal spectral expansion of \(K\) for the \(\phi_i\). All diagonals here are integrable since the nonmandatory eigenvalues are summable and bounded away from 1 for any fixed \(K\). The sums define Gram matrices almost surely by Cauchy--Schwarz.
+
+Draw \(m\ge1\) iid locations \(X_i\sim\mu\). Put \(V_{i,:}=\Phi(X_i)/\sqrt m\), \(B_{ij}=L(X_i,X_j)/m\). If the columns of \(V\) are dependent, return the empty set (a zero kernel). Otherwise let \(P\) project onto their span, \(C=(I-P)B(I-P)\), and draw the discrete DPP on these locations with kernel
+\[
+                        P+C(I+C)^{-1}.
+\]
+For \(q=0\) set \(P=0\). For a pure projection with full column rank this is just orthonormalizing the sampled columns and sampling that projection.
+
+Write \(Q_m\) for the output law averaged over the pool, \(\Pi\) for the intended process, \(N\) for its count, \(A=\int K(x,x)^2\,d\mu(x)\). Then
+\[
+ \|Q_m-\Pi\|_{\rm TV}\longrightarrow0,\qquad
+ \|Q_m-\Pi\|_{\rm TV}
+ \le \frac{\mathbb E\binom N2}{m}+\exp(A/m)-1.                         \tag{4}
+\]
+The bound is useful when \(A<\infty\), while convergence always holds. Here TV is the supremum of absolute event differences. The numerator in the first term is \(((\operatorname{tr}K)^2-\operatorname{tr}K^2)/2\). In general order \(1/m\) cannot be improved for this algorithm.
+
+\newpage
+\subsection{Conditional law}
+
+Use symmetric Janossy densities \(j_s\), normalized so the law on unordered \(s\)-point configurations integrates \(j_s/s!\) over ordered tuples. Include \(s=0\). Write \(c_0=\prod_{\lambda_i<1}(1-\lambda_i)>0\). With \(t\) a formal variable,
+\[
+ j_s(x)=c_0[t^q]\det\big[L(x_i,x_j)+t\,\Phi(x_i)\Phi(x_j)^*\big]_{i,j=1}^s.
+\]
+Indeed the process selects all mandatory columns and the others independently with probabilities \(\lambda_i\), then draws the projection on the selected columns. Expanding its squared evaluation determinant by Cauchy--Binet gives this identity, first with finitely many columns, then by summing nonnegative squared minors. The mixture follows directly by expanding the correlation minors and averaging inclusion of each column set. These correlations determine the law since the count has all exponential moments by the Bernoulli product (or use Hadamard's bound for the Fredholm expansion). See \href{https://arxiv.org/abs/math/0503110}{Hough, Krishnapur, Peres and Vir\'ag}. The fixed-column model is the \href{https://arxiv.org/abs/2107.06345}{extended L-ensemble}.
+
+Put \(w_S=m^{-|S|} j_{|S|}(X_S)\) and \(Z=\sum_{S\subseteq[m]}w_S\). If \(Z>0\), the conditional law on the pool assigns probability \(w_S/Z\). To see this, take the ordinary discrete L-ensemble with matrix \(B+tVV^*\), let \(t\to+\infty\), and compare leading coefficients of the principal minors and their sum. That sum is \(\det(I+B+tVV^*)\), of degree \(q\) with positive leading coefficient exactly when \(V\) has full column rank. In the split into \(\operatorname{ran}P\) and its orthogonal complement the top-left inverse block of \(I+B+tVV^*\) tends to zero, as do the off-diagonal inverse blocks, while the bottom-right one tends to the inverse of the compression of \(I+B\). Hence the limiting correlation kernel \(I-(I+B+tVV^*)^{-1}\) is the displayed algorithm. This also follows by the same finite Schur calculation as in \href{https://github.com/Sinity/determinantal-entropy/blob/7f20a97bba877f8ed3e6b7d70d55bf7d9ba96db3/odds.tex#L109}{the calculation for conditional odds, Section 2}. Rank deficiency gives \(Z=0\) and is covered by the fallback.
+
+\subsection{An overlap estimate}
+
+Write \(D(E)=\sum_S w_S{\bf1}_{X_S\in E}\). Then \(D(\Omega)=Z\), and \(\mathbb ED\) is the target law multiplied on size \(s\) by \((m)_s/m^s\), with falling factorial zero for \(s>m\). Thus it is a submeasure, missing mass
+\[
+  \delta=1-\mathbb EZ\le\mathbb E\binom N2/m
+\]
+by the union bound on collisions of uniform addresses. For every event \(E\),
+\[
+ Q_m(E)\ge 2\mathbb ED(E)-\mathbb E[D(E)Z]
+\]
+by \(1/z\ge2-z\) for \(z>0\), with both terms inside zero at \(Z=0\). In the product sum the disjoint pairs \(S,T\) contribute at most \(\mathbb ED(E)\), by independence for disjoint samples and \(\sum_T\mathbb Ew_T\le1\). This is where averaging \emph{before} taking the supremum saves a square root.
+
+For overlap \(r\ge1\), put \(a=|S\setminus T|\), \(b=|T\setminus S|\). Dropping the event, the number of ordered pairs is \((m)_{r+a+b}/(r!a!b!)\), and each integral carries \(m^{-2r-a-b}\). Use nonnegativity and extend both sums to infinity. The total is at most
+\[
+ \frac{m^{-r}}{r!}\int
+ \left(\sum_{a\ge0}\frac1{a!}\int j_{r+a}(x,y)\,d\mu^a(y)\right)^2d\mu^r(x)
+   =\frac{m^{-r}}{r!}\int\rho_r(x)^2\,d\mu^r(x)
+   \le \frac{(A/m)^r}{r!}.
+\]
+The equality counts ordered \(r\)-tuples in the configuration, and the last bound is Hadamard's inequality for the correlation Gram matrix. Summing bounds \(\Pi(E)-Q_m(E)\) by (4). Complements suffice for the other sign.
+
+Even without a square-integrable diagonal, \(Z\to1\) in \(L^1\). Each fixed size term is a falling-factorial correction times an average of an integrable function of distinct iid coordinates divided by \(s!\). For bounded integrands its variance tends to zero by the same overlap count, and truncation in \(L^1(\mu^s)\) costs uniformly at most the integral of the discarded part divided by \(s!\). The expected size tail is bounded by the target count tail. The distance between the unconditional normalized law and the mean unnormalized measure on any event is at most \(\mathbb E|1-Z|\), including the fallback. Add \(\delta\to0\).
+
+\subsection{A sharp example and the limits}
+
+Take \([0,1]\) with Lebesgue measure, a single eigenvalue \(1/2\) and \(\phi=\sqrt2\,{\bf1}_{[0,1/2]}\). Given the pool the probability of nonemptiness is \(U/(1+U)\) with \(U=2\,{\rm Bin}(m,1/2)/m\). The deficit from \(1/2\) after averaging is
+\[
+ \mathbb E\frac{(U-1)^2}{4(1+U)}\ge\frac1{12m}
+\]
+since \(\mathbb EU=1\) and \(\operatorname{Var}U=1/m\). The algorithm assumes the spectral data above or equivalent evaluation access. It does not by itself compute the Fredholm resolvent from finitely many point queries to \(K\). The time to obtain those data is outside (4). \href{https://arxiv.org/abs/1810.08867}{Continuous fixed-size Gibbs sampling} has a different input and transition rule.
+
+
+\medskip
+\noindent\small\textit{Provenance.} AI systems developed and checked these arguments and prepared the text under Sinity's direction. Written proofs. No formal verification, human peer review or priority claim.
+\end{document}
