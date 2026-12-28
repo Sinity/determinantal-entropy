@@ -1,0 +1,198 @@
+% Copyright 2026 Sinity. Licensed under CC BY 4.0.
+% Rebuild with TeX Live 2025 by running pdflatex -halt-on-error cut-profile.tex three times.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{sea}{HTML}{145C70}
+\usepackage[colorlinks,allcolors=sea,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Determinantal prediction with prescribed cut ranks},pdfauthor={Sinity}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\DeclareMathOperator{\rk}{rank}
+\newcommand{\C}{\mathbb C}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{Determinantal prediction\\with prescribed cut ranks}
+\author{Sinity}
+\date{28 December 2026\\[3pt]\small Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+How much can the exterior of a window change predictions inside it if we know the cut rank of every subset of the window? For independently thinned determinantal processes we compute the exact supremum of the sum of mean prediction ranges, allowing unequal prices and retentions. It is an expected maximum weight in a complex-representable matroid. Minimizing each cut rank over supersets loses no information for this optimization. We construct sharp examples preserving even the original ranks. Requiring a projection kernel can change the answer. In a three-site example the exact loss at common retention $\rho$ is $\rho^3$.
+\end{abstract}
+
+\section{What the individual cuts tell us}
+Let $L$ be a Hermitian positive contraction on a finite or countable set $E$. The determinantal process $Y$ has inclusion probabilities $\Prob(Y_i=1,\ i\in S)=\det L_{S,S}$ for every finite $S$. Fix a finite window $F$ of $n$ sites. Observe $X_j=Y_j\xi_j$ inside, with independent Bernoulli coins of means $0<x_j<1$, independent of $Y$. Outside, observe $Y$ itself. For each $j\in F$, take the prediction
+\[
+             \Prob(X_j=1\mid X_{E\setminus\{j\}}).
+\]
+Its essential range width on the cylinder given by $X_{F\setminus\{j\}}$ is denoted by $\Delta_j$. Thus we take the difference between the largest and smallest predictions up to null sets, then average over the punctured interior.
+
+For $T,S\subseteq F$ write
+\[
+ \lambda(T)=\rk L_{T,E\setminus T},\qquad
+ m(S)=\min_{S\subseteq T\subseteq F}\lambda(T).
+\]
+The profile consists of the original $\lambda(T)$ for \emph{all} subsets of $F$. It does not prescribe cuts that include exterior sites. By a feasible profile we mean one arising from some $L$ as above.
+
+\begin{theorem}\label{main}
+Fix a feasible profile, nonnegative prices $b_j$ and the retentions $x_j$. The function $m$ is a complex matroid rank. With scores $c_j=b_jx_j/(1-x_j)$ and failed coins $W=\{j\in F:\xi_j=0\}$, we have
+\begin{equation}\label{opt}
+ \sup_{L\text{ with profile }\lambda}
+       \sum_{j\in F} b_j\E\Delta_j
+   = \E\max_{\substack{I\subseteq W\\m(I)=|I|}}\ \sum_{j\in I}c_j .
+\end{equation}
+The supremum is unchanged if the exterior is fixed at any size at least $\lambda(F)$, or if one requires strict positive contractions.
+\end{theorem}
+
+For example, let two targets be parallel in the matroid and a third independent of them, with unit prices and retention $1/2$. Only one of the first pair can score. The answer is $3/4+1/2=5/4$. The estimate from $\lambda(F)=2$ alone is $11/8$ by \cite[Theorem~3]{S}. In general one can evaluate the maximum in \eqref{opt} by scanning failed coins in decreasing score order and accepting each row independent of the preceding accepted rows.
+
+\paragraph{Related work.}
+We use determinantal conditioning and basis measures as in Lyons \cite{L}, and the convexity argument of \cite{S}. Connectivity matroids and their representability have precedents. For the connectivity function of a matroid see van Zwam \cite[\S2]{Z}, including the observations of Geelen and Gerards there. Oum \cite[\S5]{O} proves a linking theorem for Lagrangian chain-groups. We give an elementary elimination proof for the complex Hermitian matrices needed here. The specific issue for prediction is to approach the optimal value while preserving every original cut rank and both kernel inequalities. A literature search on 28 December 2026 was not exhaustive. We make no priority claim for the representation or the probabilistic results.
+
+\section{A simultaneous row representation}
+Put $K=L_{F,F}$ and let the columns of $U$ be a basis selected from the columns of $L_{F,E\setminus F}$. There are $r=\lambda(F)$ such columns, also for a countable exterior. Subscripts on $U$ and other rectangular arrays select rows.
+
+\begin{lemma}\label{represent}
+For some positive real diagonal $D$ on $F$, put $A=(K+D)^{-1}$ and $B=AU$. Then for all $S,T\subseteq F$, with $J=F\setminus T$,
+\begin{equation}\label{recover}
+ \rk B_S=m(S),\qquad
+ \rk[\,B_T\ \ A_{T,J}\,]=\lambda(T).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The second identity holds for every such $D$. Block inversion gives
+\[
+ A_{T,J}=-A_{T,T}K_{T,J}(K_{J,J}+D_{J,J})^{-1},
+ \qquad B_T=A_{T,T}U_T+A_{T,J}U_J .
+\]
+Since $A_{T,T}$ is invertible, the combined rank is $\rk[\,U_T\ \ K_{T,J}\,]$.
+
+For the first identity fix $S$. Eliminate $F\setminus S$ from $[\,K+D\ \ U\,]$ by scalar Schur pivots. For any cut of the remaining indices, with the auxiliary columns always on the exterior side, its cross matrix changes at a pivot to
+\[
+                         C-\alpha uv^* .
+\]
+Here $C$ excludes the pivot, $u$ is the pivot column on the row side, $v^*$ the pivot row on the column side, and $\alpha$ the reciprocal of the pivot. For all but finitely many values of the diagonal shift at this index, the new rank is
+\[
+             \min\{\rk[\,C\ \ u\,],\ \rk[\,C^*\ \ v\,]\}.
+\]
+Indeed the two numbers bound the rank. If one equals $\rk C$, a minor nonzero at $\alpha=0$ suffices. If both exceed it, reduce $C$ by row and column operations to an identity block and zeros. Appending a row and column where the transformed $u,v^*$ have nonzero coordinates outside that block gives a minor with nonzero linear coefficient in $\alpha$.
+
+The two numbers are exactly the cut ranks for the two placements of the pivot. At each step we may choose a positive shift avoiding all exceptional values for all remaining cuts at once. Future diagonal shifts affect only the uneliminated diagonal, hence do not change these cross matrices. Induction therefore minimizes over all placements of eliminated indices. The final cross rank at $S$ is $m(S)$. Solving $(K+D)B=U$ shows that the surviving right side is multiplied by an invertible matrix to give $B_S$.
+
+For each $S$ we have produced a nonzero minor of order $m(S)$ for some $D$, and this order is always an upper bound by the two rank inequalities at each pivot. Clear denominators in one such minor per $S$, using 1 for empty minors. The product is a nonzero polynomial. Some point of the positive orthant makes every selected minor nonzero.
+\end{proof}
+Thus $m$ is the rank of the rows of $B$. Conversely any complex row representation of full column rank $r$ occurs, by the projection construction below.
+
+\section{The upper bound}
+We recall the reduction of \cite[Theorem~3]{S} to perfect observations and erasures. Start on a finite set with $0<L<I$. For observation probabilities $z\in[0,1]^F$ let $w_j(z)$ denote the mean width for the \emph{latent} bit $Y_j$. It does not depend on $z_j$. With the scores held fixed,
+\[
+                 G(z)=\sum_j c_j(1-z_j)w_j(z)
+\]
+is separately convex and $G(x)=\sum_j b_j\E\Delta_j$.
+
+For clarity, fix a word away from $i,j$ inside the window and vary $t=z_i$. At an extreme exterior let $h,m_0$ be the two latent means at $i,j$ and $-a\le0$ their covariance. Let $p$ be the mean at $i$ before fixing the exterior. The two predictions of $Y_j$ after observing one or zero at $i$ are $m_0-a/h$ and $m_0+ta/(1-th)$. Averaging with the actual weights $tp,1-tp$ gives
+\[
+                   m_0+\frac{a(h-p)}h\frac{t}{1-th}.
+\]
+By the Schur conditioning formulas, exterior zeros give both upper means and exterior ones give both lower means, also after further observation at $i$. Thus $h-p$ has the required sign for convexity of the difference. Discard deterministic erasures. The $i$-summand itself is affine in $t$, proving the assertion.
+
+Successive chord bounds give $G(x)\le\E G(\mathbf1_{F\setminus W})$. At this corner condition on the revealed bits in $F\setminus W$. The gaps on $W$ are the diagonal of the difference of the two extremal conditional kernels, a positive contraction. For $S\subseteq W$ and $S\subseteq T\subseteq F$, each one-site conditioning within $T$ takes row combinations of the cross block of $T$, and each conditioning on the opposite side takes column combinations. Thus the remaining block from $S$ to the exterior has rank at most $\lambda(T)$. The restriction of the kernel difference to $S$ factors through this block, so its trace is at most $m(S)$.
+
+Sort $W$ by decreasing score. The greedy independent set has exactly $m(S)$ members in each prefix $S$ since its rows span that prefix. Multiplying the prefix inequalities by successive score differences, with a final zero appended, proves the desired bound at the corner and hence in expectation.
+
+For singular kernels interpolate with $I/2$. Original positive completions persist and their predictions converge, so a width can only drop in passing to the singular limit. For a countable set exhaust the exterior by finite sets. The conditional predictions are bounded martingales converging to the full prediction. Their ranges on each positive puncture increase by conditional averaging to the essential width. Neither operation increases any cut rank, so the original prefix inequalities suffice.
+
+\section{Keeping all the prescribed ranks}
+\begin{proof}[Sharpness in Theorem~\ref{main}]
+If $r=0$ the two sides vanish. One can retain the original $K$ on the window and discard the exterior, or append independent exterior bits. Mixing the kernel with $I/2$ preserves its ranks. Suppose $r>0$ and use Lemma~\ref{represent}. Number the targets in nonincreasing score order, and for $0<t<1$ put
+\[
+  Z=\operatorname{diag}(t^{j/2}:1\le j\le n),\qquad V=ZB,\qquad
+  D_t=[\,V^*\ \ I_r\,].
+\]
+Let $P$ project onto the row space of $D_t$, that is, the image of $D_t^*$. Start with latent kernel $I-P$. Equivalently delete a basis of $D_t$ with probabilities proportional to squared absolute determinants \cite[\S5]{L}. Thus each possible deletion has weight a positive constant times $t$ to the sum of its target indices. The all-exterior basis dominates as $t\downarrow0$, so the window observations converge in law to the independent coins.
+
+Fix a punctured word at $j$ such that row $j$ of $B$ lies outside the span of earlier zero rows (rows at earlier sites observed to be zero). Choose a basis of that span. In the corresponding column representation adjoin column $j$ and complete to a basis using exterior coordinate columns $H$. Prescribe exactly $H$ absent outside. The deleted basis must include $H$ and avoid all seen ones. Modulo the span of $H$, the chosen earlier basis and $j$ are still independent and together have full rank. Greedy selection in increasing target order among eligible columns therefore completes $H$ with earlier zeros and $j$. It gives the unique minimum sum of indices, by the basis exchange property and distinct target costs. Every compatible deletion has a fixed positive likelihood for the observed word. Hence this prescription makes the latent prediction tend to zero. All exterior bits absent instead forces the all-exterior deletion and gives prediction one.
+
+The two prescriptions are possible for every $t>0$. The event that $j$ would be accepted on failure depends only on earlier failures in the limiting coin experiment. Thus the limiting lower bound contributed by these words is
+\[
+ \sum_j b_jx_j\Prob\{j\text{ would be accepted on failure}\}
+     =\E\max_{I\subseteq W,\ m(I)=|I|}\sum_{j\in I}c_j.
+\]
+At this point the constructed cuts equal $m$, which may differ from $\lambda$.
+
+To restore the original cuts take $0<\eta<1/(2\|A\|)$, $0<\delta<1$, and form the convex combination of \emph{kernels}
+\[
+ L_{t,\delta}=(1-\delta)(I-P)
+       +\delta\left(\tfrac12 I+\eta\big((ZAZ)\oplus 0_r\big)\right).
+\]
+This is a strict positive contraction since $\|Z\|\le1$. With $G=(I_r+V^*V)^{-1}$ the exterior block from $T$ is $-(1-\delta)V_TG$, spanning the columns of $V_T$. The block from $T$ to $J=F\setminus T$ is
+\[
+             -(1-\delta)V_TGV_J^*+\delta\eta Z_{T,T}A_{T,J}Z_{J,J}.
+\]
+Modulo the exterior span only the second term remains. Removing invertible diagonal scalings gives precisely the second rank in \eqref{recover}. Thus \emph{all} target cuts have the prescribed ranks for every positive $t,\delta$ in the indicated intervals. First let $\delta\downarrow0$ at fixed $t$, using persistence of positive completions, then let $t\downarrow0$. Extra exterior sites can be independent fair bits.
+\end{proof}
+
+\section{What changes for a projection?}
+Write $h(a)=\rho+\cdots+\rho^a$ for a positive integer $a$ and assume common retention $0<\rho<1$ on $F$, with unit prices.
+
+\begin{proposition}\label{projection}
+Suppose $L$ is an orthogonal projection with $\lambda(F)=1$. Its compression to $F$ has $k-1$ unit eigenvalues, one eigenvalue $0<s<1$ and the remaining eigenvalues zero. Then
+\[
+              \sum_j\E\Delta_j\le s h(k)+(1-s)h(n-k+1).
+\]
+For three targets with cut ranks $1,2,1$ on singletons, pairs and the full window respectively, the supremum among projections is $h(2)$, whereas the unrestricted supremum is $h(3)$.
+\end{proposition}
+\begin{proof}
+Put $H=L_{F,F}$ and $R=L_{F,E\setminus F}$. Since $H-H^2=RR^*$ has rank one, the spectral assertion holds. Write $H=P+s vv^*$ with $P$ a rank $k-1$ projection perpendicular to the unit vector $v$. Its law is the mixture of the laws of $H_0=P$ and $H_1=P+vv^*$ with weights $1-s,s$, by affinity of every inclusion determinant. This persists after thinning.
+
+Conditioning on a positive finite exterior pattern gives a kernel $P+u vv^*$ on $F$ with $0\le u\le1$. Indeed the cross columns are multiples of $v$ and this remains true under each exterior update. Given a punctured word, the prediction is therefore between the two component predictions when both exist, by mixing the joint probabilities. If just one component admits that word the range is zero. Exhaustion gives the same comparison on a countable exterior.
+
+Here is the bound on that comparison, taking the expectation under either component separately. First regularize both kernels to $(1-\alpha)H_i+\alpha I/2$ with $0<\alpha<1$. After any common thinning and conditioning, their difference stays positive semidefinite of rank at most one. For thinning this is diagonal congruence. For conditioning on a one it follows by the Schur minimum principle and the rank-one Schur update. Explicitly, on adding $ww^*$ to a matrix with pivot $a>0$ and remaining pivot column $y$, the Schur complement increases by
+\[
+ \frac{a}{a+|w_i|^2}
+ (w_{\rm rest}-yw_i/a)(w_{\rm rest}-yw_i/a)^* .
+\]
+For a zero apply the same statement to the complements in reversed order.
+
+Use the chord argument of Section~3 with the two regularized components as upper and lower laws. The unrestricted mean $p$ there is now the mean from the chosen component, hence still between the two endpoint means. The same convexity calculation applies, with all scores $\rho/(1-\rho)$. At a corner the sum of gaps on erased sites is at most one by the rank-one comparison.
+
+Under the upper component, as $\alpha\downarrow0$, this corner sum tends to zero whenever the perfectly revealed sites contain all $k$ latent ones. Indeed the conditional expected number of remaining ones under the upper law then tends to zero on every such positive word. Under the lower component use the complementary statement when all $n-k+1$ latent zeros have been revealed. The two events, averaged over the random corner and the respective limiting words, have probabilities $\rho^k$ and $\rho^{n-k+1}$. Zero-mass limiting words contribute nothing since the corner sum is bounded. On the left of the chord inequality all punctures supported by both original laws have converging predictions, and on any other positive puncture the actual range is zero. Thus, by finite summation, the two conditional mean sums are bounded respectively by
+\[
+ \frac{\rho}{1-\rho}(1-\rho^k)=h(k),\qquad
+ \frac{\rho}{1-\rho}(1-\rho^{n-k+1})=h(n-k+1).
+\]
+Mixing proves the inequality.
+
+In the stated three-site profile $k=1$ is impossible since a rank-one compression cannot have two fractional eigenvalues on a pair. Applying the same argument to the complementary projection excludes $k=3$. Hence $k=2$. Conversely take the two-target, one-exterior cycle of \cite[Theorem~5]{S} with common target retention $\rho$, leaving the exterior unthinned. The same limiting sum $h(2)$ follows directly from \cite[Theorem~3]{S} and its rank-one construction with two targets. Adjoin a deterministic zero target. The resulting rank-two projection on four sites can be approximated by projections from two-by-four matrices with all maximal minors nonzero, since the nonvanishing conditions are dense and the row projection is continuous at full row rank. Every such approximation has the required cuts by the basis rank formula \cite[Proposition~4]{S}. At each fixed choice of cycle weights the lower limit of the widths is at least their original value. This proves sharpness. Finally the envelope here is uniform rank one, giving $h(3)$ by Theorem~\ref{main}.
+\end{proof}
+
+\section{Verification}
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Status\\
+\midrule
+Theorem~\ref{main} and Lemma~\ref{represent} & Written proofs only\\
+Proposition~\ref{projection} & Written proof only\\
+\bottomrule
+\end{tabular}
+\end{center}
+Run \texttt{python3 -IB matroids.py} and \texttt{python3 -IB profile\_check.py} with Python 3.10 or later. The first enumerates thinned basis complements with parallel elements, circuits and loops. The second checks the unreduced ranks and prediction ranges for a three-site example. These finite checks prove neither the general inequalities nor the limiting statements. The sharp answer for projections under arbitrary prescribed profiles remains open here.
+
+AI systems developed the arguments, code and text under Sinity's direction. Other AI sessions reviewed the arguments. There has been no independent human review or formal verification. Text licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}, code under \href{https://www.apache.org/licenses/LICENSE-2.0}{Apache 2.0}.
+
+\begin{thebibliography}{9}
+\bibitem{L} R. Lyons. \href{https://arxiv.org/abs/math/0204325}{Determinantal probability measures}.
+\bibitem{O} S. Oum. \href{https://arxiv.org/abs/1007.3807}{Rank-width and well-quasi-ordering of skew-symmetric or symmetric matrices}.
+\bibitem{S} Sinity. \href{https://github.com/Sinity/determinantal-entropy/blob/c915b07190b6d91da7eaa2b69d4e21368fb49da7/separators.pdf}{A sharp cut-rank bound for determinantal prediction}. Research preprint (2026).
+\bibitem{Z} S. H. M. van Zwam. \href{https://matroidunion.org/?p=81}{Connectivity-related matroids}. The Matroid Union (2013), with comments by J. Geelen and B. Gerards.
+\end{thebibliography}
+\end{document}
