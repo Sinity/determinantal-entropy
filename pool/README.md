@@ -1,15 +1,34 @@
 # One discrete draw for a continuous determinantal process
 
-Sinity · 28 December 2026 · [Paper](pool.pdf) · [LaTeX source](pool.tex)
+**Sinity · Second edition, 28 December 2026 · Research preprint**
 
-Draw independent locations from the reference distribution, then make one discrete determinantal draw. For a positive self-adjoint trace-class contraction with its spectral Gram diagonal on an atomless standard probability space, the output law averaged over the locations converges in total variation. This addresses [MathOverflow 451077](https://mathoverflow.net/questions/451077).
+[Paper (PDF)](pool.pdf) · [LaTeX](pool.tex) · [Lean](lean/) · [Programs](programs/) · [First edition (PDF)](https://github.com/Sinity/determinantal-entropy/blob/beaae9a311db39e06457fbcba452c1a7b4f3f799/pool/pool.pdf)
 
-| Inputs | Rule | Guarantee |
+Draw *m* independent locations from the reference distribution, then make one discrete determinantal draw from this pool. Does the result approximate the continuous determinantal process? [MathOverflow 451077](https://mathoverflow.net/questions/451077) asked this. The law of the output, averaged over the pool, converges in total variation for three rules:
+
+| What is known | Rule | Guarantee |
 |---|---|---|
-| Sampled correlation matrix | Clip eigenvalues above one after dividing by the pool size m | Convergence. Even a bounded projection can have error of order 1/√m. |
-| Same | Estimate the number of unit eigenvalues using five subpools, correct the leading eigenvalues and clip the rest | Error O(1/m) for a square-integrable diagonal, sharp for this rule. The constant may depend on the kernel. |
-| Resolvent on the nonmandatory space and unit eigenvectors | Project onto the sampled mandatory space and compress the resolvent | Explicit bound (4) and convergence even without the second moment. |
+| Sampled correlation matrix | Clip the eigenvalues above one after dividing by *m* | Convergence. Even a bounded projection can have an error of order 1/√*m* |
+| The same | Estimate the number of unit eigenvalues from five subpools, set the leading eigenvalues to one and clip the rest | Error *O*(1/*m*) if the diagonal of the kernel is square integrable. The order is sharp. The constant may depend on the kernel |
+| Resolvent and the eigenvectors with eigenvalue one | Project onto the sampled eigenspace and compress the resolvent | Convergence without the second moment, and an explicit bound of order 1/*m* with it. The order is sharp |
 
-The pool is resampled on each trial. The statements assume exact arithmetic. The paper includes the tie and rank-deficiency conventions. Build with three passes of pdflatex pool.tex in TeX Live 2025.
+The pool is drawn again in every trial. The statements assume exact arithmetic. The kernel is a positive self-adjoint trace-class contraction on an atomless standard probability space, with its spectral diagonal.
 
-AI systems developed and checked the arguments and prepared the text under Sinity's direction. Written proofs, no Lean verification, human peer review or priority claim. CC BY 4.0.
+The second edition has the third rule in its main theorem and a full proof for it. The main results are the same.
+
+## What is verified
+
+**Written proofs, not in Lean:** Theorem 1 and Proposition 2. [Lean](lean/) proves the counting and averaging steps behind the explicit bound in Theorem 1(c) for finite tables of natural numbers. Nothing in Lean concerns the kernel, integrals, limits or total variation. [`pool_check.py`](programs/pool_check.py) checks small cases in exact fractions.
+
+A separate AI session of the same model family read the whole paper and rebuilt the Lean file. There was no human review, and we make no claim of priority.
+
+## Reproduce
+
+```sh
+bash pool/programs/check.sh    # Python 3.9 or later, no packages, a few seconds
+bash pool/lean/check.sh        # Lean 4.37.1 without Mathlib, two seconds
+```
+
+To typeset the paper, run `pdflatex pool.tex` three times in this folder.
+
+AI systems developed the arguments, programs, formal proofs and text under Sinity's direction. Text is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and code under Apache 2.0.

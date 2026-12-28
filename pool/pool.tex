@@ -1,178 +1,394 @@
-% Copyright 2026 Sinity. CC BY 4.0
+\documentclass[11pt,a4paper]{article}
+\makeatletter
+% sinity-paper.sty: shared style of the Sinity mathematics papers. 2026-12-22.
+% Plain pdfLaTeX, two runs. Fonts: newpx (Pagella), Source Sans Pro, both in TeX Live.
+% Usage: \documentclass[11pt,a4paper]{article} \usepackage{sinity-paper}
+% --- reproducible PDF
 \ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
 \ifdefined\pdftrailerid\pdftrailerid{}\fi
 \ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
-\documentclass[11pt,a4paper]{article}
-\usepackage[hmargin=27mm,vmargin=24mm]{geometry}
+% --- page and fonts
 \usepackage[T1]{fontenc}
-\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,xcolor,booktabs}
-\definecolor{ink}{HTML}{135675}
-\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
-\hypersetup{pdftitle={One discrete draw for a continuous determinantal process},pdfauthor={Sinity}}
-\title{One discrete draw for a continuous\\determinantal process}
-\author{Sinity}
-\date{Research preprint \quad 28 December 2026}
+\usepackage[top=25.5mm,bottom=25mm,left=30mm,right=27mm,headheight=24pt,headsep=20pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{newpxtext,newpxmath}
+\newcommand*{\SourceSansPro@scale}{0.94}% select T1 directly, no LY1 encoding needed
+\renewcommand*{\sfdefault}{SourceSansPro-TLF}
+\usepackage{microtype}
+\usepackage{tikz,fancyhdr,needspace,booktabs,array}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{colorlinks=true,urlcolor=jade,linkcolor=jade,citecolor=jade,
+  hypertexnames=false,pdfauthor={Sinity},pdfdisplaydoctitle=true}
+\urlstyle{same}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb{N}}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+% --- colours. jade: links, labels, marked objects. clay: second kind, or "not in Lean".
+\definecolor{ink}{HTML}{152B38}
+\definecolor{bodyink}{HTML}{17232B}
+\definecolor{jade}{HTML}{006F68}
+\definecolor{clay}{HTML}{994925}
+\definecolor{plum}{HTML}{6A4C93}
+\definecolor{muted}{HTML}{4B626B}
+\definecolor{thinrule}{HTML}{B9CDCC}
+\definecolor{sea}{HTML}{D9EFEB}
+\definecolor{paper}{HTML}{F0F5F5}
+\definecolor{warm}{HTML}{F9E5D8}
+\definecolor{amber}{HTML}{FFF4DC}
+\colorlet{lacquer}{clay}\colorlet{wash}{paper}
+% --- paragraphs and displays
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\jot}{4pt}
+\renewcommand{\baselinestretch}{1.04}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\belowdisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\abovedisplayshortskip}{4pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{7pt plus 1.5pt minus 1.5pt}%
+  \color{bodyink}}
+\clubpenalty=10000 \@clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=7500
+\raggedbottom
+% --- small building blocks
+\newcommand{\smallcapline}[1]{{\sffamily\bfseries\fontsize{8.4}{10}\selectfont\textls[120]{#1}}}
+\newcommand{\orient}[1]{\textcolor{jade}{\smallcapline{#1}}}
+\newcommand{\hairline}{\par\nointerlineskip{\color{thinrule}\hrule height .45pt}\nointerlineskip}
+\newcommand{\masthead}[1]{{\color{muted}\sffamily\fontsize{9.2}{11}\selectfont #1}}
+\newcommand{\slashsep}{\hspace{1.2em}\textcolor{thinrule}{/}\hspace{1.2em}}
+\newcommand{\bd}[1]{\textbf{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\noindent\bd{#1}\enspace}
+\newcommand{\word}[1]{\textnormal{\texttt{#1}}}
+\newcommand{\lean}[1]{\leavevmode{\ttfamily\small\detokenize{#1}}}% Lean names, _ allowed
+% material at the end of the last line, or on a line of its own if it does not fit
+\newcommand{\flushend}[1]{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil\hbox{#1}%
+  {\parfillskip=0pt\finalhyphendemerits=0\par}}
+\newcommand{\pmark}{\flushend{\textcolor{jade}{$\blacksquare$}}}
+\let\sq\pmark
+% --- opening block. \papertitle[size]{title, \\ allowed}{credit line}
+\newcommand{\@field}{}\newcommand{\field}[1]{\renewcommand{\@field}{#1}}
+\newcommand{\@short}{}\newcommand{\shorttitle}[1]{\renewcommand{\@short}{#1}}
+\newcommand{\@version}{}\newcommand{\version}[1]{\renewcommand{\@version}{#1}}
+\newcommand{\@pdate}{}\newcommand{\paperdate}[1]{\renewcommand{\@pdate}{#1}}
+\newcommand{\@flinks}{}\newcommand{\footlinks}[1]{\renewcommand{\@flinks}{#1}}
+\newcommand{\papertitle}[3][30]{\thispagestyle{opening}\pdfbookmark[0]{\@short}{title}%
+  {\fontsize{#1}{\fpeval{1.14*#1}}\selectfont\bfseries\color{ink}#2\par}\vspace{8pt}%
+  {\sffamily\color{ink}\large\bfseries Sinity\par}%
+  {\sffamily\small\color{muted}#3\par}\vspace{9pt}}
+\AtEndDocument{\label{lastpage}}
+% --- running heads
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{jade}\smallcapline{SINITY}}
+\fancyhead[R]{\masthead{\@short}}
+\fancyfoot[L]{\masthead{\ifx\@flinks\@empty\else\@flinks\slashsep\fi\@pdate}}
+\fancyfoot[R]{\masthead{\textbf{\textcolor{ink}{\thepage}}\hspace{.6em}/\hspace{.6em}\pageref*{lastpage}}}
+\renewcommand{\headrulewidth}{.4pt}\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{thinrule}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{%
+  \fancyhead[L]{\color{jade}\smallcapline{\@field}}%
+  \fancyhead[R]{\masthead{\ifx\@version\@empty\else\@version\slashsep\fi\@pdate}}%
+  \fancyfoot[L]{\masthead{\@flinks}}}
+% --- headings. \parttitle{number}{title} sets the label sec:number
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt plus -3pt minus -2pt}{2.6pt}%
+  {\color{jade}\sffamily\bfseries\fontsize{12.6}{15.5}\selectfont}}
+\newcommand{\parttitle}[2]{\Needspace{7\baselineskip}\par\addvspace{16pt}%
+  \phantomsection\def\@currentlabel{#1}\label{sec:#1}\pdfbookmark[1]{#1\space\space#2}{sec:#1}%
+  {\color{ink}\fontsize{18}{22}\selectfont\bfseries
+  \noindent\llap{\textcolor{jade}{\fontsize{15}{18}\selectfont #1}\hspace{11pt}}#2\par}%
+  \nobreak\vspace{1.5pt}\@afterheading}
+\let\stitle\parttitle
+% --- statements. Headline results in a box; the others run in, with Lean names at the end
+\newcommand{\thmbox}[2]{\par\vspace{10pt}\hairline\vspace{7pt}\orient{#1}\par\nobreak{#2\par}\vspace{7pt}\hairline\vspace{7pt}}
+\newcommand{\@leansmall}[1]{{\ttfamily\detokenize{#1}}}
+\newcommand{\@endtag}{}
+\newcommand{\stmt}[2][jade]{\par\if@nobreak\vspace{2pt}\nobreak\else\Needspace{3\baselineskip}\addvspace{7pt}\fi\gdef\@endtag{}%
+  \noindent\textcolor{#1}{\smallcapline{#2}}\quad\ignorespaces}
+\newcommand{\thm}[2]{\stmt{THEOREM #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\lem}[2]{\stmt{LEMMA #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\cathm}[1]{\stmt[clay]{COMPUTER-ASSISTED THEOREM #1}}
+\newcommand{\wthm}[1]{\stmt[clay]{THEOREM #1}\gdef\@endtag{\textcolor{clay}{\sffamily written proof, not formalized}}}
+\newsavebox{\@tagbox}
+\newcommand{\upr}{\ifx\@endtag\@empty\par\else
+  \sbox{\@tagbox}{\footnotesize\color{muted}[\@endtag]}%
+  \ifdim\wd\@tagbox>\linewidth\par{\raggedleft\footnotesize\color{muted}[\@endtag]\par}%
+  \else\flushend{\usebox{\@tagbox}}\fi\fi\gdef\@endtag{}\addvspace{3pt}}
+\newcommand{\leanend}[1]{\flushend{\footnotesize\color{muted}[\@leansmall{#1}]}}% inside \thmbox
+\newcommand{\pf}{\par\noindent\textit{Proof.}\ \ignorespaces}
+\newcommand{\pfs}{\par\noindent\textit{Proof sketch.}\ \ignorespaces}
+\renewcommand{\tagform@}[1]{\maketag@@@{\color{jade}\sffamily\small(\ignorespaces#1\unskip\@@italiccorr)}}
+% --- captions, notes, lists
+\newcommand{\figcaption}[2]{\par\vspace{2pt}{\small\bd{Figure #1.}\enspace #2\par}\vspace{5pt}}
+% \fig{number}{picture}{caption}: picture and caption never part. Prefer it to \figcaption.
+\newcommand{\fig}[3]{\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering #2\par}\vspace{7pt}%
+  {\small\bd{Figure #1.}\enspace #3\par}\end{minipage}\par\addvspace{9pt}}
+\newcommand{\tabcap}[2]{\par\nobreak\vspace{2pt}{\small\bd{Table #1.}\enspace #2\par}\vspace{5pt}}
+% what Lean checked: rows  \lean{names} & Theorem 1.1 \\   The option replaces the first heading.
+\newenvironment{leantable}[1][Lean name]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
+  \renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.77\linewidth}@{\hspace{4mm}}l@{}}\toprule
+  {\sffamily\bfseries #1}&{\sffamily\bfseries In this paper}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
+% what was checked: rows  statement & where or how \\   Both columns wrap.
+\newenvironment{scopetable}[2]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
+  \renewcommand{\arraystretch}{1.14}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.49\linewidth}@{\hspace{4mm}}>{\raggedright\arraybackslash}p{.46\linewidth}@{}}\toprule
+  {\sffamily\bfseries #1}&{\sffamily\bfseries #2}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
+\newcommand{\notebox}[2]{\par\addvspace{4pt}\begingroup\setlength{\fboxsep}{6pt}\noindent
+  \colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small #2}}\endgroup\par\addvspace{4pt}}
+\newcommand{\entry}[2]{\par\noindent\hangindent=1.7em\hangafter=1%
+  \makebox[1.7em][l]{\textcolor{jade}{\sffamily\bfseries #1}}#2\par}
+% --- references. \bibentry{key}{text}; \cite{key}, \cite{a,b} (no spaces), \cite[Section 3]{key} link to it
+\newlength{\bibwidth}\setlength{\bibwidth}{1.7em}
+\newcommand{\references}{\par\addvspace{14pt}\Needspace{6\baselineskip}\hairline\vspace{7pt}%
+  \phantomsection\pdfbookmark[1]{References}{refs}\orient{REFERENCES}\par\nobreak}
+\newcommand{\bibentry}[2]{{\small\emergencystretch=3em\par\noindent\hangindent=\bibwidth\hangafter=1%
+  \hypertarget{bib:#1}{\makebox[\bibwidth][l]{\textcolor{jade}{\sffamily\bfseries #1}}}#2\par}}
+\renewcommand{\cite}[2][]{\textcolor{jade}{[\def\@sep{}\@for\@k:=#2\do{\@sep\def\@sep{,\,}%
+  \hyperlink{bib:\@k}{\@k}}%
+  \if\relax\detokenize{#1}\relax\else, #1\fi]}}
+\newcommand{\provenance}[1]{\par\addvspace{12pt}\Needspace{4\baselineskip}\hairline\vspace{7pt}{\sffamily\small\color{muted}\bd{Provenance.} #1\par}}
+% --- tiles. \pinwheel{x}{y}{cell side}{centre side}
+\newcommand{\pinwheel}[4]{%
+  \pgfmathsetmacro{\ga}{(#3-#4)/2}\pgfmathsetmacro{\gb}{\ga+#4}
+  \draw[white,line width=.9pt] (#1+\gb,#2)--++(0,\ga) (#1+#3,#2+\gb)--++(-\ga,0) (#1+\ga,#2+#3)--++(0,-\ga) (#1,#2+\ga)--++(\ga,0);
+  \fill[ink] (#1+\ga,#2+\ga) rectangle ++(#4,#4);}
+% --- words. \offer{history}{0/x,1/x,2/o}: letters offered after a word; o continues, x completes a forbidden power
+\newcommand{\offer}[2]{\begin{tikzpicture}[x=9mm,y=1mm,baseline=0]
+  \foreach \l/\k [count=\i] in {#2} {\global\let\offern\i}
+  \coordinate (r) at ({(\offern+1)/2},15);
+  \foreach \l/\k [count=\i] in {#2} {\if x\k
+      \draw[clay,line width=.7pt,densely dashed] (r)--(\i,3.2);\draw[clay,line width=.7pt,fill=white] (\i,0) circle[radius=2.5mm];
+      \node[inner sep=0pt,text=clay] at (\i,0) {\small\word{\l}};
+    \else\draw[jade,line width=.8pt] (r)--(\i,3.2);\fill[jade] (\i,0) circle[radius=2.6mm];
+      \node[inner sep=0pt,text=white] at (\i,0) {\small\word{\l}};\fi}
+  \fill[ink] (r) circle[radius=.8mm];\node[anchor=south,inner sep=5pt] at (r) {\word{#1}};
+\end{tikzpicture}}
+\makeatother
+% auto.tex: automatic numbering on top of sinity-paper.sty. One counter for all statements.
+\makeatletter
+\newcounter{statement}
+\def\st@begin#1#2{\refstepcounter{statement}\stmt{#1 \thestatement\if\relax\detokenize{#2}\relax\else\ (\MakeUppercase{#2})\fi}}
+\newenvironment{theorem}[1][]{\st@begin{THEOREM}{#1}}{\upr}
+\newenvironment{lemma}[1][]{\st@begin{LEMMA}{#1}}{\upr}
+\newenvironment{proposition}[1][]{\st@begin{PROPOSITION}{#1}}{\upr}
+\newenvironment{corollary}[1][]{\st@begin{COROLLARY}{#1}}{\upr}
+% headline results: boxed, same counter
+\newenvironment{headline}[1][]{\refstepcounter{statement}\Needspace{7\baselineskip}\par\vspace{10pt}\hairline\vspace{7pt}%
+  \orient{THEOREM \thestatement\if\relax\detokenize{#1}\relax\else\ (\MakeUppercase{#1})\fi}\par\nobreak}{\par\vspace{7pt}\hairline\vspace{7pt}}
+\newenvironment{proof}[1][Proof]{\par\noindent\textit{#1.}\ \ignorespaces}{\pmark\addvspace{3pt}}
+\newenvironment{remark}[1][Remark]{\lead{#1.}\ignorespaces}{\par}
+\newcounter{part@}
+\renewcommand{\section}[1]{\stepcounter{part@}\parttitle{\arabic{part@}}{#1}}
+\renewcommand{\paragraph}[1]{\lead{#1}}
+\setlength{\bibwidth}{3em}
+\makeatother
+\hypersetup{pdftitle={One discrete draw for a continuous determinantal process},pdfsubject={Approximation of continuous determinantal point processes by one discrete draw from an independent pool},pdfkeywords={determinantal point processes, total variation, sampling, L-ensembles, Janossy densities}}
+\field{PROBABILITY}\version{Version 2}\paperdate{28 December 2026}
+\shorttitle{One discrete draw for a continuous determinantal process}
+\footlinks{\hyperref[sec:8]{Earlier work}\slashsep\hyperref[sec:9]{What is verified}}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Bin}{\operatorname{Bin}}
 \begin{document}
-\maketitle
-\begin{abstract}
-Draw a pool of independent points from the reference distribution. Can one discrete determinantal sample from that pool approximate a continuous determinantal point process? We prove convergence in total variation after averaging over the pool. Clipping the eigenvalues of the sampled correlation matrix suffices. A correction estimated from five subpools gives error of order at most \(1/m\) for pool size \(m\) when the diagonal is square integrable. This rate is sharp for the corrected rule. With access to the resolvent and the unit eigenspace, a different rule gives an explicit bound by counting overlaps.
-\end{abstract}
+\papertitle[25]{One discrete draw for a\\continuous determinantal process}{Directed by Sinity. Proofs, programs and text by AI systems. No human mathematical review.}
 
-\section{Two rules using only sampled kernel entries}
-The question comes from \href{https://mathoverflow.net/questions/451077}{MathOverflow 451077}. We consider a spectral representative so that the diagonal values used by the algorithm agree with the point intensities. All three rules below use a single discrete draw, conditional on the pool.
+\lead{Abstract.} Draw $m$ independent points from a reference distribution and make one discrete determinantal draw from this pool. Can the result approximate a continuous determinantal point process? We prove convergence in total variation, averaged over the pool, for three rules. It suffices to clip the eigenvalues of the sampled kernel matrix at one. A correction estimated from five subpools has an error of order at most $1/m$ if the diagonal of the kernel is square integrable. A third rule uses the resolvent and the eigenspace at one and has the explicit error bound $\E\binom N2/m+e^{A/m}-1$, where $N$ is the number of points and $A$ the integral of the squared diagonal. The order $1/m$ is sharp in both cases. Lean checks the counting steps behind the explicit bound for finite tables.
 
-Let \(\mu\) be an atomless probability measure on a standard Borel space. Let \(K\) be a positive self-adjoint trace-class contraction on \(L^2(\mu)\) with its spectral Gram representative, in particular on the diagonal. Let \(\Pi\) be its DPP. Draw \(m\) iid locations \(X_i\sim\mu\) and form
+\section{Three rules}
+Let $\mu$ be a probability measure without atoms on a standard Borel space, and let $K$ be a positive self-adjoint trace-class contraction on $L^2(\mu)$ with eigenvalues $\lambda_i>0$ and orthonormal eigenfunctions $\phi_i$. We use the spectral representative
 \[
-                  M=[K(X_i,X_j)]_{i,j=1}^m/m .
+ K(x,y)=\sum_i\lambda_i\,\phi_i(x)\overline{\phi_i(y)} ,
 \]
-Here and below clip means to replace eigenvalues above 1 by 1. Use one of the following discrete DPP kernels on the pool.
+in particular on the diagonal. Let $\Pi$ be the determinantal point process with this kernel, $N$ its number of points, and
+\[
+ \tau=\tr K=\E N,\qquad A=\int K(x,x)^2\,d\mu(x)\in[\tau^2,\infty].
+\]
+Draw a \emph{pool} of $m$ independent points $X_i$ with law $\mu$ and put $M=[K(X_i,X_j)]_{i,j\le m}/m$. A rule chooses a kernel matrix between $0$ and $I$ that depends on the pool. Then one discrete determinantal draw with this kernel selects a subset of the pool. To \emph{clip} a matrix means to replace its eigenvalues above $1$ by $1$.
 
+\lead{Clipping.} Use $M$, clipped.
+
+\lead{Five subpools.} For $m\ge5$ split the indices deterministically into five groups as evenly as possible. For a group of size $l$ count the eigenvalues of $[K(X_i,X_j)]/l$, with $i,j$ in the group, that exceed $1-m^{-1/4}$. Let $\widehat q$ be the median of the five counts. Set the $\widehat q$ largest eigenvalues of $M$ to $1$ and clip the others. If a multiple eigenvalue lies on the boundary, clip it entirely. For $m<5$ use clipping.
+
+\lead{Spectral rule.} Let $\Phi$ be the row of the $q$ eigenfunctions with eigenvalue $1$, and
+\[
+ L(x,y)=\sum_{\lambda_i<1}\frac{\lambda_i}{1-\lambda_i}\,\phi_i(x)\overline{\phi_i(y)} .
+\]
+Let $V$ be the $m\times q$ matrix with rows $\Phi(X_i)/\sqrt m$, and $B=[L(X_i,X_j)]/m$. If the columns of $V$ are dependent, return the empty set. Otherwise let $P$ be the projection onto their span, $C=(I-P)B(I-P)$, and use the kernel
+\[
+ P+C(I+C)^{-1}.
+\]
+If $K$ is a projection, this means to orthonormalize the sampled columns. For $q=0$ we have $P=0$.
+
+Let $Q_m$ be the law of the selected set of points, averaged over the pool, and let $\|\cdot\|_\TV$ be the largest difference over all events.
+
+\begin{headline}[Convergence and rates]\label{main}
+(a) For each of the three rules $\|Q_m-\Pi\|_\TV\to0$ as $m\to\infty$.
+
+(b) If $A<\infty$, then $\|Q_m-\Pi\|_\TV=O_K(1/m)$ for the rule with five subpools.
+
+(c) For the spectral rule and every $m\ge1$
+\begin{equation}\label{explicit}
+ \|Q_m-\Pi\|_\TV\le\frac1m\,\E\binom N2+e^{A/m}-1 .
+\end{equation}
+\end{headline}
+Here $\E\binom N2=((\tr K)^2-\tr K^2)/2$. Convergence needs no second moment.
+\begin{proposition}[Sharpness]\label{sharp}
+On $[0,1]$ with Lebesgue measure let $\psi=\sqrt2\,\one_{[0,1/2]}$ and $\psi'=\sqrt2\,\one_{(1/2,1]}$.
 \begin{enumerate}
-\item Simply clip \(M\).
-\item For \(m\ge5\), split the indices deterministically into five groups as evenly as possible. Within each group of size \(l\) count the eigenvalues of its kernel matrix \emph{divided by \(l\)} which exceed \(1-m^{-1/4}\). Take the median of these counts, \(\hat q\). Set the largest \(\hat q\) eigenvalues of \(M\) to 1 and clip the others. If a tie straddles the boundary, just clip the entire tied block. For \(m<5\) use rule 1.
-
+\item[(a)] For $K=\frac12(\psi\otimes\psi+\psi'\otimes\psi')$ the error is at least $\frac1{4m}$ for clipping and at least $\frac1{4m}-O(m^{-3/2})$ for five subpools.
+\item[(b)] For the projection $K=\psi\otimes\psi$ the error of clipping is at least $(1+o(1))/\sqrt{2\pi m}$.
+\item[(c)] For $K=\frac12\,\psi\otimes\psi$ the error of the spectral rule is at least $\frac1{12m}$.
 \end{enumerate}
-Draw \emph{one} discrete DPP and return the selected locations. Denote the law averaged over the pool by \(Q_m\). Both rules satisfy \(\|Q_m-\Pi\|_{\rm TV}\to0\). For rule 2,
-\[
-   \|Q_m-\Pi\|_{\rm TV}=O_K(m^{-1})
-       \quad\text{if}\quad A=\int K(x,x)^2\,d\mu(x)<\infty .
-\]
-TV is the supremum of absolute event differences. This order is attained for a bounded rank-two example. Even for a bounded projection, rule 1 can have error of order \(m^{-1/2}\). The guarantee concerns the mixture after resampling. A nonempty diffuse projection process and a fixed finite pool have disjoint supports.
+\end{proposition}
+So clipping alone can lose a square root even for a bounded projection.
 
-The input assumption matters. A merely a.e. specification on the product space does not specify the values on the diagonal. The theorem covers ordinary spectral kernels, including continuous positive kernels with their canonical diagonal. No smoothness assumption or prior knowledge of a spectral separation parameter or even the trace is needed. The rate constant need not be uniform as nonmandatory eigenvalues approach 1.
+\lead{Comments.} The averaging over the pool is necessary. Given the pool, the output lives on a finite set of points, and the distance from $\Pi$ is at least $\P(N\ge1)$. The diagonal matters too. A kernel that is given only almost everywhere on the product space does not determine it. Continuous positive kernels with their usual diagonal are covered. The first two rules use only values of $K$ at the pool, and no smoothness, trace or spectral gap has to be known. The constant in (b) can grow as eigenvalues below $1$ approach $1$. The spectral rule needs more input, namely $L$ and $\Phi$ at the pool. They cannot be computed from finitely many values of $K$, and the time to obtain them is not counted here. All statements assume exact arithmetic.
 
 \section{Factorial measures}
-
-Write \(K(x,y)=\langle \xi(x),\xi(y)\rangle\) with feature vector of square-root weighted eigenfunctions, \(d(x)=\|\xi(x)\|^2\), \(C=\int \xi\xi^*d\mu\), \(\tau=\operatorname{tr}C=\int d\). The nonzero spectra of \(K\) and \(C\) agree. Likewise \(M\) and \(S=m^{-1}\sum_i\xi(X_i)\xi(X_i)^*\) have the same nonzero spectrum. We use \(\delta_r=\det[K(x_i,x_j)]_{i,j\le r}\), including \(\delta_0=1\). These are the densities of the factorial measures of \(\Pi\) for \emph{ordered} distinct tuples. Their masses are at most \(\tau^r\) by Hadamard.
-
-For any finite configuration law or subprobability, one recovers its integral of an event indicator \(F\) from its factorial measures by integrating
+Write $K(x,y)=\langle\xi(x),\xi(y)\rangle$ with the vector $\xi$ of the functions $\sqrt{\lambda_i}\,\phi_i$, up to conjugation, and put $d(x)=\|\xi(x)\|^2=K(x,x)$ and $\Sigma=\int\xi\xi^*d\mu$. Then $K$ and $\Sigma$ have the same nonzero eigenvalues, and so have $M$ and $\widehat\Sigma=\frac1m\sum_i\xi(X_i)\xi(X_i)^*$. The number of points in $\Pi$ has all exponential moments, since it is a sum of independent Bernoulli variables with means $\lambda_i$ \cite{HKPV}. The factorial measure of order $r$ of $\Pi$, for ordered tuples of distinct points, has the density
 \[
- \frac1{r!}\sum_{J\subseteq[r]}(-1)^{r-|J|} F(\{x_j:j\in J\})
+ \delta_r(x)=\det[K(x_i,x_j)]_{i,j\le r}\le\prod_{i\le r}d(x_i),\qquad\delta_0=1,
 \]
-against measure \(r\) and summing over \(r\ge0\), whenever the absolute bound is summable. Indeed for any realized configuration the contributions of a proper subset cancel by inclusion-exclusion. Thus differences of event probabilities are bounded by the sum of \(2^r/r!\) times the total absolute differences of the factorial measures. For \(\Pi\) the sum is finite by the mass bound. For fixed \(m\) the pool has finite size.
+by Hadamard's inequality, and hence a mass at most $\tau^r$.
+\begin{lemma}[Events]\label{events}
+Let two subprobabilities on finite configurations have factorial measures $\alpha_r,\alpha_r'$ with $\sum_r2^r(\alpha_r+\alpha'_r)(\text{all tuples})/r!<\infty$. Then their values on any event differ by at most $\sum_r\frac{2^r}{r!}\|\alpha_r-\alpha_r'\|_1$.
+\end{lemma}
+\begin{proof}
+Let $F$ be the indicator of the event. Integrate $\frac1{r!}\sum_{J\subseteq[r]}(-1)^{r-|J|}F(\{x_j:j\in J\})$ against $\alpha_r$ and add over $r\ge0$. For a configuration $x$ this counts $\sum_{R\subseteq x}\sum_{J\subseteq R}(-1)^{|R|-|J|}F(J)$. All proper subsets $J$ of $x$ cancel, and $F(x)$ remains.
+\end{proof}
 
-\section{Consistency without a second moment}
+\section{Convergence of the first two rules}
+\lead{Clipping.} Clipping lowers a matrix in the order of positive matrices, so it does not increase principal minors. By independence the averaged minors of $M$ of order $r$ have the density $(m)_rm^{-r}\delta_r$ on ordered $r$-tuples, where $(m)_r=m(m-1)\cdots(m-r+1)$. So the averaged factorial measures $\alpha_r$ of the output are at most those of $\Pi$.
 
-For rule 1 every principal determinant decreases weakly under clipping by the positive semidefinite order. The expected raw \(r\)-tuple measure has density \((m)_r m^{-r}\delta_r\), by independence, zero for \(r>m\). Thus the averaged factorial measures of rule 1 are dominated by those of \(\Pi\).
+Next, $\widehat\Sigma\to\Sigma$ in probability in trace norm. Indeed let $R$ be the projection onto finitely many coordinates. Replacing $\xi$ by $R\xi$ changes $\xi\xi^*$ by at most $2\|\xi\|\|(1-R)\xi\|$ in trace norm, and the mean of this is arbitrarily small by Cauchy--Schwarz. In finite dimension use the law of large numbers. Hence every eigenvalue of $\widehat\Sigma$, in decreasing order, converges in probability to that of $\Sigma$, also after clipping. Given the pool, the mass of the factorial measure of order $r$ is $r!$ times the elementary symmetric polynomial of degree $r$ in the clipped eigenvalues. Keep only a fixed number of leading eigenvalues. This gives a lower bound whose mean converges to the same expression for $\Sigma$. If the number increases, this tends to $r!\,e_r(\lambda_1,\lambda_2,\dots)=\int\delta_r\,d\mu^r$. So the masses converge, and with $\alpha_r\le\delta_r$ we get $\|\alpha_r-\delta_r\|_1\to0$ for every $r$. Lemma~\ref{events} and dominated convergence prove (a) for clipping.
 
-The empirical covariance \(S\) converges to \(C\) in probability in trace norm. For example truncate to finitely many feature coordinates. For the orthogonal projection \(P\) onto these, the trace norm loss in each rank-one summand is at most \(2\|\xi\|\|(1-P)\xi\|\), with arbitrarily small expectation by Cauchy--Schwarz. In finite dimension use the integrable law of large numbers. Hence each leading eigenvalue converges in probability, also after clipping. The total \(r\)-tuple mass conditional on a pool is \(r!\) times the elementary symmetric polynomial in its clipped eigenvalues, by summing principal minors. Retaining only a fixed finite number of leading eigenvalues gives a lower bound whose expectation tends to the corresponding partial sum for \(C\). Increasing that number recovers \(\int\delta_r\), by Cauchy--Binet and orthonormality (or the Bernoulli count law in \href{https://arxiv.org/abs/math/0503110}{HKPV}). Domination now gives convergence in total absolute difference, then summability gives TV convergence.
+\lead{Five subpools.} $\Sigma$ has the eigenvalue $1$ with multiplicity $q\ge0$, and the other eigenvalues have a positive distance to $1$. By the convergence just shown, each count exceeds $q$ with probability $o(1)$. Let $\widehat q\le q$. The rule and clipping have the same eigenvectors. Couple the independent Bernoulli choices of eigenvectors, and then use the same projection draw if the choices agree. The choices differ with probability at most the sum of $1-\lambda$ over the first $q$ clipped eigenvalues, and its mean tends to $0$. This proves (a) for five subpools.\pmark
 
-Let \(q\) be the multiplicity at 1 in \(C\), with projector \(P_1\). Trace class gives a fixed positive gap between 1 and the rest, also for \(q=0\). For each subpool the probability of counting more than \(q\) tends to zero by the same convergence. Missing some of the first \(q\) eigenvalues in the estimate costs \(o(1)\) in TV. Indeed the conditional laws under the two rules have a common eigenbasis. Couple their independent Bernoulli choices and then the same projection draw when these choices agree. On \(\hat q\le q\) the probability of different outcomes is at most the sum of the deficits from 1 of the first \(q\) clipped eigenvalues, which tends to zero in expectation. This proves consistency of rule 2.
+\section{The rate: center first, then take absolute values}
+Let $A<\infty$. For a pool of size $l$ the mean squared Hilbert--Schmidt distance between its covariance and $\Sigma$ is $(A-\|\Sigma\|_\HS^2)/l$. So for large $m$ each group counts wrongly with probability $O_K(m^{-1/2})$, by the perturbation bound for eigenvalues and Markov's inequality at half of $m^{-1/4}$. The groups are independent, so the median is wrong with probability $O_K(m^{-3/2})$. Replacing $\widehat q$ by $q$ costs at most this in total variation. We now study the rule with $q$, for $m\ge q$.
 
-\section{The rate from centering before taking absolute values}
-
-Suppose \(A<\infty\). For a pool of size \(l\), the mean squared Hilbert--Schmidt error of its covariance is \((A-\|C\|_{\rm HS}^2)/l\). For large \(m\) a group therefore miscounts \(q\) with probability \(O_K(m^{-1/2})\), by the eigenvalue perturbation bound and Markov at \(m^{-1/4}\) (take half this tolerance). The five groups are independent. The median errs with probability \(O_K(m^{-3/2})\). Replacing \(\hat q\) by \(q\) everywhere in the output rule costs at most this much in TV. We now analyze this oracle rule without conditioning on the estimate.
-
-Fix a small \(\eta>0\), less than \(1/4\) and one quarter the gap below 1. Discard, \emph{only in the proof}, pools with \(\|S-C\|\ge\eta\), using operator norm. This removes a subprobability of mass \(O_K(1/m)\). The retained subprobability is exchangeable in pool indices. We may take \(m\ge q\), since the claim is asymptotic. On good pools let \(Q\) be the leading \(q\)-dimensional spectral projector of \(S\) and put
+\lead{Good pools.} Let $\eta>0$ be less than $\frac14$ and than a quarter of the gap below $1$. Discard, only in the proof, all pools with $\|\widehat\Sigma-\Sigma\|\ge\eta$ in operator norm. This removes a mass $O_K(1/m)$, and the remaining law of the pool is still exchangeable. On good pools let $Q$ be the projection onto the $q$ leading eigenvectors of $\widehat\Sigma$ and
 \[
-                 U(S)=I-Q+Q(S|_{\mathrm{ran}\,Q})^{-1}Q.
+ U=I-Q+Q(\widehat\Sigma|_{\ran Q})^{-1}Q .
 \]
-Use zero for the last term when \(q=0\). The discrete kernel is the Gram matrix of the features with inner product modified by \(U(S)\), divided by \(m\). Indeed in the singular value decomposition this replaces each of the top \(q\) eigenvalues by 1 and leaves the others unchanged. Here all the others are below 1.
+The kernel of the rule is $\frac1m[\langle\xi(X_i),U\xi(X_j)\rangle]$. Indeed $U$ turns the $q$ leading eigenvalues into $1$ and leaves the others unchanged, which are now below $1$. Let $P_1$ be the projection onto the eigenspace of $\Sigma$ at $1$, and $E=\widehat\Sigma-\Sigma$. Then
+\begin{equation}\label{first}
+ U=I-P_1EP_1+O_K(\|E\|^2)
+\end{equation}
+in operator norm. To see this, integrate the resolvent identity over the circle around $1$ whose radius is half the gap, which gives $\|Q-P_1\|=O_K(\|E\|)$. On $\ran Q$ invert $I+Q(\widehat\Sigma-I)Q$ to first order, with a remainder at most $2\|E\|^2$ since the leading eigenvalues are within $\|E\|<\frac14$ of $1$. Finally $Q(\Sigma-I)Q=(Q-P_1)(\Sigma-I)(Q-P_1)$ and $QEQ=P_1EP_1+O_K(\|E\|^2)$.
 
-For \(E=S-C\) on good pools,
+\lead{Fixing a few points.} Fix the first $r\le m$ points and write $E=H+J$ with
 \[
-                   U(S)=I-P_1 E P_1+O_K(\|E\|^2)                         \tag{1}
+ H=\frac1m\sum_{i>r}(\xi_i\xi_i^*-\Sigma),\qquad J=\frac1m\sum_{i\le r}(\xi_i\xi_i^*-\Sigma),\qquad\xi_i=\xi(X_i).
 \]
-in operator norm. To verify this, \(\|Q-P_1\|=O_K(\|E\|)\) follows by integrating the resolvent identity on the circle about 1 of radius half the gap. On \(\mathrm{ran}\,Q\) invert \(I+Q(S-I)Q\) to first order, with remainder at most \(2\|E\|^2\) by the leading eigenvalue bound. Then \(Q(C-I)Q=(Q-P_1)(C-I)(Q-P_1)\), and \(QEQ=P_1EP_1+O_K(\|E\|^2)\).
+Given these points, $\E H=0$, $\E\|H\|^2\le A/m$ and $\|J\|\le\frac1m\sum_{i\le r}(d(X_i)+\tau)$. Let $D_r(H)$ be the linear part of $\bigwedge^r(I-P_1HP_1)$ in $H$, with norm at most $r\|H\|$. For $r\ge1$ there is a constant $b=b_K$ with
+\begin{equation}\label{tensor}
+ \big\|\one_{\rm good}\textstyle\bigwedge^rU-I-D_r(H)\big\|\le b^r\big(\|H\|^2+\|J\|\big).
+\end{equation}
+On good pools expand the tensor power of \eqref{first}. All terms of second or higher order in $E$ have a total norm at most a constant to the power $r$ times $\|E\|^2$. If $\|J\|\le1$ then $\|E\|^2\le2\|H\|^2+2\|J\|$, and otherwise $\|E\|^2<1<\|J\|$. Dropping the linear term in $J$ costs at most $r\|J\|$. On bad pools $\|H\|$ or $\|J\|$ is at least $\eta/2$, so the right side also pays for $1+r\|H\|$.
 
-Hold \(r\le m\) sampled locations fixed, say the first \(r\), and write
+\lead{Averaging.} Take the conditional mean given the first $r$ points. The linear part vanishes. This is where averaging before taking absolute values saves a square root. Pair \eqref{tensor} with the exterior vector $\xi_1\wedge\dots\wedge\xi_r$, whose squared norm is $\delta_r\le\prod_{i\le r}d(X_i)$. The averaged factorial density of order $r$ on good pools is $(m)_rm^{-r}$ times the mean of $\one_{\rm good}\langle\bigwedge\xi_i,\bigwedge^rU\bigwedge\xi_i\rangle$. So its distance from $\delta_r$ in $L^1$ is at most
 \[
- H=m^{-1}\sum_{i>r}(\xi_i\xi_i^*-C),\quad
- J=m^{-1}\sum_{i\le r}(\xi_i\xi_i^*-C),\quad E=H+J.
+ \frac1m\binom r2\tau^r+\frac{b^r}m\big(A\tau^r+r(A+\tau^2)\tau^{r-1}\big),
 \]
-Conditionally, \(\mathbb EH=0\), \(\mathbb E\|H\|^2\le A/m\), and
-\(\|J\|\le m^{-1}\sum_{i\le r}(d(x_i)+\tau)\).
-Write \(D_r(H)\) for the linear part of \(\bigwedge^r(I-P_1 H P_1)\) in \(H\), of norm at most \(r\|H\|\). For \(r\ge1\) and a fixed \(B_K\) we have the deterministic estimate
+since $1-(m)_rm^{-r}\le\binom r2/m$ (Lemma~\ref{positions}). For $r>m$ the first term alone suffices. The case $\tau=0$ is trivial. For $r=0$ the difference is the discarded mass. Multiply by $2^r/r!$, add, and use Lemma~\ref{events}. This proves Theorem~\ref{main}(b).\pmark
+
+\section{The spectral rule given the pool}
+Let $j_s$ be the symmetric Janossy densities of $\Pi$. The law of $\Pi$ on configurations of $s$ points is the image of $j_s\,d\mu^s/s!$, for $s\ge0$. The process contains all eigenvectors with eigenvalue $1$ and each other one independently with probability $\lambda_i$, and then draws the projection process of the chosen vectors \cite{HKPV}. By the Cauchy--Binet formula this gives, first for finitely many eigenvectors and then by adding nonnegative terms,
+\begin{equation}\label{janossy}
+ j_s(x)=c_0\,[t^q]\det\big[L(x_i,x_j)+t\,\Phi(x_i)\Phi(x_j)^*\big]_{i,j\le s},\qquad c_0=\prod_{\lambda_i<1}(1-\lambda_i)>0,
+\end{equation}
+where $[t^q]$ is the coefficient of $t^q$.
+\begin{lemma}[Conditional law]\label{conditional}
+For $S\subseteq\{1,\dots,m\}$ let $w_S=m^{-|S|}j_{|S|}(X_S)$, and $Z=\sum_Sw_S$. Then $Z>0$ if and only if the columns of $V$ are independent. In this case the spectral rule selects $S$ with probability $w_S/Z$.
+\end{lemma}
+\begin{proof}
+For $t>0$ consider the discrete process on the pool that selects $S$ with probability $\det(B+tVV^*)_S/\det(I+B+tVV^*)$. By \eqref{janossy} the coefficient of $t^q$ in the numerator is $w_S/c_0$, and higher powers do not occur. So the coefficient of $t^q$ in the denominator is $Z/c_0$. It is also $\det(V^*V)$ times the determinant of the compression of $I+B$ to $(\ran V)^\perp$, which is positive exactly for independent columns. In this case the probabilities converge to $w_S/Z$ as $t\to\infty$. The correlation kernel is $I-(I+B+tVV^*)^{-1}$. In the splitting $\ran P\oplus(\ran P)^\perp$ all blocks of the inverse tend to $0$ except the last, which tends to the inverse of the compression of $I+B$. So the kernel tends to $P+C(I+C)^{-1}$.
+\end{proof}
+Processes of this form are the extended L-ensembles of \cite{TBUA}.
+
+\section{Counting overlaps}
+\begin{lemma}[Positions]\label{positions}
+Let $f\ge0$ be a measurable function of $s$ points. Then
 \[
- \left\|{\bf1}_{\rm good}\bigwedge^r U(S)-I-D_r(H)\right\|
-        \le B_K^r\big(\|H\|^2+\|J\|\big).                               \tag{2}
+ \E\sum_{|S|=s}f(X_S)=\frac{(m)_s}{s!}\int f\,d\mu^s ,\qquad 0\le1-\frac{(m)_s}{m^s}\le\frac1m\binom s2 .
 \]
-The term with indicator is defined as zero off the good set. On the good set expand the tensor power of (1) and restrict to the alternating tensors. Terms of second or higher order in \(E\) have total norm at most a constant to the \(r\) times \(\|E\|^2\). Use \(\|E\|^2\le 2\|H\|^2+2\|J\|\) when \(\|J\|\le1\), and \(\|E\|<1\) otherwise. Dropping the linear term in \(J\) costs at most \(r\|J\|\). Off the good set, either \(\|H\|\ge\eta/2\) or \(\|J\|\ge\eta/2\), so the right side also pays for \(1+r\|H\|\). This proves (2).
-
-
-Take conditional expectation first. The linear part vanishes. Pair (2) with the exterior vector \(\xi_1\wedge\cdots\wedge \xi_r\), of squared norm \(\delta_r\le\prod_{i\le r}d(x_i)\). The resulting quadratic form on the left before subtraction is exactly the conditional expected modified determinant with the good indicator. The averaged factorial density of the retained subprobability is this quantity times \((m)_r/m^r\). Thus its integrated absolute difference from \(\delta_r\) is at most
+\end{lemma}
+\begin{proof}
+There are $(m)_s/s!$ sets $S$ of positions, and for each of them $X_S$, in the order of the positions, has the law $\mu^s$. The number $(m)_s/m^s$ is the probability that $s$ independent uniform positions are distinct. Each of the $\binom s2$ pairs coincides with probability $1/m$.
+\end{proof}
+\begin{lemma}[Overlaps]\label{overlaps}
+$\displaystyle\sum_{S\cap T\ne\varnothing}\E\,w_Sw_T\le\sum_{r\ge1}\frac1{r!\,m^r}\int\delta_r^2\,d\mu^r\le e^{A/m}-1.$
+\end{lemma}
+\begin{proof}
+Let $r=|S\cap T|\ge1$, $a=|S\setminus T|$, $b=|T\setminus S|$ and $n=r+a+b$. There are $(m)_n/(r!\,a!\,b!)$ such pairs. With
 \[
-  \frac{\binom r2}{m}\tau^r+
-  \frac{B_K^r}{m}
-       \big(A\tau^r+r(A+\tau^2)\tau^{r-1}\big).                        \tag{3}
+ H_a(x)=\frac1{a!}\int j_{r+a}(x,y)\,d\mu^a(y)
 \]
-Here \(1-(m)_r/m^r\le\binom r2/m\) by uniform address collisions. The first term alone suffices when \(r>m\). The empty law case \(\tau=0\) is immediate. The zeroth difference is the discarded mass. Summing (3) against \(2^r/r!\) proves the announced rate, including the oracle replacement and bad-pool losses. In particular we never require a third moment of the diagonal. Keeping the held-out term \(J\) only to first order in the bound is important.
-
-\newpage
-\section{Sharp examples and related work}
-
-On two equal halves of \([0,1]\) take orthonormal features \(\sqrt2\) times each half's indicator, with both eigenvalues \(1/2\). The Gram kernel equals 1 within each half and 0 across. For rule 1 the probability of two outputs is \(\mathbb E[(B/m)(1-B/m)]=(1-1/m)/4\), \(B\sim\mathrm{Bin}(m,1/2)\). The target gives \(1/4\). For rule 2 the probability of changing this outcome relative to rule 1 is \(O(m^{-3/2})\) by the median bound with \(q=0\). Thus the order is sharp for this rule. For rule 1 alone use instead a single mandatory feature \(\sqrt2\) times the left indicator. The target gives one uniform point there. The discrete law assigns the empty set probability \(\mathbb E(1-2B/m)_+=\Theta(m^{-1/2})\), by symmetry and the binomial central limit theorem with bounded second moments of the normalized variable. Given nonemptiness the point is uniform on the left.
-
-The \href{https://mathoverflow.net/questions/451077/discrete-approximation-of-continuous-determinantal-point-processes}{original question and Nystr\"om update} allow a kernel depending on the pool. \href{https://arxiv.org/abs/1311.2971}{Affandi et al.} use approximate continuous features. \href{https://arxiv.org/abs/2603.01670}{Statistical Consistency of Discrete-to-Continuous Limits} studies concentration of statistics under weak coherency. The estimates here are for annealed TV of a single discrete sample using the original correlation Gram matrix. The overlap argument in Section~6 gives a different, explicit bound with access to the resolvent and mandatory space. Both arguments average before estimating an event difference. The Bernoulli and projection representation is classical. No claim of exhaustive priority, numerical robustness of eigensolvers or formal verification.
-
-
-\section{An explicit bound with spectral access}
-We now use a different input model. The law of the pool stays the same, but the algorithm uses the population eigenspace at one and a resolvent on its complement. We give the assumptions again to make the bound self-contained.
-
-Let \(\mu\) be an atomless probability on a standard Borel space. Let \(K\) be a positive self-adjoint trace-class contraction on \(L^2(\mu)\), with the usual spectral representative including its diagonal. Write \(\Phi\) for a row of orthonormal eigenfunctions of eigenvalue 1, of dimension \(q\), and
+and by symmetry of $j$ and independence given the common points, each pair contributes $m^{-n-r}a!\,b!\int H_aH_b\,d\mu^r$. Since $(m)_n\le m^n$, the pairs with these numbers contribute at most $\frac1{r!\,m^r}\int H_aH_b\,d\mu^r$. Now add over all $a,b\ge0$. We have $\sum_aH_a=\delta_r$, since both sides are the density for ordered $r$-tuples of points of $\Pi$. By Hadamard's inequality $\int\delta_r^2\,d\mu^r\le A^r$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{main}(c)]
+Fix an event $\mathcal E$ and let $D=\sum_Sw_S\one_{X_S\in\mathcal E}$. Let $q_{\mathcal E}$ be the probability that the output lies in $\mathcal E$, given the pool. By Lemma~\ref{conditional} $Zq_{\mathcal E}=D$, also if $Z=0$. Hence
+\begin{equation}\label{tangent}
+ q_{\mathcal E}+DZ-2D=q_{\mathcal E}(1-Z)^2\ge0 .
+\end{equation}
+By Lemma~\ref{positions} $\E D=\sum_s\frac{(m)_s}{m^s}\,\Pi(\mathcal E,N=s)$, so $\Pi(\mathcal E)-\E D\le\E\binom N2/m$, and $\E Z\le1$. In $\E DZ$ the pairs of disjoint sets $S,T$ contribute at most $\E D\,\E Z\le\E D$, by independence. The other pairs contribute at most $e^{A/m}-1$ by Lemma~\ref{overlaps}. So
 \[
- L(x,y)=\sum_{0<\lambda_i<1}\frac{\lambda_i}{1-\lambda_i}
-                    \phi_i(x)\overline{\phi_i(y)}.
+ Q_m(\mathcal E)=\E q_{\mathcal E}\ge2\,\E D-\E DZ\ge\E D-(e^{A/m}-1)\ge\Pi(\mathcal E)-\frac1m\,\E\binom N2-(e^{A/m}-1).
 \]
-Use the orthonormal spectral expansion of \(K\) for the \(\phi_i\). All diagonals here are integrable since the nonmandatory eigenvalues are summable and bounded away from 1 for any fixed \(K\). The sums define Gram matrices almost surely by Cauchy--Schwarz.
-
-Draw \(m\ge1\) iid locations \(X_i\sim\mu\). Put \(V_{i,:}=\Phi(X_i)/\sqrt m\), \(B_{ij}=L(X_i,X_j)/m\). If the columns of \(V\) are dependent, return the empty set (a zero kernel). Otherwise let \(P\) project onto their span, \(C=(I-P)B(I-P)\), and draw the discrete DPP on these locations with kernel
+The same bound for the complement of $\mathcal E$ gives the other sign.
+\end{proof}
+Here too the mean is taken before the largest event is chosen.
+\begin{proof}[Proof of Theorem~\ref{main}(a), spectral rule]
+We show that $Z\to1$ in $L^1$, without a second moment. Let $Z_s$ be the part of $Z$ with $|S|=s$. For $s\ge1$ and $\beta>0$ replace $j_s$ by $\min(j_s,\beta)$ and call the sum $Z_s^\beta$. Disjoint sets $S,T$ have covariance zero, and by the count of pairs in the last proof
 \[
-                        P+C(I+C)^{-1}.
+ \Var Z_s^\beta\le\beta^2\sum_{r=1}^s\frac{m^{-r}}{r!\,((s-r)!)^2}\longrightarrow0 .
 \]
-For \(q=0\) set \(P=0\). For a pure projection with full column rank this is just orthonormalizing the sampled columns and sampling that projection.
+By Lemma~\ref{positions} $\E Z_s^\beta\to\int\min(j_s,\beta)\,d\mu^s/s!$, and $\E|Z_s-Z_s^\beta|\le\int(j_s-\beta)_+\,d\mu^s/s!$. With $\beta\to\infty$ this gives $Z_s\to\P(N=s)$ in $L^1$. The variable $Z_0$ is constant, and $\E\sum_{s>k}Z_s\le\P(N>k)$. So $Z\to1$ in $L^1$. For every event $|q_{\mathcal E}-D|=q_{\mathcal E}|1-Z|$ and $0\le\Pi(\mathcal E)-\E D\le1-\E Z$. Hence $\|Q_m-\Pi\|_\TV\le\E|1-Z|+1-\E Z\to0$.
+\end{proof}
 
-Write \(Q_m\) for the output law averaged over the pool, \(\Pi\) for the intended process, \(N\) for its count, \(A=\int K(x,x)^2\,d\mu(x)\). Then
+\section{Sharp examples}
+We prove Proposition~\ref{sharp}. Let $\mathcal B$ be the number of pool points in $[0,\frac12]$, with the law $\Bin(m,\frac12)$.
+
+(a) $K$ is $1$ if both points lie in the same half and $0$ otherwise. So $M$ has the nonzero eigenvalues $\mathcal B/m$ and $1-\mathcal B/m$, and clipping changes nothing. The probability of two output points is $\E\frac{\mathcal B}m(1-\frac{\mathcal B}m)=\frac14(1-\frac1m)$, and for $\Pi$ it is $\frac14$. Here $q=0$, and by Section~4 the rule with five subpools differs with probability $O(m^{-3/2})$.
+
+(b) $\Pi$ has exactly one point. $M$ has the single nonzero eigenvalue $2\mathcal B/m$. So the output is empty with probability $\E(1-2\mathcal B/m)_+$. As $\sqrt m\,(2\mathcal B/m-1)$ tends to a standard normal variable $G$ with bounded second moments, this is $(\E G_-+o(1))/\sqrt m$ with $\E G_-=1/\sqrt{2\pi}$.
+
+(c) Here $L=\psi\otimes\psi$, and $B$ has the single nonzero eigenvalue $\mathcal U=2\mathcal B/m$. The output is nonempty with probability $\mathcal U/(1+\mathcal U)$ given the pool, and for $\Pi$ the probability is $\frac12$. Since $\E\mathcal U=1$, $\Var\mathcal U=\frac1m$ and $\mathcal U\le2$,
 \[
- \|Q_m-\Pi\|_{\rm TV}\longrightarrow0,\qquad
- \|Q_m-\Pi\|_{\rm TV}
- \le \frac{\mathbb E\binom N2}{m}+\exp(A/m)-1.                         \tag{4}
+ \frac12-\E\frac{\mathcal U}{1+\mathcal U}=\E\frac{(\mathcal U-1)^2}{4(1+\mathcal U)}\ge\frac1{12m} .
 \]
-The bound is useful when \(A<\infty\), while convergence always holds. Here TV is the supremum of absolute event differences. The numerator in the first term is \(((\operatorname{tr}K)^2-\operatorname{tr}K^2)/2\). In general order \(1/m\) cannot be improved for this algorithm.
+This proves all three parts.\pmark
 
-\newpage
-\subsection{Conditional law}
+\section{Earlier work}
+The question is \href{https://mathoverflow.net/questions/451077}{MathOverflow 451077}. It asks for one discrete draw from an independent pool, with a kernel that may depend on the pool. Its update mentions Nystr\"om approximations. Affandi, Fox and Taskar \cite{AFT} approximate the continuous kernel by a kernel of low rank. Jaquard and Keriven \cite{JK} study when statistics of discrete processes agree with those of a continuous limit, under a condition of weak coherency. Here we bound the total variation distance for one discrete draw from an independent pool. Rezaei and Oveis Gharan \cite{RO} sample continuous processes of a fixed size by a Markov chain, which has a different input. The representation by Bernoulli choices and projections is classical \cite{HKPV}, and extended L-ensembles are due to Tremblay, Barthelm\'e, Usevich and Amblard \cite{TBUA}. The literature searches in December 2026 were not exhaustive, and we make no claim of priority.
 
-Use symmetric Janossy densities \(j_s\), normalized so the law on unordered \(s\)-point configurations integrates \(j_s/s!\) over ordered tuples. Include \(s=0\). Write \(c_0=\prod_{\lambda_i<1}(1-\lambda_i)>0\). With \(t\) a formal variable,
-\[
- j_s(x)=c_0[t^q]\det\big[L(x_i,x_j)+t\,\Phi(x_i)\Phi(x_j)^*\big]_{i,j=1}^s.
-\]
-Indeed the process selects all mandatory columns and the others independently with probabilities \(\lambda_i\), then draws the projection on the selected columns. Expanding its squared evaluation determinant by Cauchy--Binet gives this identity, first with finitely many columns, then by summing nonnegative squared minors. The mixture follows directly by expanding the correlation minors and averaging inclusion of each column set. These correlations determine the law since the count has all exponential moments by the Bernoulli product (or use Hadamard's bound for the Fredholm expansion). See \href{https://arxiv.org/abs/math/0503110}{Hough, Krishnapur, Peres and Vir\'ag}. The fixed-column model is the \href{https://arxiv.org/abs/2107.06345}{extended L-ensemble}.
+\section{What is verified}
+\begin{scopetable}{Statement}{Verification}
+Theorem~\ref{main}, Proposition~\ref{sharp}, Lemmas \ref{events} and \ref{conditional} & Written proofs\\
+Lemma~\ref{positions} & Lean for finite uniform laws, \lean{Pool.poolFactor}, \lean{Pool.collision}\\
+Lemma~\ref{overlaps}, the number of pairs and the sum over $a,b$ & Lean for finite tables, \lean{Pool.overlap}, \lean{Pool.sharedSquare}\\
+Proof of Theorem~\ref{main}(c), one event & Lean for finite tables, \lean{Pool.finitePool}\\
+Lemma~\ref{conditional} and the numbers in Proposition~\ref{sharp} & Exact rational arithmetic in small cases, \lean{pool_check.py}\\
+\end{scopetable}
+The file \lean{Pool.lean} works with natural numbers after multiplication by common denominators. It uses Lean 4.37.1 without Mathlib, and only the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The theorem \lean{finitePool} proves the inequality for one event with the sum over intersecting pairs, for finitely many equally likely pools. Its hypotheses are the normalization $Zq_{\mathcal E}=D$, the product rule for disjoint sets, which \lean{independent} proves for finite uniform laws, the formula for the means and $\E Z\le1$. Nothing in Lean concerns the kernel $K$, the formula \eqref{janossy}, Lemma~\ref{conditional}, integrals, limits or total variation. The translation between the list sums in the file and the sums in Section~6 is written. So Lean does not prove \eqref{explicit}.
 
-Put \(w_S=m^{-|S|} j_{|S|}(X_S)\) and \(Z=\sum_{S\subseteq[m]}w_S\). If \(Z>0\), the conditional law on the pool assigns probability \(w_S/Z\). To see this, take the ordinary discrete L-ensemble with matrix \(B+tVV^*\), let \(t\to+\infty\), and compare leading coefficients of the principal minors and their sum. That sum is \(\det(I+B+tVV^*)\), of degree \(q\) with positive leading coefficient exactly when \(V\) has full column rank. In the split into \(\operatorname{ran}P\) and its orthogonal complement the top-left inverse block of \(I+B+tVV^*\) tends to zero, as do the off-diagonal inverse blocks, while the bottom-right one tends to the inverse of the compression of \(I+B\). Hence the limiting correlation kernel \(I-(I+B+tVV^*)^{-1}\) is the displayed algorithm. This also follows by the same finite Schur calculation as in \href{https://github.com/Sinity/determinantal-entropy/blob/7f20a97bba877f8ed3e6b7d70d55bf7d9ba96db3/odds.tex#L109}{the calculation for conditional odds, Section 2}. Rank deficiency gives \(Z=0\) and is covered by the fallback.
+AI systems developed the arguments, programs, formal proofs and text under Sinity's direction. There has been no independent human review. The first edition of this paper is of the same date and has the same main results. Source and programs are at \href{https://github.com/Sinity/determinantal-entropy}{github.com/Sinity/determinantal-entropy}. The text is available under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}, the code under Apache 2.0.
 
-\subsection{An overlap estimate}
-
-Write \(D(E)=\sum_S w_S{\bf1}_{X_S\in E}\). Then \(D(\Omega)=Z\), and \(\mathbb ED\) is the target law multiplied on size \(s\) by \((m)_s/m^s\), with falling factorial zero for \(s>m\). Thus it is a submeasure, missing mass
-\[
-  \delta=1-\mathbb EZ\le\mathbb E\binom N2/m
-\]
-by the union bound on collisions of uniform addresses. For every event \(E\),
-\[
- Q_m(E)\ge 2\mathbb ED(E)-\mathbb E[D(E)Z]
-\]
-by \(1/z\ge2-z\) for \(z>0\), with both terms inside zero at \(Z=0\). In the product sum the disjoint pairs \(S,T\) contribute at most \(\mathbb ED(E)\), by independence for disjoint samples and \(\sum_T\mathbb Ew_T\le1\). This is where averaging \emph{before} taking the supremum saves a square root.
-
-For overlap \(r\ge1\), put \(a=|S\setminus T|\), \(b=|T\setminus S|\). Dropping the event, the number of ordered pairs is \((m)_{r+a+b}/(r!a!b!)\), and each integral carries \(m^{-2r-a-b}\). Use nonnegativity and extend both sums to infinity. The total is at most
-\[
- \frac{m^{-r}}{r!}\int
- \left(\sum_{a\ge0}\frac1{a!}\int j_{r+a}(x,y)\,d\mu^a(y)\right)^2d\mu^r(x)
-   =\frac{m^{-r}}{r!}\int\rho_r(x)^2\,d\mu^r(x)
-   \le \frac{(A/m)^r}{r!}.
-\]
-The equality counts ordered \(r\)-tuples in the configuration, and the last bound is Hadamard's inequality for the correlation Gram matrix. Summing bounds \(\Pi(E)-Q_m(E)\) by (4). Complements suffice for the other sign.
-
-Even without a square-integrable diagonal, \(Z\to1\) in \(L^1\). Each fixed size term is a falling-factorial correction times an average of an integrable function of distinct iid coordinates divided by \(s!\). For bounded integrands its variance tends to zero by the same overlap count, and truncation in \(L^1(\mu^s)\) costs uniformly at most the integral of the discarded part divided by \(s!\). The expected size tail is bounded by the target count tail. The distance between the unconditional normalized law and the mean unnormalized measure on any event is at most \(\mathbb E|1-Z|\), including the fallback. Add \(\delta\to0\).
-
-\subsection{A sharp example and the limits}
-
-Take \([0,1]\) with Lebesgue measure, a single eigenvalue \(1/2\) and \(\phi=\sqrt2\,{\bf1}_{[0,1/2]}\). Given the pool the probability of nonemptiness is \(U/(1+U)\) with \(U=2\,{\rm Bin}(m,1/2)/m\). The deficit from \(1/2\) after averaging is
-\[
- \mathbb E\frac{(U-1)^2}{4(1+U)}\ge\frac1{12m}
-\]
-since \(\mathbb EU=1\) and \(\operatorname{Var}U=1/m\). The algorithm assumes the spectral data above or equivalent evaluation access. It does not by itself compute the Fredholm resolvent from finitely many point queries to \(K\). The time to obtain those data is outside (4). \href{https://arxiv.org/abs/1810.08867}{Continuous fixed-size Gibbs sampling} has a different input and transition rule.
-
-
-\medskip
-\noindent\small\textit{Provenance.} AI systems developed and checked these arguments and prepared the text under Sinity's direction. Written proofs. No formal verification, human peer review or priority claim.
+\setlength{\bibwidth}{3.8em}
+\references
+\bibentry{AFT}{R. H. Affandi, E. B. Fox and B. Taskar. \href{https://arxiv.org/abs/1311.2971}{\emph{Approximate inference in continuous determinantal point processes}}. arXiv:1311.2971.}
+\bibentry{HKPV}{J. B. Hough, M. Krishnapur, Y. Peres and B. Vir\'ag. \href{https://arxiv.org/abs/math/0503110}{\emph{Determinantal processes and independence}}. Probability Surveys 3 (2006), 206--229.}
+\bibentry{JK}{H. Jaquard and N. Keriven. \href{https://arxiv.org/abs/2603.01670}{\emph{Statistical consistency of discrete-to-continuous limits of determinantal point processes}}. arXiv:2603.01670.}
+\bibentry{RO}{A. Rezaei and S. Oveis Gharan. \href{https://arxiv.org/abs/1810.08867}{\emph{A polynomial time MCMC method for sampling from continuous DPPs}}. arXiv:1810.08867.}
+\bibentry{TBUA}{N. Tremblay, S. Barthelm\'e, K. Usevich and P.-O. Amblard. \href{https://arxiv.org/abs/2107.06345}{\emph{Extended L-ensembles: a new representation for determinantal point processes}}. Annals of Applied Probability 33 (2023), 613--640.}
 \end{document}
