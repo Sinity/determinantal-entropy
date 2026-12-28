@@ -1,5 +1,7 @@
 # Density bounds for finitely dependent hard-core processes on the line
 
+> The paper that this page belongs to is now part of [*How dense can a finitely dependent hard-core process be?*](../hard-core/). The files here stay as they were.
+
 Sinity · Research preprint, version 2 · 28 December 2026
 
 [Paper](density.pdf) · [LaTeX source](density.tex) · [Lean supplement](Density.lean)

@@ -1,0 +1,847 @@
+\documentclass[11pt,a4paper]{article}
+\makeatletter
+% sinity-paper.sty: shared style of the Sinity mathematics papers. 2026-12-22.
+% Plain pdfLaTeX, two runs. Fonts: newpx (Pagella), Source Sans Pro, both in TeX Live.
+% Usage: \documentclass[11pt,a4paper]{article} \usepackage{sinity-paper}
+% --- reproducible PDF
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+% --- page and fonts
+\usepackage[T1]{fontenc}
+\usepackage[top=25.5mm,bottom=25mm,left=30mm,right=27mm,headheight=24pt,headsep=20pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{newpxtext,newpxmath}
+\newcommand*{\SourceSansPro@scale}{0.94}% select T1 directly, no LY1 encoding needed
+\renewcommand*{\sfdefault}{SourceSansPro-TLF}
+\usepackage{microtype}
+\usepackage{tikz,fancyhdr,needspace,booktabs,array}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{colorlinks=true,urlcolor=jade,linkcolor=jade,citecolor=jade,
+  hypertexnames=false,pdfauthor={Sinity},pdfdisplaydoctitle=true}
+\urlstyle{same}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb{N}}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+% --- colours. jade: links, labels, marked objects. clay: second kind, or "not in Lean".
+\definecolor{ink}{HTML}{152B38}
+\definecolor{bodyink}{HTML}{17232B}
+\definecolor{jade}{HTML}{006F68}
+\definecolor{clay}{HTML}{994925}
+\definecolor{plum}{HTML}{6A4C93}
+\definecolor{muted}{HTML}{4B626B}
+\definecolor{thinrule}{HTML}{B9CDCC}
+\definecolor{sea}{HTML}{D9EFEB}
+\definecolor{paper}{HTML}{F0F5F5}
+\definecolor{warm}{HTML}{F9E5D8}
+\definecolor{amber}{HTML}{FFF4DC}
+\colorlet{lacquer}{clay}\colorlet{wash}{paper}
+% --- paragraphs and displays
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\jot}{4pt}
+\renewcommand{\baselinestretch}{1.04}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\belowdisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\abovedisplayshortskip}{4pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{7pt plus 1.5pt minus 1.5pt}%
+  \color{bodyink}}
+\clubpenalty=10000 \@clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=7500
+\raggedbottom
+% --- small building blocks
+\newcommand{\smallcapline}[1]{{\sffamily\bfseries\fontsize{8.4}{10}\selectfont\textls[120]{#1}}}
+\newcommand{\orient}[1]{\textcolor{jade}{\smallcapline{#1}}}
+\newcommand{\hairline}{\par\nointerlineskip{\color{thinrule}\hrule height .45pt}\nointerlineskip}
+\newcommand{\masthead}[1]{{\color{muted}\sffamily\fontsize{9.2}{11}\selectfont #1}}
+\newcommand{\slashsep}{\hspace{1.2em}\textcolor{thinrule}{/}\hspace{1.2em}}
+\newcommand{\bd}[1]{\textbf{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\noindent\bd{#1}\enspace}
+\newcommand{\word}[1]{\textnormal{\texttt{#1}}}
+\newcommand{\lean}[1]{\leavevmode{\ttfamily\small\detokenize{#1}}}% Lean names, _ allowed
+% material at the end of the last line, or on a line of its own if it does not fit
+\newcommand{\flushend}[1]{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil\hbox{#1}%
+  {\parfillskip=0pt\finalhyphendemerits=0\par}}
+\newcommand{\pmark}{\flushend{\textcolor{jade}{$\blacksquare$}}}
+\let\sq\pmark
+% --- opening block. \papertitle[size]{title, \\ allowed}{credit line}
+\newcommand{\@field}{}\newcommand{\field}[1]{\renewcommand{\@field}{#1}}
+\newcommand{\@short}{}\newcommand{\shorttitle}[1]{\renewcommand{\@short}{#1}}
+\newcommand{\@version}{}\newcommand{\version}[1]{\renewcommand{\@version}{#1}}
+\newcommand{\@pdate}{}\newcommand{\paperdate}[1]{\renewcommand{\@pdate}{#1}}
+\newcommand{\@flinks}{}\newcommand{\footlinks}[1]{\renewcommand{\@flinks}{#1}}
+\newcommand{\papertitle}[3][30]{\thispagestyle{opening}\pdfbookmark[0]{\@short}{title}%
+  {\fontsize{#1}{\fpeval{1.14*#1}}\selectfont\bfseries\color{ink}#2\par}\vspace{8pt}%
+  {\sffamily\color{ink}\large\bfseries Sinity\par}%
+  {\sffamily\small\color{muted}#3\par}\vspace{9pt}}
+\AtEndDocument{\label{lastpage}}
+% --- running heads
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{jade}\smallcapline{SINITY}}
+\fancyhead[R]{\masthead{\@short}}
+\fancyfoot[L]{\masthead{\ifx\@flinks\@empty\else\@flinks\slashsep\fi\@pdate}}
+\fancyfoot[R]{\masthead{\textbf{\textcolor{ink}{\thepage}}\hspace{.6em}/\hspace{.6em}\pageref*{lastpage}}}
+\renewcommand{\headrulewidth}{.4pt}\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{thinrule}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{%
+  \fancyhead[L]{\color{jade}\smallcapline{\@field}}%
+  \fancyhead[R]{\masthead{\ifx\@version\@empty\else\@version\slashsep\fi\@pdate}}%
+  \fancyfoot[L]{\masthead{\@flinks}}}
+% --- headings. \parttitle{number}{title} sets the label sec:number
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt plus -3pt minus -2pt}{2.6pt}%
+  {\color{jade}\sffamily\bfseries\fontsize{12.6}{15.5}\selectfont}}
+\newcommand{\parttitle}[2]{\Needspace{7\baselineskip}\par\addvspace{16pt}%
+  \phantomsection\def\@currentlabel{#1}\label{sec:#1}\pdfbookmark[1]{#1\space\space#2}{sec:#1}%
+  {\color{ink}\fontsize{18}{22}\selectfont\bfseries
+  \noindent\llap{\textcolor{jade}{\fontsize{15}{18}\selectfont #1}\hspace{11pt}}#2\par}%
+  \nobreak\vspace{1.5pt}\@afterheading}
+\let\stitle\parttitle
+% --- statements. Headline results in a box; the others run in, with Lean names at the end
+\newcommand{\thmbox}[2]{\par\vspace{10pt}\hairline\vspace{7pt}\orient{#1}\par\nobreak{#2\par}\vspace{7pt}\hairline\vspace{7pt}}
+\newcommand{\@leansmall}[1]{{\ttfamily\detokenize{#1}}}
+\newcommand{\@endtag}{}
+\newcommand{\stmt}[2][jade]{\par\if@nobreak\vspace{2pt}\nobreak\else\Needspace{3\baselineskip}\addvspace{7pt}\fi\gdef\@endtag{}%
+  \noindent\textcolor{#1}{\smallcapline{#2}}\quad\ignorespaces}
+\newcommand{\thm}[2]{\stmt{THEOREM #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\lem}[2]{\stmt{LEMMA #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\cathm}[1]{\stmt[clay]{COMPUTER-ASSISTED THEOREM #1}}
+\newcommand{\wthm}[1]{\stmt[clay]{THEOREM #1}\gdef\@endtag{\textcolor{clay}{\sffamily written proof, not formalized}}}
+\newsavebox{\@tagbox}
+\newcommand{\upr}{\ifx\@endtag\@empty\par\else
+  \sbox{\@tagbox}{\footnotesize\color{muted}[\@endtag]}%
+  \ifdim\wd\@tagbox>\linewidth\par{\raggedleft\footnotesize\color{muted}[\@endtag]\par}%
+  \else\flushend{\usebox{\@tagbox}}\fi\fi\gdef\@endtag{}\addvspace{3pt}}
+\newcommand{\leanend}[1]{\flushend{\footnotesize\color{muted}[\@leansmall{#1}]}}% inside \thmbox
+\newcommand{\pf}{\par\noindent\textit{Proof.}\ \ignorespaces}
+\newcommand{\pfs}{\par\noindent\textit{Proof sketch.}\ \ignorespaces}
+\renewcommand{\tagform@}[1]{\maketag@@@{\color{jade}\sffamily\small(\ignorespaces#1\unskip\@@italiccorr)}}
+% --- captions, notes, lists
+\newcommand{\figcaption}[2]{\par\vspace{2pt}{\small\bd{Figure #1.}\enspace #2\par}\vspace{5pt}}
+% \fig{number}{picture}{caption}: picture and caption never part. Prefer it to \figcaption.
+\newcommand{\fig}[3]{\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering #2\par}\vspace{7pt}%
+  {\small\bd{Figure #1.}\enspace #3\par}\end{minipage}\par\addvspace{9pt}}
+\newcommand{\tabcap}[2]{\par\nobreak\vspace{2pt}{\small\bd{Table #1.}\enspace #2\par}\vspace{5pt}}
+% what Lean checked: rows  \lean{names} & Theorem 1.1 \\   The option replaces the first heading.
+\newenvironment{leantable}[1][Lean name]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
+  \renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.77\linewidth}@{\hspace{4mm}}l@{}}\toprule
+  {\sffamily\bfseries #1}&{\sffamily\bfseries In this paper}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
+% what was checked: rows  statement & where or how \\   Both columns wrap.
+\newenvironment{scopetable}[2]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
+  \renewcommand{\arraystretch}{1.14}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.49\linewidth}@{\hspace{4mm}}>{\raggedright\arraybackslash}p{.46\linewidth}@{}}\toprule
+  {\sffamily\bfseries #1}&{\sffamily\bfseries #2}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
+\newcommand{\notebox}[2]{\par\addvspace{4pt}\begingroup\setlength{\fboxsep}{6pt}\noindent
+  \colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small #2}}\endgroup\par\addvspace{4pt}}
+\newcommand{\entry}[2]{\par\noindent\hangindent=1.7em\hangafter=1%
+  \makebox[1.7em][l]{\textcolor{jade}{\sffamily\bfseries #1}}#2\par}
+% --- references. \bibentry{key}{text}; \cite{key}, \cite{a,b} (no spaces), \cite[Section 3]{key} link to it
+\newlength{\bibwidth}\setlength{\bibwidth}{1.7em}
+\newcommand{\references}{\par\addvspace{14pt}\Needspace{6\baselineskip}\hairline\vspace{7pt}%
+  \phantomsection\pdfbookmark[1]{References}{refs}\orient{REFERENCES}\par\nobreak}
+\newcommand{\bibentry}[2]{{\small\emergencystretch=3em\par\noindent\hangindent=\bibwidth\hangafter=1%
+  \hypertarget{bib:#1}{\makebox[\bibwidth][l]{\textcolor{jade}{\sffamily\bfseries #1}}}#2\par}}
+\renewcommand{\cite}[2][]{\textcolor{jade}{[\def\@sep{}\@for\@k:=#2\do{\@sep\def\@sep{,\,}%
+  \hyperlink{bib:\@k}{\@k}}%
+  \if\relax\detokenize{#1}\relax\else, #1\fi]}}
+\newcommand{\provenance}[1]{\par\addvspace{12pt}\Needspace{4\baselineskip}\hairline\vspace{7pt}{\sffamily\small\color{muted}\bd{Provenance.} #1\par}}
+% --- tiles. \pinwheel{x}{y}{cell side}{centre side}
+\newcommand{\pinwheel}[4]{%
+  \pgfmathsetmacro{\ga}{(#3-#4)/2}\pgfmathsetmacro{\gb}{\ga+#4}
+  \draw[white,line width=.9pt] (#1+\gb,#2)--++(0,\ga) (#1+#3,#2+\gb)--++(-\ga,0) (#1+\ga,#2+#3)--++(0,-\ga) (#1,#2+\ga)--++(\ga,0);
+  \fill[ink] (#1+\ga,#2+\ga) rectangle ++(#4,#4);}
+% --- words. \offer{history}{0/x,1/x,2/o}: letters offered after a word; o continues, x completes a forbidden power
+\newcommand{\offer}[2]{\begin{tikzpicture}[x=9mm,y=1mm,baseline=0]
+  \foreach \l/\k [count=\i] in {#2} {\global\let\offern\i}
+  \coordinate (r) at ({(\offern+1)/2},15);
+  \foreach \l/\k [count=\i] in {#2} {\if x\k
+      \draw[clay,line width=.7pt,densely dashed] (r)--(\i,3.2);\draw[clay,line width=.7pt,fill=white] (\i,0) circle[radius=2.5mm];
+      \node[inner sep=0pt,text=clay] at (\i,0) {\small\word{\l}};
+    \else\draw[jade,line width=.8pt] (r)--(\i,3.2);\fill[jade] (\i,0) circle[radius=2.6mm];
+      \node[inner sep=0pt,text=white] at (\i,0) {\small\word{\l}};\fi}
+  \fill[ink] (r) circle[radius=.8mm];\node[anchor=south,inner sep=5pt] at (r) {\word{#1}};
+\end{tikzpicture}}
+\makeatother
+% auto.tex: automatic numbering on top of sinity-paper.sty. One counter for all statements.
+\makeatletter
+\newcounter{statement}
+\def\st@begin#1#2{\refstepcounter{statement}\stmt{#1 \thestatement\if\relax\detokenize{#2}\relax\else\ (\MakeUppercase{#2})\fi}}
+\newenvironment{theorem}[1][]{\st@begin{THEOREM}{#1}}{\upr}
+\newenvironment{lemma}[1][]{\st@begin{LEMMA}{#1}}{\upr}
+\newenvironment{proposition}[1][]{\st@begin{PROPOSITION}{#1}}{\upr}
+\newenvironment{corollary}[1][]{\st@begin{COROLLARY}{#1}}{\upr}
+% headline results: boxed, same counter
+\newenvironment{headline}[1][]{\refstepcounter{statement}\Needspace{7\baselineskip}\par\vspace{10pt}\hairline\vspace{7pt}%
+  \orient{THEOREM \thestatement\if\relax\detokenize{#1}\relax\else\ (\MakeUppercase{#1})\fi}\par\nobreak}{\par\vspace{7pt}\hairline\vspace{7pt}}
+\newenvironment{proof}[1][Proof]{\par\noindent\textit{#1.}\ \ignorespaces}{\pmark\addvspace{3pt}}
+\newenvironment{remark}[1][Remark]{\lead{#1.}\ignorespaces}{\par}
+\newcounter{part@}
+\renewcommand{\section}[1]{\stepcounter{part@}\parttitle{\arabic{part@}}{#1}}
+\renewcommand{\paragraph}[1]{\lead{#1}}
+\setlength{\bibwidth}{3em}
+\makeatother
+\hypersetup{pdftitle={How much memory does a one-dependent sequence need?},pdfsubject={Prediction of one-dependent sequences from a bounded number of letters},pdfkeywords={one-dependent processes, prediction, conditional entropy, Markov order, Hankel rank, two-block factors}}
+\field{PROBABILITY}\version{Version 1}\paperdate{28 December 2026}
+\shorttitle{How much memory does a one-dependent sequence need?}
+\footlinks{\hyperref[sec:18]{Earlier work}\slashsep\hyperref[sec:19]{What is verified}}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\artanh}{\operatorname{artanh}}
+\newcommand{\sign}{\operatorname{sign}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\wu}{\mathsf u}
+\newcommand{\wv}{\mathsf v}
+\newcommand{\ww}{\mathsf w}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\begin{document}
+\papertitle[25]{How much memory does a\\one-dependent sequence need?}{Directed by Sinity. Proofs, programs and text by AI systems. No human mathematical review.}
+
+\lead{Abstract.} In a one-dependent sequence the letters before and after any single site are independent. Still a predictor who reads all letters up to now can gain from the distant past. How much is lost with only $w$ letters? Without stationarity we find the exact answer for any budgets and weights at the sites. For equal budgets on $n$ sites and $q$ letters the largest total loss is $\lfloor n/(w+2)\rfloor\log_2q$ bits. This is proved in Lean. For stationary bits that are functions of two neighbours in an independent sequence the largest loss is asymptotically $0.3459/w$ bits, and we describe all extremal sequences. For all stationary bits it is at most about $0.7923/w$. The loss of dependent stationary bits never vanishes. With three letters it can vanish from any prescribed $w$ on and not earlier. But there are sequences that need only finitely many letters and lose this property if any letters are merged. Finally we characterize when almost every past ends with a word that erases what came before, and show that the first such word can be arbitrarily long.
+
+\section{Results}
+Let $X=(X_1,\dots,X_n)$ be a random word over an alphabet with $q\ge2$ letters. It is \emph{one-dependent} if $(X_i)_{i<j}$ and $(X_i)_{i>j}$ are independent for every site $j$. If one letter is left out, the past says nothing about the future. If this letter is read, the past can matter again. The simplest example is a word of $w+2$ random digits with sum zero modulo $q$. Any $w+1$ of its letters are independent and uniform, but the first $w+1$ determine the last.
+
+All entropies and informations are in bits, and $\log$ is the natural logarithm. A predictor knows the law of $X$ but starts at site $i$ without any information about the word. It reads at most $w$ of the letters $X_1,\dots,X_{i-1}$. It can choose each position after seeing the previous answers, also at random. Then it states a probability distribution for $X_i$ and pays $-\log_2$ of the probability of the true letter. Let $R_i(w)$ be its least expected loss minus the least expected loss with the whole past, which is the conditional entropy $H(X_i\mid X_1,\dots,X_{i-1})$. So $R_i(w)\ge0$ is nonincreasing in $w$, and it is $0$ for $w\ge i-1$. All $R_i(w)$ belong to the same law, and different sites and budgets do not influence each other.
+
+\begin{headline}[The exact price of a few reads]\label{weighted}
+Let $w_i\ge0$ be integers and $c_i$ real numbers. Over all one-dependent laws on $n$ sites with $q$ letters
+\[
+ \max_X\ \sum_ic_iR_i(w_i)\;=\;\log_2q\cdot\max_S\ \sum_{i\in S}c_i,
+\]
+where $S$ runs over the sets of sites $i\ge w_i+2$ for which the intervals $[\,i-w_i-1,\,i\,]$ are pairwise disjoint. In particular the largest total loss for equal budgets $w$ is $\lfloor n/(w+2)\rfloor\log_2q$.
+\end{headline}
+The right side is computed in linear time. Let $V_0=0$ and let $V_i$ be the larger one of $V_{i-1}$ and $c_i+V_{i-w_i-2}$, where the second option exists only for $i\ge w_i+2$. Then the value is $V_n\log_2q$. For example, with $w_i=0$ and weights $(0,3,5,3)$ the best intervals are $[1,2]$ and $[3,4]$, and the value is $6\log_2q$.
+
+The next theorem looks at all budgets at the same time. For $a<b$ let
+\[
+ r_{ab}=R_b(b-a-1)-R_b(b-a)\ge0,\qquad\text{so that}\qquad R_b(w)=\sum_{a\le b-w-1}r_{ab}.
+\]
+This is what the predictor at $b$ gains from the budget that lets it reach back to $a$. Call $(r_{ab})_{a<b}$ the \emph{profile} of the law.
+\begin{theorem}[All budgets at once]\label{hull}
+The convex hull of the profiles of all one-dependent laws is the polytope
+\[
+ \Big\{\,r\ge0:\ \sum_{a\le j\le b}r_{ab}\le\log_2q\ \text{ for all }j\Big\}.
+\]
+Its vertices are $\log_2q$ times the indicators of families of pairwise disjoint intervals $[a,b]$, $a<b$. Each vertex is the profile of one law.
+\end{theorem}
+So every linear function of the numbers $R_i(w)$, with coefficients of any sign, has its maximum at such a family. This covers for example budgets that are drawn at random independently of the word. The convex hull is needed (Section~3).
+
+Now let the dependence be arbitrary, but bound the information that crosses each point between two neighbouring sites.
+\begin{theorem}[Information across cuts]\label{cuts}
+Let $0\le h\le\log_2q$, and let $w_i\ge0$ be integers and $c_i\ge0$. Over all laws with $I(X_1,\dots,X_j;X_{j+1},\dots,X_n)\le h$ for $1\le j<n$
+\[
+ \max_X\ \sum_ic_iR_i(w_i)\;=\;h\cdot\max_S\ \sum_{i\in S}c_i,
+\]
+where now the intervals $[\,i-w_i-1,\,i\,]$ for $i\in S$ may have endpoints in common, but no other sites. For $c_i=1$ and $w_i=w$ the value is $h\lfloor(n-1)/(w+1)\rfloor$.
+\end{theorem}
+
+\lead{Stationary bits.} The extremal words above are far from stationary. Now let $X=(X_i)_{i\in\Z}$ be stationary and one-dependent with values $\pm1$. Put
+\[
+ H_n=H(X_1,\dots,X_n),\qquad h_j=H_{j+1}-H_j,\qquad h=\lim_jh_j,\qquad\delta_j=h_j-h\ge0 .
+\]
+So $\delta_w$ is the loss of the best prediction from $w$ letters against the whole past. By Lemma~\ref{suffix} below it does not matter whether these are the last $w$ letters. The sequence $\delta_j$ is nonincreasing. Let $\Delta(w)$ be the supremum of $\delta_w$ over all such $X$.
+
+A \emph{two-block factor} is a process obtained as follows. Let $(Z_i)$ be independent with the same distribution $\mu$ on any space, and let $B$ be a measurable function of two variables with values in $[-1,1]$. Given the $Z_i$, the $X_i$ are independent with means $B(Z_{i-1},Z_i)$. Such a process is stationary and one-dependent. Let $\Delta_2(w)\le\Delta(w)$ be the supremum of $\delta_w$ over two-block factors. For $t\ge0$ put
+\[
+ F(t)=\frac{t\,e^{-t/2}}{2\log2}\ \E\sech(\sqrt t\,G),\qquad G\sim N(0,1).
+\]
+\begin{headline}[Functions of two neighbours]\label{main}
+$F$ has a unique maximum $C_*=F(t_*)$, with $t_*=1.508330\ldots$ and $C_*=0.345897\ldots$, and
+\[
+ C_*-O(w^{-1})\ \le\ (w+2)\,\Delta_2(w)\ \le\ C_*+O(w^{-1/2})\qquad(w\to\infty).
+\]
+For each $w$ let a two-block factor be given. Then $(w+2)\delta_w\to C_*$ if and only if there are functions $s=s_w$ with values $\pm1$ and constants $\tau=\tau_w\in\{\pm1\}$ such that
+\begin{equation}\label{eq}
+ w\,(\E s(Z_0))^2\to t_*,\qquad\P\big(X_i\ne\tau\,s(Z_{i-1})s(Z_i)\big)=o(1/w).
+\end{equation}
+\end{headline}
+The lower bound comes from $X_i=Y_{i-1}Y_i$, where the $Y_i$ are independent signs with mean $\sqrt{t_*/(w+1)}$. By the second part there are essentially no other extremal sequences.
+\begin{theorem}[All stationary bits]\label{all}
+For all $w\ge0$ we have $\displaystyle\Delta(w)\le\frac{0.7923}{2\lfloor(w+2)/2\rfloor}$.
+\end{theorem}
+Hence $C_*\le\liminf w\Delta(w)\le\limsup w\Delta(w)\le0.7923$. For a fixed process $\sum_j\delta_j<\infty$ (see \eqref{D}), and so $w\delta_w\to0$. The worst process must change with $w$. Here is a comparison.
+
+\begin{scopetable}{Sequences of bits}{Largest loss for $w$ letters, in bits}
+One-dependent on $n$ sites, sum over all sites & exactly $\lfloor n/(w+2)\rfloor$\\
+Stationary one-dependent & less than $0.7923/w$, more than $0.3458/w$ for large $w$\\
+Two-block factors & $(0.345897\ldots+o(1))/w$\\
+Stationary determinantal of range one & of order $4^{-w}/(w+1)^3$, \cite[Theorem 4]{BW}\\
+\end{scopetable}
+
+\lead{When is nothing lost?} Let $X$ be stationary on a finite alphabet, and write $p(\ww)$ for the probability of a word $\ww$, with $p(\varnothing)=1$. We call a word $\ww$ with $p(\ww)>0$ a \emph{reset} if past and future are independent given $\ww$, that is
+\begin{equation}\label{test}
+ p(\wu\ww\wv)\,p(\ww)=p(\wu\ww)\,p(\ww\wv)\qquad\text{for all words }\wu,\wv .
+\end{equation}
+The \emph{Markov order} is the least $k\ge0$ such that every word of length $k$ and positive probability is a reset, or infinity if there is none. Equivalently $\delta_k=0<\delta_{k-1}$, with $\delta_{-1}=\infty$. The \emph{Hankel rank} of the process is the rank of the infinite matrix $(p(\wu\wv))_{\wu,\wv}$.
+
+\begin{headline}[Three letters]\label{three}
+A stationary one-dependent sequence of bits has infinite Markov order unless it is independent. For every $k\ge1$ there is a stationary one-dependent sequence of three letters with Markov order exactly $k$. Its Hankel rank can be $k+1$.
+\end{headline}
+The statement on bits is due to Mat\'u\v s \cite[Lemma 2]{M}. At Hankel rank $n$ a finite order is at most $\binom n2$ (Lemma~\ref{resets}). The next result attains this bound and shows how fragile finite memory is. A \emph{merger} is a map of the letters that is neither injective nor constant, applied at each site.
+\begin{headline}[Every merger destroys finite memory]\label{merge}
+Let $n\ge3$, $N=\binom n2$, $m=N+n$ and $\tau>0$. There is a stationary one-dependent sequence of $m$ letters with Hankel rank $n$ and Markov order $N$ such that every merger of its letters has infinite order. It can be chosen as follows. The letter at $i$ is drawn from a distribution $P(\cdot\mid Z_{i-1},Z_i)$, where the $Z_i$ are independent states from the same distribution on $n$ points, and $|m\,P(a\mid i,j)-1|<\tau$ for all letters $a$ and states $i,j$. All probabilities are rational. For $n\ge4$ one can also require that each matrix $(P(a\mid i,j))_{i,j}$ has rank two.
+\end{headline}
+At rank three an example has three letters and order three, and all its mergers have infinite order (Section~12). We do not know whether three letters suffice for rank four and order six, with letters of this type and infinite order for every merger.
+
+\lead{Random memory.} If no fixed number of letters suffices, almost every past can still end with a reset. We call a word $\ww$ with $p(\ww)>0$ a \emph{memory word} if the distribution of the next letter given $\wu\ww$ is the same for all $\wu$ with $p(\wu\ww)>0$. The \emph{memory length} $T$ is the length of the shortest memory word at the end of the past, or infinity. Every reset is a memory word. We allow the empty word. For a process of finite Hankel rank $d$ take the representation $p(\ww)=\alpha M_\ww\beta$ with $d\times d$ matrices of Lemma~\ref{resets}.
+\begin{headline}[A finite certificate]\label{memory}
+For a stationary process of finite Hankel rank $d$ the memory length is almost surely finite if and only if
+\[
+ \beta\in\spn\{M_\ww\beta:\ww\text{ is a reset}\}.
+\]
+In this case take at most $d$ nonempty resets with $\beta=\sum_ic_iM_{\ww_i}\beta$, and put $b=\max_i|\ww_i|$ and $\varepsilon=1/\sum_i|c_i|$. Then
+\[
+ \P(T>n)\le(1-\varepsilon)^{\lfloor n/b\rfloor}.
+\]
+\end{headline}
+Neither one-dependence nor ergodicity is needed. But the first memory word can be long, even for a fixed rule.
+\begin{theorem}[Arbitrarily late memory]\label{late}
+For every $L\ge3$ there is a stationary one-dependent sequence of two letters $A,B$ with Hankel rank three and $p(\ww)>0$ for all words, whose memory words and resets are both exactly the words that contain $BA^{L-2}B$. One function of two consecutive independent inputs from the same alphabet with $24$ symbols works for every $L$. Only the rational probabilities of the inputs change, and all are at least $\frac1{192}$.
+\end{theorem}
+
+\lead{Open questions.} Does $w\Delta(w)$ converge to $C_*$? What is the largest loss for stationary sequences with $q>2$ letters? Do three letters suffice in Theorem~\ref{merge} at rank four, with strictly positive probabilities $P(a\mid i,j)$?
+
+\lead{Plan.} Sections 2 to 4 prove Theorems~\ref{weighted} to~\ref{cuts}, Sections 5 to 9 the results on stationary bits. Sections 10 to 17 are about resets. These two parts can be read independently.
+
+\section{Reading the last letters is best}
+Write $X_{a:b}$ for $(X_a,\dots,X_b)$, which is empty if $a>b$, and $\mathsf B=\log_2q$. Fix the random choices of a predictor. Its reads then form a decision tree, and the best forecast at a leaf is the conditional distribution of $X_i$. So $R_i(w)$ is attained by a tree. A repeated read is useless, and more reads never hurt.
+\begin{lemma}[Suffixes]\label{suffix}
+If $X$ is one-dependent, then reading the last $w$ earlier letters, or all if there are fewer, is optimal at every site. Therefore $r_{ab}=I(X_a;X_b\mid X_{a+1:b-1})$.
+\end{lemma}
+\begin{proof}
+We use induction on $w$, for all one-dependent words. The case $w=0$ is trivial. Let $w<i-1$, and let the first read be at site $a$. Condition on the answer and delete site $a$. The rest is again one-dependent, since the condition concerns only one side of any other site. So by induction the last $w-1$ remaining letters are the best further reads. If $a\ge i-w$, all reads together are the last $w$ letters. If $a<i-w$, then $X_a$ is independent of $X_{i-w+1:i}$, because site $i-w$ lies between them. So the loss is that of the last $w-1$ letters, which is not smaller than that of the last $w$. The formula for $r_{ab}$ is the difference between the losses with the last $b-a-1$ and the last $b-a$ letters.
+\end{proof}
+\begin{lemma}[A site is charged at most one letter]\label{point}
+If $X$ is one-dependent, then $\sum_{a\le j\le b}r_{ab}\le\mathsf B$ for every $j$.
+\end{lemma}
+\begin{proof}
+Let $Y=X_j$, and let $U=X_{1:j-1}$ and $V=X_{j+1:n}$ be the two sides. By the chain rule the terms with $b=j$ add up to $I(U;Y)$. For fixed $b>j$ the terms with $a\le j$ add up to $I(U,Y;X_b\mid X_{j+1:b-1})$, and the sum of these over $b$ is $I(U,Y;V)$. Hence the sum is
+\[
+ I(U;Y)+I(U,Y;V)=I(U;V)+I(Y;U,V)=I(Y;U,V)\le H(Y)\le\mathsf B ,
+\]
+because $U$ and $V$ are independent.
+\end{proof}
+
+\section{Prices}
+Let $\rho_{ab}$, $1\le a<b\le n$, be real numbers. The \emph{reward} of a family of intervals is the sum of its $\rho_{ab}$. Let $V_j$ be the largest reward of a family of pairwise disjoint intervals inside $[1,j]$. The empty family is allowed, so $0=V_0\le V_1\le\dots\le V_n$.
+\begin{lemma}\label{price}
+If $r_{ab}\ge0$ and $\sum_{a\le j\le b}r_{ab}\le\mathsf B$ for all $j$, then $\sum_{a<b}\rho_{ab}r_{ab}\le\mathsf BV_n$.
+\end{lemma}
+\begin{proof}
+Give site $j$ the price $\varpi_j=V_j-V_{j-1}\ge0$. Adding $[a,b]$ to a best family inside $[1,a-1]$ shows $V_b\ge V_{a-1}+\rho_{ab}$. So the prices in $[a,b]$ add up to at least $\rho_{ab}$. Hence
+\[
+ \sum_{a<b}\rho_{ab}r_{ab}\le\sum_{a<b}r_{ab}\sum_{j=a}^b\varpi_j=\sum_j\varpi_j\sum_{a\le j\le b}r_{ab}\le\mathsf B\sum_j\varpi_j=\mathsf BV_n ,
+\]
+since the prices are nonnegative.
+\end{proof}
+\begin{lemma}[Zero-sum words]\label{blocks}
+Let $\mathcal F$ be a family of pairwise disjoint intervals $[a,b]$, $a<b$. There is a one-dependent law with $r_{ab}=\mathsf B$ for $[a,b]\in\mathcal F$, and $r_{ab}=0$ otherwise.
+\end{lemma}
+\begin{proof}
+On each interval of $\mathcal F$ take a uniformly random word with sum $0$ modulo $q$, and uniform letters on the other sites, all independent of each other. If one letter of a zero-sum word is left out, the others are independent and uniform. So the two sides of a site are independent. At the end $b$ of an interval $[a,b]$ the whole past determines $X_b$. Consider a leaf of a tree with at most $b-a-1$ reads. It fixes the letters that were read, and nothing else. At least one letter of $X_{a:b-1}$ was not read, so $X_b$ is uniform given the leaf, and the loss is $\mathsf B$. With $b-a$ reads the loss is $0$. Every other site is uniform given its past, and reading does not help there.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{hull}]
+By Lemma~\ref{point} all profiles lie in the polytope. Let a linear function have the coefficients $\rho_{ab}$. By Lemma~\ref{price} it is at most $\mathsf BV_n$ on the polytope, and by Lemma~\ref{blocks} the profile of a law with a best family $\mathcal F$ attains this value. So every linear function attains its maximum over the polytope at one of these finitely many profiles, and the polytope is their convex hull. Each of them is a vertex. Indeed all coordinates are at most $\mathsf B$ on the polytope, and the sum of the coordinates in $\mathcal F$ minus the sum of the others is largest only there.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{weighted}]
+We have $\sum_ic_iR_i(w_i)=\sum_{a<b}\rho_{ab}r_{ab}$ with $\rho_{ab}=c_b$ if $a\le b-w_b-1$ and $\rho_{ab}=0$ otherwise. By Theorem~\ref{hull} the maximum is $\mathsf B$ times the largest reward of a family of disjoint intervals. Intervals with reward at most $0$ can be removed, and the others can be shortened to $[b-w_b-1,b]$ without changing the reward.
+\end{proof}
+
+\lead{Approximate independence.} For an arbitrary law let $z_{ab}=I(X_a;X_b\mid X_{a+1:b-1})$. Reading the last $w$ letters shows $R_b(w)\le\sum_{a\le b-w-1}z_{ab}$, and the proof of Lemma~\ref{point} gives $\sum_{a\le j\le b}z_{ab}\le\mathsf B+I(X_{1:j-1};X_{j+1:n})$. With the prices from above and $c_i\ge0$ we get
+\[
+ \sum_ic_iR_i(w_i)\le\mathsf BV_n+\sum_j\varpi_j\,I(X_{1:j-1};X_{j+1:n})
+\]
+for every law. So a small dependence between the sides changes the bound only slightly. Independence of all pairs of letters is not enough. For independent fair bits $S,T,W$ the word $(S,T,W,S\oplus T,T\oplus W)$ has pairwise independent letters, but without reads the last two sites cost two bits in total. Under one-dependence the bound for these two sites is one bit, since their intervals $[3,4]$ and $[4,5]$ meet.
+
+\lead{Why the convex hull is needed.} Let $q=2$ and $n=3$, and suppose that a one-dependent law has $r_{12}=r_{23}=\frac12$ and $r_{13}=0$. This is the midpoint of the vertices for $[1,2]$ and $[2,3]$. Then $X_1$ and $X_3$ are independent, and by Lemma~\ref{suffix} they are also independent given $X_2$. Let $x$ be the probability of $X_2=1$, and let $f_y$ and $g_y$ be the probabilities of $X_1=1$ and of $X_3=1$ given $X_2=y$. The covariance of $X_1$ and $X_3$ is $0=x(1-x)(f_1-f_0)(g_1-g_0)$. So $X_2$ is independent of $X_1$ or of $X_3$, and one of $r_{12}$, $r_{23}$ is $0$. This is a contradiction. A mixture of the two laws for the vertices does not help, because a mixture of one-dependent laws need not be one-dependent.
+
+\section{Information across ordinary cuts}
+\begin{proof}[Proof of Theorem~\ref{cuts}]
+\emph{Upper bound.} Let $j<n$. For $b>j$ the predictor at $b$ can read $X_{j+1:b-1}$. Hence
+\[
+ \sum_{a\le j<b}r_{ab}=\sum_{b>j}R_b(b-j-1)\le\sum_{b>j}I(X_{1:j};X_b\mid X_{j+1:b-1})=I(X_{1:j};X_{j+1:n})\le h .
+\]
+This holds for every law, although here $r_{ab}$ need not be the conditional information. Now repeat the proof of Lemma~\ref{price} with prices on the $n-1$ steps $(j,j+1)$. Let $V'_j$ be the largest reward of intervals inside $[1,j]$ that share at most endpoints, and $\varpi'_j=V'_{j+1}-V'_j$. Then $V'_b\ge V'_a+\rho_{ab}$, so the prices of the steps in $[a,b]$ add up to at least $\rho_{ab}$, and the sum is at most $hV'_n$. The passage from $\rho_{ab}$ to the $c_i$ is the same as before.
+
+\emph{Attainment.} Let $\mathcal F$ be a family of intervals that share at most endpoints. A site in the interior of an interval of $\mathcal F$ then belongs to no other interval. We construct the letters from left to right, with addition modulo $q$. If $j$ is not the right end of an interval in $\mathcal F$, let $X_j$ be uniform and independent of everything before. If $[a,j]\in\mathcal F$, put
+\[
+ X_j=N_j-(X_a+X_{a+1}+\dots+X_{j-1}),
+\]
+with a new independent variable $N_j$ of entropy $\mathsf B-h$. Such a variable exists by continuity. By induction every $X_j$ is uniform, and an interval may start at the right end of the previous one.
+
+Let $[a,b]\in\mathcal F$. Given the whole past, the entropy of $X_b$ is $H(N_b)=\mathsf B-h$. Now consider a leaf of a tree with at most $b-a-1$ reads. If an interior letter $X_l$, $a<l<b$, was not read, then $X_l$ is uniform given the leaf and given all other letters before $b$, since none of them depends on $X_l$. So $X_b$ is uniform given the leaf. If all interior letters were read, then there were no other reads. The letter $X_a$ is uniform and independent of the interior letters, so again $X_b$ is uniform. In both cases the excess is exactly $h$. Reading $X_{a:b-1}$ makes it $0$. All other sites have excess $0$. So $r_{ab}=h$ for the intervals in $\mathcal F$, and all other $r_{ab}$ vanish.
+
+It remains to check the information across the cuts. For $b>j$ the term $I(X_{1:j};X_b\mid X_{j+1:b-1})$ is $0$ if $b$ is not a right end or if its interval $[a,b]$ has $a>j$. If $a\le j$, it is $h$, by the previous paragraph with the tree that reads $X_{j+1:b-1}$. At most one interval of $\mathcal F$ contains both $j$ and $j+1$. So the information across the cut is at most $h$. For unit weights and $w_i=w$ each interval uses $w+1$ of the $n-1$ steps, and consecutive intervals attain $\lfloor(n-1)/(w+1)\rfloor$.
+\end{proof}
+
+\section{Products of signs}
+Write $\mathsf b(v)=1-H_2(\frac{1+v}2)$ for $|v|\le1$, where $H_2$ is the binary entropy function. We use the expansion
+\begin{equation}\label{b}
+ \mathsf b(v)=\sum_{j\ge1}\frac{v^{2j}}{2j(2j-1)\log2}=\frac{v^2}{2\log2}+O(v^4),\qquad\frac{v^2}{2\log2}\le\mathsf b(v)\le v^2 .
+\end{equation}
+Let $X_i=Y_{i-1}Y_i$ with independent signs of mean $u\in(0,1)$, and $L=w+1$. The first sign and the outputs determine all signs, so $h=1-\mathsf b(u)$. The last $w$ outputs determine $L$ signs up to a common factor. Let $m$ be the conditional mean of the last of these signs. Then $h_w=1-\E\,\mathsf b(um)$. Let $\beta=\artanh u$. Relative to fair signs with sum $S$ the law of the $L$ signs has the density $(1-u^2)^{L/2}e^{\beta S}$. Averaging over the common factor replaces the exponential by $\cosh\beta S$, and $|m|=|\tanh\beta S|$. Hence, with $S_L$ the sum of $L$ fair signs,
+\begin{equation}\label{sech}
+ \E(1-m^2)=(1-u^2)^{L/2}\,\E\sech(\beta S_L),\qquad\delta_w=\frac{u^2}{2\log2}\E(1-m^2)+O(u^4).
+\end{equation}
+Fix $Lu^2=t$ and replace the summands of $\beta S_L$ one by one by normal variables. The first three moments agree and the fourth derivative of $\sech$ is bounded, so the total error is $O(L\beta^4)=O(1/w)$. Also $\beta^2=u^2+O(u^4)$ and $(1-u^2)^{L/2}=e^{-t/2}+O(1/w)$. This gives $(w+2)\delta_w=F(t)+O(w^{-1})$, and the lower bound in Theorem~\ref{main} follows with $t=t_*$.
+
+\lead{The maximum of $F$.} Let $I_j(t)=\int_\R x^je^{-x^2/(2t)}\sech x\,dx$ and $M(t)=I_2(t)/(tI_0(t))$. Then $F(t)=\sqrt t\,e^{-t/2}I_0(t)/(2\sqrt{2\pi}\log2)$, and $2t\,(\log F)'(t)=1-t+M(t)$. The number $M(t)$ is the second moment of a standard normal variable reweighted by $\sech(\sqrt t\,x)$. For $t'>t\ge0$ the ratio $\cosh(\sqrt t\,x)/\cosh(\sqrt{t'}\,x)$ decreases in $|x|$. So $M$ is strictly decreasing, with $0<M<1$ for $t>0$. Therefore $F$ has exactly one critical point $t_*=1+M(t_*)$ in $(0,\infty)$. It is the maximum and lies in $(1,2)$.
+
+\section{Information through a word}
+In Sections 6 to 8 let $X$ be a two-block factor. We may assume that the space of the $Z_i$ is finite, as long as all bounds are uniform in its size. Indeed $B$ is an $L^1$ limit of functions that are constant on the cells of finite product partitions. For fixed $w$ the law of any finite word converges, and $h$ converges as well, because
+\begin{equation}\label{rate}
+ \frac{H_n}{n+1}\le h\le\frac{H_n}n
+\end{equation}
+for one-dependent processes, by considering independent blocks of length $n$ separated by single sites.
+
+Work in the real space $L^2(\mu)$. A function of two variables acts as an operator by integrating the second variable. Let $\one$ be the constant function and $J=\one\otimes\one$, and
+\[
+ M_x=\tfrac12(J+xB)\quad(x=\pm1),\qquad M_\wv=M_{\wv_1}\cdots M_{\wv_n}\ \text{ for a word }\wv .
+\]
+So $(M_\wv\one)(z)$ is the probability of $\wv$ given $Z_0=z$. Let $\kappa(M)=s_1(M)s_2(M)$ be the product of the two largest singular values. It is the norm of $\bigwedge^2M$, and hence submultiplicative. Put $\theta_n=\sum_{|\wv|=n}\sqrt{\kappa(M_\wv)}$. Then $\theta_{n+k}\le\theta_n\theta_k$, and since the entries of $M_x$ are probabilities,
+\[
+ \theta_1^2\le2\sum_x\kappa(M_x)\le\sum_x\|M_x\|_{\HS}^2\le1 .
+\]
+\begin{lemma}\label{info}
+For $n,k\ge1$ we have $\sum_{j=n}^{n+k-1}\delta_j\le H_2(\theta_n/2)$.
+\end{lemma}
+\begin{proof}
+Let $r\ge1$, $\Lambda=(X_{1-r},\dots,X_0)$, $W=(X_1,\dots,X_n)$, $Y=X_{n+1}$ and $V=(X_{n+2},\dots,X_{n+k})$. By the chain rule, and since $V$ is independent of $(\Lambda,W)$,
+\[
+ \sum_{j=n}^{n+k-1}(h_j-h_{j+r})=I(\Lambda;Y,V\mid W)=I(\Lambda;Y\mid W,V)\le I(Z_0;Y\mid W,V).
+\]
+Fix the value of $V$ and let $g(z)=\P(Y=1\mid Z_n=z,V)$. The variables $Z_0,\dots,Z_n,W$ are independent of $V$. For $W=\wv$ let $M=M_\wv$, $d=M\one$, $e=Mg$, $\pi=\ip\one d>0$ and $c=\ip\one e/\pi$. Given $W=\wv$ and $V$, the density of $Z_0$ is $d/\pi$, the probability of $Y=1$ given $Z_0$ is $e/d$, and its mean is $c$. Let $a_\wv=\int|e-cd|\,d\mu$. A variable in $[0,1]$ has mean absolute deviation at most $\frac12$, so $a_\wv\le\pi/2$. With $f=\sign(e-cd)$
+\[
+ \pi a_\wv=\pi\ip fe-\ip\one e\ip fd=\big\langle\one\wedge f,\ (\textstyle\bigwedge^2M)(\one\wedge g)\big\rangle\le\tfrac12\kappa(M),
+\]
+since the norms of $\one\wedge f$ and $\one\wedge g$ are the standard deviations of $f$ and $g$, at most $1$ and $\frac12$. Hence $a_\wv\le\frac12\sqrt{\kappa(M_\wv)}$. Finally $|H_2(x)-H_2(y)|\le H_2(|x-y|)$. By Jensen's inequality and monotonicity on $[0,\frac12]$ the information is at most $H_2(\sum_\wv a_\wv)\le H_2(\theta_n/2)$ for every value of $V$. Let $r\to\infty$.
+\end{proof}
+
+\section{A large loss forces a product structure}
+From now on consider a sequence of two-block factors with $w\to\infty$ and $w\delta_w\ge c_0$ for a constant $c_0>0$. Put $\epsilon=w^{-1/2}$. All constants in $O(\cdot)$ depend only on $c_0$. Lemma~\ref{info} with $n=\lfloor w/2\rfloor$ and $k=w-n+1$ gives $H_2(\theta_n/2)\ge c_0/2$. Since $\theta_n\le\theta_2^{\lfloor n/2\rfloor}$ and $\theta_2\le\theta_1^2\le\theta_1$,
+\[
+ 1-\theta_1\le1-\theta_2=O(\epsilon^2).
+\]
+
+\lead{Singular values.} Let $N_x=2M_x$, with singular values $s_1\ge s_2\ge\cdots$, and $r_x=\sqrt{\kappa(N_x)}$. Since $\sum_x\|N_x\|^2_{\HS}=2+2\|B\|_{\HS}^2\le4$ and $\sum_xr_x=2\theta_1$,
+\[
+ \sum_x\Big[(s_1-s_2)^2+\sum_{j\ge3}s_j^2+2(r_x-1)^2\Big]=\sum_x\|N_x\|_{\HS}^2-8\theta_1+4\le8(1-\theta_1).
+\]
+So $s_1,s_2=1+O(\epsilon)$, $\sum_{j\ge3}s_j^2=O(\epsilon^2)$ and $\|B\|_{\HS}^2=1-O(\epsilon^2)$.
+
+\lead{A common plane.} For signs $x,y$ we have $0\le r_xr_y-\sqrt{\kappa(N_xN_y)}\le4(\theta_1^2-\theta_2)=O(\epsilon^2)$. Normalize $\bigwedge^2N_x$ and $\bigwedge^2N_y$ to norm $1$. Their second singular values are $O(\epsilon)$ and their product has norm $1-O(\epsilon^2)$. Apply the product to a unit vector where the norm is attained. The vector between the two factors has length $1-O(\epsilon^2)$, so its direction is within $O(\epsilon)$ of the leading left direction of the second factor, and for the same reason within $O(\epsilon)$ of the leading right direction of the first. So these two directions have the inner product $\pm1+O(\epsilon^2)$. It is the determinant of the matrix of inner products between orthonormal bases of the leading right plane of $N_x$ and the leading left plane of $N_y$. So its singular values are $1-O(\epsilon^2)$, and the projections to the two planes differ by $O(\epsilon)$. This holds for all pairs $x,y$. Hence there is a projection $P$ of rank two with
+\[
+ N_xN_x^*=P+O(\epsilon),\qquad N_x^*N_x=P+O(\epsilon),\qquad N_x=PN_xP+O(\epsilon)
+\]
+in the Hilbert--Schmidt norm. Here $N_x=J+xB$. The differences between $x=1$ and $x=-1$ show $\|B\one\|_2+\|B^*\one\|_2=O(\epsilon)$. The mean shows $J+BB^*=P+O(\epsilon)$, and so $P\one=\one+O(\epsilon)$. Choose a unit vector $e\perp\one$ in the range of $P$ up to $O(\epsilon)$. Then $P=J+e\otimes e+O(\epsilon)$, and
+\begin{equation}\label{rank}
+ B=a\,e\otimes e+O(\epsilon),\qquad a=\ip e{Be},\qquad a^2=\|B\|_{\HS}^2-O(\epsilon^2)=1-O(\epsilon^2).
+\end{equation}
+If $a<0$ replace $X$ by $-X$. This changes no entropy, so let $a>0$.
+
+\lead{An eigenfunction.} Decompose $L^2(\mu)=\R e\oplus e^\perp$ and write $B=\left(\begin{smallmatrix}a&\rho^*\\\sigma&C\end{smallmatrix}\right)$, where $\rho,\sigma,C$ have norm $O(\epsilon)$. The map $z\mapsto a+\ip\rho{(z-C)^{-1}\sigma}$ sends $[\frac12,\frac32]$ into $1+O(\epsilon^2)$, so it has a fixed point $\lambda=1-O(\epsilon^2)$. It is an eigenvalue of $B$, so $\lambda\le\|B\|\le1$. Let $Bf=\lambda f$ with $f$ real. Then $f$ is bounded, and we normalize $\|f\|_\infty=1$. Put
+\[
+ u=\int f\,d\mu=\ip{B^*\one}f/\lambda=O(\epsilon).
+\]
+From $|B|\le1$ we get $\int|f|\ge\|Bf\|_\infty=\lambda$, so $\ip f{Bf}=\lambda\int f^2\ge\lambda^3$. As $|x-y|\le1-xy$ on $[-1,1]^2$,
+\begin{equation}\label{prod}
+ \|B-f\otimes f\|_{L^1}\le1-\ip f{Bf}\le1-\lambda^3\le3(1-\lambda)=O(\epsilon^2).
+\end{equation}
+
+\lead{The filter.} Given the outputs up to time $i$, starting at any time, let $m$ be the conditional mean of $f(Z_i)$ and $v$ that of $X_{i+1}$. We claim that for large $w$ the conditional density of $Z_i$ is at most $4$. This holds at the beginning. If it holds at time $i$, then \eqref{prod} gives
+\begin{equation}\label{v}
+ v=um+O(1-\lambda),\qquad|v|\le\tfrac12 .
+\end{equation}
+The variable $Z_{i+1}$ has the law $\mu$ before $X_{i+1}$ is observed, and both outcomes have probability at least $\frac14$. So the density at time $i+1$ is at most $4$. By Bayes' rule and $Bf=\lambda f$, after the output $X_{i+1}=x$, which has probability $\frac{1+xv}2$, the new conditional mean is exactly
+\begin{equation}\label{bayes}
+ m'=\frac{u+x\lambda m}{1+xv}.
+\end{equation}
+
+\section{Comparing two histories}
+For $m\in[-1,1]$ and a function $\phi$ let
+\[
+ (\mathcal T\phi)(m)=\sum_{x=\pm1}\frac{1+xum}2\,\phi\Big(\frac{m+xu}{1+xum}\Big).
+\]
+This describes the estimation of a hidden sign with prior mean $m$ from its product with an independent sign of mean $u$. Let $\phi_j=\mathcal T^j(m\mapsto m^2)$.
+\begin{lemma}\label{phi}
+For $j\le w$ the function $\phi_j$ is even and nondecreasing in $|m|$, its first three derivatives are $O(1)$, and $m\phi_j'(m)-c_1m^2$ is convex, where $c_1>0$ depends only on $c_0$. Moreover $\phi_j(1)=1$ and $1-\phi_j(0)=(1-u^2)^{j/2}\,\E\sech(\beta S_j)$ with $\beta=\artanh u$.
+\end{lemma}
+\begin{proof}
+Let $z$ be the conditional mean of the hidden sign after $j$ observations if the prior mean is $0$. A prior mean $m$ changes the density of the observations by the factor $1+mz$ and the conditional mean to $\frac{m+z}{1+mz}$. As $z$ is symmetric,
+\[
+ \phi_j(m)=1-(1-m^2)\,\E\frac{1-z^2}{1-m^2z^2}=\E z^2+\sum_{l\ge1}m^{2l}\,\E\big[(1-z^2)^2z^{2l-2}\big].
+\]
+The coefficients are nonnegative, and the one of $m^2$ is $\E(1-z^2)^2$. As in Section~5, $1-z^2=\sech^2(\beta S_j)$ under fair signs reweighted by $(1-u^2)^{j/2}\cosh(\beta S_j)$. This gives the last formula, and
+\[
+ \E(1-z^2)^{-4}=(1-u^2)^{j/2}\,\E\cosh^9(\beta S_j)\le\cosh(9\beta)^j\le e^{81j\beta^2/2}=O(1).
+\]
+The first three derivatives of $\frac{1-z^2}{1-m^2z^2}$ in $m$ are $O((1-z^2)^{-3})$. By Jensen's inequality $\E(1-z^2)^2$ is bounded below. Since $m\phi_j'=\sum2l\,m^{2l}\E[\cdots]$, we can take $c_1=2\inf\E(1-z^2)^2$.
+\end{proof}
+\begin{lemma}\label{step}
+For the filter \eqref{bayes} and $\phi=\phi_j$ with $j\le w$
+\[
+ \E[\phi(m')\mid\text{past}]=(\mathcal T\phi)(m)-(1-\lambda)\,m\phi'(m)+O(\epsilon^3).
+\]
+\end{lemma}
+\begin{proof}
+As $\phi$ is even, $\phi(m')=\phi(xm')$, and $xm'=\frac{\lambda m+xu}{1+xv}=m+O(\epsilon)$. Its conditional mean is $\lambda m$ and its conditional variance is $\frac{(u-\lambda mv)^2}{1-v^2}$. For $\mathcal T$ the same holds with $\lambda=1$ and $v=um$. By \eqref{v} the variances differ by $O(\epsilon^3)$. Expand $\phi$ at $m$ to second order in both cases.
+\end{proof}
+
+Now run the filter on the outputs $X_1,\dots,X_w$ in two ways. The first filter has seen $r$ earlier outputs, the second has seen none. Let $m_i^+$ and $m_i^0$ be the conditional means of $f(Z_i)$, so $m_0^0=u$ and $m_i^0=\E[m_i^+\mid X_1,\dots,X_i]$. Let $\gamma_i=\lim_{r\to\infty}\E[(m_i^+)^2-(m_i^0)^2]\ge0$. By stationarity the limit of the first term does not depend on $i$, and the second term is nondecreasing in $i$ since it conditions on longer pasts. So $\gamma_i$ is nonincreasing. Apply Lemma~\ref{step} with $\phi=\phi_{w-i-1}$ at the steps $i=0,\dots,w-1$ and add. By Lemma~\ref{phi} and Jensen's inequality the drift terms contribute at most $-(1-\lambda)c_1\gamma_i$ to the difference between the filters. Hence
+\begin{equation}\label{Dw}
+\begin{split}
+ \gamma_w&\le\sup_m\phi_w(m)-\phi_w(u)-c_1(1-\lambda)w\gamma_w+O(w\epsilon^3)\\
+ &\le1-\phi_w(0)-c_1(1-\lambda)w\gamma_w+O(\epsilon).
+\end{split}
+\end{equation}
+By \eqref{b} and \eqref{v}, for either filter the next output has the mean conditional entropy $1-\frac{u^2}{2\log2}\E m^2+O(\epsilon^3)$. So
+\begin{equation}\label{delta}
+ \delta_w=\frac{u^2}{2\log2}\,\gamma_w+O(\epsilon^3)\le\frac{u^2}{2\log2}\,(1-u^2)^{w/2}\,\E\sech(\beta S_w)+O(w^{-3/2}).
+\end{equation}
+\begin{proof}[Proof of Theorem~\ref{main}, first part]
+The lower bound was shown in Section~5. For the upper bound take, for each $w$, a two-block factor with $\delta_w\ge\Delta_2(w)-w^{-2}$. For large $w$ the lower bound gives $w\delta_w\ge c_0:=C_*/2$. Then $wu^2=O(1)$, and as in Section~5 the right side of \eqref{delta}, multiplied by $w+2$, is $F(wu^2)+O(w^{-1/2})\le C_*+O(w^{-1/2})$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{main}, second part]
+\emph{Necessity.} Let $(w+2)\delta_w\to C_*$. First let the spaces be finite. By \eqref{Dw} and \eqref{delta}
+\[
+ \big(1+c_1(1-\lambda)w\big)\,w\delta_w\le F(wu^2)+o(1)+O(\epsilon)(1-\lambda)w .
+\]
+As $F\le C_*$ and $(1-\lambda)w=O(1)$, this forces $(1-\lambda)w\to0$ and $F(wu^2)\to C_*$, hence $wu^2\to t_*$ by the uniqueness of the maximum. Let $s=\sign f$, with $s=1$ where $f=0$. Then $\|s-f\|_1=1-\int|f|\le1-\lambda=o(1/w)$. So $w(\E s)^2\to t_*$, and by \eqref{prod} $\|B-s\otimes s\|_{L^1}=o(1/w)$. This is twice the probability of an error in \eqref{eq}, after the possible change of sign. For general spaces choose for each $w$ a finite partition such that $B$ changes by $o(1/w)$ in $L^1$ and $\delta_w$ by $o(1/w)$.
+
+\emph{Sufficiency.} Let $\tau=1$ and $u=\E s$. The bound for the conditional densities holds as before with $s$ in place of $f$, since $\|B-s\otimes s\|_{L^1}=o(1/w)$. So $v=um+o(1/w)$, where $m$ is now the conditional mean of the last $s(Z_i)$, and for fixed $k\ge1$
+\[
+ h_{kw}=1-\frac{u^2}{2\log2}\E m^2+o(1/w).
+\]
+Here $1-\E m^2$ is the least mean square error in estimating the last sign from $kw$ outputs. The outputs agree with the products of the signs except with probability $o(1)$, and estimates in $[-1,1]$ have squared error at most $4$. So the least error differs by $o(1)$ from the one for the exact products, which by \eqref{sech} is $e^{-kt_*/2}\,\E\sech(\sqrt{kt_*}\,G)+o(1)$. Therefore
+\[
+ \liminf w\delta_w\ge\lim w(h_w-h_{kw})=F(t_*)-F(kt_*)/k .
+\]
+Let $k\to\infty$. With the first part this proves the claim.
+\end{proof}
+
+\section{All stationary bits}
+Let $X$ be stationary and one-dependent with values $\pm1$. We prove Theorem~\ref{all}.
+
+\lead{Entropy at a missing site.} For $a\ge1$ let $D_a=ah-H_{a-1}$. Then $D_a-D_{a+1}=\delta_{a-1}\ge0$. The entropy of a site given $a-1$ sites before it and $b-1$ sites after it is
+\begin{equation}\label{D}
+ H_{a+b-1}-H_{a-1}-H_{b-1}=D_a+D_b-D_{a+b}.
+\end{equation}
+By \eqref{rate} $0\le D_a\le D_1=h\le1$. So $D_a$ decreases to some $d\ge0$, and $\sum_j\delta_j=h-d<\infty$. Letting $b\to\infty$, $D_a$ is the entropy of a site given $a-1$ sites before it and all sites after it, and $d$ is the entropy given all other sites.
+\begin{lemma}\label{channel}
+Let $S,T$ be independent bits and $U$ a random bit that depends on them in any way. With $\eta=0.19$
+\[
+ H(S,T\mid U)+\eta\,I(S;T\mid U)\ge H(S)H(T).
+\]
+\end{lemma}
+\begin{proof}
+The left side is $(1-\eta)H(S,T\mid U)+\eta H(S\mid U)+\eta H(T\mid U)$. A random channel is a random choice of a deterministic one, and conditioning on the choice does not increase entropies. So let $U$ be a function of $S,T$. If it depends on at most one of them, the claim is clear. Let $U=S\oplus T$, and let $x,y$ be the means of $S,T$ as signs. Then $H(S,T\mid U)=H(S)+H(T)-H(U)$, and the claim (even with $\eta=0$) follows from $\mathsf b(xy)\ge\mathsf b(x)\mathsf b(y)$. By \eqref{b} $\mathsf b$ is a mean of the powers $v^{2j}$ over $j$, and $x^{2j}$ and $y^{2j}$ are both decreasing in $j$, so this is Chebyshev's inequality.
+
+Up to exchanging values, the remaining case is $U=ST$ for bits in $\{0,1\}$. Let $\sigma,\rho\in(0,1)$ be the probabilities of $S=1$ and $T=1$, $x=\frac{1-\sigma}\sigma$, $y=\frac{1-\rho}\rho$ and $s=x+y$. The probabilities of $(S,T)=(0,0),(0,1),(1,0),(1,1)$ are $\sigma\rho$ times $xy,x,y,1$. Use natural logarithms and $g(\alpha,\gamma)=(\alpha+\gamma)\log(\alpha+\gamma)-\alpha\log\alpha-\gamma\log\gamma$. Then
+\[
+ \frac{H(S,T\mid S\oplus T)-H(S,T\mid ST)}{\sigma\rho}=g(xy,1)-g(xy,s),\qquad
+ \frac{I(S;T\mid ST)}{\sigma\rho}=\int_0^x\!\!\int_0^y\frac{d\gamma\,d\alpha}{xy+\alpha+\gamma}.
+\]
+By the previous case it suffices that the first expression is at most $\eta$ times the second. It is at most $0$ if $s\ge1$. Let $s<1$. As $\partial_\gamma g(xy,\gamma)=\log(1+xy/\gamma)\le xy/\gamma$, the first expression is at most $xy\log\frac1s$. In the integral scale both variables to $[0,1]$, use $xy\le s^2/4$ in the denominator, and average with $x,y$ exchanged. By convexity of the reciprocal it is at least $\frac{xy}sk(s)$ with
+\[
+ k(s)=\int_0^1\!\!\int_0^1\frac{4\,d\alpha\,d\gamma}{s+2\alpha+2\gamma}=(s+4)\log(s+4)-2(s+2)\log(s+2)+s\log s .
+\]
+$k$ is convex, and its tangent at $\frac12$ gives $k(s)\ge4\log\frac95-2s\log\frac53$. So
+\[
+ \eta k(s)+s\log s\ge4\eta\log\tfrac95-e^{-1+2\eta\log(5/3)}>0.44671-0.44670>0 ,
+\]
+where the last power of $e$ is the maximum of $2\eta s\log\frac53-s\log s$.
+\end{proof}
+
+\lead{Three missing sites.} Let $a\ge1$ and $D=D_{2a}$. Hide $S=X_{-a}$, $U=X_0$, $T=X_a$ and let $W$ consist of all other sites. Given $W$, the bits $S$ and $T$ are independent, and their conditional entropies are independent random variables with mean $D_a$, since they depend on different sides of $U$. If also $U$ is revealed, the entropy of $S$ given $U$ and $W$ has mean $D$, because the sites beyond $T$ do not matter, and the same holds for $T$. If two of the three are revealed, the third has mean entropy $d$. Average Lemma~\ref{channel} over $W$, and put $\gamma=1-\eta=0.81$. The joint entropy has mean $D+d$ and the information has mean $D-d$, so
+\begin{equation}\label{three0}
+ D_a^2\le2D-\gamma(D-d).
+\end{equation}
+
+\lead{Many missing sites.} Hide every $a$-th site and let the observed words between them, of length $a-1$, be independent copies. Given the words, the hidden bits are again one-dependent. The law of two neighbouring hidden bits depends only on the three words $\mathsf a,\mathsf a',\mathsf a''$ around them. Let $\rho(\mathsf a,\mathsf a',\mathsf a'')$ be their conditional correlation, or $0$ if one of them is constant. We claim $\E\rho^2\le\frac13$. Take any three words of positive probability and repeat them periodically. This has positive probability on any finite range. The correlation matrix of the hidden bits, with $1$ on the diagonal also for constant bits, is positive semidefinite and tridiagonal, with three correlations repeating along the off-diagonal. Change signs of the bits to make these $-r_1,-r_2,-r_3\le0$. Testing with periodic vectors and dividing by the number of periods shows that the $3\times3$ matrix with diagonal $1$ and off-diagonal entries $-r_1,-r_2,-r_3$ is positive semidefinite. Its determinant is $1-r_1^2-r_2^2-r_3^2-2r_1r_2r_3\ge0$. So $r_1^2+r_2^2+r_3^2\le1$. The three correlations belong to the cyclic permutations of the words, so averaging proves the claim.
+
+For two signs $Y,Y'$ with correlation $\rho$ let $\mu$ be the mean of $Y$. By \eqref{b}
+\[
+\begin{split}
+ I(Y;Y')&=\E\,\mathsf b(\E[Y\mid Y'])-\mathsf b(\mu)\\
+ &\le\mu^2+(1-\mu^2)\rho^2-\mathsf b(\mu)\le\rho^2+(2\log2-1)(1-H(Y)).
+\end{split}
+\]
+Apply this to neighbouring hidden bits given the words. Put $r=D_a-D$ and $Q=2D_a-D=D+2r$. By \eqref{D} a hidden bit has the mean conditional entropy $Q\le1$, and $D_a+D-D_{3a}$ after its right neighbour is revealed. So the mean information is $r-(D-D_{3a})\ge r-(D-d)$. With \eqref{three0} and $D=Q-2r$, $D_a=Q-r$,
+\[
+ r\le\tfrac13+(2\log2-1)(1-Q)+\tfrac1\gamma\big[2(Q-2r)-(Q-r)^2\big].
+\]
+If $r\ge\frac13$, the right side increases in $Q\le1$, because $\frac{2r}\gamma>2\log2-1$. With $Q=1$ we obtain $r^2+(2+\gamma)r\le1+\frac\gamma3$, that is
+\[
+ 2r\le\sqrt{2.81^2+5.08}-2.81<0.7923 .
+\]
+This also holds if $r<\frac13$. Finally $r=\sum_{j=a-1}^{2a-2}\delta_j\ge a\,\delta_w$ for $a=\lfloor(w+2)/2\rfloor$, since $2a-2\le w$.\pmark
+
+\section{Words that erase the past}
+From here on alphabets are finite, and matrices are multiplied in the order of the letters, $M_{\ww}=M_{\ww_1}\cdots M_{\ww_n}$ and $M_\varnothing=I$.
+
+\lead{Hidden independent states.} All our examples come from the following model. Let $\pi$ be a column of $n$ positive probabilities with sum one and $\ell=(1,\dots,1)$. Let $M_a$ be matrices with nonnegative entries, one for each letter, such that
+\begin{equation}\label{states}
+ \sum_aM_a=\pi\ell .
+\end{equation}
+Take independent states $Z_i$ with law $\pi$, and given the states draw each letter $X_i$ independently, equal to $a$ with probability $P(a\mid Z_{i-1},Z_i)$, where $P(a\mid j,k)=M_a(j,k)/\pi_j$. Then $p(\ww)=\ell M_\ww\pi$. The process is stationary and one-dependent, since letters on the two sides of a site use different states. It is a function of two consecutive independent inputs, which contain the states and the extra randomness.
+
+\begin{lemma}[Resets and rank]\label{resets}
+Let $X$ be stationary with finite Hankel rank $d$.
+\begin{enumerate}
+\item[(a)] There are $d\times d$ matrices $M_a$, a row $\alpha$ and a column $\beta$ with $p(\ww)=\alpha M_\ww\beta$, such that the rows $\alpha M_\wu$ and the columns $M_\wv\beta$ each span the whole space. Words $\wu,\wv$ of length at most $d-1$ suffice. If $p(\ww)=\alpha M_\ww\beta$ with matrices of any size $n$, then $d\le n$.
+\item[(b)] In (a), $M_\ww=0$ if $p(\ww)=0$, and a word with $p(\ww)>0$ is a reset if and only if $\rk M_\ww=1$. In a representation of any size rank one suffices for a reset.
+\item[(c)] A word of positive probability that contains a reset is a reset.
+\item[(d)] If the Markov order is finite, it is at most $\binom d2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Use the span of the functions $\wv\mapsto p(\wu\wv)$ as the space of rows, with the update $h(\wv)\mapsto h(a\wv)$ for the letter $a$. Start with $p$ and evaluate at the empty word. The dimensions of the spans for words of bounded length start at one and stop growing at their first equality. For matrices of size $n$ the Hankel matrix factors through $\R^n$.
+
+(b) If $p(\ww)=0$, then $p(\wu\ww\wv)=0$ for all $\wu,\wv$, and the spans give $M_\ww=0$. For $p(\ww)>0$ the identity \eqref{test} for all $\wu,\wv$ is equivalent to $p(\ww)M_\ww=M_\ww\beta\,\alpha M_\ww$. This forces rank one, and it holds if $M_\ww$ has rank one. The last step needs no spans.
+
+(c) follows from (b), and also directly from \eqref{test}.
+
+(d) On $\bigwedge^2\R^d$ let $E_j$ be the span of the images of all $\bigwedge^2M_\ww$ with $|\ww|=j$. Then $E_{j+1}=\sum_a(\bigwedge^2M_a)E_j$. So the spaces decrease, and once two consecutive ones are equal all later ones are. By (b) order at most $j$ means $E_j=0$. This is the argument of \cite[Theorems 4.4 and 5.1]{BGJMP}.
+\end{proof}
+
+\lead{Two letters.} Here is a short proof of the first part of Theorem~\ref{three}. Let $X$ be a stationary one-dependent sequence of the letters $0,1$ with finite Markov order. Put
+\[
+ R(z)=\sum_{j\ge0}p(1^j)z^j,\qquad S(z)=\sum_{j\ge0}p(0^j)z^j .
+\]
+The involution of runs in \cite{PY} gives $S(z)=R(-z)(1+zS(z))$. Indeed expand the indicator of a run of zeros as a product of $1-X_i$. In each term the selected ones form runs separated by gaps, so their probabilities multiply. Split off the initial selected run, possibly empty, and then either end or leave one unselected site and start again. By finite order each of the two run sequences is eventually geometric or zero, since a long run ends with a reset. So in lowest terms each denominator has degree at most one. Write $R(-z)=P/Q$ in lowest terms with both constant terms $1$. Then $S=P/(Q-zP)$ is in lowest terms too. If $P$ is not constant, this denominator has degree at least two. Hence $P=1$ and $p(1^j)=p(1)^j$. The probabilities of ones on arbitrary sets factor over separated runs, and inclusion--exclusion gives the independent law. Forbidden words are allowed in this argument.\pmark
+
+For a merger we shall use this argument in the following form. Each class $\mathcal S$ of a merger has the run probabilities $r_j=\ell M^j\pi$ with $M=\sum_{a\in\mathcal S}M_a$. Write
+\[
+ Q_j(\mathcal S)=r_jr_{j+2}-r_{j+1}^2 .
+\]
+\begin{lemma}[Runs of a class]\label{runs}
+Let a merger of a process \eqref{states} on $n$ states have finite Markov order, and let $\mathcal S$ be one of its classes with $r_j>0$ for all $j$. Then $Q_n(\mathcal S)=0$. If $M=g\ell+v\,\mathsf k$ with columns $g,v$ and a row $\mathsf k$ with $\mathsf k\pi=0$, then $r_j=(1,0)\,K^j\binom10$ and $Q_j(\mathcal S)=(\ell v)(\mathsf kg)(\det K)^j$ with
+\begin{equation}\label{run}
+ K=\begin{pmatrix}\ell g&\ell v\\\mathsf kg&\mathsf kv\end{pmatrix}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The numbers $r_j$ are eventually geometric, say with ratio $\lambda$. $M$ is invertible on $\im M^n$, since the images stabilize. On this space the span of a sufficiently late tail of the $M^j\pi$ is invariant under $M$ and thus also under its inverse. The row $\ell(M-\lambda I)$ kills the tail, hence it kills $M^j\pi$ for every $j\ge n$. So $r_{j+1}=\lambda r_j$ for $j\ge n$. For the second part $K$ acts on the values of the two rows $\ell,\mathsf k$. Factor the matrix $\left(\begin{smallmatrix}r_j&r_{j+1}\\r_{j+1}&r_{j+2}\end{smallmatrix}\right)$ into the rows $(1,0),(1,0)K$, the middle factor $K^j$ and the columns $\binom10,K\binom10$.
+\end{proof}
+
+\section{Three letters and any finite order}
+We prove the second part of Theorem~\ref{three}. Put $n=k+1$, $\pi=\ell^\top/n$, $\mathsf q=\ell+\eta(e_1^\top-e_n^\top)$ and
+\[
+ v_i=e_i-e_n-\mathsf q(e_i-e_n)\,\pi\qquad(1\le i\le k).
+\]
+Since $\mathsf q\pi=1$, projection along $\pi$ carries the basis $e_i-e_n$ of $\ker\ell$ to this basis of $\ker\mathsf q$. We have $\ell v_1=-2\eta$ and $\ell v_i=-\eta$ for $i>1$. Define the matrix $N$ by $N\pi=Nv_k=0$ and $Nv_i=v_{i+1}$ for $i<k$. Take the letters $+,-,C$ with
+\[
+ A_\pm=\tfrac13\big[(\pi\pm\epsilon v_1)\,\mathsf q\ \pm\epsilon N\big],\qquad C=\pi(\ell-\tfrac23\mathsf q).
+\]
+Their sum is $\pi\ell$. First choose $\eta>0$ small, then $\epsilon>0$ small, both rational. By continuity all entries are positive.
+
+\emph{Order at most $k$.} Any product that contains $C$ has rank one. On $\ker\mathsf q$ the matrices $A_\pm$ act as $\pm\frac\epsilon3N$. So every product of $k$ letters contains $C$ or kills this hyperplane.
+
+\emph{Order at least $k$.} For any product $W$ of $k-1$ signed letters the columns $WA_+\pi$ and $WA_-\pi$ differ by a nonzero multiple of $v_k$. Both have the same value of $\mathsf q$, which is $3^{-k}$ since $\mathsf qA_\pm=\mathsf q/3$, but different values of $\ell$. Hence the ratios of $\ell C=\ell-\frac23\mathsf q$ to $\ell$ on them differ. So the probability that $C$ precedes the word depends on the sign that follows it, and the word is not a reset.
+
+\emph{Rank.} We have $(3A_+)^j\pi=\pi+\sum_{i=1}^j\epsilon^iv_i$ for $0\le j\le k$, and these columns span. On $v_1,\dots,v_k$ the rows $\ell A_+^j$, $0\le j<k$, have a nonzero antidiagonal and zeros beyond it. The row for $j=k$ kills this hyperplane and is not zero. So the pairing of these rows and columns is an invertible Hankel minor of size $k+1$, and the rank is $k+1$.\pmark
+
+\section{Three letters and three steps}
+In the last construction the indicator of $C$ is an independent sequence, since $C\pi=\pi/3$. Can all mergers of three letters have infinite order? At order three the following example does this. Take $\pi=(5,4,3)^\top/12$ and
+\[
+\begin{aligned}
+ 2304A&=\begin{pmatrix}633&477&621\\468&188&260\\183&283&355\end{pmatrix},
+ &2304B&=\begin{pmatrix}111&51&123\\84&148&292\\249&5&77\end{pmatrix},\\
+ 2304C&=\begin{pmatrix}216&432&216\\216&432&216\\144&288&144\end{pmatrix}.
+\end{aligned}
+\]
+Then $A+B+C=\pi\ell$. To see why just one word of two letters matters, put $x_i=(\ell^\top+e_i)/4$, $h=(3,-1,-1)$ and $z=49x_2-46x_3$. Then
+\[
+ A=x_1(13,10,13)/24+zh/576,\qquad B=x_2(5,2,5)/24-zh/576 .
+\]
+The two displayed rows divided by $24$ send $z$ to $0$ and $-1$ respectively, and $h$ kills $\spn\{x_2,x_3\}$ but $hx_1=1$. Both $A$ and $B$ have rank two. Their images are $\spn\{x_1,z\}$ and $\spn\{x_2,x_3\}$. On the first plane only $B$ has rank two, and on the second both have rank one. Since $C$ has rank one, $BA$ is the only pair of rank two. It cannot overlap itself by one letter, so all triples have rank one. Direct multiplication gives
+\[
+ p(CBAB)\,p(BA)-p(CBA)\,p(BAB)=529/1146617856 .
+\]
+Thus the order is three. By Lemma~\ref{resets}(d) the Hankel rank is three. For $X=A,B,C$ the values of $p(XX)-p(X)^2$ are $359/82944$, $-97/82944$ and $1/288$. Each merger singles out one of these letters. Its indicator remains one-dependent and is not independent, so it has infinite order by Theorem~\ref{three}.
+
+\section{A longest chain with positive letters}
+We prove Theorem~\ref{merge}, first without the last sentence. Fix a small rational $0<\rho<1$. Use the positive basis and its dual
+\[
+ x_i=(1-\rho)\ell^\top/n+\rho e_i,\qquad h_i=(e_i^\top-(1-\rho)\ell/n)/\rho .
+\]
+List the pairs $a=(i,j)$, $1\le i<j\le n$, in lexicographic order, also using their numbers $1,\dots,N$. Put
+\[
+ y_{ij}=\begin{cases}x_{i+1}&j=i+1,\\x_j-x_{j-1}&j>i+1,\end{cases}\quad
+ U_a=x_i\wedge y_a,\quad f_a=\ell+\sum_{r<j}\eta_{a,r}h_r,\quad L_a=h_i\wedge f_a .
+\]
+The $U_a$ are a basis of $\bigwedge^2\R^n$, by successive differences within each block of fixed $i$. The alternating form $L_a$ kills every $U_c$ with $c>a$. In later blocks $h_i$ kills both factors. In the same block the later difference has both indices at least $j$, where $f_ax_r=1$. The diagonal $L_a(U_a)$ is $1$ for adjacent indices and $-\eta_{a,j-1}$ otherwise. We take the latter parameters nonzero when they are used.
+
+For each $a<N$ with successor $b=(k,l)$ take one letter
+\begin{equation}\label{chain}
+ A_a=\alpha_a\big[(x_k+s_ay_b)f_a+t_ay_bh_i\big],\qquad\textstyle\bigwedge^2A_a=-\alpha_a^2t_a\,U_bL_a .
+\end{equation}
+The second formula follows by alternating the two summands. Thus every nonzero transition moves strictly forward in the basis. Letters of rank one do not change this. Every product of length $N$ then has rank at most one, while the exterior square of $W=A_{N-1}\cdots A_1$ is a nonzero multiple of $U_NL_1$ if all $\alpha_at_a\ne0$. The rightmost matrix acts first.
+
+\lead{Completing the law.} Use $n+1$ extra letters with columns $u_i=x_i$ and $u_*=\sum_iu_i/n$. Put $c_i=1/n$ and $c_*=-1$. Choose positive weights $\omega_z$ with sum one on these indices, let $\pi=\sum_z\omega_zu_z$, and center a free row $\mathsf d$ by $\mathsf h=\mathsf d-(\mathsf d\pi)\ell$. For $A=\sum_{a<N}A_a$ set
+\begin{equation}\label{extra}
+ E_i=u_i(\omega_i\ell+\kappa c_i\mathsf h-h_iA),\qquad E_*=u_*(\omega_*\ell-\kappa\mathsf h).
+\end{equation}
+Since $\sum_zc_zu_z=0$ and $\sum_ix_ih_i=I$, all letters sum to $\pi\ell$. There are $N-1+n+1=m$ of them.
+
+Let $N_i$ count the steps with leading column $x_i$. At $s=t=\eta=\kappa=0$, $\alpha_a=1/m$, $\omega_i=(N_i+1)/m$ and $\omega_*=1/m$ each matrix is its leading column times $\ell/m$. As $\rho$ tends to zero, these columns and $\pi$ tend to $\ell^\top/n$. Fix $\rho$ small enough for strict positivity and the bound with $\tau$ in Theorem~\ref{merge}. Both hold throughout an open neighbourhood of these parameters.
+
+To see order $N$, take $E_*$ on the left of $W$ and $E_n$ on the right. Indeed $L_1(\pi\wedge E_n\pi)\ne0$, since $E_n\pi$ is a positive multiple of $x_n$, $h_1\pi>0$ and $f_1x_n=1$. On $U_N=x_{n-1}\wedge x_n$ the rows $\ell,\ell E_*$ separate the two directions if $\kappa\mathsf h(x_n-x_{n-1})\ne0$. Their determinant on $W\pi,WE_n\pi$ is precisely the discrepancy in \eqref{test}. By Lemma~\ref{resets}(d) order $N$ also shows that the Hankel rank is $n$.
+
+\section{One obstruction for each possible class}
+Testing only the mergers onto two letters would not suffice, as a merger can increase the order. Instead we test the runs of an actual class. Every merger has a class $\mathcal S$ with $2\le|\mathcal S|<m$. We show that $Q_n(\mathcal S)$ is a nonzero polynomial in the parameters for each such $\mathcal S$, where one weight is eliminated by the sum constraint. Different specializations may be used for different polynomials, and they need not be positive.
+
+\emph{No extra letters in $\mathcal S$.} Keep two selected steps $a<c$ and set the other $\alpha$'s zero. Set $t=0$ and choose their sum as $u\ell+vf_c$ with $\ell u=\ell v=1$, $v$ the later leading column and $f_cu\ne f_cv$. If the leading indices differ, take the earlier column $u=x_k$ and $f_c=\ell+h_k$, which is allowed since $k$ is below the second index of $c$. If both lead at $k$, write $(k,l)$ for the successor of $a$. Normalize $x_k+sy_{kl}$ to obtain $u$ using $\alpha_a$, with small $s\ne0$. Take $f_c=\ell+h_{l-1}$, allowed since $l$ is at most the second index of $c$. For $l=k+1$ normalization changes the $k$th coordinate, otherwise $h_{l-1}u=-s$. Set $\pi=v$ by the weights. Then $g=u+(f_cv)\,v$ and $\mathsf k=f_c-(f_cv)\ell$ in Lemma~\ref{runs} give $\mathsf kg=\mathsf ku\ne0$ and $\det K=-\mathsf kg$.
+
+\emph{All extra letters in $\mathcal S$.} Keep only one step outside $\mathcal S$, namely $\alpha uf$ with $u=x_k$ its leading column and $f=\ell+h_k$. At a change of block $k=i+1<n=j$, so this row is allowed. Now $M=\pi\ell-\alpha uf$. Choose weights with $f\pi\ne fu$ and $f\pi\ne0$, and $\alpha\ne0$. Then
+\[
+ g=\pi-\alpha(f\pi)u,\qquad v=-\alpha u,\qquad\mathsf k=f-(f\pi)\ell
+\]
+give $\mathsf kg=-\alpha(f\pi)\,\mathsf ku$, $\ell v=-\alpha$ and $\det K=-\alpha\,\mathsf ku$, all nonzero.
+
+\emph{Between two and $n$ extra letters in $\mathcal S$.} Let their indices form $\mathcal Z$. Set all steps zero and $\kappa=1$. Then
+\[
+ g=\sum_{z\in\mathcal Z}\omega_zu_z,\qquad v=\sum_{z\in\mathcal Z}c_zu_z,\qquad\mathsf k=\mathsf h .
+\]
+We have $\ell v\ne0$, since no nonempty proper subset of the coefficients $c_z$ has sum zero. Generically $g$ is parallel to neither $v$ nor $\pi$. Indeed $g/(\ell g)$ can approach two distinct columns of $\mathcal Z$ while $v$ stays fixed. To separate $g$ from $\pi$ concentrate the weights on one column inside and one outside $\mathcal Z$, with both weights positive. The two conditions can hold together, since each excludes the zeros of a nonzero polynomial. Now $(\ell g)v-(\ell v)g$ is nonzero with sum of entries zero, hence independent of $\pi$. A generic row $\mathsf h$ that kills $\pi$ is nonzero on this vector and on $g$, which gives $\det K\ne0$ and $\mathsf kg\ne0$.
+
+\emph{One extra letter in $\mathcal S$.} Write $z$ for its index. Keep one selected step $\alpha u\ell$ with $u=x_k+sy_{kl}$ not parallel to $u_z$, which is possible since the two directions are independent. With $\kappa=1$ take
+\[
+ g=\omega_zu_z+\alpha(u-\gamma u_z),\quad v=c_zu_z,\quad\mathsf k=\mathsf h,\qquad\gamma=\begin{cases}h_zu&z\ne*,\\0&z=*.\end{cases}
+\]
+Choose $\pi$ not parallel to $u_z$ with $\omega_z>0$, then $\alpha\ne0$ small enough. Again $g$ is parallel to neither $\pi$ nor $v$, and the same argument with a row applies.
+
+\lead{A single law.} Multiply the finitely many $Q_n(\mathcal S)$ by the factors that show order $N$. This is a nonzero polynomial in free parameters. The set where it does not vanish is dense and open, so the positive neighbourhood of Section~13 contains a rational point that meets every condition. This proves Theorem~\ref{merge} without its last sentence.\pmark
+
+\section{Letters of rank two, small ranks and small alphabets}
+\lead{Every letter of rank two.} Let $n\ge4$. Keep the form \eqref{chain} of the steps. Let $y=x_n-x_{n-1}=y_{1n}$ and $\mathcal H=\ker h_1$. Replace the extra columns by
+\[
+ u_i=x_i+d_i(x_2-x_3),\qquad u_*=\sum_iu_i/n
+\]
+for sufficiently small distinct positive rational $d_i$. In the correction $-h_iA$ of \eqref{extra}, and only there, use the new dual basis $\bar h_i$ in place of $h_i$. Then $\bar h_1=h_1$. Impose $\mathsf dy=0$ on the free row, so $\mathsf hy=0$. The sum identity and the open conditions persist by continuity.
+
+In $\R^n/\R y$ the projected extra columns are pairwise distinct and differ from every projected $x_j$. Indeed the displacement is transverse to $y$ even for $n=4$. Before the displacement only the last two $x_j$ coincide there, and $h_1u_*=1/n$ distinguishes the average. The entries of all these columns have sum one, so distinct ones are not parallel. For the two mixed cases of Section~14 work in this quotient. With several extra letters the argument used only that the columns are distinct with sum one, and $\ell v\ne0$. With one extra letter take $u=x_k$, which is distinct from $u_z$ after projection, and use $\bar h_z$ for the correction if $z\ne*$. The required separating rows lift to rows that kill $y$. With no extra letters or all of them the old specializations still apply, with signed weights if necessary to set $\pi=v$ in the new basis. These are polynomial tests with the displaced basis fixed.
+
+For the order use $B=A_{N-1}$ on both sides of $W$. Its source is $(n-2,n)$ and its target is $(n-1,n)$. Thus $B\pi$ is a positive column in $\mathcal H$, $h_1\pi=\omega_1+\omega_*/n>0$ and $f_1B\pi=\ell B\pi>0$. Also
+\[
+ \ell B(x_{n-1}-x_n)=\alpha_{N-1}(1+s_{N-1})\,\eta_{N-1,n-1}\ne0
+\]
+for our small parameters with nonzero diagonal. The same polynomial argument now gives all conditions for runs and order at once, before the final perturbation.
+
+Write each extra letter as $u_z\mathsf r_z$ and replace it by
+\[
+ u_z\mathsf r_z+\theta c_z\,y\,h_1 .
+\]
+The perturbations sum to zero. For small nonzero rational $\theta$ the two columns are independent by their sums, and the two rows by the mixed signs of $h_1$ and positivity of $\mathsf r_z$. The open inequalities and all conditions persist. We must still verify that the order stays at most $N$. The new exterior squares have row forms proportional to $\mathsf r_z\wedge h_1$. These kill the whole tail $\bigwedge^2\mathcal H$ spanned by the pairs with first index at least two. Their images lie along $u_z\wedge y$, which is in that tail except possibly for a component along $U_{1n}$ when $z=1$ or $z=*$. In these two cases $\mathsf r_zy=0$. Indeed $\ell y=\mathsf hy=0$, and $h_1Ay=0$ because steps with leading index $1$ have a source with second index below $n$ and kill $y$, while the others have their image in $\mathcal H$. Thus these forms also kill $U_{1n}$. All transitions still move strictly forward, which completes the proof of Theorem~\ref{merge}.\pmark
+
+\lead{Hankel rank one and two.} Rank one forces independence by Lemma~\ref{resets}(b), since the empty word is a reset. At rank two order one with infinite order for every merger already occurs with three letters. Put $\pi=(1,1)^\top/2$, $v=(1,-1)^\top$, $(s_1,s_2,s_3)=(-2,-1,3)$ and $(c_1,c_2,c_3)=(4,-5,1)$. Take
+\[
+ M_i=(\pi+ts_iv)(\ell/3+tc_iv^\top),\qquad i=1,2,3 .
+\]
+The two triples have sum zero and are orthogonal, so the sum of the matrices is $\pi\ell$. For small positive rational $t$ the letter probabilities are positive and arbitrarily close to uniform. Each matrix has rank one, yet $p(ii)-p(i)^2=2t^2s_ic_i/3\ne0$. Thus the order is one, the Hankel rank is two and every merger has infinite order by Theorem~\ref{three}.
+
+\lead{How far can the alphabet shrink?} Let a process of Hankel rank $n$ have order $N=\binom n2$, in the representation of Lemma~\ref{resets}, and let $r_a=\rk M_a$. Then $\sum_a\binom{r_a}2\ge N-1$. Indeed all products of length $N$ have rank at most one. Follow a surviving exterior vector through $N-1$ letters. Its successive outputs are independent. If one lay in the span of later ones, then applying the remaining operators would kill all those later vectors, since products of length $N$ vanish on $\bigwedge^2$, but not the chosen one. So the occurrences of each letter contribute independent outputs in its exterior image. At rank four a sharp example with three letters needs at least one letter of rank three, since an invertible letter would not allow finite order.
+
+\section{Random memory}
+\begin{proof}[Proof of Theorem~\ref{memory}, necessity]
+Let $T<\infty$ almost surely. Almost every past $x$ has the following property. For every continuation $\wv$ of length at most $d-1$ with positive conditional probability given $x$, the extended past $x\wv$ ends with a memory word. Indeed for each length the exceptional set has stationary probability zero, hence conditional probability zero almost surely. On every event that the past ends with a given memory word the probabilities of the next letter given the infinite past agree almost surely with those given the memory word, by conditioning on longer and longer finite pasts and the martingale limit. Discard these null sets also, including those at the finitely many lengths of continuations.
+
+Choose a nonempty suffix $\ww$ of $x$ so long that the memory word at the end of each $x\wv$ fits inside $\ww\wv$. We may assume that every finite suffix of $x$ has positive probability. By induction the probabilities of continuations up to length $d-1$ after $x$, after $\ww$ and after any $\wu\ww$ with $p(\wu\ww)>0$ are the same. At each possible prefix the memory word gives equality for the next step, and an impossible prefix first vanishes at a common zero transition. Thus \eqref{test} holds for all $\wu$ and all $\wv$ up to length $d-1$. The columns $M_\wv\beta$ for these $\wv$ span, so it holds for every $\wv$, and $\ww$ is a reset.
+
+In particular the probability that the last $n$ letters form a reset tends to one, by Lemma~\ref{resets}(c). Put
+\[
+ v_n=\sum_{|\ww|=n,\ \ww\text{ reset}}M_\ww\beta .
+\]
+For every $\wu$ the difference $p(\wu)-\alpha M_\wu v_n$ is nonnegative and at most the probability that a block of length $n$ is not a reset, by stationarity. Apply this to words $\wu$ that give a basis of rows. It follows that $v_n\to\beta$. The span is closed.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{memory}, sufficiency]
+Select a basis of columns $M_{\ww_i}\beta$ from nonempty resets. If the representation of $\beta$ uses the empty reset, the process has rank one, and any letter of positive probability works. Multiply $\beta=\sum_ic_iM_{\ww_i}\beta$ by $\alpha M_\wu/p(\wu)$ for any history $\wu$ of positive probability. Taking absolute values shows that some listed reset has conditional probability at least $\varepsilon$, even with signed coefficients. Thus each successive block of length $b$ has at least this chance of starting with a reset, given the earlier blocks. A success anywhere in the observed past makes the observed suffix a reset. Iteration proves the bound.
+\end{proof}
+If the Markov order is $k\ge1$, the condition holds with $\beta=\sum M_\ww\beta$, summed over all words $\ww$ of length $k$ with $p(\ww)>0$. One of these resets always occurs, so $T\le k$.
+
+\section{A fixed rule with arbitrarily late memory}
+We prove Theorem~\ref{late}. Take three states, $\pi=\ell^\top/3$ and $J=\pi\ell$. We will give positive matrices $A$ and $B=J-A$. We want $\mu_j=\ell A^{-j}\pi$ to satisfy $\mu_1=1$ and to vanish among the integers $j\ge2$ precisely at $L$.
+
+\lead{Designing the gap.} Use the eigenvalues $\frac12,\frac1K,\frac1{2K}$ of $A$ for $K=100000$, with the spectral weights $1+u-v,-u,v$ in $\ell A^{-j}\pi$. Set
+\[
+ x=(2/K)^L,\quad g=\frac1{K-2},\quad g'=(2K-2)g,\quad v=\frac{(1-x)g-x}{2^L-x-(1-x)g'},\quad u=g+g'v .
+\]
+The numerator is positive and the denominator exceeds five. Thus $g<u<2g$. Also $2^Lv=(1-x)u-x+xv<u$, since $v<g$, so $0<v<u/7$. Substitution gives $\mu_1=1$ and $\mu_L=0$. The strictly convex function
+\[
+ (1+u-v)(2/K)^s-u+v\,2^s
+\]
+equals $\mu_j/K^j$ at integers $s=j$. It is positive at one and negative at two by these bounds. Its only real zeros are therefore one in $(1,2)$ and $L$.
+
+\lead{Realization.} Write $\mathbf e=\ell^\top$ and $\theta=\frac1{100}$. With $\mathsf f=(1,-1,0)^\top$ and $\mathsf t=(0,1,-1)^\top$ use the eigenvectors
+\[
+ V_2=\mathsf f-(u/\theta)\mathbf e,\qquad V_3=\mathsf t+(v/\theta)\mathbf e,\qquad V_1=\mathbf e-\theta(V_2+V_3).
+\]
+They form a basis, since they span $\mathbf e,\mathsf f,\mathsf t$. The coordinates of $\mathbf e$ are $(1,\theta,\theta)$. Multiplication by the respective $\ell V_i/3$ gives the required weights. Each standard basis column is $z_0\mathbf e+z_1\mathsf f+z_2\mathsf t$ with $z_0=\frac13$ and $|z_1|,|z_2|\le1$. Its coordinates in $V$ are
+\[
+ \bar z=z_0+(uz_1-vz_2)/\theta,\qquad z_1+\theta\bar z,\qquad z_2+\theta\bar z .
+\]
+Thus $|\bar z-\frac13|<0.003$, $\|V_1-\mathbf e\|_\infty<0.021$ and $\|V_2\|_\infty,\|V_3\|_\infty<1.003$. Applying the eigenvalues shows that each column of $A$ differs from $\mathbf e/6$ by less than $0.01$. In particular all probabilities $P(A\mid j,k)=3A_{jk}$ and $P(B\mid j,k)$ lie between $\frac14$ and $\frac34$.
+
+At each site sample a uniform state $j$ and, given $j$, three independent bits with the probabilities $3A_{jk}$ for $k=1,2,3$. Read the bit whose index is the state of the next site. Output $A$ for success and $B$ otherwise. This realizes \eqref{states} with $3\cdot2^3$ input symbols, each of probability at least $\frac13(\frac14)^3$. The columns $\pi,A\pi,A^2\pi$ and the rows $\ell,\ell A,\ell A^2$ each span, by the Vandermonde determinant and the nonzero spectral weights. Their pairing is a Hankel minor, so the rank is three.
+
+\lead{What a word erases.} Since $\mu_1=1$, the equation $Bx=0$ gives $\ker B=\spn\{A^{-1}\pi\}$. Similarly $\im B=\ker(\ell A^{-1})$. The rank of $BA^jB$ drops below two precisely when $A^{-j-1}\pi$ lies in this image, that is when $\mu_{j+2}=0$. Strict positivity prevents a zero product. So $L-2$ letters $A$ between successive $B$'s make the whole product rank one. Without that gap each intervening $BA^j$ maps the image of $B$ bijectively to itself. For a word that contains $B$ and ends with $k$ letters $A$ the product then has rank two and the kernel $\spn\{A^{-k-1}\pi\}$. A word without $B$ gives an invertible product.
+
+A memory word forces $M_\ww(A\pi-c\pi)=0$ for the conditional probability $c$ of $A$, since the rows $\ell M_\wu$ span. This fails in the invertible case. It fails also at rank two, because $\pi,A\pi,A^{-k-1}\pi$ are independent. In coordinates for the eigenvectors a dependence would put three distinct points of the graph of the strictly convex function $x^{-k-1}$, $x>0$, on a line. This proves Theorem~\ref{late}.\pmark
+
+\lead{Tails.} Given the states, letters use independent bits. The probability of the pattern $BA^{L-2}B$ in one block lies between $4^{-L}$ and $(3/4)^L$. Disjoint trials and a union bound over the starting positions give
+\[
+ \P(T>kL)\le(1-4^{-L})^k,\qquad\P(T\le n)\le n(3/4)^L .
+\]
+Thus the memory length is almost surely finite, but its mean grows at least exponentially in $L$, by taking $n=\lfloor(4/3)^L/2\rfloor$. Even the first reset has no uniform bound on its length at these fixed sizes and the fixed lower bound for the input probabilities. This does not address bounds that involve the bit lengths of the probabilities.
+
+\section{Earlier work}
+\lead{Losses.} Weilenmann and Colbeck \cite[Appendix A]{WC} use the informations $I(X_a;X_b\mid X_{a+1:b-1})$ and the zero-sum words to describe the entropy cone of a path of hidden causes. Sharan, Kakade, Liang and Valiant \cite{SKLV} bound the average loss of a window by the information between past and future, divided by the window length, and their proof also expands the information across a cut. For one-dependent bits this information is at most one bit. Here the alphabet is fixed, the optimum is exact and attained for all budgets and weights, and the lower bounds hold against adaptive reads at arbitrary positions. The companion paper \cite{BW} treats determinantal processes, where the loss decays exponentially. Products of consecutive biased signs are a classical example of a hidden Markov process, see \cite[Section 2.3]{BV} for their history. Travers \cite{T} proves exponential convergence of $h_j$ for fixed hidden Markov processes under a condition on their paths. There are one-dependent processes that are not two-block factors, by Aaronson, Gilat, Keane and de Valk \cite{AGKV}.
+
+\lead{Finite order.} Mat\'u\v s \cite[Proposition 1 and Lemma 2]{M} finds the smallest alphabet at order one and excludes two letters at any finite order. Theorem~\ref{three} attains three letters at every positive order. We do not claim that its Hankel rank is minimal for the given order. For methods with runs see \cite{BDF,PY}. B\'eal, Gilburg, Jug\'e, Mairesse and Perrin \cite{BGJMP} recall Holland's rank criterion, prove the binomial bound and attain it with three letters, using matrices with zero entries. We ask for strict positivity, one-dependence, extremal order and loss of finite memory under every merger, and let the alphabet grow with the rank. Theorem~\ref{merge} concerns one stationary law and all its mergers. For the different quantifier over starting distributions in strong higher-order lumpability see Geiger and Temmel \cite{GT}.
+
+\lead{Memory words.} The term is due to Morvai and Weiss \cite{MW}. The \href{https://mathoverflow.net/questions/16417}{question about block factors} on MathOverflow has an \href{https://github.com/lefttosolve2/open-math-agents/blob/2cf7d72a545f8fce1cda01582753b9859a32234c/proofs/mo-16417.lean}{earlier formal treatment by sturdy4days} for finitely dependent processes of finite rank. Theorem~\ref{memory} needs no dependence assumption.
+
+The literature searches in December 2026 were not exhaustive, and we make no claim of priority.
+
+\section{What is verified}
+\begin{scopetable}{Statement}{Verification}
+Theorem~\ref{weighted}, its case of equal budgets and the recursion for $V_i$ & Lean, complete, \lean{WeightedReads.weighted}, \lean{equal_budgets}, \lean{weighted_value}\\
+Lemma~\ref{suffix}, first sentence & Lean, complete, \lean{WeightedReads.leastLoss_window}\\
+Lemmas \ref{point} to \ref{blocks} & Written. Lean covers the cases used for Theorem~\ref{weighted}\\
+Theorems \ref{hull}, \ref{cuts}, \ref{main}, \ref{all}, \ref{three}, \ref{merge}, \ref{memory}, \ref{late} and all other lemmas & Written proofs\\
+The digits of $t_*$ and $C_*$ & Exact rational bounds, \lean{enclose.py}\\
+The matrices of Section 12 and small cases of Theorems~\ref{three}, \ref{merge} and \ref{late} & Exact rational arithmetic, \lean{orders.py}, \lean{memory.py}\\
+\end{scopetable}
+In Lean the alphabet is any finite set with at least two elements, the weights are real numbers, and the predictors are adaptive and may use random choices at any time. They may state any forecast, and a forecast that gives the true letter probability zero costs $\infty$. Both maxima are attained. An older file \lean{FreshReads.lean} proves the case of bits with equal budgets and unit weights. Its lower bound covers more general losses, namely all strategies that state losses $\ell_0,\ell_1$ for the two values with $\ell_0+\ell_1\ge2$. All Lean files use only the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
+
+The program \lean{reads_check.py} compares the values in Theorems~\ref{weighted} and \ref{cuts} with a search over all families, and finds the best trees for random laws and for the laws in the constructions, in floating point. The program \lean{orders.py} checks the examples at rank two and three, the construction of Section~11 for the orders $1$ to $5$, and all candidate classes for one law at rank three and one at rank four with letters of rank two. The program \lean{memory.py} compares conditional predictions, ranks and occurrences of the pattern for all words up to length $12$ and $3\le L\le12$. No general proof depends on these finite checks.
+
+AI systems developed the arguments, programs, formal proofs and text under Sinity's direction, and other AI systems checked the earlier papers. There has been no independent human review. This paper replaces four preprints of December 2026, on the price of a short memory, on fresh reads, on finite order and mergers, and on memory words. Source and programs are at \href{https://github.com/Sinity/determinantal-entropy}{github.com/Sinity/determinantal-entropy}. The text is available under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}, the code under Apache 2.0.
+
+\setlength{\bibwidth}{4.2em}
+\references
+\bibentry{AGKV}{J. Aaronson, D. Gilat, M. Keane and V. de Valk. \emph{An algebraic construction of a class of one-dependent processes}. Annals of Probability 17 (1989), 128--143.}
+\bibentry{BDF}{A. Borodin, P. Diaconis and J. Fulman. \href{https://arxiv.org/abs/0904.3740}{\emph{On adding a list of numbers (and other one-dependent determinantal processes)}}. Bulletin of the American Mathematical Society 47 (2010), 639--670.}
+\bibentry{BGJMP}{M.-P. B\'eal, E. Gilburg, V. Jug\'e, J. Mairesse and D. Perrin. \href{https://arxiv.org/abs/2604.11212v2}{\emph{Sofic measures}}. arXiv:2604.11212v2.}
+\bibentry{BV}{S. Berghout and E. Verbitskiy. \href{https://arxiv.org/abs/2101.00608}{\emph{On regularity of functions of Markov chains}}. Stochastic Processes and their Applications 134 (2021), 29--54.}
+\bibentry{BW}{Sinity. \href{https://github.com/Sinity/determinantal-entropy}{\emph{How far back must one look? Determinantal processes of finite range}}. Research preprint, 2026.}
+\bibentry{GT}{B. C. Geiger and C. Temmel. \href{https://arxiv.org/abs/1212.4375}{\emph{Lumpings of Markov chains, entropy rate preservation, and higher-order lumpability}}. Journal of Applied Probability 51 (2014), 1114--1132.}
+\bibentry{M}{F. Mat\'u\v s. \href{https://www.numdam.org/item/AIHPB_1998__34_4_407_0/}{\emph{Combining $m$-dependence with Markovness}}. Annales de l'Institut Henri Poincar\'e, Probabilit\'es et Statistiques 34 (1998), 407--423.}
+\bibentry{MW}{G. Morvai and B. Weiss. \href{https://arxiv.org/abs/0712.0105}{\emph{On estimating the memory for finitarily Markovian processes}}. Annales de l'Institut Henri Poincar\'e, Probabilit\'es et Statistiques 43 (2007), 15--30.}
+\bibentry{PY}{J. Pitman and Z. You. \href{https://arxiv.org/abs/2105.08255}{\emph{Stationary 1-dependent counting processes: from runs to bivariate generating functions}}. arXiv:2105.08255.}
+\bibentry{SKLV}{V. Sharan, S. Kakade, P. Liang and G. Valiant. \href{https://arxiv.org/abs/1612.02526}{\emph{Prediction with a short memory}}. arXiv:1612.02526.}
+\bibentry{T}{N. F. Travers. \href{https://arxiv.org/abs/1211.6181}{\emph{Exponential bounds for convergence of entropy rate approximations in hidden Markov models satisfying a path-mergeability condition}}. arXiv:1211.6181.}
+\bibentry{WC}{M. Weilenmann and R. Colbeck. \href{https://arxiv.org/abs/1603.02553}{\emph{Inability of the entropy vector method to certify nonclassicality in linelike causal structures}}. arXiv:1603.02553.}
+\end{document}

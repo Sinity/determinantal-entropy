@@ -8,104 +8,15 @@ with two states, and about dependent sequences.
 | [Word probabilities of determinantal processes](word-probabilities/) ([PDF](word-probabilities/word-probabilities.pdf)) | The Rényi entropy rates exist for every measurable symbol and every positive order. They count the likely words and give the length of the longest common word of several sampled positions. | [Lean](word-probabilities/lean/) for the rates (Theorem 1) and a counterexample on two sites (Theorem 6); the rest written |
 | [How pairs control the entropy of a determinantal process](pairs-entropy/) ([PDF](pairs-entropy/pairs-entropy.pdf)) | The total dependence is at least the sum over pairs, and at most a constant times that sum and a logarithm. The largest entropy for a given distribution of values, and the entropy bound attained by the sine process. | Written, with [numerical checks](pairs-entropy/programs/) |
 | [Cut ranks and determinantal prediction](cut-ranks/) ([PDF](cut-ranks/cut-ranks.pdf)) | The exact largest influence of the exterior of a window on predictions inside, when the ranks of the kernel across all cuts are given | Written, with [exact finite checks](cut-ranks/programs/) |
-| [The remote past of a stationary determinantal process](remote-past.pdf) ([source](remote-past.tex)) | Almost sure continuity from the past on the line, entropy bounds and the effect of the order in the plane | [Lean proof of the conditional width bound](lean-remote-past/) · [finite check](past_check.py) |
-| [When is determinantal prediction continuous?](odds.pdf) ([source](odds.tex)) | Exact tests for almost sure and everywhere continuity given all other bits, with a planar counterexample of range two | Written, with an [exact finite check](odds/plane.py) |
-| [Finite-range determinantal processes on the line are quasi-local](quasilocality.pdf) ([source](quasilocality.tex)) | Conditional predictions are continuous everywhere. The worst change from distant observations is exponentially small in expectation | Written, with [an abstract lemma in Lean](SpectralSeparation.lean) and [two](exteriors.py) [checks](masks.py) |
-| [Finite range forgets exponentially fast](banded-history.pdf) ([source](banded-history.tex)) | If the kernel has range *b*, the last *w* coordinates predict the next one up to an error exponentially small in *w*, without a spectral gap | Written, with a [numerical check](banded_check.py) |
-| [How bandwidth controls determinantal prediction](bandwidth-scale.pdf) ([source](bandwidth-scale.tex)) | At window length *b*² one site can still have constant loss, while the largest finite average loss is of order 1/*b*² | Written proofs with [auxiliary inequalities in Lean](bandwidth/Proof.md) |
-| [Predicting one-dependent bits with a short memory](short-memory.pdf) ([source](short-memory.tex)) | The worst extra loss from remembering only the last *w* bits decays like 1/*w* | Written, with one [certified constant](enclose.py) |
-| [The exact price of predicting from a few fresh reads](fresh-reads.pdf) ([source](fresh-reads.tex)) | The largest total loss of a predictor that rereads only a few symbols at each site, for all budgets and weights | Written, with a [check](reads_check.py); for bits with equal budgets also in [Lean](FreshReads.lean) |
+| [When is determinantal prediction continuous?](continuity/) ([PDF](continuity/continuity.pdf)) | Exact conditions for almost sure continuity, given all other bits in every dimension or the past on the line. Two tests for continuity at every observation. Rates for finite range, and a counterexample in the plane. | [Lean](continuity/lean/) for the past on the line (Theorem 2); the rest written, with [exact finite checks](continuity/programs/) |
+| [How far back must one look? Determinantal processes of finite range](bandwidth/) ([PDF](bandwidth/bandwidth.pdf)) | If the kernel has range *b*, the loss from seeing only the last *w* bits is at worst exp(−Θ(*w*/*b*²)), and much smaller on average. Exact orders for range one. | Written, with [two inequalities in Lean](bandwidth/Proof.md) |
+| [How dense can a finitely dependent hard-core process be?](hard-core/) ([PDF](hard-core/hard-core.pdf)) | The maximal density lies between 0.361275 and 0.3615 at range two, and between 0.3817 and 0.4 at range three. The exact maximum in three classes at range two. | [Lean](hard-core/lean/) for renewal processes (Theorem 2); the rest written, with [exact computation](hard-core/programs/) |
+| [How much memory does a one-dependent sequence need?](one-dependent/) ([PDF](one-dependent/one-dependent.pdf)) | The exact largest loss of a predictor that rereads only a few letters, for all numbers of reads and weights. Bounds of order 1/*w* for stationary bits, and when nothing is lost. | [Lean](one-dependent/lean/) for the first result (Theorem 1); the rest written, with [checks](one-dependent/programs/) |
 
-There are also papers on [the densest two-dependent hard-core renewal process](renewal/),
-[density bounds for finitely dependent hard-core processes](density/),
+There are also papers on
 [one discrete draw for a continuous determinantal process](pool/) and
 [order statistics that preserve a determinantal law](extraction/).
-Nine earlier papers are now part of the first three. They are listed [below](#earlier-papers), and their files stay in place.
-
-## The remote past
-
-On the integer line, the prediction of the next bit has a version continuous
-at almost every past exactly when both *f* and 1 − *f* have positive geometric
-means, apart from the two deterministic laws. In that case the entropy lower
-bounds from extreme continuations converge. In higher dimensions we give
-finite entropy bounds by packing cubes. In the plane the effect of forcing
-the remote past can disappear when the order of the coordinates changes.
-See [Lyons and Steif, Questions 9.4, 9.6 and 9.8](https://rdlyons.pages.iu.edu/pdf/dyn.pdf#page=53).
-
-Run `python3 -IB past_check.py` with Python 3.9 or later. This checks 56
-conditioned laws on finite blocks using exact arithmetic. The [Lean supplement](lean-remote-past/) proves the bound on mean prediction
-width in Theorem 1 and its convergence to zero, assuming the stated properties
-of the forecasts. The determinantal inputs, almost sure continuity criterion
-and entropy assertions have written proofs. The article is available under
-CC BY 4.0 and the code under Apache 2.0.
-
-## Conditional probabilities and distant observations
-
-Reveal a word around a missing bit. How far apart can the predictions be
-if you change everything beyond the word? For stationary determinantal
-processes of finite range on the line, that spread tends to zero uniformly.
-Its mean over the inner word decays exponentially even if you may erase
-any of the observations. For the symbol (1 + cos θ)/2, the largest spread
-over words of radius *n* is exactly 1/(2*n* + 1) for two sides and
-1/(4*n* + 2) for the past.
-
-These are sufficient conditions in [Lyons and Steif, Question 9.8](https://rdlyons.pages.iu.edu/pdf/dyn.pdf#page=54).
-Theorem 7 also proves continuity for any observation set on the integer
-lattice in any dimension if the symbol and its complement are comparable
-to isolated positive powers of distance near finitely many contacts and
-are bounded away from zero elsewhere. The exponential estimate is for
-finite range on the line. The paper gives no classification for general symbols.
-
-## Continuity given every other bit
-
-[When is determinantal prediction continuous?](odds.pdf) treats the
-full-exterior parts of Question 9.8 in every lattice dimension. Except
-for deterministic laws, almost sure continuity is equivalent to the
-strong full K test of Lyons and Steif. Some nonzero trigonometric
-polynomial *h* must make |*h*|²/(*f*(1 − *f*)) integrable. Everywhere
-continuity has two tests on sets of Fourier frequencies. Both kinds
-of continuity pass to each fixed observation set.
-
-For smooth symbols on the line the two properties coincide. In the plane
-the kernel with symbol (1 − cos *x* − cos *y*)²/16 has range two.
-Prediction is continuous almost surely, yet every finite window of
-zeros along the horizontal axis and ones off it leaves a spread of
-at least 1/64 at the origin.
-
-## Finite range
-
-If the Hermitian kernel vanishes at distances larger than *b*, predicting a
-coordinate from the last *w* ones instead of the whole past costs at most
-(1 − 1/(40*b*²))^⌊*w*/2*b*⌋ nats. Nothing is assumed about the spectrum. The
-conditional mutual information of two blocks, given *w* coordinates between
-them, decays exponentially in *w* as well, for blocks of any lengths. The
-example cos²(π*x*) shows that the exponential order cannot be improved.
-
-The [bandwidth paper](bandwidth-scale.pdf) improves the exponent to order 1/*b*² per site and gives matching finite examples on that scale. The matrix argument in Section 8 uses the midpoint case of the [quantum skew divergence bound](https://arxiv.org/abs/1304.5935) of Audenaert, applied to matrices of equal trace after normalization.
-
-## Short memory
-
-A stationary sequence of bits is one-dependent if its past and its future
-are independent once one bit is left out. How much is lost if one predicts
-the next bit from the last *w* bits instead of the whole past? For sequences
-in which each bit is a function of two neighbouring independent variables,
-the worst loss is (*C* + O(*w*^(−1/2)))/(*w* + 2) with *C* = 0.345897….
-Every stationary one-dependent sequence of bits has loss at most
-0.7923/(2⌊(*w* + 2)/2⌋). `enclose.py` encloses the constant *C* in rational
-arithmetic with the Python standard library.
-
-## Fresh reads
-
-A predictor knows the law of a random word and guesses its symbols one after
-the other. It keeps no memory. Before each guess it may read a few earlier
-symbols, chosen adaptively. How much does it lose in total against a predictor
-that sees the whole past? If the two sides of every single site are independent,
-the largest possible weighted loss is the largest total weight of disjoint
-intervals, times the entropy of one symbol. Site *i* with *w* reads owns the
-*w* + 2 sites that end at *i*. For equal budgets on *n* sites this is
-⌊*n*/(*w* + 2)⌋ symbols. The paper also describes the convex hull of all loss
-profiles, and treats laws in which a bounded amount of information crosses
-every cut.
+Eighteen earlier papers in this repository are now part of these seven. They are listed [below](#earlier-papers), and their files stay in place.
 
 ## Proof status
 
@@ -115,9 +26,16 @@ review is claimed.
 
 In `word-probabilities.pdf`, Lean proves **Theorem 1**, the existence of the entropy rates
 with all its parts, and **Theorem 6**, the counterexample on two sites. The other theorems
-there, and all theorems in `cut-ranks.pdf` and `pairs-entropy.pdf`, have written proofs only.
+there, and all theorems in `cut-ranks.pdf`, `pairs-entropy.pdf` and `bandwidth.pdf`, have written proofs only.
 
-In the earlier paper `rates.pdf`, Lean checks **Theorem 2** from the Fourier coefficients
+Lean also proves one main theorem in each of three other papers: **Theorem 2** of `continuity.pdf`, the criterion for the
+past on the line, **Theorem 2** of `hard-core.pdf`, the maximum for renewal processes, and **Theorem 1** of
+`one-dependent.pdf`, the exact price of a few reads. The other theorems of these papers have written proofs. The page of each paper says
+which Lean files and programs belong to it.
+
+### In the earlier papers
+
+In `rates.pdf`, Lean checks **Theorem 2** from the Fourier coefficients
 through the strict
 inequality above. The entropy rates, the mutual information argument and
 the sharp two-site threshold rely on written proofs. There was no
@@ -142,6 +60,8 @@ hypotheses. It leaves the Fourier, projection and determinantal arguments
 on paper. Run `lake env bash ../odds/check.sh` in the Mathlib checkout below.
 
 ## Reproduce the checks
+
+The page of each current paper has its commands. The following is for the earlier papers.
 
 For `odds.pdf` run `python3 -IB odds/plane.py` from this directory
 with Python 3.9 or later. On a three-by-three square it checks 256
@@ -193,6 +113,15 @@ The texts of `common-words`, `entropy-extremes`, `sine-variance`,
 | [A sharp cut-rank bound for determinantal prediction](separators.pdf) ([source](separators.tex)) | [Cut ranks](cut-ranks/) |
 | [Determinantal prediction with prescribed cut ranks](cut-profile.pdf) ([source](cut-profile.tex), [check](profile_check.py)) | [Cut ranks](cut-ranks/) |
 | [Circuits and prediction for determinantal projections](port-circuits.pdf) ([source](port-circuits.tex)) | [Cut ranks](cut-ranks/) |
+| [The remote past of a stationary determinantal process](remote-past.pdf) ([source](remote-past.tex), [Lean](lean-remote-past/), [check](past_check.py)) | [Continuity](continuity/) |
+| [When is determinantal prediction continuous?](odds.pdf), earlier edition ([source](odds.tex), [Lean](odds/), [check](odds/plane.py)) | [Continuity](continuity/) |
+| [Finite-range determinantal processes on the line are quasi-local](quasilocality.pdf) ([source](quasilocality.tex), [Lean](SpectralSeparation.lean), [two](exteriors.py) [checks](masks.py)) | [Continuity](continuity/) |
+| [Finite range forgets exponentially fast](banded-history.pdf) ([source](banded-history.tex), [check](banded_check.py)) | [Finite range](bandwidth/) |
+| [How bandwidth controls determinantal prediction](bandwidth-scale.pdf) ([source](bandwidth-scale.tex), [Lean](bandwidth/Proof.md)) | [Finite range](bandwidth/) |
+| [Density bounds for finitely dependent hard-core processes](density/density.pdf) ([page](density/)) | [Hard-core processes](hard-core/) |
+| [The densest two-dependent hard-core renewal process](renewal.pdf) ([source](renewal.tex), [page](renewal/)) | [Hard-core processes](hard-core/) |
+| [Predicting one-dependent bits with a short memory](short-memory.pdf) ([source](short-memory.tex), [check](enclose.py)) | [One-dependent sequences](one-dependent/) |
+| [The exact price of predicting from a few fresh reads](fresh-reads.pdf) ([source](fresh-reads.tex), [Lean](FreshReads.lean), [check](reads_check.py)) | [One-dependent sequences](one-dependent/) |
 
 ### Rényi entropy rates of stationary determinantal processes
 
@@ -273,3 +202,88 @@ a stationary process. The entropy per bit is at most
 Equality holds for the discrete sine process of the same density, and
 processes close to equality are close to it. This gives its entropy as an
 explicit series, 0.54419… nats per bit at density 1/2.
+
+### The remote past
+
+This section is about [this paper](remote-past.pdf). On the integer line, the prediction of the next bit has a version continuous
+at almost every past exactly when both *f* and 1 − *f* have positive geometric
+means, apart from the two deterministic laws. In that case the entropy lower
+bounds from extreme continuations converge. In higher dimensions we give
+finite entropy bounds by packing cubes. In the plane the effect of forcing
+the remote past can disappear when the order of the coordinates changes.
+See [Lyons and Steif, Questions 9.4, 9.6 and 9.8](https://rdlyons.pages.iu.edu/pdf/dyn.pdf#page=53).
+
+Run `python3 -IB past_check.py` with Python 3.9 or later. This checks 56
+conditioned laws on finite blocks using exact arithmetic. The [Lean supplement](lean-remote-past/) proves the bound on mean prediction
+width in Theorem 1 and its convergence to zero, assuming the stated properties
+of the forecasts. The determinantal inputs, almost sure continuity criterion
+and entropy assertions have written proofs. The article is available under
+CC BY 4.0 and the code under Apache 2.0.
+
+### Conditional probabilities and distant observations
+
+Reveal a word around a missing bit. How far apart can the predictions be
+if you change everything beyond the word? For stationary determinantal
+processes of finite range on the line, that spread tends to zero uniformly.
+Its mean over the inner word decays exponentially even if you may erase
+any of the observations. For the symbol (1 + cos θ)/2, the largest spread
+over words of radius *n* is exactly 1/(2*n* + 1) for two sides and
+1/(4*n* + 2) for the past.
+
+These are sufficient conditions in [Lyons and Steif, Question 9.8](https://rdlyons.pages.iu.edu/pdf/dyn.pdf#page=54).
+Theorem 7 of the [paper](quasilocality.pdf) also proves continuity for any observation set on the integer
+lattice in any dimension if the symbol and its complement are comparable
+to isolated positive powers of distance near finitely many contacts and
+are bounded away from zero elsewhere. The exponential estimate is for
+finite range on the line. The paper gives no classification for general symbols.
+
+### Continuity given every other bit
+
+[When is determinantal prediction continuous?](odds.pdf) treats the
+full-exterior parts of Question 9.8 in every lattice dimension. Except
+for deterministic laws, almost sure continuity is equivalent to the
+strong full K test of Lyons and Steif. Some nonzero trigonometric
+polynomial *h* must make |*h*|²/(*f*(1 − *f*)) integrable. Everywhere
+continuity has two tests on sets of Fourier frequencies. Both kinds
+of continuity pass to each fixed observation set.
+
+For smooth symbols on the line the two properties coincide. In the plane
+the kernel with symbol (1 − cos *x* − cos *y*)²/16 has range two.
+Prediction is continuous almost surely, yet every finite window of
+zeros along the horizontal axis and ones off it leaves a spread of
+at least 1/64 at the origin.
+
+### Finite range
+
+This section is about [this paper](banded-history.pdf). If the Hermitian kernel vanishes at distances larger than *b*, predicting a
+coordinate from the last *w* ones instead of the whole past costs at most
+(1 − 1/(40*b*²))^⌊*w*/2*b*⌋ nats. Nothing is assumed about the spectrum. The
+conditional mutual information of two blocks, given *w* coordinates between
+them, decays exponentially in *w* as well, for blocks of any lengths. The
+example cos²(π*x*) shows that the exponential order cannot be improved.
+
+The [bandwidth paper](bandwidth-scale.pdf) improves the exponent to order 1/*b*² per site and gives matching finite examples on that scale. The matrix argument in Section 8 uses the midpoint case of the [quantum skew divergence bound](https://arxiv.org/abs/1304.5935) of Audenaert, applied to matrices of equal trace after normalization.
+
+### Short memory
+
+This section is about [this paper](short-memory.pdf). A stationary sequence of bits is one-dependent if its past and its future
+are independent once one bit is left out. How much is lost if one predicts
+the next bit from the last *w* bits instead of the whole past? For sequences
+in which each bit is a function of two neighbouring independent variables,
+the worst loss is (*C* + O(*w*^(−1/2)))/(*w* + 2) with *C* = 0.345897….
+Every stationary one-dependent sequence of bits has loss at most
+0.7923/(2⌊(*w* + 2)/2⌋). `enclose.py` encloses the constant *C* in rational
+arithmetic with the Python standard library.
+
+### Fresh reads
+
+This section is about [this paper](fresh-reads.pdf). A predictor knows the law of a random word and guesses its symbols one after
+the other. It keeps no memory. Before each guess it may read a few earlier
+symbols, chosen adaptively. How much does it lose in total against a predictor
+that sees the whole past? If the two sides of every single site are independent,
+the largest possible weighted loss is the largest total weight of disjoint
+intervals, times the entropy of one symbol. Site *i* with *w* reads owns the
+*w* + 2 sites that end at *i*. For equal budgets on *n* sites this is
+⌊*n*/(*w* + 2)⌋ symbols. The paper also describes the convex hull of all loss
+profiles, and treats laws in which a bounded amount of information crosses
+every cut.

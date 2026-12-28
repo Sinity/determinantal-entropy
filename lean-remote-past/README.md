@@ -1,5 +1,7 @@
 # The prediction width on the line
 
+> The paper that this page belongs to is now part of [*When is determinantal prediction continuous?*](../continuity/). The files here stay as they were. That paper has a complete Lean proof of the theorem, in [`continuity/lean`](../continuity/lean/).
+
 Sinity, 28 December 2026. Lean formalization assisted by OpenAI Codex. Code under Apache-2.0.
 
 This supplement proves the quantitative part of [Theorem 1, §§1–3](https://github.com/Sinity/determinantal-entropy/blob/67a587897994e90adbf293949240847b98e05025/remote-past.tex) and convergence of the mean width, given the prediction properties below. From a prepared Lean 4.37.1 project with Mathlib at 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf, run `lake env bash /path/to/check.sh` with RemotePast.lean beside the script.

@@ -1,0 +1,53 @@
+@weighted : ∀ {α : Type u_1} {n : ℕ} [inst : Fintype α] [inst_1 : MeasurableSpace α] [MeasurableSingletonClass α],
+  2 ≤ Fintype.card α →
+    ∀ (w : Fin n → ℕ) (c : Fin n → ℝ),
+      ∃ m,
+        IsGreatest {s | ∃ S, Family w S ∧ ∑ i ∈ S, c i = s} m ∧
+          IsGreatest {v | ∃ p, OneDependent p ∧ ∑ i, c i * excess p i (w i) = v} (Real.logb 2 ↑(Fintype.card α) * m)
+@weighted_value : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : MeasurableSpace α] [MeasurableSingletonClass α],
+  2 ≤ Fintype.card α →
+    ∀ (w : ℕ → ℕ) (c : ℕ → ℝ) (n : ℕ),
+      IsGreatest {v | ∃ p, OneDependent p ∧ ∑ i, c ↑i * excess p i (w ↑i) = v}
+        (Real.logb 2 ↑(Fintype.card α) * value w c n)
+@equal_budgets : ∀ {α : Type u_1} [inst : Fintype α] [inst_1 : MeasurableSpace α] [MeasurableSingletonClass α],
+  2 ≤ Fintype.card α →
+    ∀ (w n : ℕ),
+      IsGreatest {v | ∃ p, OneDependent p ∧ ∑ i, excess p i w = v} (Real.logb 2 ↑(Fintype.card α) * ↑(n / (w + 2)))
+equal_budgets_bits : ∀ (w n : ℕ), IsGreatest {v | ∃ p, OneDependent p ∧ ∑ i, excess p i w = v} ↑(n / (w + 2))
+value_example : value (fun x => 0) (fun i => if i = 1 then 3 else if i = 2 then 5 else if i = 3 then 3 else 0) 4 = 6
+@exists_law : ∀ {α : Type u_1} {n : ℕ} [inst : Fintype α] [inst_1 : MeasurableSpace α] [MeasurableSingletonClass α],
+  2 ≤ Fintype.card α →
+    ∀ (w : Fin n → ℕ) {S : Finset (Fin n)},
+      Family w S →
+        ∃ p, OneDependent p ∧ ∀ (i : Fin n), excess p i (w i) = if i ∈ S then Real.logb 2 ↑(Fintype.card α) else 0
+@leastLoss_window : ∀ {α : Type u_1} {n : ℕ} [inst : Fintype α] [inst_1 : MeasurableSpace α]
+  [MeasurableSingletonClass α] {p : PMF (Fin n → α)},
+  OneDependent p → ∀ (i : Fin n) (w : ℕ), leastLoss p i w = ENNReal.ofReal (condEntropy p {j | ↑i - w ≤ ↑j ∧ j < i} i)
+@leastLoss_whole : ∀ {α : Type u_1} {n : ℕ} [inst : Fintype α] (p : PMF (Fin n → α)) (i : Fin n) {w : ℕ},
+  ↑i ≤ w → leastLoss p i w = ENNReal.ofReal (condEntropy p (Set.Iio i) i)
+@leastLoss_attained : ∀ {α : Type u_1} {n : ℕ} [Fintype α] [Nonempty α] (p : PMF (Fin n → α)) (i : Fin n) (w : ℕ),
+  ∃ t, expectedLoss p t = leastLoss p i w
+@leastLoss_le_seed : ∀ {α : Type u_1} {n : ℕ} (p : PMF (Fin n → α)) (i : Fin n) (w : ℕ) {Ω : Type u_2}
+  [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
+  (t : Ω → Predictor α i w), leastLoss p i w ≤ ∫⁻ (u : Ω), expectedLoss p (t u) ∂μ
+@excess_nonneg : ∀ {α : Type u_1} {n : ℕ} [inst : Fintype α] [Nonempty α] (p : PMF (Fin n → α)) (i : Fin n) (w : ℕ),
+  0 ≤ excess p i w
+@excess_antitone : ∀ {α : Type u_1} {n : ℕ} [inst : Fintype α] (p : PMF (Fin n → α)) (i : Fin n), Antitone (excess p i)
+@excess_eq_zero : ∀ {α : Type u_1} {n : ℕ} [inst : Fintype α] (p : PMF (Fin n → α)) (i : Fin n) {w : ℕ},
+  ↑i ≤ w → excess p i w = 0
+@excess_eq_sub : ∀ {α : Type u_1} {n : ℕ} [inst : Fintype α] (p : PMF (Fin n → α)) (i : Fin n) (w : ℕ) {v : ℕ},
+  ↑i ≤ v → excess p i w = (leastLoss p i w).toReal - (leastLoss p i v).toReal
+'WeightedReads.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedReads.weighted_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedReads.equal_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedReads.equal_budgets_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedReads.value_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedReads.exists_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedReads.leastLoss_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedReads.leastLoss_whole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedReads.leastLoss_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedReads.leastLoss_le_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedReads.excess_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedReads.excess_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedReads.excess_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedReads.excess_eq_sub' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,6 +1,6 @@
 # The two-law test
 
-This is the supplement to [How bandwidth controls determinantal prediction](../bandwidth-scale.pdf), Sections 2, 3 and 11. Both main theorems have written proofs only.
+This supplement was written for [How bandwidth controls determinantal prediction](../bandwidth-scale.pdf), Sections 2, 3 and 11, and uses the numbers of that paper. In [How far back must one look?](bandwidth.pdf), which replaces it, (5) is (6), and (9) and (10) are (10) and (11). The main theorems of both papers have written proofs only.
 
 For unit real vectors p and q, the probabilities are their squared coordinates. For an observable Y, assume both variances are at most m/4. Write A for the inner product and d for the difference of the two means. Then `Bridge.affinity_sq` gives (m + d²) A² ≤ m. For square roots of laws this yields (5).
 

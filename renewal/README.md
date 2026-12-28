@@ -1,5 +1,7 @@
 # The densest two-dependent hard-core renewal process
 
+> The paper that this page belongs to is now part of [*How dense can a finitely dependent hard-core process be?*](../hard-core/). The files here stay as they were.
+
 [Paper](../renewal.pdf) · [LaTeX](../renewal.tex) · [Lean](Renewal.lean)
 
 For the exact arithmetic checks, from the repository root run

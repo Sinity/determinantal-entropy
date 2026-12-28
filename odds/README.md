@@ -1,5 +1,7 @@
 # Formal supplement to When is determinantal prediction continuous?
 
+> The paper that this page belongs to is now part of [*When is determinantal prediction continuous?*](../continuity/). The files here stay as they were. The new paper has the same title.
+
 [Paper](../odds.pdf) · [TeX](../odds.tex) · [Lean source](AlmostEndpoints.lean) · [Check](check.sh) · [Finite example](plane.py)
 
 Sinity, 28 December 2026. AI systems developed the arguments, formal

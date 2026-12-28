@@ -1,0 +1,186 @@
+structure Past.Symbol : Type
+number of parameters: 0
+fields:
+  Past.Symbol.f : UnitAddCircle → ℝ
+  Past.Symbol.meas : Measurable self.f
+  Past.Symbol.nonneg : ∀ (t : UnitAddCircle), 0 ≤ self.f t
+  Past.Symbol.le_one : ∀ (t : UnitAddCircle), self.f t ≤ 1
+constructor:
+  Past.Symbol.mk (f : UnitAddCircle → ℝ) (meas : Measurable f) (nonneg : ∀ (t : UnitAddCircle), 0 ≤ f t)
+    (le_one : ∀ (t : UnitAddCircle), f t ≤ 1) : Past.Symbol
+def Past.Symbol.kernel : Past.Symbol → ℤ → ℤ → ℂ :=
+fun s i j => AddCircle.fourierCoeff (fun t => ↑(s.f t)) (i - j)
+structure Past.IsDPP {V : Type} [DecidableEq V] (μ : MeasureTheory.Measure (V → Bool)) (K : V → V → ℂ) : Prop
+number of parameters: 4
+fields:
+  Past.IsDPP.prob : MeasureTheory.IsProbabilityMeasure μ
+  Past.IsDPP.minors : ∀ (S : Finset V), ↑(μ.real {ω | ∀ i ∈ S, ω i = true}) = (Matrix.of fun i j => K ↑i ↑j).det
+constructor:
+  Past.IsDPP.mk {V : Type} [DecidableEq V] {μ : MeasureTheory.Measure (V → Bool)} {K : V → V → ℂ}
+    (prob : MeasureTheory.IsProbabilityMeasure μ)
+    (minors : ∀ (S : Finset V), ↑(μ.real {ω | ∀ i ∈ S, ω i = true}) = (Matrix.of fun i j => K ↑i ↑j).det) :
+    Past.IsDPP μ K
+def Past.GM : (UnitAddCircle → ℝ) → ℝ :=
+fun g =>
+  if
+      (∀ᵐ (t : UnitAddCircle) ∂AddCircle.haarAddCircle, 0 < g t) ∧
+        MeasureTheory.Integrable (fun t => Real.log (g t)) AddCircle.haarAddCircle then
+    Real.exp (∫ (t : AddCircle 1), Real.log (g t) ∂AddCircle.haarAddCircle)
+  else 0
+def Past.past : (ℤ → Bool) → ↑(Set.Iio 0) → Bool :=
+fun ω i => ω ↑i
+def Past.bit : (ℤ → Bool) → ℝ :=
+{ω | ω 0 = true}.indicator 1
+structure Past.IsVersion (μ : MeasureTheory.Measure (ℤ → Bool)) (G : (↑(Set.Iio 0) → Bool) → ℝ) : Prop
+number of parameters: 2
+fields:
+  Past.IsVersion.meas : Measurable G
+  Past.IsVersion.ae_eq : (fun ω => G (Past.past ω)) =ᵐ[μ] μ[Past.bit | MeasurableSpace.comap Past.past inferInstance]
+constructor:
+  Past.IsVersion.mk {μ : MeasureTheory.Measure (ℤ → Bool)} {G : (↑(Set.Iio 0) → Bool) → ℝ} (meas : Measurable G)
+    (ae_eq : (fun ω => G (Past.past ω)) =ᵐ[μ] μ[Past.bit | MeasurableSpace.comap Past.past inferInstance]) :
+    Past.IsVersion μ G
+def Past.seen : Finset ℤ → Finset ℤ → Bool → (ℤ → Bool) → Set (ℤ → Bool) :=
+fun S E z ω => {η | (∀ i ∈ S, η i = ω i) ∧ ∀ i ∈ E, η i = z}
+def Past.forced : MeasureTheory.Measure (ℤ → Bool) → Finset ℤ → Finset ℤ → Bool → (ℤ → Bool) → ℝ :=
+fun μ S E z ω => μ[|Past.seen S E z ω].real {η | η 0 = true}
+def Past.lower : MeasureTheory.Measure (ℤ → Bool) → Finset ℤ → (ℤ → Bool) → ℝ :=
+fun μ S ω => ⨅ E, Past.forced μ S (↑E) true ω
+def Past.upper : MeasureTheory.Measure (ℤ → Bool) → Finset ℤ → (ℤ → Bool) → ℝ :=
+fun μ S ω => ⨆ E, Past.forced μ S (↑E) false ω
+def Past.recent : ℕ → Finset ℤ :=
+fun n => Finset.Ico (-↑n) 0
+def Past.spread : MeasureTheory.Measure (ℤ → Bool) → ℕ → ℝ :=
+fun μ n => ∫ (ω : ℤ → Bool), Past.upper μ (Past.recent n) ω - Past.lower μ (Past.recent n) ω ∂μ
+def Past.wordProb : MeasureTheory.Measure (ℤ → Bool) → {n : ℕ} → (Fin n → Bool) → ℝ :=
+fun μ {n} w => μ.real {ω | ∀ (i : Fin n), ω ↑↑i = w i}
+def Past.runProb : MeasureTheory.Measure (ℤ → Bool) → ℕ → Bool → ℝ :=
+fun μ n z => Past.wordProb μ fun x => z
+def Past.blockEntropy : MeasureTheory.Measure (ℤ → Bool) → ℕ → ℝ :=
+fun μ n => ∑ w, (Past.wordProb μ w).negMulLog
+def Past.lowerBound : MeasureTheory.Measure (ℤ → Bool) → ℕ → ℝ :=
+fun μ n =>
+  ∫ (ω : ℤ → Bool),
+    min (Real.binEntropy (Past.lower μ (Past.recent n) ω)) (Real.binEntropy (Past.upper μ (Past.recent n) ω)) ∂μ
+def Past.upperBound : MeasureTheory.Measure (ℤ → Bool) → ℕ → ℝ :=
+fun μ n => ∫ (ω : ℤ → Bool), Real.binEntropy (Past.forced μ (Past.recent n) ∅ true ω) ∂μ
+Past.remote_past : ∀ (s : Past.Symbol),
+  ¬s.f =ᵐ[AddCircle.haarAddCircle] 0 →
+    ¬s.f =ᵐ[AddCircle.haarAddCircle] 1 →
+      ∀ {μ : MeasureTheory.Measure (ℤ → Bool)},
+        Past.IsDPP μ s.kernel →
+          ((∃ G,
+                Past.IsVersion μ G ∧
+                  ∀ᵐ (y : ↑(Set.Iio 0) → Bool) ∂MeasureTheory.Measure.map Past.past μ, ContinuousAt G y) ↔
+              0 < Past.GM s.f * Past.GM fun t => 1 - s.f t) ∧
+            ((0 < Past.GM s.f * Past.GM fun t => 1 - s.f t) →
+              (∃ H,
+                  Filter.Tendsto (fun n => Past.blockEntropy μ n / ↑n) Filter.atTop (nhds H) ∧
+                    (∀ (n : ℕ), Past.lowerBound μ n ≤ H) ∧ Filter.Tendsto (Past.lowerBound μ) Filter.atTop (nhds H)) ∧
+                ∀ (n : ℕ),
+                  1 ≤ n →
+                    Past.spread μ (n - 1) ≤
+                      √(Real.log (Past.runProb μ n true / Past.GM s.f ^ n) / (2 * ↑n)) +
+                        √(Real.log (Past.runProb μ n false / (Past.GM fun t => 1 - s.f t) ^ n) / (2 * ↑n)))
+Past.entropy_rate : ∀ (s : Past.Symbol),
+  ¬s.f =ᵐ[AddCircle.haarAddCircle] 0 →
+    ¬s.f =ᵐ[AddCircle.haarAddCircle] 1 →
+      ∀ {μ : MeasureTheory.Measure (ℤ → Bool)},
+        Past.IsDPP μ s.kernel →
+          (∃ G, Past.IsVersion μ G) ∧
+            ∀ (G : (↑(Set.Iio 0) → Bool) → ℝ),
+              Past.IsVersion μ G →
+                Filter.Tendsto (fun n => Past.blockEntropy μ n / ↑n) Filter.atTop
+                    (nhds (∫ (ω : ℤ → Bool), Real.binEntropy (G (Past.past ω)) ∂μ)) ∧
+                  (∀ (n : ℕ),
+                      Past.lowerBound μ n ≤ ∫ (ω : ℤ → Bool), Real.binEntropy (G (Past.past ω)) ∂μ ∧
+                        ∫ (ω : ℤ → Bool), Real.binEntropy (G (Past.past ω)) ∂μ ≤ Past.upperBound μ n) ∧
+                    Filter.Tendsto (Past.upperBound μ) Filter.atTop
+                      (nhds (∫ (ω : ℤ → Bool), Real.binEntropy (G (Past.past ω)) ∂μ))
+Past.certificate : ∀ (s : Past.Symbol),
+  ¬s.f =ᵐ[AddCircle.haarAddCircle] 0 →
+    ¬s.f =ᵐ[AddCircle.haarAddCircle] 1 →
+      ∀ {μ : MeasureTheory.Measure (ℤ → Bool)},
+        Past.IsDPP μ s.kernel →
+          (0 < Past.GM s.f * Past.GM fun t => 1 - s.f t) →
+            ∀ {n : ℕ},
+              1 ≤ n →
+                ∀ {ε : ℝ},
+                  √(Real.log (Past.runProb μ n true / Past.GM s.f ^ n) / (2 * ↑n)) +
+                        √(Real.log (Past.runProb μ n false / (Past.GM fun t => 1 - s.f t) ^ n) / (2 * ↑n)) ≤
+                      ε →
+                    (∀ (G : (↑(Set.Iio 0) → Bool) → ℝ),
+                        Past.IsVersion μ G →
+                          ∀ (V : (ℤ → Bool) → ℝ),
+                            Measurable V →
+                              (∀ (ω : ℤ → Bool),
+                                  Past.lower μ (Past.recent (n - 1)) ω ≤ V ω ∧
+                                    V ω ≤ Past.upper μ (Past.recent (n - 1)) ω) →
+                                ∫ (ω : ℤ → Bool), |G (Past.past ω) - V ω| ∂μ ≤ ε) ∧
+                      Past.upperBound μ (n - 1) - Past.lowerBound μ (n - 1) ≤ Real.binEntropy (min ε (1 / 2))
+Past.discontinuity : ∀ (s : Past.Symbol),
+  ¬s.f =ᵐ[AddCircle.haarAddCircle] 0 →
+    ¬s.f =ᵐ[AddCircle.haarAddCircle] 1 →
+      ∀ {μ : MeasureTheory.Measure (ℤ → Bool)},
+        Past.IsDPP μ s.kernel →
+          ∀ {G : (↑(Set.Iio 0) → Bool) → ℝ},
+            Past.IsVersion μ G →
+              (Past.GM s.f = 0 →
+                  ∫ (t : AddCircle 1), s.f t ∂AddCircle.haarAddCircle ≤
+                    (MeasureTheory.Measure.map Past.past μ).real {y | ¬ContinuousAt G y}) ∧
+                ((Past.GM fun t => 1 - s.f t) = 0 →
+                    ∫ (t : AddCircle 1), 1 - s.f t ∂AddCircle.haarAddCircle ≤
+                      (MeasureTheory.Measure.map Past.past μ).real {y | ¬ContinuousAt G y}) ∧
+                  (Past.GM s.f = 0 → (Past.GM fun t => 1 - s.f t) = 0 → ∀ (y : ↑(Set.Iio 0) → Bool), ¬ContinuousAt G y)
+Past.Symbol.exists_unique : ∀ (s : Past.Symbol), ∃! μ, Past.IsDPP μ s.kernel
+Past.Symbol.tendsto_GM : ∀ (s : Past.Symbol),
+  Filter.Tendsto (fun n => Real.exp (∫ (t : AddCircle 1), s.cut (Past.Symbol.step n) t ∂AddCircle.haarAddCircle))
+    Filter.atTop (nhds (Past.GM s.f))
+Past.Symbol.stationary : ∀ (s : Past.Symbol) {μ : MeasureTheory.Measure (ℤ → Bool)},
+  Past.IsDPP μ s.kernel → ∀ (a : ℤ), MeasureTheory.Measure.map (Past.shift a) μ = μ
+Past.Symbol.swap_dpp : ∀ (s : Past.Symbol) {μ : MeasureTheory.Measure (ℤ → Bool)},
+  Past.IsDPP μ s.kernel → Past.IsDPP (MeasureTheory.Measure.map Past.swap μ) s.dual.kernel
+@Past.Strict.word_pos : ∀ {V : Type} [inst : DecidableEq V] {μ : MeasureTheory.Measure (V → Bool)} {K : V → V → ℂ},
+  Past.Strict μ K → ∀ (F : Finset V) (x : V → Bool), 0 < μ.real (Past.cyl F x)
+@Past.Strict.extend : ∀ {V : Type} [inst : DecidableEq V] {μ : MeasureTheory.Measure (V → Bool)} {K : V → V → ℂ},
+  Past.Strict μ K →
+    ∀ {F E : Finset V},
+      Disjoint F E →
+        ∀ (x : V → Bool) {T : Finset V},
+          Disjoint F T → Disjoint E T → Past.given μ (F ∪ T) (Past.fill T x) E ≤ Past.given μ F x E
+@Past.Strict.flip : ∀ {V : Type} [inst : DecidableEq V] {μ : MeasureTheory.Measure (V → Bool)} {K : V → V → ℂ},
+  Past.Strict μ K →
+    ∀ {F E : Finset V},
+      Disjoint F E → ∀ (x : V → Bool) {T : Finset V}, T ⊆ F → Past.given μ F (Past.fill T x) E ≤ Past.given μ F x E
+Past.Symbol.mean_le : ∀ (s : Past.Symbol) {p : C(UnitAddCircle, ℂ)}, p ∈ Past.before → Past.GM s.f ≤ ‖s.emb (1 + p)‖ ^ 2
+Past.Symbol.mean_lt : ∀ (s : Past.Symbol) {ε : ℝ}, 0 < ε → ∃ p ∈ Past.before, ‖s.emb (1 + p)‖ ^ 2 < Past.GM s.f + ε
+@Past.side : {s : Past.Symbol} →
+  {μ : MeasureTheory.Measure (ℤ → Bool)} → Past.Strict μ s.kernel → 0 < Past.GM s.f → RemotePast.Side
+'Past.remote_past' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Past.entropy_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Past.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Past.discontinuity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Past.Symbol.exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Past.Symbol.tendsto_GM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Past.Symbol.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Past.Symbol.swap_dpp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Past.Strict.word_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Past.Strict.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Past.Strict.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Past.Symbol.mean_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Past.Symbol.mean_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Past.side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RemotePast.pinsker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RemotePast.total_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RemotePast.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RemotePast.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RemotePast.Side.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RemotePast.Side.likelihood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RemotePast.Side.convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RemotePast.Side.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RemotePast.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RemotePast.Side.log_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RemotePast.Side.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RemotePast.forgetting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RemotePast.Side.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RemotePast.sharp_at_one' depends on axioms: [propext, Classical.choice, Quot.sound]

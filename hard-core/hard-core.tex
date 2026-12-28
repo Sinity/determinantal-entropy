@@ -1,0 +1,984 @@
+\documentclass[11pt,a4paper]{article}
+\makeatletter
+% sinity-paper.sty: shared style of the Sinity mathematics papers. 2026-12-22.
+% Plain pdfLaTeX, two runs. Fonts: newpx (Pagella), Source Sans Pro, both in TeX Live.
+% Usage: \documentclass[11pt,a4paper]{article} \usepackage{sinity-paper}
+% --- reproducible PDF
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+% --- page and fonts
+\usepackage[T1]{fontenc}
+\usepackage[top=25.5mm,bottom=25mm,left=30mm,right=27mm,headheight=24pt,headsep=20pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{newpxtext,newpxmath}
+\newcommand*{\SourceSansPro@scale}{0.94}% select T1 directly, no LY1 encoding needed
+\renewcommand*{\sfdefault}{SourceSansPro-TLF}
+\usepackage{microtype}
+\usepackage{tikz,fancyhdr,needspace,booktabs,array}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{colorlinks=true,urlcolor=jade,linkcolor=jade,citecolor=jade,
+  hypertexnames=false,pdfauthor={Sinity},pdfdisplaydoctitle=true}
+\urlstyle{same}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb{N}}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+% --- colours. jade: links, labels, marked objects. clay: second kind, or "not in Lean".
+\definecolor{ink}{HTML}{152B38}
+\definecolor{bodyink}{HTML}{17232B}
+\definecolor{jade}{HTML}{006F68}
+\definecolor{clay}{HTML}{994925}
+\definecolor{plum}{HTML}{6A4C93}
+\definecolor{muted}{HTML}{4B626B}
+\definecolor{thinrule}{HTML}{B9CDCC}
+\definecolor{sea}{HTML}{D9EFEB}
+\definecolor{paper}{HTML}{F0F5F5}
+\definecolor{warm}{HTML}{F9E5D8}
+\definecolor{amber}{HTML}{FFF4DC}
+\colorlet{lacquer}{clay}\colorlet{wash}{paper}
+% --- paragraphs and displays
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\jot}{4pt}
+\renewcommand{\baselinestretch}{1.04}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\belowdisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\abovedisplayshortskip}{4pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{7pt plus 1.5pt minus 1.5pt}%
+  \color{bodyink}}
+\clubpenalty=10000 \@clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=7500
+\raggedbottom
+% --- small building blocks
+\newcommand{\smallcapline}[1]{{\sffamily\bfseries\fontsize{8.4}{10}\selectfont\textls[120]{#1}}}
+\newcommand{\orient}[1]{\textcolor{jade}{\smallcapline{#1}}}
+\newcommand{\hairline}{\par\nointerlineskip{\color{thinrule}\hrule height .45pt}\nointerlineskip}
+\newcommand{\masthead}[1]{{\color{muted}\sffamily\fontsize{9.2}{11}\selectfont #1}}
+\newcommand{\slashsep}{\hspace{1.2em}\textcolor{thinrule}{/}\hspace{1.2em}}
+\newcommand{\bd}[1]{\textbf{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\noindent\bd{#1}\enspace}
+\newcommand{\word}[1]{\textnormal{\texttt{#1}}}
+\newcommand{\lean}[1]{\leavevmode{\ttfamily\small\detokenize{#1}}}% Lean names, _ allowed
+% material at the end of the last line, or on a line of its own if it does not fit
+\newcommand{\flushend}[1]{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil\hbox{#1}%
+  {\parfillskip=0pt\finalhyphendemerits=0\par}}
+\newcommand{\pmark}{\flushend{\textcolor{jade}{$\blacksquare$}}}
+\let\sq\pmark
+% --- opening block. \papertitle[size]{title, \\ allowed}{credit line}
+\newcommand{\@field}{}\newcommand{\field}[1]{\renewcommand{\@field}{#1}}
+\newcommand{\@short}{}\newcommand{\shorttitle}[1]{\renewcommand{\@short}{#1}}
+\newcommand{\@version}{}\newcommand{\version}[1]{\renewcommand{\@version}{#1}}
+\newcommand{\@pdate}{}\newcommand{\paperdate}[1]{\renewcommand{\@pdate}{#1}}
+\newcommand{\@flinks}{}\newcommand{\footlinks}[1]{\renewcommand{\@flinks}{#1}}
+\newcommand{\papertitle}[3][30]{\thispagestyle{opening}\pdfbookmark[0]{\@short}{title}%
+  {\fontsize{#1}{\fpeval{1.14*#1}}\selectfont\bfseries\color{ink}#2\par}\vspace{8pt}%
+  {\sffamily\color{ink}\large\bfseries Sinity\par}%
+  {\sffamily\small\color{muted}#3\par}\vspace{9pt}}
+\AtEndDocument{\label{lastpage}}
+% --- running heads
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{jade}\smallcapline{SINITY}}
+\fancyhead[R]{\masthead{\@short}}
+\fancyfoot[L]{\masthead{\ifx\@flinks\@empty\else\@flinks\slashsep\fi\@pdate}}
+\fancyfoot[R]{\masthead{\textbf{\textcolor{ink}{\thepage}}\hspace{.6em}/\hspace{.6em}\pageref*{lastpage}}}
+\renewcommand{\headrulewidth}{.4pt}\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{thinrule}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{%
+  \fancyhead[L]{\color{jade}\smallcapline{\@field}}%
+  \fancyhead[R]{\masthead{\ifx\@version\@empty\else\@version\slashsep\fi\@pdate}}%
+  \fancyfoot[L]{\masthead{\@flinks}}}
+% --- headings. \parttitle{number}{title} sets the label sec:number
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt plus -3pt minus -2pt}{2.6pt}%
+  {\color{jade}\sffamily\bfseries\fontsize{12.6}{15.5}\selectfont}}
+\newcommand{\parttitle}[2]{\Needspace{7\baselineskip}\par\addvspace{16pt}%
+  \phantomsection\def\@currentlabel{#1}\label{sec:#1}\pdfbookmark[1]{#1\space\space#2}{sec:#1}%
+  {\color{ink}\fontsize{18}{22}\selectfont\bfseries
+  \noindent\llap{\textcolor{jade}{\fontsize{15}{18}\selectfont #1}\hspace{11pt}}#2\par}%
+  \nobreak\vspace{1.5pt}\@afterheading}
+\let\stitle\parttitle
+% --- statements. Headline results in a box; the others run in, with Lean names at the end
+\newcommand{\thmbox}[2]{\par\vspace{10pt}\hairline\vspace{7pt}\orient{#1}\par\nobreak{#2\par}\vspace{7pt}\hairline\vspace{7pt}}
+\newcommand{\@leansmall}[1]{{\ttfamily\detokenize{#1}}}
+\newcommand{\@endtag}{}
+\newcommand{\stmt}[2][jade]{\par\if@nobreak\vspace{2pt}\nobreak\else\Needspace{3\baselineskip}\addvspace{7pt}\fi\gdef\@endtag{}%
+  \noindent\textcolor{#1}{\smallcapline{#2}}\quad\ignorespaces}
+\newcommand{\thm}[2]{\stmt{THEOREM #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\lem}[2]{\stmt{LEMMA #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\cathm}[1]{\stmt[clay]{COMPUTER-ASSISTED THEOREM #1}}
+\newcommand{\wthm}[1]{\stmt[clay]{THEOREM #1}\gdef\@endtag{\textcolor{clay}{\sffamily written proof, not formalized}}}
+\newsavebox{\@tagbox}
+\newcommand{\upr}{\ifx\@endtag\@empty\par\else
+  \sbox{\@tagbox}{\footnotesize\color{muted}[\@endtag]}%
+  \ifdim\wd\@tagbox>\linewidth\par{\raggedleft\footnotesize\color{muted}[\@endtag]\par}%
+  \else\flushend{\usebox{\@tagbox}}\fi\fi\gdef\@endtag{}\addvspace{3pt}}
+\newcommand{\leanend}[1]{\flushend{\footnotesize\color{muted}[\@leansmall{#1}]}}% inside \thmbox
+\newcommand{\pf}{\par\noindent\textit{Proof.}\ \ignorespaces}
+\newcommand{\pfs}{\par\noindent\textit{Proof sketch.}\ \ignorespaces}
+\renewcommand{\tagform@}[1]{\maketag@@@{\color{jade}\sffamily\small(\ignorespaces#1\unskip\@@italiccorr)}}
+% --- captions, notes, lists
+\newcommand{\figcaption}[2]{\par\vspace{2pt}{\small\bd{Figure #1.}\enspace #2\par}\vspace{5pt}}
+% \fig{number}{picture}{caption}: picture and caption never part. Prefer it to \figcaption.
+\newcommand{\fig}[3]{\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering #2\par}\vspace{7pt}%
+  {\small\bd{Figure #1.}\enspace #3\par}\end{minipage}\par\addvspace{9pt}}
+\newcommand{\tabcap}[2]{\par\nobreak\vspace{2pt}{\small\bd{Table #1.}\enspace #2\par}\vspace{5pt}}
+% what Lean checked: rows  \lean{names} & Theorem 1.1 \\   The option replaces the first heading.
+\newenvironment{leantable}[1][Lean name]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
+  \renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.77\linewidth}@{\hspace{4mm}}l@{}}\toprule
+  {\sffamily\bfseries #1}&{\sffamily\bfseries In this paper}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
+% what was checked: rows  statement & where or how \\   Both columns wrap.
+\newenvironment{scopetable}[2]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
+  \renewcommand{\arraystretch}{1.14}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.49\linewidth}@{\hspace{4mm}}>{\raggedright\arraybackslash}p{.46\linewidth}@{}}\toprule
+  {\sffamily\bfseries #1}&{\sffamily\bfseries #2}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
+\newcommand{\notebox}[2]{\par\addvspace{4pt}\begingroup\setlength{\fboxsep}{6pt}\noindent
+  \colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small #2}}\endgroup\par\addvspace{4pt}}
+\newcommand{\entry}[2]{\par\noindent\hangindent=1.7em\hangafter=1%
+  \makebox[1.7em][l]{\textcolor{jade}{\sffamily\bfseries #1}}#2\par}
+% --- references. \bibentry{key}{text}; \cite{key}, \cite{a,b} (no spaces), \cite[Section 3]{key} link to it
+\newlength{\bibwidth}\setlength{\bibwidth}{1.7em}
+\newcommand{\references}{\par\addvspace{14pt}\Needspace{6\baselineskip}\hairline\vspace{7pt}%
+  \phantomsection\pdfbookmark[1]{References}{refs}\orient{REFERENCES}\par\nobreak}
+\newcommand{\bibentry}[2]{{\small\emergencystretch=3em\par\noindent\hangindent=\bibwidth\hangafter=1%
+  \hypertarget{bib:#1}{\makebox[\bibwidth][l]{\textcolor{jade}{\sffamily\bfseries #1}}}#2\par}}
+\renewcommand{\cite}[2][]{\textcolor{jade}{[\def\@sep{}\@for\@k:=#2\do{\@sep\def\@sep{,\,}%
+  \hyperlink{bib:\@k}{\@k}}%
+  \if\relax\detokenize{#1}\relax\else, #1\fi]}}
+\newcommand{\provenance}[1]{\par\addvspace{12pt}\Needspace{4\baselineskip}\hairline\vspace{7pt}{\sffamily\small\color{muted}\bd{Provenance.} #1\par}}
+% --- tiles. \pinwheel{x}{y}{cell side}{centre side}
+\newcommand{\pinwheel}[4]{%
+  \pgfmathsetmacro{\ga}{(#3-#4)/2}\pgfmathsetmacro{\gb}{\ga+#4}
+  \draw[white,line width=.9pt] (#1+\gb,#2)--++(0,\ga) (#1+#3,#2+\gb)--++(-\ga,0) (#1+\ga,#2+#3)--++(0,-\ga) (#1,#2+\ga)--++(\ga,0);
+  \fill[ink] (#1+\ga,#2+\ga) rectangle ++(#4,#4);}
+% --- words. \offer{history}{0/x,1/x,2/o}: letters offered after a word; o continues, x completes a forbidden power
+\newcommand{\offer}[2]{\begin{tikzpicture}[x=9mm,y=1mm,baseline=0]
+  \foreach \l/\k [count=\i] in {#2} {\global\let\offern\i}
+  \coordinate (r) at ({(\offern+1)/2},15);
+  \foreach \l/\k [count=\i] in {#2} {\if x\k
+      \draw[clay,line width=.7pt,densely dashed] (r)--(\i,3.2);\draw[clay,line width=.7pt,fill=white] (\i,0) circle[radius=2.5mm];
+      \node[inner sep=0pt,text=clay] at (\i,0) {\small\word{\l}};
+    \else\draw[jade,line width=.8pt] (r)--(\i,3.2);\fill[jade] (\i,0) circle[radius=2.6mm];
+      \node[inner sep=0pt,text=white] at (\i,0) {\small\word{\l}};\fi}
+  \fill[ink] (r) circle[radius=.8mm];\node[anchor=south,inner sep=5pt] at (r) {\word{#1}};
+\end{tikzpicture}}
+\makeatother
+% auto.tex: automatic numbering on top of sinity-paper.sty. One counter for all statements.
+\makeatletter
+\newcounter{statement}
+\def\st@begin#1#2{\refstepcounter{statement}\stmt{#1 \thestatement\if\relax\detokenize{#2}\relax\else\ (\MakeUppercase{#2})\fi}}
+\newenvironment{theorem}[1][]{\st@begin{THEOREM}{#1}}{\upr}
+\newenvironment{lemma}[1][]{\st@begin{LEMMA}{#1}}{\upr}
+\newenvironment{proposition}[1][]{\st@begin{PROPOSITION}{#1}}{\upr}
+\newenvironment{corollary}[1][]{\st@begin{COROLLARY}{#1}}{\upr}
+% headline results: boxed, same counter
+\newenvironment{headline}[1][]{\refstepcounter{statement}\Needspace{7\baselineskip}\par\vspace{10pt}\hairline\vspace{7pt}%
+  \orient{THEOREM \thestatement\if\relax\detokenize{#1}\relax\else\ (\MakeUppercase{#1})\fi}\par\nobreak}{\par\vspace{7pt}\hairline\vspace{7pt}}
+\newenvironment{proof}[1][Proof]{\par\noindent\textit{#1.}\ \ignorespaces}{\pmark\addvspace{3pt}}
+\newenvironment{remark}[1][Remark]{\lead{#1.}\ignorespaces}{\par}
+\newcounter{part@}
+\renewcommand{\section}[1]{\stepcounter{part@}\parttitle{\arabic{part@}}{#1}}
+\renewcommand{\paragraph}[1]{\lead{#1}}
+\setlength{\bibwidth}{3em}
+\makeatother
+\hypersetup{pdftitle={How dense can a finitely dependent hard-core process be?},pdfsubject={Extremal densities, first returns, invariant cones and exact certificates},pdfkeywords={finitely dependent processes, hard-core model, renewal processes, positivity certificates, linear programming}}
+\field{PROBABILITY}\version{Version 1}\paperdate{28 December 2026}
+\shorttitle{How dense can a finitely dependent hard-core process be?}
+\footlinks{\hyperref[sec:17]{Earlier work}\slashsep\hyperref[sec:18]{What is verified}}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\pmx}{p_{\max}}
+\newcommand{\pin}{p_\infty}
+\begin{document}
+\papertitle[25]{How dense can a finitely dependent\\hard-core process be?}{Directed by Sinity. Proofs, programs and text by AI systems. No human mathematical review.}
+
+\lead{Abstract.} A stationary random subset of the integers has no two consecutive points, and it is independent across distances greater than $k$. How dense can it be? Let $M(k)$ be the maximum. We prove $0.361275069935<M(2)<0.3615$ and $0.3817\le M(3)<0.4$. Holroyd and Liggett had asked whether $\frac13$ is the maximum for $k=2$. We also find the exact maximum and the only maximizing law in three classes of processes at range two: renewal processes, processes whose alternating runs have a constant ratio, and processes whose long runs survive after scaling by $2^n$. The value for the first class is proved in Lean from the definition of the process. Linear tests on finite windows exclude every density above $M(k)$, and finite rational certificates prove densities arbitrarily close to $M(2)$. So $M(2)$ is a computable number. For renewal processes with a given interaction at distance two we describe the largest density completely. Near a triple root the first return length that vanishes escapes to infinity, and its rounding to an integer affects the leading correction.
+
+\section{Results}
+Write $X_i\in\{0,1\}$ for the indicator of a point at $i\in\Z$. We assume that $(X_i)$ is stationary and \emph{hard-core}, which means $X_iX_{i+1}=0$ almost surely. The process is \emph{$k$-dependent} if the families of variables on any two sets of sites at mutual distance greater than $k$ are independent. Let $M(k)$ be the largest density $p=\P(X_0=1)$ under these conditions. The maximum exists. The set of laws is nonempty and compact, since stationarity, exclusion and the independence equalities for finite cylinders are closed conditions, and independence for arbitrary sets follows by the monotone class theorem. Independent thinning preserves all conditions, so every smaller density occurs too.
+
+Holroyd and Liggett \cite[Open Problems (iii)]{HL} ask for $M(k)$ when $k\ge2$ and whether the maximizing law is unique. They ask in particular whether $M(2)=\frac13$, the density of one colour in their symmetric two-dependent three-colouring.
+
+\begin{headline}[Bounds]\label{main}
+The greatest densities at ranges two and three satisfy
+\[
+ 0.361275069935<M(2)<0.3615,\qquad 0.3817\le M(3)<0.4 .
+\]
+\end{headline}
+
+Neither maximum is determined here. At range two we can solve the problem in three classes. For $p>0$ put
+\[
+ q_n=\P(X_2=X_4=\dots=X_{2n}=1\mid X_0=1),\qquad q_0=1 .
+\]
+The density $p$ and the numbers $q_n$ determine the law (Section~2). The process is a \emph{renewal} if, conditional on $X_0=1$, the successive gaps to the right are independent with a common distribution. Then $q_n=q_1^n$.
+
+\begin{headline}[Renewal processes]\label{best}
+Among stationary two-dependent hard-core renewals the greatest density is
+\[
+ p_*=\tfrac12(1-2\alpha+3\alpha^2)=0.355293425804\ldots,
+\]
+where $\alpha$ is the unique root of $1-4a+4a^2+4a^3-9a^4$ in $(0.45432,0.45434)$. Exactly one law attains it. Its gaps take all values $2,3,4,\dots$ except $6$ and $7$.
+
+Moreover, every stationary two-dependent hard-core process with $q_2\le q_1^2$ or $q_3\le q_1^3$ has density at most $p_*$, with equality only for this law.
+\end{headline}
+
+So $\frac13$ is not the maximum. More memory helps. Every denser law has $q_2>q_1^2$ and $q_3>q_1^3$, so two successive gaps of two are positively correlated given a point at $0$.
+
+\begin{headline}[Runs with a constant ratio]\label{runs}
+Among stationary two-dependent hard-core laws with $q_{n+1}=r q_n$ for some $r$ and all $n\ge1$, the maximum density is the unique root $s=0.357758075701035\ldots$ in $(0.35775,0.35776)$ of
+\[
+ G(s)=80s^3-56s^2+7s+1 .
+\]
+The maximizing law is unique and has $q_n=2^{-n}/(8s^2)$ for $n\ge1$.
+\end{headline}
+
+For every law at range two the numbers $2^nq_n$ decrease (Lemma~\ref{basic}). The next class contains all laws for which their limit is not zero.
+
+\begin{headline}[Long runs that survive]\label{long}
+Among stationary two-dependent hard-core laws with $\lim_n2^nq_n>0$ the maximum density is
+\[
+ \pin=\tfrac12\big(a^2-\tfrac a2+\tfrac34\big),\qquad 0.36042309880318277<\pin<0.36042309880318278,
+\]
+where $a$ is the unique zero in $[0,0.07]$ of
+\[
+ T(x)=64x^6-96x^5+128x^4+8x^3-48x^2+18x-1 .
+\]
+The maximizing law is unique, with $q_n=c\,2^{-n}+(1-c)a^n$ and $c=1/(8\pin^2)$.
+\end{headline}
+
+By Theorem~\ref{main} the density $M(2)$ is attained only by laws with $2^nq_n\to0$. The bounds in Theorem~\ref{main} come from finite certificates, which are checked with exact integers and fractions. The next theorem says that nothing is lost by this method. The \emph{rank} of a law at range two is the rank of the infinite matrix $(q_{i+j})_{i,j\ge0}$. Renewals have rank one, the laws of Theorems \ref{runs} and \ref{long} rank two, and the law for the lower bound in Theorem~\ref{main} rank four.
+
+\begin{headline}[Certificates suffice]\label{certs}
+The finite tests of Sections 9 and 12 lose nothing.
+\begin{enumerate}
+\item[(a)] Let $k\ge1$ and $0\le p\le1$. A stationary $k$-dependent hard-core process of density $p$ exists if and only if the linear relaxation of Section~9 is feasible for every window length. So every rational density above $M(k)$ is excluded by a finite rational linear certificate.
+\item[(b)] Let $X$ be a stationary two-dependent hard-core process of density at least $0.36$. For every $0<t<1$ and every finite window there is a stationary two-dependent hard-core process of finite rank that has the same law on this window as the independent $t$-thinning of $X$.
+\item[(c)] $M(2)$ is the supremum of the densities that are proved by the finite rational cone certificates of Section~12. In particular $M(2)$ is a computable real number.
+\end{enumerate}
+\end{headline}
+
+There is no useful bound for the size of these certificates. We do not know whether the maximum at range two is attained by a law of finite rank, whether it is attained by one law only, or whether $M(2)$ is algebraic.
+
+At a fixed width, five square inequalities strictly strengthen the linear tests (Theorem~\ref{sep}). In the other direction no fixed number of gaps suffices to test a candidate, even if the gaps may be arbitrarily long (Proposition~\ref{products}). Sections 14 to 16 fix the interaction $\theta=q_1/p$ of a renewal process and determine the largest density as a function of $\theta$, the gap that vanishes there, and the corners of this function near $\theta=\frac98$.
+
+\section{Points, gaps and runs}
+For a finite set $S$ write $m(S)=\P(X_i=1\ \forall i\in S)$. These \emph{inclusion moments} determine the law by inclusion--exclusion. At range two $m(S)=0$ if $S$ contains neighbours. Otherwise split $S$ at gaps of at least three. A block with $n$ successive gaps of two contributes the factor $pq_n$. So $p$ and $(q_n)$ determine the law.
+
+\lead{Transfer data.} Let $V$ be a real vector space with a vector $e$, a linear functional $w$ with $we=1$, and linear maps $U_n$, $n\ge0$, such that for some $0<p\le1$
+\begin{equation}\label{data}
+ U_0=I,\qquad U_1=0,\qquad U_n=J:=p\,e\,w\quad(n>k).
+\end{equation}
+We prescribe $m(\varnothing)=1$ and, for a set $S$ with successive gaps $d_1,\dots,d_t$,
+\begin{equation}\label{moments}
+ m(S)=p\,w\,U_{d_1}\cdots U_{d_t}e .
+\end{equation}
+The \emph{return maps} $F_n$ are defined by the formal power series
+\begin{equation}\label{returns}
+ F(z)=I-U(z)^{-1}=\sum_{n\ge1}F_nz^n,\qquad U(z)=\sum_{n\ge0}U_nz^n .
+\end{equation}
+\begin{lemma}[Gap test]\label{buffer}
+The moments \eqref{moments} belong to a stationary $k$-dependent hard-core process if and only if
+\[
+ w F_{d_1}\cdots F_{d_t}e\ge0\qquad(t\ge0,\ d_i\ge1).
+\]
+\end{lemma}
+\begin{proof}
+Expand each zero indicator as one minus the one indicator. This defines signed weights on all finite words, consistent under summing out letters and of total mass one. For a word with occupied endpoints and successive gaps $d_i$ the weight is $p$ times the displayed product. Indeed a gap $d$ can be refined by inserting optional ones, with a sign $(-1)^{j-1}$ for a composition into $j$ parts. The sum of the ordered products over these compositions is $F_d$ by geometric expansion of the inverse. Different gaps refine separately. Necessity follows.
+
+Conversely, fix an interval word. Require one extra point on each side at distance $k+1$ from the interval and sum over all fillings of the two buffers. Every completed word has nonnegative weight by the formula for occupied endpoints. In the inclusion expansion both extra points split off by the rank-one map $J$, even for the empty internal selection. Thus the sum is $p^2$ times the original word weight. All word weights are therefore nonnegative. Consistency gives a process, and translation invariance gives stationarity. $U_1=0$ excludes neighbours. In the sorted union of two finite sets at distance greater than $k$ every change of set is a gap with $U_n=J$, and the same pieces split off in either set separately, since skipping a piece only increases the gap. So the inclusion moments factor. By inclusion--exclusion and the monotone class theorem the process is $k$-dependent.
+\end{proof}
+
+So $p\,wF_{d_1}\cdots F_{d_t}e$ is the probability of points at the ends of the gaps $d_1,\dots,d_t$ and nowhere between. If $V=\R^r$ and $w,e,F_n$ have nonnegative entries, the test is satisfied.
+
+\lead{Range two.} Here $U_2=:A$ is the only free map, and $q_n=wA^ne$. Every law at range two has transfer data, namely $V=\R[x]$, $A$ multiplication by $x$, $e=1$ and $w(x^n)=q_n$. In this model $w(f\cdot F_nh)=w(F_nf\cdot h)$ by reversal of compositions. Comparing coefficients in $(I-F)(1-z)U=(1-z)I$ gives $F_1=0$, $F_2=A$, $F_3=J$ and
+\begin{equation}\label{matrec}
+ F_n=F_{n-1}-(F_{n-2}-F_{n-3})A-F_{n-3}J\qquad(n\ge4).
+\end{equation}
+In particular, since $J^2=pJ$,
+\begin{equation}\label{small}
+\begin{aligned}
+ F_4&=J-A^2,\qquad F_5=J-AJ-JA,\qquad F_6=A^3+(1-p)J-AJ-JA,\\
+ F_7&=(1-2p)J-AJ-JA+A^2J+AJA+JA^2 .
+\end{aligned}
+\end{equation}
+
+\begin{lemma}[Basic inequalities]\label{basic}
+Let $p>0$ belong to a stationary two-dependent hard-core law.
+\begin{enumerate}
+\item[(a)] $1+2q_1-5p\ge0$ and $q_{n+1}\le\frac12q_n$ for all $n$. Hence $p\le\frac25$.
+\item[(b)] If $q_n>0$ put $r_n=q_{n+1}/q_n$. Then $2q_{n+2}/q_n\ge2p-(1-r_n)^2$.
+\item[(c)] If $p\ge0.36$, then $r_n\ge0.46$ for all $n\ge2$. So $q_n\ge c_0(0.46)^n$ with $c_0>0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The variance of the number of points in an interval of length $N$, divided by $Np$, tends to $1+2q_1-5p$, because the covariances at distances one and two are $-p^2$ and $p(q_1-p)$ and all others vanish. The gaps $(2^n,5,2^n)$, that is $F_5$ between $n$ gaps of two on each side, give $pq_n(q_n-2q_{n+1})\ge0$. If $q_n=0$ then $q_{n+1}=0$. This is (a). The gaps $(2^n,7,2^n)$ give $(1-2p)q_n^2-2q_nq_{n+1}+2q_nq_{n+2}+q_{n+1}^2\ge0$, which is (b). For (c) divide (b) by $2r_n$ to get
+\[
+ r_{n+1}\ge1-\frac{r_n}2-\frac{1-2p}{2r_n} .
+\]
+The right side is concave in $r_n$ and increases with $p$. By (a) $0.4\le r_0\le\frac12$. For $p=0.36$ the values at $0.4$ and $0.5$ are $0.45$ and $0.47$. So $r_1\ge0.45$. On $[0.45,0.5]$ the right side is at least $0.463$. By induction $r_n\ge0.46$ for $n\ge2$.
+\end{proof}
+
+\section{Renewal processes}
+A renewal has transfer data with $V=\R$, $A=a:=q_1$ and $J=p$. Then $F_n$ is a number $f_n$, the probability of a first return at $n$ given a point at $0$. With $b=a-p$
+\begin{equation}\label{inv}
+ F(z)=1-\frac{1-z}{D(z)},\qquad D=1-z+az^2-bz^3 .
+\end{equation}
+Lemma~\ref{buffer} becomes a \emph{criterion}: a two-dependent hard-core renewal with these parameters exists if and only if $f_n\ge0$ for all $n$. Indeed, at any prescribed return the unused gaps of a renewal are fresh, so $q_n=a^n$. Conversely, if $f_n\ge0$, the successive gaps $d_1,\dots,d_t$ after a point have the probability $f_{d_1}\cdots f_{d_t}$. There are infinitely many points to the right, because the sites $3,6,9,\dots$ carry independent bits. So $\sum f_n=1$, and the gaps are independent with this distribution.
+
+By \eqref{small} and \eqref{matrec}
+\begin{equation}\label{fsmall}
+\begin{aligned}
+ f_2&=a,\quad f_3=p,\quad f_4=p-a^2,\quad f_5=p(1-2a),\\
+ f_6&=p(1-2a)-p^2+a^3,\qquad f_7=p(1-2a-2p+3a^2),
+\end{aligned}
+\end{equation}
+and $f_n=f_{n-1}-af_{n-2}+bf_{n-3}$ for $n\ge4$.
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{best}]
+Let $R(a)=(1-2a+3a^2)/2$ and $Q(a)=1-4a+4a^2+4a^3-9a^4$. On $p=R(a)$ we have $f_7=0$ and $4f_6=Q(a)$. The derivative $-4+8a+12a^2(1-3a)$ of $Q$ is negative on $[\frac13,\frac12]$. Substitution of the rational endpoints gives the root $\alpha$ and $0.355<p_*<0.356$.
+
+Take any law with $q_1=a$, density $p\ge p_*$, and $q_2\le a^2$ or $q_3\le a^3$. By \eqref{small} the exact gaps $5$, $6$ and $7$ have the probabilities
+\[
+ wF_5e=p(1-2a),\quad wF_6e=q_3+p(1-2a)-p^2,\quad wF_7e=p(1-2a-2p+a^2+2q_2),
+\]
+The first one gives $a\le\frac12$. We show that the expressions $f_6$ and $f_7$ in \eqref{fsmall} are nonnegative.
+
+\emph{The case $q_3\le a^3$.} Here $f_6\ge wF_6e\ge0$. The successive gaps $2,7$ have the probability $wAF_7e=p\big((1-2p)a-a^2-(1-2a)q_2+q_3\big)$. So $q_2$ cancels in
+\[
+ 0\le2\,wAF_7e+(1-2a)\,wF_7e=f_7+2p(q_3-a^3)\le f_7 .
+\]
+
+\emph{The case $q_2\le a^2$.} Here $f_7\ge wF_7e\ge0$. Consider points at $0$ and $6$ with none between. At most one of the following occurs: a point at $-2$ but none at $-4$, a point at $-3$, a point at $-4$. The last two have probability $p$ and are independent of the sites from $0$ to $6$. Since $p>\frac13$,
+\[
+ wAF_6Ae-wA^2F_6e\le wAF_6e-wA^2F_6e\le(1-2p)\,wF_6e\le p\,wF_6e .
+\]
+The left side is $p\big((1-p)(a^2-q_2)-aq_2+q_3\big)$. So $q_3$ cancels, and
+\[
+ 0\le p(1-2a)-p^2+aq_2-(1-p)(a^2-q_2)\le f_6 .
+\]
+
+Lemma~\ref{basic}(a) gives $a>\frac13$. For $a\le\alpha$ we get $p\le R(a)\le R(\alpha)$ from $f_7$, strictly below the target if $a<\alpha$. For $a>\alpha$ the expression $f_6$ decreases in $p$ in this range. At $p=p_*$ it is convex in $a$, zero at $\alpha$ and negative at $\frac12$, since $p_*^2>\frac18$. The chord excludes the entire remaining interval. So $p=p_*$ and $a=\alpha$.
+
+Now $f_6=f_7=0$, so all inequalities above are equalities. In the first case this gives $q_3=\alpha^3$ and $wF_7e=0$, hence $q_2=\alpha^2$. In the second case it gives $q_2=\alpha^2$, and $wF_6e=0$ since $1-2p<p$, hence $q_3=\alpha^3$. In both cases the exact gap $6$ has probability zero. Then also $wF_6A^ne=0$ for all $n$, that is
+\[
+ q_{n+3}-p\,q_{n+1}+p(1-p-\alpha)q_n=0 .
+\]
+The sequence $\alpha^n$ satisfies this recurrence because $f_6=0$, and it has the same first three terms. So $q_n=\alpha^n$ for all $n$, and the law is the renewal.
+\end{proof}
+
+\begin{proof}[Attainment]
+Here is a useful identity whenever $f_6=0$. Put $h_j=[z^j]1/D$, so $f_j=h_{j-1}-h_j$ for $j\ge1$. With $N(z)=\sum_{j=0}^4h_jz^j$ we have
+\[
+ ND=1-h_5z^5-bh_4z^7,\qquad h_4=1-a-2p+a^2,\quad h_5=h_4-p(1-2a).
+\]
+Indeed the coefficient of degree six is $ah_4-bh_3=f_6$. Since $NDF=N(az^2-bz^3)$ has degree at most seven,
+\begin{equation}\label{jump}
+ f_n=h_5f_{n-5}+bh_4f_{n-7}\qquad(n\ge8).
+\end{equation}
+At $(\alpha,p_*)$ the rational bounds above give $h_4,h_5,b>0$ and $f_2,\dots,f_5>0$, and both $f_6$ and $f_7$ vanish. Induction in \eqref{jump} gives $f_n>0$ from eight on, since the two earlier indices differ by two and cannot both belong to $\{1,6,7\}$. The criterion completes the proof of Theorem~\ref{best}.
+\end{proof}
+
+\section{Runs with a constant ratio}
+We prove Theorem~\ref{runs}. Suppose $p\ge s$. Lemma~\ref{basic}(a) gives $0.39<q_1\le\frac12$, and part (b) with $n=0$ gives $q_2\ge p-\frac12(1-q_1)^2>\frac16$. So $r=q_2/q_1>\frac13$. With $c=q_1/r$ the hypothesis says $q_n=c\,r^n$ for $n\ge1$.
+
+Use the transfer data $V=\R^2$, $e=\one$, $w=(c,1-c)$ and $A=\operatorname{diag}(r,0)$. They give these run numbers even if $c>1$. Put $v=pc$, $h=r(p-v)$ and
+\[
+ D=1-z+rz^2+(p-r)z^3+hz^5 .
+\]
+Direct inversion gives
+\begin{equation}\label{two}
+ F(z)=\frac1D
+ \begin{pmatrix}
+ rz^2+(v-r)z^3+hz^5&(p-v)z^3\\
+ vz^3&(p-v)z^3(1+rz^2)
+ \end{pmatrix}.
+\end{equation}
+Let $\varphi_n$ be the upper left entry of $F_n$. The successive gaps $2,n,2$ have probability $pcr^2\varphi_n$. So $\varphi_n\ge0$, although the data need not have a probabilistic meaning. Equating coefficients in \eqref{two} gives
+\[
+ \varphi_5=v(1-2r),\quad\varphi_6=r^3+v(1-2r-p),\quad\varphi_7=v(1-2r-2p+3r^2),\quad\varphi_{11}=v\,L_1(h),
+\]
+where
+\begin{align*}
+ L_1(h)={}&1-2r+3r^2-4r^3+5r^4-p(6-12r+12r^2)\\
+ &+p^2(6-4r)-h(4-6r-2p).
+\end{align*}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{runs}]
+From $\varphi_5$ and $\varphi_7$ we get $r\le\frac12$ and $p\le\frac12(1-2r+3r^2)$. This polynomial increases above $\frac13$ and is below $0.35775$ at $0.46$. Hence $0.46<r\le\frac12$ and $s\le p\le\frac38$. Now $B:=2r+p-1>0$. From $\varphi_6$ we have $v\le r^3/B$. Since $4-6r-2p>0$, the last test gives
+\[
+ 0\le B\,L_1(h)\le H:=B\,L_1\big(rp-r^4/B\big).
+\]
+Set $x=\frac12-r\in[0,\frac1{25})$. Expanding gives
+\begin{align*}
+ H={}&\tfrac1{16}G(p)+\big(-\tfrac54+\tfrac{15}2p-12p^2+2p^3\big)x\\
+ &+\big(-\tfrac12+\tfrac{11}2p-10p^2\big)x^2+(10p-2)x^3+(1+3p)x^4-4x^5 .
+\end{align*}
+The cubic $G$ decreases strictly on $[0.35775,\frac38]$ and changes sign from positive to negative before $0.35776$. The coefficients of $x$ and $x^2$ decrease there, and at $0.35775$ they are less than $-0.011$ and $0.19$. Thus
+\[
+ H\le\tfrac1{16}G(p)+x\Big(-0.011+\frac{0.19}{25}+\frac{7/4}{25^2}+\frac{17/8}{25^3}\Big)\le\tfrac1{16}G(p)-\frac x{2500}.
+\]
+Consequently $p=s$ and $r=\frac12$, and both inequalities for $H$ are equalities. The strictly negative coefficient of $h$ in $L_1$ forces $v=r^3/B=1/(8p)$, that is $c=1/(8p^2)$. This proves uniqueness if the law exists.
+\end{proof}
+
+\begin{proof}[Attainment]
+For the forced parameters $0<v<p$ and $h=(p-v)/2$. By \eqref{two} it suffices to check the coefficients of $1/D$ and $\varphi_n$. For either sequence $y$, after the numerator ends,
+\begin{equation}\label{rec}
+ y_n=y_{n-1}-\tfrac12y_{n-2}+\big(\tfrac12-p\big)y_{n-3}-h\,y_{n-5}.
+\end{equation}
+Take the closed cone of five successive coordinates given by $u_0\ge0$ and
+\[
+ 0.99\,(0.503)^ju_0\le u_j\le1.01\,(0.503)^ju_0\qquad(1\le j\le4).
+\]
+The program \lean{density/runs.py} carries out two finite tests.
+\begin{enumerate}
+\item[(i)] Through the index $260$ the coefficients of $1/D$ are positive, and $\varphi_n$ is positive except for zeros at $n=0,1,5,6,11$. The first two zeros follow from \eqref{two}, the others from the formulas for $\varphi_n$ and $G(s)=0$. Both vectors that start at $256$ lie strictly inside the cone.
+\item[(ii)] Start \eqref{rec} at $n=5$ with $u_0=1$ and either endpoint independently at each remaining coordinate. Each of the $16$ resulting sequences is positive through the index $260$, and the vector that starts at $256$ lies strictly inside the cone.
+\end{enumerate}
+The vectors in (ii) generate the cone. By linearity every nonzero vector of the cone gives a positive block and returns to the cone after $256$ shifts. Iteration proves the required inequalities for all $n$, and Lemma~\ref{buffer} gives the law.
+\end{proof}
+The program brackets $s$ by bisection on the integer grid of mesh $10^{-240}$, checks opposite signs at the two ends, and uses interval arithmetic with products rounded outwards on this grid. The exact zeros are derived algebraically and never read off from an interval that contains zero. It also checks the polynomial identities through the gap $11$ by interpolation at $13$ integers for each of the variables $r,p,v$. The degrees are at most $12$, since $h$ has degree at most one in each variable and each step of the recurrence raises each degree by at most one.
+
+The maximizing law of Theorem~\ref{runs} has $2^nq_n\to1/(8s^2)>0$. So it belongs to the class of Theorem~\ref{long}, whose maximum $\pin$ is larger.
+
+\section{Long runs that survive}
+In this section $C=\lim_n2^nq_n$, which exists by Lemma~\ref{basic}(a), and $C>0$. We use the model $V=\R[x]$. Put $b=\frac12$ and $v_N=x^N/q_N$. For fixed polynomials $f,g$
+\[
+ w(fv_N)\to f(b),\qquad w(gv_N^2)\to g(b)/C .
+\]
+So if a product of the maps $A,J$ stands between $v_N$ on both sides, a power $A^i$ contributes $b^i/C$ in the limit. A word that contains $J$ evaluates its two outer powers at $b$ and uses the numbers $q_j$ for the inner powers, with a factor $p$ for each $J$. For products of return maps every such limit is nonnegative, since $x^N$ stands for $N$ gaps of two.
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{long}]
+By \eqref{small} the gap $6$ gives $b^3/C-p^2\ge0$, and the gap $7$ gives $p(\frac34-2p)\ge0$. For the gap $11$ the limit divided by $p$ is
+\[
+ L=\frac9{16}-\frac{7p}2+5p^2+2p\big[(1-p)q_1-q_2\big]\ge0 .
+\]
+This is the coefficient of degree eight in $(1+bz^2)^{-2}/(1-z+pz^3(1-q_1z^2+q_2z^4-\cdots))$, because with $B=I+Az^2$
+\[
+ F=I-B^{-1}+\frac{z^3B^{-1}JB^{-1}}{1-z+pz^3\,wB^{-1}e} .
+\]
+Let $\sigma(x)=b-x$, $t_n=w(x^n\sigma)=bq_n-q_{n+1}\ge0$ and $h=b-p$. The polynomials $F_5v_N/p$ and $F_7v_N/p$ tend to $\sigma$ and to $\kappa(x)=x^2-bx+\frac34-2p$, coefficient by coefficient. Put $F_6A^nF_5$ and $F_7A^nF_5$ between $v_N$ on both sides. The term $A^3$ of $F_6$ vanishes in the limit because $\sigma(b)=0$. This gives
+\begin{equation}\label{tn}
+ 0\le t_{n+1}\le ht_n,\qquad t_{n+2}-bt_{n+1}+\big(\tfrac34-2p\big)t_n\ge0 .
+\end{equation}
+Let $p\ge\pin$. Write $\kappa(x)=(x-u)(x-d)$ with $u\le d$. Since $p\le\frac38$ and $(u^2-bu+\frac34)/2=p$ decreases in $u$, we have $0\le u\le a<0.07$ and $d=b-u>0.43>h$. For $s_n=t_{n+1}-ut_n$ the second part of \eqref{tn} gives $s_{n+1}\ge ds_n$, while $s_n\le h^{n+1}t_0$. So $s_n\le0$ for all $n$, and $t_n\le u^nt_0$. Telescoping gives
+\[
+ 1-C=\sum_{n\ge0}\frac{t_n}{b^{n+1}}\le\frac{t_0}{b-u},\qquad C\le c_p:=\frac1{8p^2}<1 .
+\]
+Let $g(x)=(1-p)x-x^2$. Then, since $h>u$,
+\[
+ w(g)=g(b)-ht_0+t_1\le g(b)-(h-u)(b-u)(1-c_p)=c_pg(b)+(1-c_p)g(u).
+\]
+Insert this into $L$ and substitute $p=(u^2-\frac u2+\frac34)/2$. The result is
+\[
+ 0\le L\le\frac{(1-2u)\,T(u)}{64(4u^2-2u+3)} .
+\]
+$T$ increases strictly on $[0,0.07]$, since $18-96(0.07)-480(0.07)^4>0$ and all other terms of the derivative are nonnegative. A sign change in this interval is checked by \lean{lower/attain.py}. Hence $u\ge a$, so $u=a$ and $p=\pin$. Equality forces $C=c_p$ and $t_n=t_0u^n$. The first-order recurrence for $q_n$ then gives the stated law.
+\end{proof}
+
+\begin{proof}[Attainment]
+Take $V=\R^2$, $A=\operatorname{diag}(a,b)$, $e=\one$, $w=(1-c,c)$ and $p=\pin$. Put
+\[
+ D=(1-z)(1+az^2)(1+bz^2)+pz^3\big(1+((1-c)b+ca)z^2\big).
+\]
+$(1-z)U$ has determinant $(1-z)D$ and an adjugate of degree at most three. So $DF$ has degree at most five, and $\mathcal Q(x)=x^5D(1/x)$ annihilates each entry of the sequence $F_n$, $n\ge1$, if $x$ acts as the forward shift. The program \lean{lower/attain.py} works in the field $\mathbb Q[a]/(T)$. It verifies inverses by multiplication and proves positivity by bounding each monomial on a rational interval in which $T$ changes sign. It checks that all entries of $F_1,\dots,F_{14}$ are nonnegative, including the exact zeros, and that modulo $\mathcal Q$ the power $x^{14}$ is a combination of $x^j$ for $j=0,1,3,4,9$ with strictly positive coefficients. By induction all $F_n$ are entrywise nonnegative. Lemma~\ref{buffer} gives the law.
+\end{proof}
+
+\section{A separate leading state does not help}
+One may try to improve Theorem~\ref{long} by adding more states to its two-state transfer. This fails as long as the leading state is not coupled to the others and the states can be read as marks of the points.
+
+\begin{proposition}[Isolated leading state]\label{block}
+Let $V=\R^r$, let $w$ be a probability row, $e=\one$, and let all $F_n$ be entrywise nonnegative. Suppose that, up to a permutation of the coordinates, $A=\operatorname{diag}(B,b)$ where the last block is a number and $b$ is the spectral radius of $A$. Then $p\le\pin$, with equality only for the law of Theorem~\ref{long}.
+\end{proposition}
+Nothing is assumed about $B$ and $r$. The condition on the signs of the $F_n$ matters even for diagonal $A$, see Section~7.
+\begin{proof}
+Let $p\ge\pin$. Since $q_n=wA^ne$ grows at most at the exponential rate $b$, Lemma~\ref{basic}(c) gives $b\ge0.46$. Write $w=(v,c)$. From $F_4=J-A^2\ge0$ and $A=F_2\ge0$ we get
+\[
+ b^2\le pc,\qquad B^2\le p\,e\,v .
+\]
+Hence $c>0$. The last diagonal entries of $F_5,F_7,F_6$ give in this order
+\[
+ b\le\tfrac12,\qquad p\le\tfrac12(1-2b+3b^2)\le\tfrac38,\qquad c\le c_*:=\frac{b^3}{p(2b+p-1)} .
+\]
+Put $s=1-b$, $t=\frac12-b\le0.04$ and $\kappa(x)=x^2-sx+s+b^2-2p$. Since $\kappa(0)\ge b(1-2b)\ge0$ and $\kappa(a)=t(t-a)-2(p-\pin)\le0$, the roots satisfy $0\le u\le a$ and $d=s-u>0.43$. By the row sums of $B^2$ the spectral radius of $B$ is at most $\sqrt{p(1-c)}\le\sqrt{3/8-0.46^2}<0.41$. The upper part of the last column of $F_7$ is $pc\,\kappa(B)e\ge0$. For $g(x)=(2s-p)x-x^2$ we have
+\[
+ g(u)e-g(B)e=\big[I+(s-p)(dI-B)^{-1}\big]\kappa(B)e\ge0 ,
+\]
+because the inverse is a convergent geometric series with nonnegative terms. Since $g$ increases on $[0,a]$ and $g(b)>g(a)$,
+\[
+ (2s-p)q_1-q_2=v\,g(B)e+c\,g(b)\le(1-c)g(a)+c\,g(b)\le g(a)+c_*\big[g(b)-g(a)\big].
+\]
+If the smaller block is empty, omit its terms. The last diagonal entry of $F_{11}$ divided by $pc$ is $L_0+2p((2s-p)q_1-q_2)\ge0$ with
+\[
+ L_0=5b^4-4b^3+(3-6p)b^2+(-2p^2+8p-2)b+6p^2-6p+1 .
+\]
+Multiply by $2b+p-1>0$ and use the upper estimate. With $z=p-\pin$ this gives
+\[
+ 0\le(2b+p-1)\big(L_0+2p\,g(a)\big)+2b^3\big[g(b)-g(a)\big]\le-\frac{3t}{1000}-\frac z{20} .
+\]
+The last step is checked by \lean{lower/block.py}. The middle expression is a polynomial of degree at most five in $t$ and three in $z$ over $\mathbb Q[a]/(T)$ with constant term zero. The program keeps the linear terms, drops nonpositive higher terms, and in every positive higher monomial keeps one factor $t$ or else $z$ and bounds the others by $0.04$ and $0.015$. So $p=\pin$ and $b=\frac12$. Now $2^nq_n\ge c>0$, and Theorem~\ref{long} applies.
+\end{proof}
+
+\section{Denser processes from invariant cones}
+We now prove the lower bound for $M(2)$ in Theorem~\ref{main}. Let $V=\R^r$ with $e=\one$, let $A$ be a real matrix and $w$ a row of sum one, not necessarily nonnegative. Let $K\subset V$ be a cone generated by finitely many vectors, with $e\in K$ and $w\ge0$ on $K$. If $F_nK\subset K$ for all $n$, the gap test holds. We reduce this to finitely many $n$.
+
+Put $B=I+Az^2$ and
+\begin{equation}\label{denom}
+ D(z)=(1-z)\det B+pz^3\,w\adj(B)e,\qquad\mathcal Q(x)=x^{2r+1}D(1/x).
+\end{equation}
+Then $\det((1-z)U)=(1-z)^{r-1}D$ since $J$ has rank one. In the same way every $(r-1)$-minor of $(1-z)U$ has a factor $(1-z)^{r-2}$, and after dividing it out the degree is at most $3(r-1)-(r-2)=2r-1$. So $DU^{-1}$ is a polynomial, and $DF$ has degree at most $2r+1$. Hence $\mathcal Q$ annihilates every entry of the sequence $F_n$, $n\ge1$, with $x$ acting as the forward shift.
+
+\begin{lemma}[Finite cone test]\label{cone}
+Suppose that there are $N>l\ge1$, $c>0$ and nonnegative $\alpha_i,\beta_j$ with
+\begin{equation}\label{shift}
+ x^l(x-c)\equiv\sum_{i=0}^{l}\alpha_ix^i+\sum_{j=0}^{l-1}\beta_jx^j(x-c)\pmod{\mathcal Q},
+\end{equation}
+that $F_nK\subset K$ for $1\le n\le N$, and that $(F_{n+1}-cF_n)K\subset K$ for $N-l\le n<N$. Then $F_nK\subset K$ for all $n$.
+\end{lemma}
+\begin{proof}
+Put $Y_n=F_{n+1}-cF_n$. Apply \eqref{shift} at the index $N-l\ge1$. It expresses $Y_N$ by $F_{N-l},\dots,F_N$ and $Y_{N-l},\dots,Y_{N-1}$ with nonnegative coefficients. So $Y_N$ and $F_{N+1}=Y_N+cF_N$ preserve $K$. Repeat with $N+1$.
+\end{proof}
+A direct relation $x^l\equiv\sum\lambda_ix^i$ with $\lambda_i\ge0$ would also do. It is impossible if $\mathcal Q$ has two positive roots, since dividing it by $x^l$ gives one equal to a strictly decreasing function. This is the case for the best laws below. The differences $Y_n$ avoid this obstruction. The same test works for a cone of rows that contains $w$.
+
+\begin{proof}[Proof of the lower bound for $M(2)$ in Theorem~\ref{main}]
+The file \lean{lower/four.json} contains $p=72255013987/200000000000=0.361275069935$, a diagonal $4\times4$ matrix $A$ with distinct positive entries, a positive row $w$ of sum one and 212 rational vectors that generate $K$ together with $e$. For these data $\deg\mathcal Q=9$. The program \lean{lower/four.py} proves in integers that $w$ is positive on the generators, that the images of all generators under $F_2,\dots,F_{70}$ and $F_{n+1}-\frac14F_n$, $46\le n<70$, are nonnegative combinations of generators ($19{,}809$ in all), and that \eqref{shift} holds with $c=\frac14$, $l=24$ and strictly positive coefficients for $i=2$ and $j\in\{0,1,2,5,7,8,19,20\}$ and zero for all others. Lemma~\ref{cone} and Lemma~\ref{buffer} give a process of density $0.361275069935$.
+
+The program \lean{lower/hankel.py} checks the same law again in other coordinates. It learns the shift from the first eight numbers $q_n$. It also finds all $420$ facets of the cone by Euler's formula and shows that every image is \emph{strictly} inside, except that $F_1=0$. All these conditions are continuous in $p,A,w$, and so are the coefficients in \eqref{shift}, which solve a nonsingular linear system. So the density can be increased a little with the same cone. This gives the strict inequality, without an explicit increment.
+\end{proof}
+
+The rank of this law is four, since its run matrix is a Vandermonde matrix times $\operatorname{diag}(w)$ times a transposed Vandermonde matrix. The files \lean{lower/certificates.json}, \lean{lower/verify.py} and \lean{lower/independent.py} contain six laws of rank three with two independent checks. Their densities are
+\[
+ \begin{gathered}
+ 0.36071914492,\qquad0.360779548795,\qquad0.361176890542,\\
+ 0.361238033323,\qquad0.361267525534,\qquad0.3612685386581 .
+ \end{gathered}
+\]
+For the first one $K$ is the positive orthant and $A$ is not diagonal. The others have diagonal $A$ and cones of rows with $4$, $5$, $9$, $15$ and $18$ generators. For these $F_4=J-A^2$ has a negative diagonal entry, so the coordinates cannot be read as marks of the points.
+
+\lead{A rational Markov chain.} Processes of this kind can also be functions of finite Markov chains. The file \lean{density/chain.txt} contains a rational transition matrix $\Pi$ with $21$ states. Observe a one in the first two states. Let $H(n)$ be the leading two-by-two block of $\Pi^n$ and put
+\[
+ p=\tfrac{360423}{10^6},\quad w=\tfrac{37757}{10^6},\quad\pi=(w,1-w),\quad a'=\tfrac{673905}{10^7} .
+\]
+The program \lean{density/chain.py} verifies in fractions that the rows sum to one, that all $64$ listed entries are positive, and that
+\[
+ H(1)=0,\qquad H(2)=\operatorname{diag}(a',\tfrac12),\qquad H(n)=p\one\pi\quad(3\le n\le24).
+\]
+By the Cayley--Hamilton theorem the entries of $H(n+1)-H(n)$ satisfy a recurrence of order $21$, and $21$ consecutive differences vanish. So $H(n)=p\one\pi$ for all $n\ge3$. A limit of the averaged distributions started in the first state is stationary with first two entries $p\pi$. The function of this stationary chain has the moments \eqref{moments}, so it is a two-dependent hard-core process of density $0.360423$, slightly below $\pin$. Here $q_n=wa'^n+(1-w)2^{-n}$, so $q_2>q_1^2$ and $q_1q_3>q_2^2$.
+
+\section{A positive matrix power at range three}
+We prove $M(3)\ge0.3817$. Set $p=0.3817$, $e=\one$, $w=(0.8266906,\ 0.1733094)$ and
+\[
+ U_2=A=10^{-7}\begin{pmatrix}4994249&766383\\2804596&77068\end{pmatrix},\qquad
+ U_3=C=10^{-7}\begin{pmatrix}2630881&798341\\3962968&427152\end{pmatrix}.
+\]
+We show that every $F_n$ has nonnegative entries. Let $B=I+Az^2+Cz^3$ and
+\[
+ D(z)=(1-z)\det B+pz^4\,w\adj(B)\one,\qquad\mathcal Q(x)=x^7D(1/x).
+\]
+The matrix $(1-z)U=(1-z)B+pz^4\one w$ has the determinant $(1-z)D$, since the second term has rank one. So $U^{-1}=\adj((1-z)U)/D$, and each entry of $DF$ has degree at most seven. Hence $\mathcal Q$ annihilates each entry of the sequence $F_n$, $n\ge1$, with $x$ as the forward shift.
+
+A monic multiple of $\mathcal Q$ with all lower coefficients nonpositive would give a positive recurrence at once. There is none. By exact substitution $\mathcal Q$ has opposite signs at the ends of each of the intervals $(0.16,0.18)$, $(0.30,0.32)$ and $(0.40,0.41)$, whereas such a multiple has at most one positive root. Instead we use the basis
+\[
+ b_0=1,\qquad b_{i+1}=(x-c_i)b_i,\qquad(c_0,\dots,c_5)=\tfrac1{100}(32,15,15,10,10,10).
+\]
+Let row $i$ of $R$ be the coefficients of $xb_i$ modulo $\mathcal Q$ in this basis. For each of the four entry sequences $f_n$ let $y_n$ be the column of the numbers $b_i(x)f_n$, $0\le i\le6$. Then $y_{n+1}=Ry_n$. The program \lean{density/three.py} checks exactly that $F_1=0$, that $F_2,\dots,F_{51}$ have strictly positive entries, that all four columns $y_n$ are strictly positive for $38\le n\le45$, and that $R^8$ is entrywise strictly positive. Iterate by eights from these starts. The first coordinate of $y_n$ is $f_n$. This proves positivity for every $n\ge2$, and Lemma~\ref{buffer} gives the process.\pmark
+
+\section{Linear tests and their completeness}
+Let $k\ge1$ and consider a window of $N$ sites. Split a set $S$ of nonadjacent sites at the gaps greater than $k$. The \emph{shape} of a component is its ordered list of gaps. Let $r(S)$ be the number of components with one site and $T(S)$ the multiset of the remaining shapes. By independence and stationarity
+\[
+ m(S)=p^{r(S)}y_{T(S)},
+\]
+where $y_T$ is the product of the moments of the shapes in $T$ and $y_\varnothing=1$. At range two only the sizes of the components matter. At range three the gaps $(2,3)$ and $(3,2)$ are different shapes. The word with ones exactly on $W$ has the probability
+\begin{equation}\label{word}
+ P_W=\sum_{S\supseteq W}(-1)^{|S|-|W|}\,p^{r(S)}y_{T(S)},
+\end{equation}
+where $S$ runs over sets without neighbours. The \emph{linear relaxation} gives each nonempty multiset $T$ that occurs its own real variable $y_T$, the same wherever $T$ occurs, and requires $P_W\ge0$ for all words. By inversion the weights $P_W$ have sum one, and $0\le y_T\le1$. For if all components with one site are deleted, a placement with moment $y_T$ remains, and this moment is a sum of word weights.
+
+\begin{proof}[Proof of Theorem~\ref{certs}(a)]
+A process gives a feasible point. Conversely let the relaxation be feasible for every $N$. Fix a length $\ell$ and take $m\ge4$ disjoint windows of length $\ell$, separated by $k$ unused sites, in a feasible window of length $m\ell+(m-1)k$. Sample a word with the weights $P_W$. Let $Z(S)$ be the fraction of these shorter windows that contain ones at each position of $S\subseteq\{1,\dots,\ell\}$. These are the inclusion moments of a random empirical law on words of length $\ell$.
+
+For sets $S,S'$ at distance greater than $k$
+\[
+ \E\big[(Z(S\cup S')-Z(S)Z(S'))^2\big]\le\frac{13}m .
+\]
+Indeed the three terms of the expanded square average over two, three and four independent uniform window indices. On distinct indices each expectation has the same value, since its multiset consists of two copies each of the components of $S$ and $S'$, with the same number of single sites. If one set contains neighbours all terms vanish. Collisions change an average over $j$ indices by at most $\binom j2/m$. The common value cancels, and the errors add up to at most $(1+2\cdot3+6)/m$. Likewise $\E[(Z(S)-Z(S+t))^2]\le4/m$ for every translate inside the shorter window. For a single site $Z$ has mean $p$ and variance $p(1-p)/m$. No product relation among the free variables has been used.
+
+For fixed $\ell$ there are only finitely many such squared errors. Choose an empirical law whose total error is at most the expected total. Let $m\to\infty$ and pass to a limit in the compact simplex of laws on words of length $\ell$. The limit has exactly the required translation, density and factorization identities and gives mass only to hard-core words. Now take increasing centred windows and a diagonal subsequence of the restrictions to every fixed window. The limits are consistent and define a law on $\Z$. All identities pass to the limit. Inclusion--exclusion and the monotone class theorem give the independence.
+
+For rational $p$ an infeasible window is a finite rational linear system. Farkas' lemma gives nonnegative rational weights of the rows that annihilate the free columns with a strictly negative constant. Denominators can be cleared. If $p>M(k)$ is rational, some window is infeasible.
+\end{proof}
+The argument uses the symmetry between repeated shapes on one line. It is related to the replicated variables in the inflation technique for causal structures \cite{NW}. It gives no practical bound for the window that is needed near $M(k)$.
+
+\lead{Integer certificates.} For $p=h/d$ the files \lean{density/upper.txt} and \lean{density/upper3.txt} list words $W$ with positive integer weights $\lambda_W$. Form
+\[
+ d^{\lceil N/2\rceil}\sum_W\lambda_WP_W=C+\sum_{T\ne\varnothing}C_Ty_T,\qquad C^+=C+\sum_{T\ne\varnothing}\max(0,C_T).
+\]
+The left side is nonnegative and at most $C^+$. The exponent clears all denominators. Exact summation gives
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$k$&$N$&$h/d$&Words&$C^+$\\
+\midrule
+2&28&$181/500$&104&$-25392834733604096381753204973812500000000$\\
+3&16&$2/5$&162&$-3841875$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the second row the constant is $-66213750$ and the positive rest $62371875$. Both rows are contradictions. Since the maximum is attained and thinning gives all smaller densities, $M(2)<0.362$ and $M(3)<0.4$. Two programs form the sums in different ways. The program \lean{density/direct.py} enumerates the first component of $S$ and recurses on the rest of the window. The program \lean{density/independent.py} starts from the array of all masks with the entries $(-1)^{|W|}\lambda_W$ and adds, for each bit, the value with this bit cleared. The arrays have $832040$ and $2584$ entries.
+
+\section{Squares strengthen the tests at a fixed width}
+At range two let $a_j=pq_{j-1}$ be the inclusion probability of $j$ sites at successive distances two. A multiset $T$ of sizes $j\ge2$ stands for the monomial $\prod_{j\in T}a_j$. Its shortest placement has width $\sum_{j\in T}(2j+1)-2$. Write $\uplus$ for the sum of multisets. For a family $\mathcal B$ such that all $U\uplus U'$ with $U,U'\in\mathcal B$ fit into the window we may also require
+\begin{equation}\label{psd}
+ \sum_{U,U'\in\mathcal B}\beta_U\beta_{U'}\,y_{U\uplus U'}\ge0\qquad(\beta\in\R^{\mathcal B}),
+\end{equation}
+since for a law the left side is a square. In other words the matrix $(y_{U\uplus U'})$ is positive semidefinite. Already in the linear relaxation
+\begin{equation}\label{cap}
+ 0\le y_T\le p^{\,\epsilon(T)},\qquad\epsilon(T)=\sum_{j\in T}\lceil j/2\rceil .
+\end{equation}
+Indeed keep the first, third, fifth and further odd-numbered sites of each component in a placement of $T$. They are at least four apart within a component, so their joint inclusion probability is the stated power of $p$, and it is at least $y_T$ because the word weights are nonnegative.
+
+A certificate gives $N$ and $p$, positive integer weights $\lambda_W$ of words, and nonnegative integer weights $\delta_i$ with integer vectors $\beta_i$ indexed by multisets. Expand
+\[
+ \sum_W\lambda_WP_W+10^{-32}\sum_i\delta_i\sum_{U,U'}\beta_{i,U}\beta_{i,U'}\,y_{U\uplus U'}=c_\varnothing+\sum_{T\ne\varnothing}c_Ty_T .
+\]
+By \eqref{cap} it is a contradiction if
+\[
+ \Big(c_\varnothing+\sum_{T\ne\varnothing}\max(0,c_T)\,p^{\,\epsilon(T)}\Big)\Big/\sum_W\lambda_W<0 .
+\]
+Exact rational arithmetic gives the strict upper bounds in the last column for this quotient.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+File&$N$&$p$&Words&Squares&Quotient below\\
+\midrule
+\lean{density/separation.json}&28&$7237/20000$&99&5&$-2\cdot10^{-11}$\\
+\lean{density/square.json}&34&$723/2000$&212&8&$-3\cdot10^{-15}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The second row excludes $0.3615$. So $M(2)<0.3615$, and with Sections 7 to 9 the proof of Theorem~\ref{main} is complete. The program \lean{density/verify.py} splits off the first run of a word. The independent \lean{density/square.py} reads one site at a time and keeps the closed multiset, the length of the pending run and the last bit.
+
+\begin{theorem}[Squares help]\label{sep}
+For $k=2$, $N=28$ and $p=0.36185$ the linear relaxation is feasible, even with strictly positive weights of all admissible words. If the five inequalities of the form \eqref{psd} in the first row are added, it becomes infeasible.
+\end{theorem}
+\begin{proof}
+The contradiction was shown above. For feasibility take the table \lean{density/pseudo.json}, with each stored integer divided by $10^{22}$. Form the array of the numbers $p^{r(S)}y_{T(S)}$ for all sets without neighbours. For each bit and each mask that contains it, subtract the value of the mask from the value with this bit cleared. This computes \eqref{word}. The $832040$ entries have sum one, and their minimum is
+\[
+ \frac{8315949}{78125000000000000000}>0 .
+\]
+The program \lean{density/check_pseudo.py} uses this transform. The independent \lean{density/window.py} splits the array recursively at the last bit.
+\end{proof}
+So both systems have the same columns and the same window, and only the squares make the difference.
+
+\section{Finite rank suffices near the maximum}
+We prove Theorem~\ref{certs}(b). So $k=2$, the input law $X$ has density $p\ge0.36$ and may have infinite rank, and we use the model $V=\R[x]$. The rank is finite exactly if $\mathcal G(z)=\sum q_jz^j$ is a rational function over the reals. Indeed a rational denominator gives a recurrence from some index on, and a finite prefix adds only finite rank. Conversely a linear dependence of consecutive columns that starts at the first one gives a recurrence.
+
+\lead{A rate from exact words.} For $n\ge1$ let $\mathcal E_n$ consist of the words on $[0,2n]$ with ones at both ends and no ones at odd positions. Other even positions may be zero. Put
+\[
+ \beta=\inf_{n\ge1,\ W\in\mathcal E_n}\P(W)^{1/(n+2)}\ge0 .
+\]
+Then $\beta<0.46$. To see this take the word with the single gap $6$. By \eqref{small} its probability is
+\[
+ p\big[q_3+p(1-2q_1-p)\big]\le p\big[0.1+0.2p-p^2\big]\le0.4\,(0.1+0.2\cdot0.36-0.36^2)<0.46^5 .
+\]
+We used $q_3\le q_1/4$, $q_1\ge0.4$ and the negative coefficient of $q_1$. Lemma~\ref{basic}(c) gives $q_n\ge c_0(0.46)^n$. These two rates are the source of the proof.
+
+\begin{lemma}[Continuation]\label{mero}
+$\mathcal G$ is meromorphic on the disk $|z|<1/\beta$, or on the plane if $\beta=0$.
+\end{lemma}
+\begin{proof}
+Each $F_n$ is a sum of products of $A$ and $J$. For $n=2l$ the only term without $J$ is $(-1)^{l-1}A^l$, by refining entirely into gaps two. Every other term is a scalar times $A^iew A^j$. Take $W\in\mathcal E_n$, let $T$ be the product of the return maps for its gaps in order and then $F_4$, and put $d=n+2$. So $T=\sigma A^d+K$ with $\sigma=\pm1$ and a finite sum $K$ of such rank-one terms. For all $i,j,r\ge0$
+\[
+ 0\le p\,wA^iT^rA^je\le\P(W)^r .
+\]
+Indeed this exact gap word imposes $r$ copies of $W$ with distance four from each to the next. These copies are independent, and the other conditions only reduce the probability.
+
+For a formal variable $u$ let $B=I-u\sigma T$. By the estimate every scalar series $wA^iB^{-1}A^je$ is analytic for $|u|<1/\P(W)$. No topology on operators is needed. Write $\sigma K=GH$, where the finitely many columns of $G$ are polynomials in $V$ and the rows of $H$ are combinations of $wA^j$. Then $I-uA^d=B+uGH$ and
+\[
+ (I-uA^d)^{-1}=B^{-1}-uB^{-1}G\,(I+uHB^{-1}G)^{-1}HB^{-1}.
+\]
+Between the same scalar probes the right side is meromorphic in the disk, since the finite determinant is one at $u=0$. So
+\[
+ \mathcal G(z)=\sum_{j=0}^{d-1}z^j\,wA^j(I-z^dA^d)^{-1}e
+\]
+is meromorphic for $|z|<\P(W)^{-1/d}$. The continuations for different words agree by uniqueness.
+\end{proof}
+
+\lead{Thinning buys a margin.} Let $\mu$ be the law after independent retention with probability $t$. Its run numbers are $t^nq_n$ and its density is $tp$. There are $C>0$ and $\gamma>t\beta$ such that
+\[
+ \mu(W)\ge C\gamma^n
+\]
+for \emph{every} word $W$ on $[0,2n]$ with ones only at even positions. To see this let $j$ be the number of its ones. For $j\ge(1-\eta)n$ start with a full alternating input and delete the unwanted points. This gives at least $pc_0(0.46)^nt^{n+1}(1-t)^{1+\eta n}$. Choose $\eta>0$ so small that $0.46(1-t)^\eta>\beta$. For $j<(1-\eta)n$ start with the word obtained by adding missing endpoints, and delete just these. This gives at least $\beta^{n+2}t^{(1-\eta)n}(1-t)^2$. Both rates exceed $t\beta$ if $\beta>0$. If $\beta=0$ use the full alternating input for every $W$.
+
+By Lemma~\ref{mero} the function $\mathcal G(tz)$ is meromorphic on a disk strictly larger than $|z|\le1/\gamma$. Choose $0<\rho<\gamma$ such that the circle of radius $1/\rho$ lies inside this disk and contains no pole. Subtract the principal parts of the finitely many poles inside, in conjugate pairs. The analytic remainder has coefficients of order $\rho^n$ by Cauchy's estimate. Keep the principal parts and cut off the remainder after the degree $N$. This is a real rational function. Its coefficients $q'_n$ agree with $t^nq_n$ for $n\le N$, and
+\[
+ |\Delta_n|\le C_2\rho^n,\qquad\Delta_n:=tp\,(q'_n-t^nq_n),
+\]
+uniformly in $N$.
+
+\lead{The new numbers belong to a law.} Consider the moments with density $tp$ and run numbers $q'_n$. Fix a word $W$ on a finite interval. In the inclusion--exclusion sum for its weight expand the factor of each maximal run as its value under $\mu$ plus $\Delta_n$. Call a run with the factor $\Delta_n$ a marked interval $I=[l,l+2n]$. Only $n>N$ matters. Inside $I$ all ones of $W$ must lie on its alternating grid, and the \emph{buffers} of $I$, the up to two sites next to each end that belong to the interval of the word, must be zeros of $W$. Two marked intervals have distance at least three, but their buffers may overlap. For a fixed family of marked intervals the sum equals the product of the factors $(-1)^{n+1-j_I}\Delta_n$, where $j_I$ is the number of ones of $W$ in $I$, times the probabilities under $\mu$ of the pieces of $W$ that remain after removing the marked intervals and their buffers. For in $I$ the whole grid is selected, the buffers are not selected because the run is maximal, and the optional selections in the other pieces are free.
+
+Realize the thinning by two independent masks at every site that retain a point with probability $\sqrt t$ each. A point stays if both retain it. Let $\mathcal D_I$ be the event that the first mask deletes at all sites of the left buffer of $I$ and the second mask at all sites of its right buffer. Its probability is $\delta_I\ge(1-\sqrt t)^4$. For a family of marked intervals these events are independent even if buffers overlap, since overlapping buffers use different masks. Given these events, $W$ occurs exactly if it occurs on the marked intervals and on the remaining pieces. These conditions are independent, because any two of these sets have distance at least three, and the events $\mathcal D_I$ do not involve their sites. So the weight of $W$ for the new moments is exactly
+\[
+ \E\Big[\one\{\text{thinned word}=W\}\sum_{\mathcal I}\prod_{I\in\mathcal I}\lambda_I\Big],\qquad
+ \lambda_I=\frac{(-1)^{n+1-j_I}\Delta_n\,\one_{\mathcal D_I}}{\delta_I\,\mu(W|_I)} ,
+\]
+where $\mathcal I$ runs over all families including the empty one.
+
+For every realization $|\lambda_I|\le C_3(\rho/\gamma)^n$. Number the sites of the word from $1$ and let $Z_j$ be the sum over families of intervals that end by $j$, with $Z_j=1$ for $j\le0$. Choose $0<\delta<1$ with $\rho/\gamma<(1-\delta)^2$, and then $N$ so large that
+\[
+ \sum_{n>N}C_3(\rho/\gamma)^n(1-\delta)^{-2n-2}<\delta .
+\]
+Splitting off the last interval gives
+\[
+ Z_j=Z_{j-1}+\sum_{I=[l,j]}\lambda_IZ_{l-3},
+\]
+and by induction $Z_j\ge(1-\delta)Z_{j-1}>0$. For there is at most one interval of each length that ends at $j$, and $Z_{l-3}/Z_{j-1}\le(1-\delta)^{-2n-2}$ by the earlier ratios. So every weight is nonnegative. As in Lemma~\ref{buffer} the moments belong to a stationary two-dependent hard-core law. It has finite rank because $\sum q'_nz^n$ is rational. If $N$ exceeds the length of a given window, the law on this window is that of $\mu$.\pmark
+
+The density $M(2)>0.36$ is attained by some law. Let $t$ tend to one. So $M(2)$ is the supremum of the densities of laws of finite rank. The argument gives no bound for the rank. The program \lean{lower/masks.py} tests the expansion with two masks on all $89$ hard-core words on nine sites for a simple input.
+
+\section{Cone certificates suffice}
+A \emph{rational cone certificate} consists of a rational $0<p<1$, rational transfer data $A,e,w$ on some $\R^r$ with $we=1$, a cone generated by finitely many rational vectors that contains $e$ and on which $w\ge0$, and rational numbers as in Lemma~\ref{cone}. All conditions are finitely many rational identities and inequalities. By Lemmas \ref{cone} and \ref{buffer} the density $p$ occurs. We show that these densities are dense in $(0,M(2))$. This proves Theorem~\ref{certs}(c).
+
+\lead{A shift relation always exists.} Let $\mathcal Q$ be a real monic polynomial with a simple positive root $\lambda$ that is strictly larger in modulus than all other roots. Choose a rational $0<c<\lambda$ larger than every other positive root. We claim that for some $l$ the relation \eqref{shift} holds with all coefficients strictly positive, and that this survives small changes of $\mathcal Q$.
+
+In the real quotient ring by $\mathcal Q$ let $\Pi$ be the component of $1$ in the summand of $\lambda$. Then $x^j/\lambda^j\to\Pi$. Let $\phi\ne0$ be a linear functional that is nonnegative on $x^j$ and $x^j(x-c)$ for all $j\ge0$. We show $\phi(\Pi)>0$. The numbers $\phi_j=\phi(x^j)$ are nonnegative, not all zero, and $\phi_{j+1}\ge c\phi_j$. If $\phi(\Pi)=0$, the rational series $\sum\phi_jz^j$ has radius of convergence at most $1/c$, and its poles are reciprocals of roots other than $\lambda$. By Pringsheim's theorem its radius is a pole. So $\mathcal Q$ has a positive root other than $\lambda$ that is at least $c$, a contradiction. By compactness finitely many of the vectors $x^j$, $x^j(x-c)$ already force $\phi(\Pi)>0$. So $\Pi$ lies in the interior of the cone that they generate. Since $x^l(x-c)/\lambda^l\to(\lambda-c)\Pi$, the left side of \eqref{shift} is in the interior of the cone of the vectors on its right side for large $l$. Subtract a small multiple of the sum of these vectors first, to get a representation with all coefficients positive. Keep all but a basis of the coefficients fixed and solve for the others. This gives continuity, and rational coefficients for rational $\mathcal Q$.
+
+\lead{The cone of a law.} Let a law of finite rank and positive density be given. Take $V$ spanned by the columns $(q_{i+j})_{i\ge0}$, with the left shift $A$, the first column $e$ and the first coordinate $w$. The vectors $A^ie$ span $V$, and the functionals $wA^i$ separate points. Let $K$ be the closed cone generated by all vectors $F_{d_1}\cdots F_{d_t}e$, $t\ge0$. It is invariant under all $F_n$ and has interior points, since $F_2=A$. Leaving out the first conditions gives
+\[
+ 0\le wA^iF_{d_1}\cdots F_{d_t}e\le wF_{d_1}\cdots F_{d_t}e .
+\]
+So $w>0$ on $K\setminus\{0\}$, and $K$ is pointed. The vector $e$ is in the interior of $K$. For by summing over the next $j$ exact gaps, of which there are almost surely infinitely many, the sum of $F_{d_1}\cdots F_{d_j}e$ over all $d_1,\dots,d_j$ is $e$. A functional that is nonnegative on $K$ and vanishes at $e$ thus vanishes on all generators. Call a map \emph{strongly positive} if it sends $K\setminus\{0\}$ into the interior of $K$. The map $J=p\,ew$ is strongly positive.
+
+\lead{Thinning gives a dominant root.} Let $\varrho$ be the radius of convergence of $F(z)$. It exceeds one, since $p\,wA^iF_nA^je$ is at most the probability of an empty interval of length $n-1$, which is exponentially small by independence along the multiples of three. Also $F(1)e=e$. Fix $0<t<1$ and put $\bar t=1-t$. The thinned law has the data $tp,tA$, and
+\[
+ U_t=\bar tI+tU,\qquad F_t=tF(I-\bar tF)^{-1}.
+\]
+For $n\ge3$ the return map $(F_t)_n$ is strongly positive. For $U_n=J$ is the sum of all ordered products of return maps $F$ over compositions of $n$, and $(F_t)_n$ is the same sum with weights $t\bar t^{\,j-1}>0$ for $j$ parts.
+
+For $0<r<\varrho$ the map $F(r)$ is strongly positive by its term $r^3J$. By the Perron theorem for strongly positive maps on a closed pointed cone with interior its spectral radius $\xi(r)$ is a simple eigenvalue with eigenvectors in the interior of $K$ and of the dual cone. It increases strictly with positive derivative, and $\xi(1)=1$. It tends to infinity as $r\uparrow\varrho$. If $\varrho=\infty$ this follows from the term $r^3J$. Otherwise some series $wA^iF(z)A^je$ has a pole at $\varrho$ by Pringsheim's theorem. Its coefficients are at most $wF_ne$, so $wF(r)e\to\infty$, and $F(r)^2$ dominates $r^3F(r)J$, whose spectral radius is $r^3p\,wF(r)e$. So there is a unique $r_*\in(1,\varrho)$ with $\bar t\,\xi(r_*)=1$.
+
+The map $I-\bar tF(z)$ is invertible for $|z|\le r_*$, $z\ne r_*$. To see this let $r=|z|$, let $y$ be an interior Perron vector of $F(r)$, and use the norm $\|x\|=\sup\{|\phi(x)|:\phi\in K^*,\ \phi(y)=1\}$ on the complexification. A sum of maps that preserve $K$, taken with complex phases, has at most the norm $\sup_\phi\phi(By)$, where $B$ is the sum without phases. For $r<r_*$ this gives $\|\bar tF(z)\|\le\bar t\,\xi(r)<1$. For $r=r_*$ consider $F(z)^3$. Among its terms are $z^9J^3$ and $z^{6+j}JF_jJ$ with $j=2$ if $A\ne0$, and $j=4$ if $A=0$, since then $F_4=J$. Both are positive multiples of $J$ apart from the powers of $z$, whose exponents differ by one. So for $z\ne r_*$ their sum is smaller than without phases by a positive multiple of $J$, and $Jy$ is in the interior of $K$. Hence $\|(\bar tF(z))^3\|<1$.
+
+Let $D$ be the polynomial $(1-z)\det U$. Then $D(z)\det(I-F(z))=1-z$ for $|z|<\varrho$, and the second factor vanishes at $z=1$. So $D$ has no zeros in this disk. For the thinned data $D_t=(1-z)\det U_t=D\det(I-\bar tF)$. So $D_t$ has exactly one zero of modulus at most $r_*$, namely $r_*$, and it is simple. The polynomial $\mathcal Q_t$ from \eqref{denom} therefore has the dominant root $\lambda=1/r_*$ as required above. Moreover $\lambda^{-n}(F_t)_n$ converges to a positive multiple of the Perron projection of $F(r_*)$, which is strongly positive.
+
+\lead{Rational data.} Take $c$ and $l$ from the shift relation for $\mathcal Q_t$. The maps $\lambda^{-n}\big((F_t)_{n+1}-c(F_t)_n\big)$ converge to $(\lambda-c)$ times the same strongly positive map. Strong positivity is an open condition, since the section $\{x\in K:w(x)=1\}$ is compact. So for large $N$ all differences needed in Lemma~\ref{cone} are strongly positive. So are the maps $(F_t)_n$ with $3\le n\le N$, and $F_1=0$. Replace $tA$ by $tA+\epsilon J$ with a small $\epsilon>0$. This makes the second return map strongly positive and keeps the other finitely many strict conditions and the shift relation. Choose coordinates with $e$ the first unit vector and $w$ the first coordinate. In the section $w=1$ the vector $e$ and the normalized images under these finitely many maps form a compact subset of the relative interior. A rational polytope inside the section contains this subset in its relative interior. The cone over this polytope passes all tests strictly except for $F_1=0$. Finally approximate $tp$ and the matrix by rational data that preserve these finitely many strict conditions, and take the rational shift relation. This gives a certificate with density arbitrarily close to $tp$.
+
+By Theorem~\ref{certs}(b) the supremum of these densities is $M(2)$. Enumerate all rational cone certificates and, for all rational $p$ and all $N$, the linear certificates of Theorem~\ref{certs}(a). The first list approaches $M(2)$ from below and the second from above. So $M(2)$ is computable.\pmark
+
+\section{The number of gaps cannot be bounded}
+The gap test in Lemma~\ref{buffer} involves products of any number of return maps. One might hope that a fixed number suffices.
+
+\begin{proposition}[No finite number of gaps]\label{products}
+For every $j$ there are rational transfer data at range two on $\R^2$ of rank two with $p>\pin$, $q_{n+1}\le q_n/2$ for all $n$ and $wF_{d_1}\cdots F_{d_t}e\ge0$ for all $t\le j$ and all $d_i$, but with a negative value for some larger $t$.
+\end{proposition}
+\begin{proof}
+Start with the law of Theorem~\ref{long}. By the list of zeros in \lean{lower/attain.py} each $F_n$ with $2\le n\le14$ has nonnegative entries and at least one positive entry in each row. So it maps strictly positive columns to strictly positive columns. For fixed $j$ the finitely many products of at most $j$ of these maps have strictly positive values between $w$ and $e$, and they stay positive in a neighbourhood of the data. The same holds for the coefficients of the relation for $x^{14}$, since the linear system for them is nonsingular. So in this neighbourhood all $F_n$ are nonnegative combinations of $F_1=0$ and $F_2,\dots,F_{14}$, and all products of at most $j$ return maps pass. This is so even if some matrix entries become negative.
+
+Keep the larger entry of $A$ equal to $\frac12$. Choose a rational density just above $\pin$, a rational weight $c$ of this entry just above $1/(8\pin^2)$, and a rational smaller entry near $a$, all in the neighbourhood. The corresponding diagonal entry of $F_6$ is $\frac18-p^2c<0$. Put $N$ gaps of two on each side of a gap of six. The value multiplied by $4^N/c$ tends to this negative entry. The two entries of $A$ are different and positive with positive weights. So the rank is two, and $q_{n+1}\le q_n/2$.
+\end{proof}
+
+A candidate of rank three shows how late a failure can come. Let $p=0.36127$, $A=\operatorname{diag}(0.013387,0.134610,0.494013)$ and $w=(0.014257,0.030506,0.955237)$. All products of at most $16$ gaps of any lengths at least two have strictly positive values, but the word of $17$ gaps
+\[
+ 12,2,7,5,2,12,2,2,6,2,2,12,2,5,7,2,12
+\]
+has a negative one. The program \lean{lower/separation.py} proves this. By Lemma~\ref{cone} for these data every $F_n$ is a nonnegative combination of $F_2,\dots,F_{60}$ and $F_{n+1}-\frac14F_n$, $42\le n<60$. The program propagates $w$ through eight steps with these maps, normalizes, rounds outwards to a grid of mesh $10^{-14}$ and keeps the convex hull. Each map is self-adjoint for the pairing with weights $w$. So a product of two halves is a pairing $\sum u_iv_i/w_i$ of two reached rows, and the program checks that all these are positive. Odd numbers follow by adding a gap of three at the start. This says nothing about the density $0.36127$, which does occur by Theorem~\ref{main}.
+
+\section{Renewal processes with a given interaction}
+In Sections 14 to 16 we return to renewals and fix the interaction $\theta=q_1/p\ge0$. By Section~3 the moments of a finite set $S$ without neighbours are
+\begin{equation}\label{mom}
+ m(S)=p^{|S|}\theta^{e(S)},\qquad e(S)=|\{i:i,i+2\in S\}|,
+\end{equation}
+with $0^0=1$. We allow the empty process $p=0$ too. Thinning keeps this form and $\theta$. The criterion of Section~3 consists of polynomial inequalities in $p$ with $a=\theta p\le1$. So the feasible densities form an interval $[0,\pmx(\theta)]$. We write $\beta=1-1/\theta$, so $b=a-p=\beta a$.
+
+\begin{theorem}[The curve]\label{curve}
+For $0\le\theta\le\frac98$ the boundary is given by
+\[
+ \theta=\frac{2-3v}{2(1-v)^2},\qquad\pmx=2v(1-v)^2,\qquad\tfrac13\le v\le\tfrac23 .
+\]
+For $\theta\ge2$ it is $\pmx=1/\theta^2$. For $\frac98<\theta<2$
+\[
+ \beta(1-\beta)\le\pmx<\sqrt\beta\,(1-\beta).
+\]
+In this open range the constraint $a\le\sqrt\beta$ and finitely many tests $f_n\ge0$ decide feasibility, with an effective cutoff for algebraic $\theta$. At the maximum some $f_n$ with $n\ge2$ vanishes, and the least such index is a simple zero as a function of the density.
+\end{theorem}
+
+For example take $\theta=\frac43$ and $a_0=(33-\sqrt{321})/32$. Here $16f_6=a(16a^2-33a+12)$ excludes $a_0<a\le1$. At $a=a_0$ and $p=\frac34a_0$ direct substitution with $0.471<a_0<0.472$ gives $b,h_4,h_5,f_2,f_3,f_4,f_5,f_7>0$. By \eqref{jump} the maximum is $\frac34a_0$, and only the gap $6$ is missing among $n\ge2$.
+
+\begin{proof}
+\emph{The positive pole.} For a feasible positive density $1/D$ has nonnegative Taylor coefficients, since $h_n=\sum_{j>n}f_j$. By Pringsheim's theorem it has a pole at its finite radius of convergence. Since $D=(1-z)(1+az^2)+pz^3>0$ on $[0,1]$, the reciprocal $x$ of this pole lies in $(0,1)$. It is a root of largest modulus of
+\[
+ X^3-X^2+aX-b=0 .
+\]
+The three roots have sum one, so $x\ge\frac13$.
+
+\emph{The branch through the triple root.} For $0<\theta\le\frac98$ we have $\beta\le\frac19$. Then
+\begin{equation}\label{root}
+ a=\mathcal A(x)=\frac{x^2(1-x)}{x-\beta},\qquad
+ \mathcal A'(x)=\frac{x\,[-2x^2+(1+3\beta)x-2\beta]}{(x-\beta)^2}.
+\end{equation}
+The bracket is nonnegative at $\frac13$ and negative at $\frac23$, so the maximum on $[\frac13,1]$ is at its larger root $v$, which may be a double root. Solving gives $\beta=v(1-2v)/(2-3v)$, $a=2v-3v^2$ and the stated parametrization, in which $\theta$ decreases strictly in $v$. At $\theta=0$ the cubic gives $p=x^2(1-x)\le\frac4{27}$ directly.
+
+At the proposed boundary $D=(1-vz)^2(1-(1-2v)z)$. For $v\le\frac12$ the number $h_n$ is the sum of all monomials of degree $n$ in the three slots $v,v,1-2v$. Multiply $h_{n-1}$ by the sum of the slots, which is one. This counts each monomial once for each occupied slot. Hence $f_n=h_{n-1}-h_n\ge0$. For $v>\frac12$ pair two factors to get $1-(1-v)z-v(2v-1)z^2$, whose reciprocal has nonnegative coefficients. So has the reciprocal of the remaining factor, and $F=(az^2-bz^3)/D$ has nonnegative numerator coefficients here.
+
+\emph{Large interaction.} For $\theta\ge2$ the test $f_4\ge0$ forces $p\le1/\theta^2$. At equality $a=1/\theta\le\frac12$, $b=a(1-a)\ge a^2$ and
+\[
+ (1+az)D=1-(1-a)z-(b-a^2)z^3-abz^4 .
+\]
+Thus $1/D$ has nonnegative coefficients. Since $f_4=0$ and $f_5\ge0$, the recurrence gives $D\sum_{n\ge5}f_nz^n=f_5z^5+bf_3z^6$, as required.
+
+\emph{Intermediate interaction.} Now $\frac19<\beta<\frac12$. At $a=\beta$ we have $b=a^2$ and
+\[
+ F=\frac{az^2(1-a^2z^2)}{1-(1-a)z-a^3z^4}.
+\]
+From degree two on each coefficient of the reciprocal denominator is at least $(1-a)^2$ times the one two places before, and $1-a>a$. This proves the lower bound. For $a>0$ the cubic has exactly one real root, and it lies in $(\beta,1)$, by the signs outside and the negative discriminant $(1-\beta)(1-9\beta)$ of the bracket in \eqref{root}. Call it $x$ also for parameters that are only candidates. Write the other roots as $\sigma e^{\pm i\phi}$ with $0<\phi<\frac\pi2$. Then
+\[
+ \sigma^2=\frac{a\beta}x,\qquad2\sigma\cos\phi=1-x,\qquad
+ \rho^2:=\Big(\frac\sigma x\Big)^2=\frac{\beta(1-x)}{x(x-\beta)} .
+\]
+Dominance requires $\rho\le1$, that is $x\ge\sqrt\beta$, or equivalently $a\le\sqrt\beta$ by \eqref{root}. Put $\Lambda=1-2\rho\cos\phi+\rho^2$. Expanding the three factors of $1/D$ gives
+\begin{equation}\label{sine}
+ \frac{\Lambda h_j}{x^j}=\Lambda\sum_{i=0}^j\rho^i\,\frac{\sin((i+1)\phi)}{\sin\phi}
+ =1-\rho^{j+1}\,\frac{\sin((j+2)\phi)-\rho\sin((j+1)\phi)}{\sin\phi}.
+\end{equation}
+For $\rho=1$ the sum without $\Lambda$ is $\sin((j+1)\phi/2)\sin((j+2)\phi/2)/(\sin(\phi/2)\sin\phi)$. With $k=\lfloor2\pi/\phi\rfloor$ either $h_{k-1}<0$, or $2\pi/\phi=k$ and $h_{k-1}=0<h_k$. Both are impossible for nonnegative decreasing tails. So $a<\sqrt\beta$.
+
+\emph{A finite decision.} At $a=\sqrt\beta$ some $f_j$ must therefore be negative. Find one by enumeration, and choose $\beta<a_1<\sqrt\beta$ such that it stays negative on $[a_1,\sqrt\beta]$. On $[\beta,a_1]$ choose uniform bounds $\rho\le\rho_0<1$, $x\le x_0<1$ and $\sin\phi\ge c>0$ by compactness. Then \eqref{sine} gives
+\[
+ \big|\Lambda f_n/x^{n-1}-(1-x)\big|\le4\rho_0^n/c .
+\]
+Test up to an $N$ with $4\rho_0^N/c<1-x_0$, and also $j$. Smaller $a$ are covered by thinning. For algebraic $\theta$ isolate real roots of polynomials to choose $a_1$ and to decide the tests. Rational subdivision of the corresponding compact interval for $x$ in \eqref{root} gives the strict bounds, because the denominators stay positive. So the procedure terminates.
+
+At the maximum some test is an equality by continuity. The least such $m\ge2$ is at least four. For fixed $\theta$ the series $U-1$ is linear in $p$ without a constant term. Hence $p\,\partial_pF=F(1-F)$, and
+\[
+ p\,\partial_pf_m=-\sum_{i=2}^{m-2}f_if_{m-i}<0
+\]
+by the term $i=2$.
+\end{proof}
+
+\section{Where the first return probability vanishes}
+As $\theta\downarrow\frac98$ the three poles of $1/D$ meet at the spectral boundary. An angle of rotation there predicts which gap is lost.
+
+\begin{theorem}[The missing gap]\label{phase}
+Set $r=\sqrt{1-1/\theta}$, $t=\arccos((1-r)/(2r))$, $\tau=2\pi/t$ and $d=\dist(\tau,\Z)$. At $\pmx(\theta)$ every $n\ge2$ with $f_n=0$ satisfies, uniformly as $t\downarrow0$,
+\[
+ (n-\tau)^2=d^2+O(t),\qquad
+ r(1-r^2)-\pmx(\theta)=\frac2{81\pi}(1-d^2)\,t^5+O(t^6).
+\]
+In particular $n\sim\pi\sqrt{3/8}\,\big(\theta-\frac98\big)^{-1/2}$.
+\end{theorem}
+\begin{proof}
+For fixed $r$ start at $x=r$ and increase $x$, which decreases $a=\mathcal A(x)$ and $p=(1-r^2)a$. Put $\lambda=-\log\rho$. We have
+\[
+ \rho^2=\frac{r^2(1-x)}{x(x-r^2)},\qquad
+ \cos^2\phi=\frac{(1-x)(x-r^2)}{4r^2x}=\cos^2t-\frac{(x-r)^2}{4r^2x}.
+\]
+Initially $\lambda=0$ and $\phi=t$. The derivative $\partial_x\lambda=\frac12\big((1-x)^{-1}+x^{-1}+(x-r^2)^{-1}\big)$ tends to $\frac92$. Uniformly for $0\le\lambda\le t^3$ we get $x-r=O(t^3)$ and $\phi=t+O(t^5)$, the latter from the identity for the squared cosine and $\sin t\sim t$.
+
+Subtract \eqref{sine} at $n-1$ and $n$ and divide by the positive main term. So $f_n\ge0$ exactly if
+\begin{equation}\label{ineq}
+ e^{-n\lambda}\big[\rho\cos((n+1)\phi)+\Gamma\sin((n+1)\phi)\big]\le1,\qquad
+ \Gamma=\frac{1+x\rho^2-(1+x)\rho\cos\phi}{(1-x)\sin\phi}.
+\end{equation}
+At $x=r$ we have $\Gamma=(1+r)\tan(t/2)/(1-r)=\tan t$. Changing $\rho,x$ by $O(t^3)$ and $\phi$ by $O(t^5)$ gives $\Gamma=\tan t+O(t^2)$. Write the bracket as $R\cos(n\phi-\eta)$ with
+\[
+ R=\sqrt{\rho^2+\Gamma^2},\quad\eta=\arctan(\Gamma/\rho)-\phi,\quad\log R=\tfrac{t^2}2+O(t^3),\quad\eta=O(t^2).
+\]
+For equality or violation the cosine must be at least $1/R$. This puts the phase within $t+O(t^2)$ of a multiple of $2\pi$. Since $n\ge2$ the multiple is positive, so $n\ge\tau-O(1)$. At $\lambda=t^3$ this gives $n\lambda\ge(2\pi-o(1))t^2>\log R$, a contradiction. So all tests pass there. Thus the maximum has $0\le\lambda_*\le t^3$, and by Theorem~\ref{curve} some test is an equality.
+
+For $n=\tau+O(1)$ the phase differs from $2\pi$ by $(n-\tau)t+O(t^2)$. At the maximum the logarithm of the left side of \eqref{ineq} is therefore
+\[
+ \tfrac12\big(1-(n-\tau)^2\big)t^2-\tau\lambda_*+O(t^3).
+\]
+The test at the integer nearest to $\tau$ gives $\lambda_*\ge(1-d^2)t^3/(4\pi)-O(t^4)$. Since $d\le\frac12$, every zero with $n\ge2$ satisfies $n\le\log R/\lambda_*\le(\frac43+o(1))\tau$. So only the first positive multiple remains possible, and each zero has $n=\tau+O(1)$. Apply the expansion there and use $|n-\tau|\ge d$. This proves the estimate for the index and $\lambda_*=(1-d^2)t^3/(4\pi)+O(t^4)$.
+
+Finally $r=1/(1+2\cos t)=\frac13+\frac{t^2}9+O(t^4)$, so $\theta-\frac98=\frac{3t^2}{32}+O(t^4)$. At the maximum $x-r=(\frac29+O(t^2))\lambda_*$, while $\mathcal A'(r)=(1-3r)/(1-r)=-\frac{t^2}2+O(t^4)$ and $\mathcal A''$ stays bounded. Taylor expansion of $(1-r^2)(\mathcal A(r)-\mathcal A(x))$ gives the stated deficit.
+\end{proof}
+
+For small $t$ only $\lfloor\tau\rfloor$ and $\lceil\tau\rceil$ can vanish, and outside an $O(t)$ neighbourhood of the half-integers it is the nearer one. Integer and half-integer sequences of $\tau$ give different limits of the coefficient of $t^5$. No fixed finite list of gaps suffices, even together with the spectral bound. For near $\frac98$ every listed gap of length at least two is strictly positive at the maximum, and stays so after a small increase of the density still below this bound. For instance at $r=1667/5000$ and $a=r$ all tests from $2$ to $255$ are strictly positive and the test $256$ is negative.
+
+\section{One switch per turn}
+We resolve the ambiguity of rounding in Theorem~\ref{phase}. In this section only gaps $n\ge2$ are counted.
+
+\begin{theorem}[One switch]\label{switch}
+For every sufficiently large integer $k$, as $\tau=k+u$ runs from $k$ to $k+1$, the only vanishing gap at the maximum changes from $k$ to $k+1$ at a single switch. At the switch both vanish and no others do. Its location satisfies
+\[
+ u=\frac12+\frac{15}{256\pi}t^3+O(t^4),\qquad t=\frac{2\pi}{k+u}.
+\]
+So the curve $\pmx$ has infinitely many corners that accumulate at $\theta=\frac98$.
+\end{theorem}
+\begin{proof}
+Set $\lambda=\omega t^3$. For $|y|,|\omega|\le1$ define
+\[
+ H(t,y,\omega)=\frac1{t^2}\Big[\log R+\log\cos\big(yt+(\tau+y)(\phi-t)-\eta\big)-(\tau+y)\omega t^3\Big].
+\]
+If $\tau+y$ is an integer this is the logarithmic test divided by $t^2$. All quantities in this expression extend analytically through $t=0$ after removing singularities. Indeed $r$ is analytic, and $x$ follows by implicit inversion since $\partial_x\lambda=\frac92$ in the limit. The identity for the squared cosine shows that $\sin^2\phi/t^2$ is analytic with the value one. Take the arcsine of $t$ times its positive analytic square root. The estimates in the last proof hold for bounded $\omega$ of either sign by the same Taylor expansions. In particular $\phi-t=O(t^5)$, and the numerators that define $\Gamma$ and $H$ are $O(t^2)$. These divisions give uniform expansions on the compact box of parameters, also after differentiation in $y$ and $\omega$.
+
+We have $H(0,y,\omega)=\frac12(1-y^2)-2\pi\omega$. Hence for small $t$ the test decreases strictly in $\omega$ and has a unique analytic root $\Omega(t,y)$ in $(-1,1)$. At the maximum $\omega\in[0,1]$, and one of the two neighbouring tests is an equality by Theorem~\ref{phase}. So $\omega$ is the larger of $\Omega(t,-u)$ and $\Omega(t,1-u)$, also at the endpoints. Their difference in this order tends uniformly to $(1-2u)/(4\pi)$, and its derivative in $u$ to $-1/(2\pi)$, since $dt/du=-t^2/(2\pi)$. So there is exactly one transverse crossing. It is a corner of the curve, since at positive $t$ the density has a negative partial derivative in $\omega$ and $\theta$ has a negative derivative in $u$.
+
+To locate it, use the identity for the squared cosine to get
+\[
+ x-r=\tfrac29\omega t^3+O(t^5),\qquad\phi-t=\tfrac16\omega^2t^5+O(t^7).
+\]
+With $j(x)=(1+x)/(1-x)$ we have
+\[
+ \Gamma/\rho=j(x)\tan(\phi/2)+\frac{\rho^{-1}-1+x(\rho-1)}{(1-x)\sin\phi}.
+\]
+Since $j(x)-j(r)=\omega t^3+O(t^5)$ and $j(r)\tan(t/2)=\tan t$, this gives $\Gamma/\rho=\tan t+\omega t^2+\frac23\omega t^4+O(t^5)$ and $\eta=\omega t^2-\frac13\omega t^4+O(t^5)$. The argument of the cosine in $H$ is now
+\[
+ yt-\omega t^2+\tfrac13(\omega+\pi\omega^2)t^4+O(t^5).
+\]
+In $\log\cos z=-\frac{z^2}2-\frac{z^4}{12}+O(z^6)$ the term $y\omega t^3$ cancels the corresponding linear term in $H$. The odd part after division is
+\[
+ \tfrac12\big(H(t,y,\omega)-H(t,-y,\omega)\big)=\frac y3\big[(y^2-1)\omega-\pi\omega^2\big]t^3+O(t^4).
+\]
+At $u=\frac12$ both roots tend to $\omega_0=3/(16\pi)$. At $\omega=\Omega(t,\frac12)$ the test at $-\frac12$ thus exceeds the one at $\frac12$ by $\frac5{16}\omega_0t^3+O(t^4)$. Divide first by $2\pi+O(t)$ to get the difference of the roots, then by $1/(2\pi)+O(t)$ to get the positive shift of $u$. Replacing $t$ at the midpoint by its value at the switch keeps the order of the error.
+\end{proof}
+
+\section{Earlier work}
+Holroyd and Liggett \cite{HL} constructed stationary finitely dependent colourings of the integers and asked for $M(k)$ in their Open Problems (iii). For $k=1$ the answer is $\frac14$ \cite[Section 9]{HL}, and a one-dependent hard-core law is determined by its density. Liggett and Tang \cite{LT} study the critical density of one-dependent hard-core processes on graphs. At range two the law is no longer determined by the density. One colour of the symmetric two-dependent three-colouring has density $\frac13$. Theorem~\ref{best} shows that this is not the maximum. A hard-core set need not come with a partition of $\Z$ into three such sets, and nothing is said here about colourings. The recent work of Li \cite{Li} on Markov representations of the colourings answers a different question of \cite{HL}.
+
+At $\theta=1$ the rule \eqref{mom} is the one-dependent hard-core law of the path, and at $\theta=0$ that of its square, with distances in the graph. The values $\frac14$ and $\frac4{27}$ in Theorem~\ref{curve} are the classical thresholds, see \cite[Section 9]{HL} and Temmel \cite[Theorem 29]{T}, who exchanges zeros and ones. Formula \eqref{mom} is the product prescription of Kuna, Lebowitz and Speer \cite[(3.1)]{K} with the pair factors $0,\theta,1,1,\dots$ at positive distances. For the inversion of a renewal equation in the continuum see Costin and Lebowitz \cite[Section 2]{C}. Here the finite range and the exclusion of neighbours lead to a cubic and to an optimization over first returns.
+
+Positivity certificates for linear recurrences by contracting cones are studied by Ibrahim and Salvy \cite{IS}. Matrices with an invariant cone go back to Birkhoff and Vandergraft \cite{V}. Theorem~\ref{certs}(a) is related to the completeness of inflation for causal structures, proved by Navascu\'es and Wolfe \cite{NW}.
+
+Literature searches in December 2026 found no earlier value above $\frac13$ for $M(2)$ and no earlier version of the theorems. They were not exhaustive, and we make no claim of priority.
+
+\section{What is verified}
+\begin{scopetable}{Statement}{Verification}
+Theorem~\ref{best}, both parts & Lean, complete, from the definition of the process\\
+Criterion of Section~3, moments \eqref{mom} of renewals & Lean, \lean{Renewal.renewal_iff}, \lean{Renewal.IsRenewal.moments}, \lean{Renewal.moment_eq_pow}\\
+Theorem~\ref{runs}, upper bound from the gap tests & Lean for the algebra, \lean{Density.sharp}, \lean{Density.sharpOfRecurrence}, \lean{Density.rootSigns}\\
+Theorem~\ref{runs}, attainment & Written, exact program. The abstract block induction is in Lean, \lean{Density.block}\\
+Theorem~\ref{main} & Written, exact programs, two for each bound at range two and for $M(3)<0.4$, one for $M(3)\ge0.3817$\\
+Theorem~\ref{long}, Proposition~\ref{block} & Written, exact programs\\
+Theorem~\ref{certs} & Written\\
+Proposition~\ref{products}, Theorem~\ref{sep} & Written, exact programs\\
+Theorems \ref{curve}, \ref{phase}, \ref{switch} & Written, numerical checks\\
+\end{scopetable}
+The Lean development for Theorem~\ref{best} defines a stationary two-dependent hard-core process by its law on $\{0,1\}^{\Z}$, with exclusion almost surely and independence of the families on any two sets at distance at least three. It defines a renewal by the conditional law given a point at the origin, and the gaps as the differences of successive points. The theorem \lean{Renewal.densest_renewal} states the bracket for $\alpha$, twelve decimals of $p_*$, the existence of the law, the support of its gaps, the bound for every renewal and uniqueness of the law. The theorem \lean{Renewal.densest_of_runs} replaces the renewal hypothesis by one of the two inequalities for $q_2$ and $q_3$, multiplied by powers of $p$, and \lean{Renewal.densest_of_gaps} states them for the gaps. The theorem \lean{Renewal.unique_maximizer} states that there is exactly one maximizing renewal law. For a comparison with the text \lean{theorem_one} repeats the first part for laws on $\{0,1\}^{\Z}$ with a single definition, \lean{RenewalLaw}. All use Lean 4.37.1 and Mathlib, and only the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
+
+The exact arithmetic of the programs is part of the proofs of Theorems \ref{main}, \ref{runs}, \ref{long} and \ref{sep} and Propositions \ref{block} and \ref{products}. They use integers and fractions from the Python standard library, with outward rounding in the algebraic examples. The searches that found the certificates play no role. The numerical checks for Theorems \ref{phase} and \ref{switch} are in \lean{renewal/phase.py} and are not part of the proofs.
+
+AI systems developed the arguments, software, formal proofs and text under Sinity's direction. There has been no independent human review. This paper replaces two preprints of December 2026, on the densest renewal process and on the density of finitely dependent hard-core processes. Theorems \ref{long} and \ref{certs}(b), (c), Propositions \ref{block} and \ref{products}, the lower bound for $M(2)$ and the second part of Theorem~\ref{best} are new here. Source and programs are at \href{https://github.com/Sinity/determinantal-entropy}{github.com/Sinity/determinantal-entropy}. The text is available under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}, the code under Apache 2.0.
+
+\references
+\bibentry{C}{O. Costin and J. L. Lebowitz. \href{https://sites.math.rutgers.edu/~lebowitz/PUBLIST/jll.pub_504.pdf}{\emph{On the construction of particle distributions with specified single and pair densities}}.}
+\bibentry{HL}{A. E. Holroyd and T. M. Liggett. \href{https://arxiv.org/abs/1403.2448}{\emph{Finitely dependent coloring}}. Forum of Mathematics, Pi 4 (2016), e9.}
+\bibentry{IS}{A. Ibrahim and B. Salvy. \href{https://arxiv.org/abs/2306.05930}{\emph{Positivity certificates for linear recurrences}}. SODA 2024.}
+\bibentry{K}{T. Kuna, J. L. Lebowitz and E. R. Speer. \href{https://arxiv.org/abs/math-ph/0612075}{\emph{Realizability of point processes}}. arXiv:math-ph/0612075.}
+\bibentry{Li}{S. Li. \href{https://hexagonmath.org/pdf/2612.05137v1}{\emph{Countable Markov chains and finitary codings with exponential tails for the Holroyd--Liggett colorings}}. 2026.}
+\bibentry{LT}{T. M. Liggett and W. Tang. \href{https://arxiv.org/abs/1804.06877}{\emph{One-dependent colorings of the star graph}}. arXiv:1804.06877.}
+\bibentry{NW}{M. Navascu\'es and E. Wolfe. \href{https://arxiv.org/abs/1707.06476}{\emph{The inflation technique completely solves the causal compatibility problem}}. arXiv:1707.06476.}
+\bibentry{T}{C. Temmel. \href{https://arxiv.org/abs/1105.1683}{\emph{Shearer's measure and stochastic domination of product measures}}. arXiv:1105.1683.}
+\bibentry{V}{J. S. Vandergraft. \href{https://doi.org/10.1137/0116101}{\emph{Spectral properties of matrices which have invariant cones}}. SIAM Journal on Applied Mathematics 16 (1968), 1208--1222.}
+\end{document}

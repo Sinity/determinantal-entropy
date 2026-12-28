@@ -1,0 +1,844 @@
+\documentclass[11pt,a4paper]{article}
+\makeatletter
+% sinity-paper.sty: shared style of the Sinity mathematics papers. 2026-12-22.
+% Plain pdfLaTeX, two runs. Fonts: newpx (Pagella), Source Sans Pro, both in TeX Live.
+% Usage: \documentclass[11pt,a4paper]{article} \usepackage{sinity-paper}
+% --- reproducible PDF
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+% --- page and fonts
+\usepackage[T1]{fontenc}
+\usepackage[top=25.5mm,bottom=25mm,left=30mm,right=27mm,headheight=24pt,headsep=20pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{newpxtext,newpxmath}
+\newcommand*{\SourceSansPro@scale}{0.94}% select T1 directly, no LY1 encoding needed
+\renewcommand*{\sfdefault}{SourceSansPro-TLF}
+\usepackage{microtype}
+\usepackage{tikz,fancyhdr,needspace,booktabs,array}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{colorlinks=true,urlcolor=jade,linkcolor=jade,citecolor=jade,
+  hypertexnames=false,pdfauthor={Sinity},pdfdisplaydoctitle=true}
+\urlstyle{same}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb{N}}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+% --- colours. jade: links, labels, marked objects. clay: second kind, or "not in Lean".
+\definecolor{ink}{HTML}{152B38}
+\definecolor{bodyink}{HTML}{17232B}
+\definecolor{jade}{HTML}{006F68}
+\definecolor{clay}{HTML}{994925}
+\definecolor{plum}{HTML}{6A4C93}
+\definecolor{muted}{HTML}{4B626B}
+\definecolor{thinrule}{HTML}{B9CDCC}
+\definecolor{sea}{HTML}{D9EFEB}
+\definecolor{paper}{HTML}{F0F5F5}
+\definecolor{warm}{HTML}{F9E5D8}
+\definecolor{amber}{HTML}{FFF4DC}
+\colorlet{lacquer}{clay}\colorlet{wash}{paper}
+% --- paragraphs and displays
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\jot}{4pt}
+\renewcommand{\baselinestretch}{1.04}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\belowdisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\abovedisplayshortskip}{4pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{7pt plus 1.5pt minus 1.5pt}%
+  \color{bodyink}}
+\clubpenalty=10000 \@clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=7500
+\raggedbottom
+% --- small building blocks
+\newcommand{\smallcapline}[1]{{\sffamily\bfseries\fontsize{8.4}{10}\selectfont\textls[120]{#1}}}
+\newcommand{\orient}[1]{\textcolor{jade}{\smallcapline{#1}}}
+\newcommand{\hairline}{\par\nointerlineskip{\color{thinrule}\hrule height .45pt}\nointerlineskip}
+\newcommand{\masthead}[1]{{\color{muted}\sffamily\fontsize{9.2}{11}\selectfont #1}}
+\newcommand{\slashsep}{\hspace{1.2em}\textcolor{thinrule}{/}\hspace{1.2em}}
+\newcommand{\bd}[1]{\textbf{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\noindent\bd{#1}\enspace}
+\newcommand{\word}[1]{\textnormal{\texttt{#1}}}
+\newcommand{\lean}[1]{\leavevmode{\ttfamily\small\detokenize{#1}}}% Lean names, _ allowed
+% material at the end of the last line, or on a line of its own if it does not fit
+\newcommand{\flushend}[1]{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil\hbox{#1}%
+  {\parfillskip=0pt\finalhyphendemerits=0\par}}
+\newcommand{\pmark}{\flushend{\textcolor{jade}{$\blacksquare$}}}
+\let\sq\pmark
+% --- opening block. \papertitle[size]{title, \\ allowed}{credit line}
+\newcommand{\@field}{}\newcommand{\field}[1]{\renewcommand{\@field}{#1}}
+\newcommand{\@short}{}\newcommand{\shorttitle}[1]{\renewcommand{\@short}{#1}}
+\newcommand{\@version}{}\newcommand{\version}[1]{\renewcommand{\@version}{#1}}
+\newcommand{\@pdate}{}\newcommand{\paperdate}[1]{\renewcommand{\@pdate}{#1}}
+\newcommand{\@flinks}{}\newcommand{\footlinks}[1]{\renewcommand{\@flinks}{#1}}
+\newcommand{\papertitle}[3][30]{\thispagestyle{opening}\pdfbookmark[0]{\@short}{title}%
+  {\fontsize{#1}{\fpeval{1.14*#1}}\selectfont\bfseries\color{ink}#2\par}\vspace{8pt}%
+  {\sffamily\color{ink}\large\bfseries Sinity\par}%
+  {\sffamily\small\color{muted}#3\par}\vspace{9pt}}
+\AtEndDocument{\label{lastpage}}
+% --- running heads
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{jade}\smallcapline{SINITY}}
+\fancyhead[R]{\masthead{\@short}}
+\fancyfoot[L]{\masthead{\ifx\@flinks\@empty\else\@flinks\slashsep\fi\@pdate}}
+\fancyfoot[R]{\masthead{\textbf{\textcolor{ink}{\thepage}}\hspace{.6em}/\hspace{.6em}\pageref*{lastpage}}}
+\renewcommand{\headrulewidth}{.4pt}\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{thinrule}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{%
+  \fancyhead[L]{\color{jade}\smallcapline{\@field}}%
+  \fancyhead[R]{\masthead{\ifx\@version\@empty\else\@version\slashsep\fi\@pdate}}%
+  \fancyfoot[L]{\masthead{\@flinks}}}
+% --- headings. \parttitle{number}{title} sets the label sec:number
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt plus -3pt minus -2pt}{2.6pt}%
+  {\color{jade}\sffamily\bfseries\fontsize{12.6}{15.5}\selectfont}}
+\newcommand{\parttitle}[2]{\Needspace{7\baselineskip}\par\addvspace{16pt}%
+  \phantomsection\def\@currentlabel{#1}\label{sec:#1}\pdfbookmark[1]{#1\space\space#2}{sec:#1}%
+  {\color{ink}\fontsize{18}{22}\selectfont\bfseries
+  \noindent\llap{\textcolor{jade}{\fontsize{15}{18}\selectfont #1}\hspace{11pt}}#2\par}%
+  \nobreak\vspace{1.5pt}\@afterheading}
+\let\stitle\parttitle
+% --- statements. Headline results in a box; the others run in, with Lean names at the end
+\newcommand{\thmbox}[2]{\par\vspace{10pt}\hairline\vspace{7pt}\orient{#1}\par\nobreak{#2\par}\vspace{7pt}\hairline\vspace{7pt}}
+\newcommand{\@leansmall}[1]{{\ttfamily\detokenize{#1}}}
+\newcommand{\@endtag}{}
+\newcommand{\stmt}[2][jade]{\par\if@nobreak\vspace{2pt}\nobreak\else\Needspace{3\baselineskip}\addvspace{7pt}\fi\gdef\@endtag{}%
+  \noindent\textcolor{#1}{\smallcapline{#2}}\quad\ignorespaces}
+\newcommand{\thm}[2]{\stmt{THEOREM #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\lem}[2]{\stmt{LEMMA #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\cathm}[1]{\stmt[clay]{COMPUTER-ASSISTED THEOREM #1}}
+\newcommand{\wthm}[1]{\stmt[clay]{THEOREM #1}\gdef\@endtag{\textcolor{clay}{\sffamily written proof, not formalized}}}
+\newsavebox{\@tagbox}
+\newcommand{\upr}{\ifx\@endtag\@empty\par\else
+  \sbox{\@tagbox}{\footnotesize\color{muted}[\@endtag]}%
+  \ifdim\wd\@tagbox>\linewidth\par{\raggedleft\footnotesize\color{muted}[\@endtag]\par}%
+  \else\flushend{\usebox{\@tagbox}}\fi\fi\gdef\@endtag{}\addvspace{3pt}}
+\newcommand{\leanend}[1]{\flushend{\footnotesize\color{muted}[\@leansmall{#1}]}}% inside \thmbox
+\newcommand{\pf}{\par\noindent\textit{Proof.}\ \ignorespaces}
+\newcommand{\pfs}{\par\noindent\textit{Proof sketch.}\ \ignorespaces}
+\renewcommand{\tagform@}[1]{\maketag@@@{\color{jade}\sffamily\small(\ignorespaces#1\unskip\@@italiccorr)}}
+% --- captions, notes, lists
+\newcommand{\figcaption}[2]{\par\vspace{2pt}{\small\bd{Figure #1.}\enspace #2\par}\vspace{5pt}}
+% \fig{number}{picture}{caption}: picture and caption never part. Prefer it to \figcaption.
+\newcommand{\fig}[3]{\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering #2\par}\vspace{7pt}%
+  {\small\bd{Figure #1.}\enspace #3\par}\end{minipage}\par\addvspace{9pt}}
+\newcommand{\tabcap}[2]{\par\nobreak\vspace{2pt}{\small\bd{Table #1.}\enspace #2\par}\vspace{5pt}}
+% what Lean checked: rows  \lean{names} & Theorem 1.1 \\   The option replaces the first heading.
+\newenvironment{leantable}[1][Lean name]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
+  \renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.77\linewidth}@{\hspace{4mm}}l@{}}\toprule
+  {\sffamily\bfseries #1}&{\sffamily\bfseries In this paper}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
+% what was checked: rows  statement & where or how \\   Both columns wrap.
+\newenvironment{scopetable}[2]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
+  \renewcommand{\arraystretch}{1.14}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.49\linewidth}@{\hspace{4mm}}>{\raggedright\arraybackslash}p{.46\linewidth}@{}}\toprule
+  {\sffamily\bfseries #1}&{\sffamily\bfseries #2}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
+\newcommand{\notebox}[2]{\par\addvspace{4pt}\begingroup\setlength{\fboxsep}{6pt}\noindent
+  \colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small #2}}\endgroup\par\addvspace{4pt}}
+\newcommand{\entry}[2]{\par\noindent\hangindent=1.7em\hangafter=1%
+  \makebox[1.7em][l]{\textcolor{jade}{\sffamily\bfseries #1}}#2\par}
+% --- references. \bibentry{key}{text}; \cite{key}, \cite{a,b} (no spaces), \cite[Section 3]{key} link to it
+\newlength{\bibwidth}\setlength{\bibwidth}{1.7em}
+\newcommand{\references}{\par\addvspace{14pt}\Needspace{6\baselineskip}\hairline\vspace{7pt}%
+  \phantomsection\pdfbookmark[1]{References}{refs}\orient{REFERENCES}\par\nobreak}
+\newcommand{\bibentry}[2]{{\small\emergencystretch=3em\par\noindent\hangindent=\bibwidth\hangafter=1%
+  \hypertarget{bib:#1}{\makebox[\bibwidth][l]{\textcolor{jade}{\sffamily\bfseries #1}}}#2\par}}
+\renewcommand{\cite}[2][]{\textcolor{jade}{[\def\@sep{}\@for\@k:=#2\do{\@sep\def\@sep{,\,}%
+  \hyperlink{bib:\@k}{\@k}}%
+  \if\relax\detokenize{#1}\relax\else, #1\fi]}}
+\newcommand{\provenance}[1]{\par\addvspace{12pt}\Needspace{4\baselineskip}\hairline\vspace{7pt}{\sffamily\small\color{muted}\bd{Provenance.} #1\par}}
+% --- tiles. \pinwheel{x}{y}{cell side}{centre side}
+\newcommand{\pinwheel}[4]{%
+  \pgfmathsetmacro{\ga}{(#3-#4)/2}\pgfmathsetmacro{\gb}{\ga+#4}
+  \draw[white,line width=.9pt] (#1+\gb,#2)--++(0,\ga) (#1+#3,#2+\gb)--++(-\ga,0) (#1+\ga,#2+#3)--++(0,-\ga) (#1,#2+\ga)--++(\ga,0);
+  \fill[ink] (#1+\ga,#2+\ga) rectangle ++(#4,#4);}
+% --- words. \offer{history}{0/x,1/x,2/o}: letters offered after a word; o continues, x completes a forbidden power
+\newcommand{\offer}[2]{\begin{tikzpicture}[x=9mm,y=1mm,baseline=0]
+  \foreach \l/\k [count=\i] in {#2} {\global\let\offern\i}
+  \coordinate (r) at ({(\offern+1)/2},15);
+  \foreach \l/\k [count=\i] in {#2} {\if x\k
+      \draw[clay,line width=.7pt,densely dashed] (r)--(\i,3.2);\draw[clay,line width=.7pt,fill=white] (\i,0) circle[radius=2.5mm];
+      \node[inner sep=0pt,text=clay] at (\i,0) {\small\word{\l}};
+    \else\draw[jade,line width=.8pt] (r)--(\i,3.2);\fill[jade] (\i,0) circle[radius=2.6mm];
+      \node[inner sep=0pt,text=white] at (\i,0) {\small\word{\l}};\fi}
+  \fill[ink] (r) circle[radius=.8mm];\node[anchor=south,inner sep=5pt] at (r) {\word{#1}};
+\end{tikzpicture}}
+\makeatother
+% auto.tex: automatic numbering on top of sinity-paper.sty. One counter for all statements.
+\makeatletter
+\newcounter{statement}
+\def\st@begin#1#2{\refstepcounter{statement}\stmt{#1 \thestatement\if\relax\detokenize{#2}\relax\else\ (\MakeUppercase{#2})\fi}}
+\newenvironment{theorem}[1][]{\st@begin{THEOREM}{#1}}{\upr}
+\newenvironment{lemma}[1][]{\st@begin{LEMMA}{#1}}{\upr}
+\newenvironment{proposition}[1][]{\st@begin{PROPOSITION}{#1}}{\upr}
+\newenvironment{corollary}[1][]{\st@begin{COROLLARY}{#1}}{\upr}
+% headline results: boxed, same counter
+\newenvironment{headline}[1][]{\refstepcounter{statement}\Needspace{7\baselineskip}\par\vspace{10pt}\hairline\vspace{7pt}%
+  \orient{THEOREM \thestatement\if\relax\detokenize{#1}\relax\else\ (\MakeUppercase{#1})\fi}\par\nobreak}{\par\vspace{7pt}\hairline\vspace{7pt}}
+\newenvironment{proof}[1][Proof]{\par\noindent\textit{#1.}\ \ignorespaces}{\pmark\addvspace{3pt}}
+\newenvironment{remark}[1][Remark]{\lead{#1.}\ignorespaces}{\par}
+\newcounter{part@}
+\renewcommand{\section}[1]{\stepcounter{part@}\parttitle{\arabic{part@}}{#1}}
+\renewcommand{\paragraph}[1]{\lead{#1}}
+\setlength{\bibwidth}{3em}
+\makeatother
+\hypersetup{pdftitle={When is determinantal prediction continuous?},pdfsubject={Continuity of conditional probabilities of stationary determinantal processes},pdfkeywords={determinantal processes, quasi-locality, conditional probabilities, hereditary completeness, weighted trigonometric approximation}}
+\field{PROBABILITY}\version{Version 1}\paperdate{28 December 2026}
+\shorttitle{When is determinantal prediction continuous?}
+\footlinks{\hyperref[sec:18]{Earlier work}\slashsep\hyperref[sec:19]{What is verified}}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\GM}{\operatorname{GM}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\nn}[1]{\lVert #1\rVert_2}
+\newcommand{\Dp}{\mathcal D_+}
+\newcommand{\Dm}{\mathcal D_-}
+\newcommand{\Up}{\mathcal U}
+\newcommand{\Um}{\mathcal V}
+\newcommand{\Jz}{\mathcal J_0}
+\newcommand{\Jo}{\mathcal J_1}
+\begin{document}
+\papertitle[25]{When is determinantal prediction\\continuous?}{Directed by Sinity. Proofs, programs and text by AI systems. No human mathematical review.}
+
+\lead{Abstract.} Predict one bit of a stationary determinantal process on $\Z^d$ from other bits. Does the prediction depend continuously on what is observed? Lyons and Steif asked this. For almost every observation we give the answer in terms of the symbol $f$. If all other sites are observed, the condition is that $|h|^2/(f(1-f))$ is integrable for some nonzero trigonometric polynomial $h$. If the past is observed on the line, it is that $\log f$ and $\log(1-f)$ are integrable. For continuity at every observation of all other sites we give two tests that are necessary and sufficient. They show that isolated contacts of $f$ with $0$ and $1$ of any power order do no harm, in any dimension and for every set of observed sites. On the line this includes all kernels of finite range. There the influence of distant sites decays exponentially on average, while in the worst case it can decay as slowly as $1/n$. In the plane a kernel of range two can have a discontinuity that no version removes. For ordered lattices we compute what remains of a forced distant past.
+
+\section{Results}
+Let $\Lambda=\Z^d$ and $\T=\R/2\pi\Z$, with the uniform probability measure on $\T^d$, and $e_k(x)=\exp(ik\cdot x)$. A measurable $f:\T^d\to[0,1]$, the \emph{symbol}, defines the stationary determinantal process $X\in\{0,1\}^\Lambda$ with
+\[
+ \P(X_i=1\ \forall i\in F)=\det\big[\widehat f(i-j)\big]_{i,j\in F}\qquad(F\subset\Lambda\ \text{finite}).
+\]
+Let $K$ be multiplication by $f$, written as an operator on $\ell^2(\Lambda)$ in the basis $(e_k)$. We exclude $f=0$ and $f=1$ almost everywhere, whose laws are deterministic. Fix a set $T\subset\Lambda\setminus\{0\}$ of observed sites. The \emph{prediction} is
+\[
+ t=\P(X_0=1\mid X_T).
+\]
+It is defined up to null sets. We say that the prediction is \emph{continuous everywhere} if some version is continuous on all of $\{0,1\}^T$ with the product topology, and \emph{continuous almost surely} if some version is continuous at almost every point. By stationarity nothing changes if $0$ is replaced by another site. Lyons and Steif \cite[Question 9.8]{LS} asked for which symbols these properties hold when $T$ consists of all other sites, and when $T$ is the past on the line.
+
+\begin{headline}[All other sites, almost surely]\label{as}
+Let $T=\Lambda\setminus\{0\}$. The prediction is continuous almost surely if and only if there is a nonzero trigonometric polynomial $h$ with
+\begin{equation}\label{integral}
+ \int_{\T^d}\frac{|h|^2}{f(1-f)}<\infty .
+\end{equation}
+In this case $0<t<1$ almost surely.
+\end{headline}
+By \cite[Corollary 7.14]{LS} condition \eqref{integral} characterizes the strong full $K$ property. So this property is the same as almost sure continuity. If $f$ is a trigonometric polynomial, take $h=f(1-f)$. Hence every nontrivial kernel of finite range has almost surely continuous predictions, in every dimension.
+
+For the past on the line the condition is weaker. Write $\GM(g)=\exp\int\log g$, with $\exp(-\infty)=0$.
+
+\begin{headline}[The past on the line, almost surely]\label{line}
+Let $d=1$ and $T=\{i:i<0\}$, and put $a=\GM(f)$ and $b=\GM(1-f)$. The prediction is continuous almost surely if and only if $ab>0$. In this case the entropy lower bounds obtained by continuing each recent word by all ones and by all zeros converge to the entropy rate. For words of length $n-1$ with $n\ge1$ the mean distance between the predictions for these two continuations is at most
+\begin{equation}\label{width}
+ \sqrt{\frac{\log(\P(1^n)/a^n)}{2n}}+\sqrt{\frac{\log(\P(0^n)/b^n)}{2n}},
+\end{equation}
+where $\P(z^n)$ is the probability of $n$ consecutive copies of $z$. If $a=0$, every version of the prediction is discontinuous with probability at least $\int f$. If $b=0$, this probability is at least $\int(1-f)$. If $a=b=0$, every version is discontinuous at every past.
+\end{headline}
+
+To treat every single configuration, let $\omega=(1-f)/f$ be the \emph{odds} and
+\[
+ \Dp=\Big\{p:\int\omega|p|^2<\infty\Big\},\qquad\Dm=\Big\{q:\int|q|^2/\omega<\infty\Big\}.
+\]
+These domains consist of trigonometric polynomials only. An infinite weight requires vanishing almost everywhere on its infinite set. The \emph{support} of a polynomial is its finite set of frequencies. If $0<f<1$ almost everywhere, define closed subspaces of $L^2(\T^d)$ by
+\begin{equation}\label{spaces}
+\begin{split}
+ \Up(B)&=\overline{\{\sqrt\omega\,p:p\in\Dp,\ \supp p\subseteq B\}},\\
+ \Um(A)&=\overline{\{q/\sqrt\omega:q\in\Dm,\ \supp q\subseteq A\}} .
+\end{split}
+\end{equation}
+They are orthogonal for disjoint $A,B$, since the weights cancel. A polynomial is \emph{normalized at} $j$ if its $j$th Fourier coefficient is one.
+
+\begin{headline}[Every configuration]\label{all}
+Let $T=\Lambda\setminus\{0\}$. The prediction is continuous everywhere if and only if $0<f<1$ almost everywhere and both of the following hold.
+\begin{enumerate}
+\item[(T1)] For every partition $\Lambda=A\sqcup B$ one has $\Up(B)\oplus\Um(A)=L^2(\T^d)$.
+\item[(T2)] For every partition $\Lambda\setminus\{0\}=A\sqcup B$ there is a polynomial normalized at $0$, either in $\Dp$ with support in $B\cup\{0\}$ or in $\Dm$ with support in $A\cup\{0\}$.
+\end{enumerate}
+\end{headline}
+If $\omega$ and $1/\omega$ are integrable, (T2) is automatic, and (T1) says that the system $(\sqrt\omega\,e_k)_k$ is hereditarily complete. Indeed its biorthogonal dual is $(e_k/\sqrt\omega)_k$, both are complete by Fourier uniqueness, and every mixture must be complete. See \cite{S} for this notion.
+
+The tests can be verified when $f$ and $1-f$ vanish like powers at isolated points. A \emph{power weight} is a function $\varrho$ on $\T^d$ with $\varrho(x)=|x-\xi|^{\alpha_\xi}$, $\alpha_\xi>0$, on finitely many disjoint small balls about points $\xi$, its \emph{contacts}, and $\varrho=1$ elsewhere. No contact at all is allowed. We write $u\asymp v$ if $cv\le u\le Cv$ almost everywhere with constants $0<c\le C$.
+
+\begin{headline}[Isolated contacts]\label{dim}
+Suppose that $f\asymp\varrho_0$ and $1-f\asymp\varrho_1$ for power weights $\varrho_0,\varrho_1$ on $\T^d$, $d\ge1$. Then the prediction is continuous everywhere for every set $T$ of observed sites. Moreover the finite predictions extend to a continuous function of the observed set and the observed bits together, that is, on the compact space $\{0,1,*\}^{\Lambda\setminus\{0\}}$, where $*$ marks sites that are not observed.
+\end{headline}
+
+\begin{corollary}[The line]\label{smooth}
+Let $d=1$.
+\begin{enumerate}
+\item[(a)] If $f\asymp|P|^2$ and $1-f\asymp|Q|^2$ for nonzero polynomials $P,Q$ in $e_1$, then the conclusions of Theorem~\ref{dim} hold. This includes all nonconstant trigonometric polynomials and all nonconstant real analytic symbols.
+\item[(b)] For a nontrivial $C^\infty$ symbol $f$ and $T=\Z\setminus\{0\}$ the prediction is continuous almost surely if and only if it is continuous everywhere, and if and only if neither $f$ nor $1-f$ has a zero at which all derivatives vanish.
+\end{enumerate}
+\end{corollary}
+
+For kernels of finite range on the line we also know rates. Let $T_n=T\cap[-n,n]$, and let $D_n^T(x)$ be the essential supremum minus the essential infimum of $t$ on the set of observations that begin with the word $x$ on $T_n$. Put $D_n^T=D_n^T(X_{T_n})$.
+
+\begin{headline}[Finite range on the line]\label{rate}
+Let $f$ be a nonconstant trigonometric polynomial on $\T$.
+\begin{enumerate}
+\item[(a)] There are $C,c>0$ that depend on $f$ such that $\E\sup_TD_n^T\le Ce^{-cn}$, where $T$ runs over all sets of observed sites.
+\item[(b)] If $f(x)=(1+\cos x)/2$, then $\max_xD_n^T(x)$ is exactly $1/(2n+1)$ for $T=\Z\setminus\{0\}$ and $1/(4n+2)$ for the past.
+\end{enumerate}
+\end{headline}
+
+In the plane isolated contacts are not typical for polynomials, and Theorem~\ref{dim} has no extension to all of them. The symbol
+\begin{equation}\label{planesymbol}
+ f(x,y)=\tfrac1{16}(1-\cos x-\cos y)^2
+\end{equation}
+has a kernel of range two. Its prediction from all other sites is continuous almost surely. But if zeros are observed on the horizontal axis and ones elsewhere, then fixing an arbitrarily large window still leaves an uncertainty of at least $\frac1{64}$ in the \emph{value of the prediction} (Proposition~\ref{axis}). The reason is that the projection of a curve of zeros covers only a part of a circle.
+
+In $\Z^d$ with a translation invariant total order the past is more delicate. Sections 13 to 16 study the difference between the predictions when the distant past is forced to be all zeros and all ones. It is a sum of two weighted Fourier distances (Theorem~\ref{dual}). For the lexicographic plane each distance is the tail of the energy of an outer factor (Theorem~\ref{row}). The difference can persist although $\log f$ and $\log(1-f)$ are integrable, it can disappear when the coordinates change their priority, and it can vary although the distribution of values in each slice is fixed (Theorem~\ref{pair}).
+
+\lead{Open questions.} We do not know a necessary and sufficient condition for continuity everywhere when only the past is observed, not even on the line. For an ordered lattice, does it suffice for almost sure continuity that the forced distant past has no effect? For infinite range we have no rates like Theorem~\ref{rate}(a).
+
+\section{Extreme continuations}
+\emph{Every finite word has positive probability.} A nonzero trigonometric polynomial is nonzero almost everywhere, by the case of one variable and Fubini's theorem. Testing against $|p|^2$ gives $0<K_F<I$ for the compression $K_F$ of $K$ to a finite set $F$. The word with ones exactly on $A\subseteq F$ has the probability
+\[
+ \det(I-K_F)\det\big[(K_F(I-K_F)^{-1})_A\big]>0 .
+\]
+To see this, expand $\det(I-K_F+ZK_F)$ for diagonal $Z$, first in $Z-I$ using inclusion probabilities and then in $Z$ by factoring out $I-K_F$. The complementary process $1-X$ has the symbol $1-f$.
+
+\lead{Geometry.} Work in two copies of $L^2(\T^d)$ with the \emph{physical} vectors $s_i=(e_i,0)$. The range
+\begin{equation}\label{range2}
+ R=\{(\sqrt f\,u,\sqrt{1-f}\,u):u\in L^2\}
+\end{equation}
+is closed, and its projection compressed to the first copy is $K$. For a subspace $M$ with projection $P$ let an observed one at $i$ change $M$ to $M\cap s_i^\perp$ and an observed zero to $M+\C s_i$. These operations subtract the projection onto $Ps_i$ and add the projection onto $(I-P)s_i$. If $C$ is the current compression, the updates on the other physical coordinates are
+\[
+ C_{kl}-\frac{C_{ki}C_{il}}{C_{ii}},\qquad C_{kl}+\frac{C_{ki}C_{il}}{1-C_{ii}} .
+\]
+By Schur complements these give all conditional inclusion probabilities. For a zero subtract the joint probability with $i$ before dividing by $1-C_{ii}$. All denominators are positive. The operations at different sites commute, since the $s_i$ are orthogonal. So after ones on $A$ and zeros on $B$ the subspace is $(R+S_B)\cap S_A^\perp$ with $S_B=\spn\{s_i:i\in B\}$, and the prediction at $0$ is $\nn{Ps_0}^2$. In particular \emph{further observed ones lower the prediction, further observed zeros raise it, and changing a zero to a one lowers it}. By the chain rule the probability of ones on a finite set given a word also decreases when a bit of the word is raised. For a word $x$ on a finite $S\subset T$ define
+\begin{align*}
+ L_S(x)&=\inf_E\P(X_0=1\mid X_S=x,\ X_E=\one),\\
+ U_S(x)&=\sup_E\P(X_0=1\mid X_S=x,\ X_E=0),
+\end{align*}
+where $E$ runs over the finite subsets of $T\setminus S$. They are monotone limits along every exhaustion of $T\setminus S$ by finite sets.
+
+\begin{lemma}[Oscillation]\label{osc}
+$L_S$ and $U_S$ are the essential infimum and supremum of the prediction $t$ on the cylinder $\{X_S=x\}$, and $L_S$ increases and $U_S$ decreases as $S$ grows. At every observation the least possible oscillation of a version of $t$ is
+\[
+ D=\lim_{S\uparrow T}(U_S-L_S),
+\]
+and one version attains this at all observations simultaneously. So the prediction is continuous everywhere if and only if $D=0$ everywhere, and almost surely if and only if $D=0$ almost surely.
+\end{lemma}
+\begin{proof}
+Every prediction from a finite refinement of the word lies between the bounds. For if it uses the extra sites $E$ with some bits, change its added zeros to ones, which lowers it. Each prediction in the definition of the bounds is the mean of $t$ on a cylinder of positive probability, and finite predictions along an exhaustion converge almost surely to $t$ by martingale convergence. So the bounds are the essential extrema, and they are monotone in $S$. On each cylinder the diameter of the values of any version is at least the essential width. This bounds its oscillation from below by $D$. The pointwise upper limit of the finite predictions along a fixed exhaustion is a version. It lies in every cylinder interval at every point, since eventually all predictions used refine the cylinder. So its oscillation is at most $D$.
+\end{proof}
+If $D=0$ everywhere, the widths $U_S-L_S$ tend to zero uniformly by compactness, since they are decreasing and continuous in the observation.
+
+\section{The exact interval for all other sites}
+Let $T=\Lambda\setminus\{0\}$. For $A,B$ that do not contain $0$ put
+\begin{align*}
+ E_+(B)&=\inf\Big\{\int\omega|p|^2:p\in\Dp,\ \supp p\subseteq B\cup\{0\},\ \widehat p(0)=1\Big\},\\
+ E_-(A)&=\inf\Big\{\int|q|^2/\omega:q\in\Dm,\ \supp q\subseteq A\cup\{0\},\ \widehat q(0)=1\Big\},
+\end{align*}
+with $\inf\varnothing=\infty$ and $1/(1+\infty)=0$.
+\begin{lemma}[Endpoints]\label{range}
+On the cylinder with ones on the finite set $A$ and zeros on the finite set $B$ the essential infimum and supremum of $t$ are
+\begin{equation}\label{ends}
+ L(B)=\frac1{1+E_+(B)},\qquad U(A)=1-\frac1{1+E_-(A)} .
+\end{equation}
+For a full observation with ones on $A$ and zeros on $B$, where $A\sqcup B=T$, the limits of the bounds along shrinking cylinders are given by the same formulas.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{osc} the infimum arises by forcing ones on all sites except $B\cup\{0\}$. The decreasing projections converge strongly to the projection onto
+\[
+ (R+S_B)\cap\{s_i:i\notin B\cup\{0\}\}^\perp .
+\]
+Here $R+S_B$ is closed since $B$ is finite. So the physical part of the original vector of $R$ is a polynomial $p$ with support in $B\cup\{0\}$. Its least squared hidden norm is $\int\omega|p|^2$, by taking $u=p/\sqrt f$ where $f>0$ and zero otherwise. This requires $p=0$ almost everywhere where $f=0$. The added vector of $S_B$ cancels the physical coefficients on $B$ at no hidden cost. Consequently the least squared norm of a vector in the intersection whose coefficient at $0$ is one equals $1+E_+(B)$. By the Cauchy--Schwarz inequality its reciprocal is the squared length of the projection of $s_0$, and this length is zero if the constraint is impossible. This proves the first formula. The complementary process gives the second. Along shrinking cylinders around a full observation every admissible finite support eventually becomes available.
+\end{proof}
+
+\begin{lemma}[Both domains are needed]\label{need}
+If the prediction from all other sites is continuous almost surely, then $\Dp\ne\{0\}$ and $\Dm\ne\{0\}$. This holds if and only if \eqref{integral} holds for some $h\ne0$, and it implies $0<f<1$ almost everywhere.
+\end{lemma}
+\begin{proof}
+If $\Dp=\{0\}$ then $L(B)=0$ always. Almost sure continuity would imply $t=0$ almost surely, against $\E t=\int f>0$. In the same way $\Dm\ne\{0\}$. Nonzero $p\in\Dp$ and $q\in\Dm$ give $0<f<1$ almost everywhere, and $h=pq$ satisfies \eqref{integral}, since $p,q$ are bounded and $1/(f(1-f))=1/f+1/(1-f)$. Conversely $h$ belongs to both domains.
+\end{proof}
+
+\section{What changes when one frequency is restored}
+We prove Theorem~\ref{all}. Assume $0<f<1$ almost everywhere and let ones on $A$ and zeros on $B$ be a full observation, $A\sqcup B=\Lambda\setminus\{0\}$. Put
+\[
+ \Up=\Up(B),\quad\Um=\Um(A),\quad\Up'=\Up(B\cup\{0\}),\quad\Um'=\Um(A\cup\{0\}),\quad M=(\Up\oplus\Um)^\perp .
+\]
+If there is a normalized polynomial $p$ as in the definition of $E_+(B)$, let $u$ be the component of $\sqrt\omega\,p$ orthogonal to $\Up$. Two such polynomials differ by one supported on $B$. So $u$ does not depend on the choice, $\nn u^2=E_+(B)$, and $\Up'=\Up\oplus\C u$, by subtracting multiples of $p$ before taking the closure. If there is none, $\Up'=\Up$. In the same way let $v$ be the component of $q/\sqrt\omega$ orthogonal to $\Um$. Both residuals lie in $M$ when they are defined, since $\Up'\perp\Um$ and $\Um'\perp\Up$. If both exist then
+\begin{equation}\label{pairone}
+ \ip uv=\ip{\sqrt\omega\,p}{q/\sqrt\omega}=1,
+\end{equation}
+since the only common frequency is $0$. By \eqref{ends} the limiting bounds agree if and only if one of the following holds: both residuals exist and $E_+(B)E_-(A)=1$, that is, they are collinear, or exactly one exists and it is zero. If none exists the interval is $[0,1]$.
+
+\begin{proof}[Proof of Theorem~\ref{all}]
+Let the prediction be continuous everywhere. By Lemma~\ref{need} we have $0<f<1$ almost everywhere and $\Dp\ne\{0\}$. By Lemma~\ref{osc} the bounds agree at every observation. The cases above give (T2) and $\Up'\oplus\Um=\Up\oplus\Um'$. So the space $\Up(B)\oplus\Um(A)$ of a full partition of $\Lambda$ does not change if one site moves from one part to the other. We used the site $0$, and multiplication by characters gives the other sites. For any $p\in\Dp$ finitely many moves put the support of $p$ into $B$. So the space of the original partition contains $\sqrt\omega\,p$ for all $p\in\Dp$. Fix one $p\ne0$. All translates $e_k\sqrt\omega\,p$ span a dense subspace, since a function orthogonal to them has a product in $L^1$ with all Fourier coefficients zero, and $\sqrt\omega\,p\ne0$ almost everywhere. This is (T1).
+
+Conversely assume (T1) and (T2). By (T1) both $\Up'\oplus\Um$ and $\Up\oplus\Um'$ are the whole space. If both residuals exist, each of them spans $M$, so they are collinear by \eqref{pairone}. If only one exists, the other side did not grow, so $M=0$ and the residual is zero. By (T2) at least one exists. So the bounds agree at every observation, and Lemma~\ref{osc} applies.
+\end{proof}
+
+\lead{Comparable odds.} If $\omega'\asymp\omega$, then the tests hold for $\omega'$ if and only if they hold for $\omega$. The domains are the same, and $\Up,\Um$ change by the operators $Q$ and $Q^{-1}$ of multiplication by $\sqrt{\omega'/\omega}$ and its reciprocal. Since $Q$ is self-adjoint and boundedly invertible, $\Up^\perp=\Um$ is preserved.
+
+\section{A trace estimate for stationary partitions}
+Under \eqref{integral} the first test holds for random partitions. The partition can have \emph{any} translation invariant law, and ergodicity is not needed.
+\begin{lemma}[Stationary partitions]\label{trace}
+Suppose \eqref{integral} holds. For a stationary random partition $\Lambda=A\sqcup B$ almost surely $\Up(B)\oplus\Um(A)=L^2$. Moreover almost surely every $j\in B$ has a polynomial in $\Dp$ with support in $B$ normalized at $j$, and every $j\in A$ has a polynomial in $\Dm$ with support in $A$ normalized at $j$.
+\end{lemma}
+\begin{proof}
+Put $Q_N=[-N,N]^d\cap\Lambda$. Choose $0\ne p\in\Dp$ with support in $Q_r$, set $g=\sqrt\omega\,p$, and for $N\ge r$ let $P_N$ be the projection onto the deterministic space
+\[
+ \mathcal L_N=\spn\{e_kg:k\in Q_{N-r}\}.
+\]
+Its dimension is $|Q_{N-r}|$, since $g\ne0$ almost everywhere. Nearly all its trace lies inside the cube of frequencies, that is
+\begin{equation}\label{leak}
+ \sum_{j\notin Q_N}\nn{P_Ne_j}^2=o(|Q_N|).
+\end{equation}
+Indeed for fixed $m$ and $j\in Q_{N-r-m}$ the space contains $e_j$ times the span of $e_kg$ with $k\in Q_m$. So $\nn{P_Ne_j}^2$ is at least the squared length of the projection of $e_0$ onto this last span. It tends to one as $m\to\infty$ by Fourier uniqueness as in Section~4. Sum this bound inside $Q_N$, divide by $|Q_N|$, let $N\to\infty$ and then $m\to\infty$. Since the total trace is $|Q_{N-r}|$, \eqref{leak} follows.
+
+In $\mathcal L_N$ require that the Fourier coefficients of the \emph{unweighted} polynomial $p\sum_{k\in Q_{N-r}}c_ke_k$ vanish on $A\cap Q_N$. Its support already lies in $Q_N$. The resulting weighted subspace lies in $\Up(B)$, and its dimension is at least
+\[
+ |Q_{N-r}|-|A\cap Q_N|=|B\cap Q_N|-(|Q_N|-|Q_{N-r}|).
+\]
+By inclusion its trace outside is bounded by \eqref{leak}. Therefore, uniformly in the partition,
+\begin{equation}\label{lower}
+ \sum_{j\in Q_N}\nn{P_{\Up(B)}e_j}^2\ge|B\cap Q_N|-o(|Q_N|).
+\end{equation}
+The unweighted space has the same dimension, and this cannot exceed the number of coordinates used by its members. So at most $|Q_N|-|Q_{N-r}|$ sites in $B\cap Q_N$ can lack a normalized polynomial in $\Dp$ with support in $B$.
+
+Repeat this with $1/\omega$ on $A$. Adding \eqref{lower} and its counterpart shows that the diagonal entries of the projection onto $(\Up(B)\oplus\Um(A))^\perp$ have sum $o(|Q_N|)$ inside $Q_N$. The same bound holds for the number of sites that lack their normalized polynomial. These nonnegative fields are measurable and stationary. For measurability fix bases for the admissible polynomials on each finite support, exhaust by boxes and take increasing projections. Translation of a support multiplies the weighted vectors by a character. So the expectation at any site equals the expected average over the box and is zero. There are countably many sites, and a projection that vanishes on the Fourier basis is zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{as}]
+Lemma~\ref{need} gives necessity. Now let \eqref{integral} hold, so $0<f<1$ almost everywhere. Take for $A$ the actual ones of $X$ and for $B$ the zeros, on all of $\Lambda$, and let $A_0,B_0$ be these sets without the site $0$. Let $F_+$ be the event that $E_+(B_0)<\infty$ and $F_-$ the event that $E_-(A_0)<\infty$. They depend only on the other sites and are countable unions of cylinders. Lemma~\ref{trace} gives
+\[
+ \E[(1-t)\one_{F_+^c}]=\P(0\in B,F_+^c)=0,\qquad\E[t\,\one_{F_-^c}]=\P(0\in A,F_-^c)=0 .
+\]
+So $t<1$ implies $F_+$ and $t>0$ implies $F_-$, almost surely. But $F_+$ implies $t\ge L(B_0)>0$, and $F_-$ implies $t\le U(A_0)<1$. Together both events hold and $0<t<1$, almost surely.
+
+Hence both residuals of Section~4 exist. If $0\in B$, Lemma~\ref{trace} gives $\Up'\oplus\Um=L^2$, so $u$ spans $M$. If $0\in A$, then $v$ spans $M$ instead. Both vectors lie in $M$ and have the inner product one, so they are collinear. Thus $L=U$ almost surely, and Lemma~\ref{osc} applies.
+\end{proof}
+
+\section{Observing fewer sites}
+Encode a choice of observed sites and their bits by a word $z\in\{0,1,*\}^{\Lambda\setminus\{0\}}$ with a star at each site that is not observed. For such a word let $G(z)$ be the upper limit of the predictions that use the entries of $z$ other than stars in increasing cubes. For a fixed set $T$ of observed sites this is a version of the prediction, by martingale convergence.
+
+\begin{proposition}[Fewer observations]\label{mask}
+If the prediction from all other sites is continuous everywhere, then $G$ is continuous on the whole space $\{0,1,*\}^{\Lambda\setminus\{0\}}$. If it is continuous almost surely, then the prediction from any fixed set $T$ is continuous almost surely.
+\end{proposition}
+\begin{proof}
+Fix a finite set $I\not\ni0$ and a word $z\in\{0,1,*\}^I$. For a finite set $J$ outside $I\cup\{0\}$ let $W_J(z)$ be the difference between the predictions with all zeros and all ones on $J$, where the sites with stars stay unobserved. By the monotonicity in Section~2 this bounds the difference of any two predictions that use $z$ and any subset of $J$ with any bits.
+
+Take one unobserved site $i\in I$ and let $u_s,l_s$ be the two predictions if in addition $X_i=s$. Both decrease in $s$. Let $\pi$ be the probability of $X_i=1$ given $z$ alone, and $\pi_0,\pi_1$ its probabilities if also zeros or ones are observed on $J$. By monotonicity at $i$ we have $\pi_0\ge\pi\ge\pi_1$. With $\E_\pi$ for the mean over a bit with probability $\pi$ of a one,
+\[
+ W_J(z)=\E_{\pi_0}u-\E_{\pi_1}l\le\E_\pi(u-l)=\E\big[W_J(z,X_i)\mid z\big].
+\]
+Iterate over all unobserved sites of $I$. Now let $J$ exhaust the outside. The widths increase, and for a full word on $I$ they tend to the essential width $D_I$ of the prediction from all other sites. Thus
+\[
+ W(z):=\lim_JW_J(z)\le\E[D_I(X_I)\mid z].
+\]
+The left side bounds the spread of $G$ on all extensions of $z$, where the stars of $z$ stay fixed.
+
+Let $I$ increase through cubes without their centre. In the first case the maximum of $D_I$ tends to zero by compactness. In the second case $\E D_I\to0$ by bounded convergence. For a fixed set $T$ the random word $z$ then has $\E W\to0$ by averaging the last bound. The spread on shrinking cylinders decreases, so its limit is zero almost surely. The exceptional null set may depend on $T$.
+\end{proof}
+
+\section{Cutting off at isolated contacts}
+Fix a power weight $\varrho$ on $\T^d$ with contacts $\xi$ and exponents $\alpha_\xi$. We write $L^2(\varrho)$ for the functions that are square integrable with respect to $\varrho$, and $|x|$ for the distance of $x\in\T^d$ to $0$. A function in $L^2(\varrho)$ need not be integrable near a contact, so we regularize it. In each contact ball put
+\[
+ \beta=\tfrac12(\alpha_\xi-d),\qquad\kappa=\max(0,\lfloor\beta\rfloor+1).
+\]
+For $\mathcal A\in L^2(\varrho)$ define the distribution $E(\mathcal A)$ by integrating $\mathcal A$ against a smooth test function, from which we subtract in each contact ball its Taylor polynomial at the centre of degree $\kappa-1$. Nothing is subtracted if $\kappa=0$. The remainder is $O(|x-\xi|^\kappa)$, and $2\kappa-\alpha_\xi>-d$, so the weighted Cauchy--Schwarz inequality shows that $E(\mathcal A)$ is a continuous functional. Let $\mathcal J$ be the finite-dimensional span of the derivatives of point masses of order less than $\kappa$ at the respective contacts. For $\varrho\asymp f$ these numbers describe the domain:
+\begin{equation}\label{domain}
+ p\in\Dp\iff\partial^\gamma p(\xi)=0\ \text{ for all contacts }\xi\text{ and all }|\gamma|<\kappa .
+\end{equation}
+For if the Taylor expansion of $p$ at $\xi$ starts with the degree $s$, then $\int|p|^2/\varrho$ converges near $\xi$ exactly if $2s-\alpha_\xi+d>0$, that is $s>\beta$. Away from the contacts $\omega\le1/f$ is bounded, and near them $1-f$ is bounded below after shrinking the balls.
+
+Choose a real, even, smooth, compactly supported $\psi$ on $\R^d$ that is one near zero. Let $T_k$ multiply the Fourier coefficient at $j$ by $\psi(j/2^k)$, and put $S_m=\frac1m\sum_{k=1}^mT_k$. A single cutoff $T_k$ can leave an error that does not vanish at a critical order. The average over scales removes it.
+
+\begin{lemma}[Averaged cutoffs]\label{dyadic}
+For $\mathcal A\in L^2(\varrho)$ and $\nu\in\mathcal J$ one has $S_m(E(\mathcal A)+\nu)\to\mathcal A$ in $L^2(\varrho)$.
+\end{lemma}
+\begin{proof}
+Write $N=2^k$. The convolution kernel $H_N$ of $T_k$ is a trigonometric polynomial. For every multi-index $\gamma$ and every $l>0$
+\begin{equation}\label{rapid}
+ |\partial^\gamma H_N(x)|\le C_{\gamma,l}\,N^{d+|\gamma|}(1+N|x|)^{-l}.
+\end{equation}
+Near zero sum the $O(N^d)$ differentiated terms directly. Away from zero multiply by $(1-e^{ix_i})^n$ in a largest angular coordinate. This takes $n$ differences of the coefficients, and each gains a factor $N^{-1}$ by smoothness.
+
+Split $\mathcal A$ into the part outside the balls, where ordinary convergence in $L^2$ suffices, and one part for each ball. Translate the contact to zero and write $\alpha$ for its exponent. Then $\varrho(x)\le C|x|^\alpha$ globally. Integrating \eqref{rapid} gives
+\[
+ \|\partial^\gamma H_N(\cdot-y)\|_{L^2(\varrho)}\le C_\gamma N^{|\gamma|-\beta}\qquad(|y|\le N^{-1}).
+\]
+For $|y|<1/N$ apply Taylor's formula in $y$ to $H_N(x-y)$ with the stated subtractions. By the last bound and the Cauchy--Schwarz inequality this part has norm at most
+\[
+ CN^{\kappa-\beta}\int_{|y|<1/N}|\mathcal A(y)|\,|y|^\kappa\,dy\le C'\|\mathcal A\|_{L^2(\varrho,\,|y|<1/N)}\to0 .
+\]
+
+On the rest of the ball the convolution without subtraction converges in $L^2(\varrho)$ to $\mathcal A$ restricted to the ball. Indeed $\sqrt{\varrho(x)/\varrho(y)}\le C(1+N|x-y|)^{\alpha/2}$ for $|y|\ge1/N$. So \eqref{rapid} and the inequality for convolution with an integrable kernel give a uniform bound for the operators, and convergence follows by density from inputs supported away from the contact.
+
+It remains to treat the subtractions of order $j=|\gamma|<\kappa$ on the rest of the ball. Each is a multiple of $\partial^\gamma H_N$ whose coefficient is bounded, up to constants, by $\int_{1/N\le|y|<\delta}|\mathcal A(y)|\,|y|^j\,dy$ with the radius $\delta$ of the ball. This is $o(N^{\beta-j})$ for $j<\beta$ and $o(\sqrt k)$ for $j=\beta$. For split at a fixed small radius. The outer part is bounded, and the inner part is at most an arbitrarily small weighted norm times a constant times $(\int_{1/N}^\delta r^{2j-2\beta-1}\,dr)^{1/2}$. The fixed derivatives in $\nu$ only add constants to the coefficients. For $j<\beta$ the bound for the norm of $\partial^\gamma H_N$ already gives convergence to zero.
+
+For $j=\beta$ let $G_k=\partial^\gamma H_{2^k}$. Then
+\[
+ |\ip{G_k}{G_l}_{L^2(\varrho)}|\le C\,2^{-(d+j)|k-l|}.
+\]
+For $k\le l$ bound $G_k$ by its supremum and integrate $|G_l|$ against $C|x|^{d+2j}$ using \eqref{rapid}. Hence for coefficients $c_k=o(\sqrt k)$ the squared norm of $\frac1m\sum_{k\le m}c_kG_k$ is at most $C'm^{-2}\sum_{k\le m}|c_k|^2=o(1)$. There are only finitely many derivatives and contacts.
+\end{proof}
+
+\section{Isolated contacts pass both tests}
+Let $f\asymp\varrho_0$ and $1-f\asymp\varrho_1$. The contacts of $\varrho_0$ and $\varrho_1$ are different, since $f$ and $1-f$ are not small at the same point. We shrink the balls so that all are disjoint. This changes only constants. Let $E_0,\Jz$ and $E_1,\Jo$ be the objects of Section~7 for the two weights. Choose a real smooth $h$ on $\T^d$ that vanishes near the contacts of $\varrho_0$ and equals one near those of $\varrho_1$. We write $\ip\nu\mu$ for the pairing of a distribution with a smooth function, conjugate linear in the second entry, and use it also with the roles exchanged. Fourier coefficients of a distribution $\nu$ are $\widehat\nu(k)=\ip\nu{e_k}$.
+
+\begin{proof}[Proof of Theorem~\ref{dim}]
+We verify (T1) and (T2). Then Theorem~\ref{all} gives continuity everywhere for all other sites, and Proposition~\ref{mask} the rest.
+
+\emph{Test} (T2). Suppose it fails for a partition $\Lambda\setminus\{0\}=A\sqcup B$. By \eqref{domain} the polynomials in $\Dp$ with support in $B\cup\{0\}$ are the common kernel of finitely many functionals $p\mapsto\ip{\nu}{p}$, $\nu\in\Jz$, among all polynomials with this support. By assumption $\widehat p(0)=0$ on this kernel. So there is a $\nu\in\Jz$ with $\ip\nu p=\overline{\widehat p(0)}$ for all $p$ with support in $B\cup\{0\}$. In other words
+\[
+ \widehat\nu(0)=1,\qquad\widehat\nu=0\ \text{on}\ B .
+\]
+In the same way there is a $\mu\in\Jo$ with $\widehat\mu(0)=1$ and $\widehat\mu=0$ on $A$. Hence
+\[
+ \ip{T_k\nu}\mu=\sum_j\psi(j/2^k)\,\widehat\nu(j)\,\overline{\widehat\mu(j)}=\psi(0)=1
+\]
+for all $k$. But $T_k\nu$ tends to zero with all derivatives near the contacts of $\varrho_1$, by \eqref{rapid} and the positive distance to those of $\varrho_0$. Since $\mu$ consists of derivatives of point masses there, the left side tends to zero. This is a contradiction.
+
+\emph{Test} (T1). Let $\Lambda=A\sqcup B$ and let $g\in L^2$ be orthogonal to $\Up(B)$ and $\Um(A)$. The function $\sqrt\omega\,g$ belongs to $L^2(\varrho_0)$, since $\varrho_0\omega\le C$. For $p\in\Dp$ with support in $B$ no Taylor terms occur, so $\ip{E_0(\sqrt\omega\,g)}p=\ip g{\sqrt\omega\,p}=0$. As before, on all polynomials with support in $B$ the functional $E_0(\sqrt\omega\,g)$ agrees with some element of $\Jz$. Subtract it to get
+\[
+ a=E_0(\sqrt\omega\,g)+\nu,\quad\nu\in\Jz,\quad\widehat a=0\ \text{on}\ B .
+\]
+In the same way there is $b=E_1(g/\sqrt\omega)+\mu$ with $\mu\in\Jo$ and $\widehat b=0$ on $A$. The supports of $\widehat a$ and $\widehat b$ are disjoint, so $\ip{S_ma}b=0$. We compute this pairing in another way:
+\begin{equation}\label{split}
+ 0=\ip{S_ma}{(1-h)b}+\ip{S_m(ha)}b+\ip{[h,S_m]a}b .
+\end{equation}
+Away from the contacts of $\varrho_1$ the distribution $b$ is the function $g/\sqrt\omega$, and $|(1-h)g/\sqrt\omega|\le C\sqrt{\varrho_0}\,|g|$. By Lemma~\ref{dyadic} $S_ma\to\sqrt\omega\,g$ in $L^2(\varrho_0)$. So the first term tends to $\int(1-h)|g|^2$. In the same way $ha=h\sqrt\omega\,g$ is a function with $|ha|\le C\sqrt{\varrho_1}\,|g|$, and the second term is $\ip{ha}{S_mb}\to\int h|g|^2$.
+
+The third term tends to zero, even for each $T_k$ in place of $S_m$. Split $a=a_2+a_s$ with a smooth cutoff, where $a_2\in L^2$ and $a_s$ is supported in a compact set in the interior of $\{h=0\}$. In the same way $b=b_2+b_s$ with $b_s$ supported in the interior of $\{h=1\}$. For the two $L^2$ parts use $T_k\to I$ strongly on $L^2$. Next $[h,T_k]a_s=hT_ka_s$ tends to zero with all derivatives, by \eqref{rapid} and the positive distance between the support of $h$ and that of $a_s$. A distribution on a compact torus is bounded by finitely many derivatives, so $\ip{[h,T_k]a_s}b\to0$. Finally $\ip{[h,T_k]a_2}{b_s}=\ip{a_2}{[T_k,h]b_s}$, and $[T_k,h]b_s=(1-h)T_kb_s$ tends to zero in the same way.
+
+So \eqref{split} gives $\int|g|^2=0$ and $g=0$. The spaces $\Up(B)$ and $\Um(A)$ are orthogonal and closed, and together they span $L^2$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{smooth}]
+(a) Roots of $P$ and $Q$ off the circle can be discarded. Near a root of multiplicity $m$ on the circle $|P|^2$ is comparable to the distance to the power $2m$, and elsewhere it is bounded below. So Theorem~\ref{dim} applies. If $f$ is real analytic and not constant, each of $f$ and $1-f$ has finitely many zeros on the circle, all of even finite order, and the quotients by the corresponding $|P|^2$, $|Q|^2$ are positive and continuous. Constant symbols give independent bits.
+
+(b) At a zero where all derivatives of $f$ or $1-f$ vanish, the denominator in \eqref{integral} is locally at most a constant times any given power of the distance. A nonzero polynomial $h$ has a finite order of vanishing there, so the integral diverges. By Theorem~\ref{as} the prediction is not continuous almost surely. If there are no such zeros, all zeros are isolated by Taylor's theorem and finite in number by compactness. Each has an even order with a positive leading coefficient. So $f$ and $1-f$ are comparable to power weights, and Theorem~\ref{dim} gives continuity everywhere.
+\end{proof}
+
+\lead{Examples.} Part (a) allows discontinuous symbols. Start with $f_0(x)=(1+\cos x)/2$ and replace it by $f=\lambda f_0/(1-f_0+\lambda f_0)$, where $\lambda$ takes the values $1$ and $2$ on the two halves of the circle separated by $\pm\pi/2$. Both comparisons persist. A smooth symbol without almost sure continuity is $f(x)=\exp(-|x|^{-1/2})$ near zero, $f(0)=0$, as in \cite[Theorem 8.5]{LS}, joined smoothly to $\frac12$ elsewhere with $0<f<1$ off zero. Here $\log f$ and $\log(1-f)$ are integrable. So the prediction from the past alone is continuous almost surely by Theorem~\ref{line}, while the prediction from all other sites is not.
+
+\section{The plane}
+\begin{proposition}[A curve of zeros]\label{axis}
+Let $f$ be the symbol \eqref{planesymbol}. Its kernel is supported in the lattice $\ell^1$ ball of radius two. The prediction from all other sites is continuous almost surely. At the observation with zeros on the horizontal axis and ones off it every version is discontinuous. On every cylinder around it the essential infimum of $t$ is zero and the essential supremum is at least $\frac1{64}$.
+\end{proposition}
+\begin{proof}
+The support follows by expansion, and $0<f\le\frac9{16}$ almost everywhere. Theorem~\ref{as} gives almost sure continuity. A polynomial supported on the horizontal axis is a polynomial $p(x)$ that does not depend on $y$. For $0<\cos x<1$ the function $1-\cos x-\cos y$ has a simple zero in $y$, so $\int1/f(x,y)\,dy=\infty$. By Tonelli's theorem $p\in\Dp$ must vanish on almost all of this interval and hence identically. Thus $L=0$ even in the limit.
+
+On a finite cylinder let $A$ be its ones, which lie off the axis. Dropping its zeros can only lower the prediction. The prediction from just these ones is the Schur complement
+\[
+ \inf_{r\in\spn\{e_k:k\in A\}}\int f\,|1-r|^2\ \ge\ \int_{\cos x<0}\frac{\cos^2x}{16}\,dx=\frac1{64}.
+\]
+Indeed $1-r$ has mean one in $y$, and where $\cos x<0$ we have $16f\ge\cos^2x$. Apply Jensen's inequality in $y$. The mean of $t$ over the cylinder bounds the essential supremum from below.
+\end{proof}
+The limiting interval can be computed. Put $v=f/(1-f)$ and $e=\int\big(\int dy/v(x,y)\big)^{-1}dx$. Then it is $[0,e/(1+e)]$. For the polynomials allowed in $E_-$ are exactly those with mean one in $y$, and the weighted Cauchy--Schwarz inequality in $y$ bounds their cost from below by $e$. Conversely take
+\[
+ q_\varepsilon(x,y)=\frac{(v(x,y)+\varepsilon)^{-1}}{\int(v(x,s)+\varepsilon)^{-1}ds}\qquad(\varepsilon>0).
+\]
+It is bounded and has mean one in $y$. Approximate $q_\varepsilon-1$ in $L^2$ by finite sums of characters with nonzero $y$-frequency. This approximates also in $L^2(v+\varepsilon)$, since $v$ is bounded. The cost of $q_\varepsilon$ in this weight is the integral that defines $e$ with $v+\varepsilon$ in place of $v$, and it tends to $e$ by dominated convergence, with $\|v\|_\infty+1$ as a bound for the reciprocal of the inner integral for $\varepsilon\le1$. Lemma~\ref{range} gives the claim.
+
+Here (T2) always holds, since $v$ is bounded. The test (T1) fails if $B$ is the horizontal axis. For $\Up(B)=0$, while $\sqrt\omega\,\one\{\cos x\le-\frac12\}$ is a nonzero vector in $L^2$ that is perpendicular to $\Um(\Lambda\setminus B)$, by integration in $y$. The example extends to $d>2$: ignore the extra variables in the symbol, average over all variables except $x$ in the lower bound, and keep zeros only on the first axis.
+
+\lead{A failure of the second test.} Both domains can be nontrivial although (T2) fails. In two small disjoint discs about $(0,\pi)$ and $(\pi,0)$ take smooth cutoffs $\phi,\chi$ supported there, with values in $[0,1]$ and equal to one near the respective centres. Put
+\[
+ f=\tfrac12(1-\phi-\chi)+\phi\sin^2(x/2)+\chi\cos^2(y/2).
+\]
+Then $1-e^{ix}\in\Dp$ and $1-e^{iy}\in\Dm$, since $f\ge\sin^2(x/2)$ on the first disc and $1-f\ge\sin^2(y/2)$ on the second, and the other colours are bounded below. Observe ones at all nonzero sites of the horizontal axis and zeros at all nonzero sites of the vertical axis. A polynomial in $\Dp$ must vanish at $x=0$ on an interval of $y$, because $1/f$ has an inverse square singularity there, and hence on the whole circle $x=0$. But on this circle its constant coefficient in $y$ would be one for a normalized candidate, since all other horizontal frequencies are forbidden. The case of $\Dm$ exchanges the coordinates. So the limiting interval is $[0,1]$, whatever the remaining bits are.
+
+\section{Finite range: exponential decay on average}
+We prove Theorem~\ref{rate}(a). Let $f$ have the exact trigonometric degree $m\ge1$. Fej\'er--Riesz factorization gives polynomials $P,Q$ in the shift, of degree $m$ and with nonzero constant terms, such that
+\[
+ K=P^*P,\qquad I-K=Q^*Q .
+\]
+Indeed $e_mf$ is a polynomial of degree $2m$ that does not vanish at zero. Its roots off the circle come in pairs under reciprocal conjugation, and those on the circle have even multiplicity. Take one of each pair and half of each multiplicity on the circle, and rescale. Repeat for $1-f$.
+
+\lead{Energy of a prediction.} Let $F\subset\Z\setminus\{0\}$ be finite with a word on it, and let $Z$ be the diagonal indicator of its zeros. The matrix $K_F-Z$ is invertible, because $2(K_F-Z)=(I-2Z)+(2K_F-I)$ is the sum of a unitary matrix and one of norm less than one. Take $u$ supported on $F\cup\{0\}$ with $u_0=1$ and $(Ku)_i=Z_{ii}u_i$ on $F$. The Schur complement in the ratio of probabilities shows that the prediction at $0$ from this word is $(Ku)_0$. Split $u=a+b$ with $a$ on the ones and the origin and $b$ on the zeros. Then
+\begin{equation}\label{energy}
+ r=Ka-(I-K)b,\qquad r|_F=0,\qquad(Ku)_0=r_0=\ip a{Ka}+\ip b{(I-K)b}.
+\end{equation}
+Here $r_0=\re\ip{a-b}r$ since $r$ vanishes on $F$. Disjointness of the supports removes the cross term of the identity, and self-adjointness cancels the real parts of the other two.
+
+Now take two words that agree on the inner window $[-n,n]\setminus\{0\}$, where some inner sites may be unobserved in both. Outside they may observe different finite sets. From now on $a,b,r$ denote the \emph{differences} of the vectors for the two words. Then $r_0$ is the difference of the predictions, $r$ vanishes at the observed inner sites, and $a_0=b_0=0$. Inside the window $a$ is supported on observed ones and $b$ on observed zeros. The energy in \eqref{energy} is at most one for each word, so by the triangle inequality for the pair $(Pa,Qb)$
+\begin{equation}\label{budget}
+ \sum_j\varepsilon_j\le4,\qquad\varepsilon_j=|(Pa)_j|^2+|(Qb)_j|^2 .
+\end{equation}
+
+\lead{Blocks.} Call a block of $12m$ consecutive sites \emph{successful} if the bits of $X$ there are $6m$ zeros followed by $6m$ ones. Cut it at the join. The argument works at once for every erasure of observed sites.
+\begin{lemma}\label{block}
+On the central $4m$ sites of a successful inner block the sum of $|a_j|^2+|b_j|^2$ is at most a constant $C(f)$ times the sum of $\varepsilon_j$ over the block.
+\end{lemma}
+\begin{proof}
+Move the cut to between $0$ and $1$ in local coordinates. We have $a_j=0$ on $[1-6m,0]$ and $b_j=0$ on $[1,6m]$. Recover $a_1,\dots,a_{2m}$ successively from $(Pa)_1,\dots,(Pa)_{2m}$ using the nonzero constant coefficient. Recover $b_0,b_{-1},\dots,b_{1-2m}$ from $(Qb)_m,(Qb)_{m-1},\dots,(Qb)_{1-m}$ using the nonzero last coefficient. These are fixed finite linear maps.
+\end{proof}
+
+Take a successful block on each side inside the window, all sites at distance greater than $2m$ from the origin. Let $I$ be the interval between their cuts and $a'=\one_Ia$, $b'=\one_Ib$. Let $\mathcal E$ be the sum of $\varepsilon_j$ strictly between the two whole blocks, and $\mathcal F$ the sum over both blocks. Then
+\begin{equation}\label{growth}
+ |r_0|^2\le C_0\,\mathcal E,\qquad\mathcal E\le\nn{Pa'}^2+\nn{Qb'}^2\le C_1\,\mathcal F .
+\end{equation}
+Indeed $r_0=(P^*Pa-Q^*Qb)_0$ uses outputs within the distance $m$, and the outputs counted in $\mathcal E$ do not change under truncation. For the last bound, disjoint supports and $\ip{a'-b'}r=0$ give
+\[
+ \nn{Pa'}^2+\nn{Qb'}^2=\re\ip{a'-b'}{K(a'-a)-(I-K)(b'-b)} .
+\]
+Only pairs of sites that straddle a cut within the distance $m$ contribute. Bound each product by half the sum of squares and use Lemma~\ref{block}. The constants do not depend on the words.
+
+On each side place disjoint candidate blocks, separated by $m$ unused sites and beginning beyond the distance $2m$. There are $N\ge n/(13m)-2$ of them on each side. Pair successes from inside out until one side runs out, which gives $k$ pairs. The next interior contains the previous interior and both previous blocks as disjoint sets. Thus
+\[
+ \mathcal E_{j+1}\ge\mathcal E_j+\mathcal F_j\ge(1+1/C_1)\,\mathcal E_j .
+\]
+Since the energies are at most $4$, \eqref{growth} gives $|r_0|\le C_2\rho^k$ with $\rho=(1+1/C_1)^{-1/2}<1$, where $C_2$ is large enough to cover $k=0$. This bounds the difference of any two finite predictions that use the same subset of the bits of $X$ inside the window. By Section~2 it bounds $D_n^T$ for all $T$ at once.
+
+On each side the success indicators are independent, since the compressed kernel is block diagonal. All have the same positive probability $s$. If the counts are $k_-,k_+$, then $\rho^k\le\rho^{k_-}+\rho^{k_+}$. So $\E\sup_TD_n^T\le2C_2(1-s+s\rho)^N$, which proves Theorem~\ref{rate}(a). The supremum depends only on the bits in the window, so it is measurable.\pmark
+
+\section{The worst word at range one}
+We prove Theorem~\ref{rate}(b). The diagonal of $K$ is $\frac12$ and both adjacent entries are $\frac14$. Cifarelli and Fortini \cite{CF} give recursions for the predictions of processes of range one and two. We derive the scalar recursion here to find the largest spread. Deleting the origin separates two arms. In the Schur complement for the prediction eliminate each arm from its far end towards zero. Each arm contributes a correction that is subtracted from $\frac12$. Start with $x=0$. A one or a zero updates it to
+\[
+ \Phi_\pm(x)=\frac{1/16}{\pm1/2-x}
+\]
+respectively, since the previous elimination subtracts $x$ from the next diagonal entry of $K_F-Z$. Both maps preserve $[-\frac14,\frac14]$. Inputs at distance $h$ give outputs at distance at most $h/(1+4h)$, because the product of the two absolute denominators is smallest when one input is the endpoint nearest to the pole. After $n$ common steps from a distance of at most $\frac12$ at most $1/(2+4n)$ is left for each arm.
+
+This bound is attained in the limit for the inner word of all ones. Indeed $\Phi_\pm^j(0)=\pm j/(4j+4)$, so long constant tails approach the two endpoints. The positive endpoint is fixed by $\Phi_+$, which gives equality at every common step in the limit. The two arms can use the same extremal tails at the same time. Lemma~\ref{osc} gives the maxima $2/(2+4n)$ for two arms and $1/(2+4n)$ for one.\pmark
+
+\section{The past on the line}
+We write $L_j,U_j$ and $p_j$ for the bounds and the ordinary prediction after a word on $S_j=[-j,-1]$. Two classical facts are used. For a symbol $g$ the probability of a one at $i$ given ones on $E\not\ni i$ is the squared distance in $L^2(g)$ of $e_i$ from the closed span of $\{e_k:k\in E\}$ \cite[Theorem 2.8]{LS}. If $E$ consists of all strict predecessors in a translation invariant total order, it is $\GM(g)$, by Szeg\H o's theorem \cite[proof of Theorem 5.11]{LS}.
+
+\begin{proof}[Proof of Theorem~\ref{line}]
+Suppose $a>0$. Let $P$ be the ordinary law of the block $[1,n]$ and $Q$ its law given ones on a finite $E\subset(-\infty,0]$. By Bayes' formula and Section~2
+\begin{equation}\label{lr}
+ \frac{P(x)}{Q(x)}=\frac{\P(X_E=\one)}{\P(X_E=\one\mid X_{[1,n]}=x)}\le\frac{P(1^n)}{Q(1^n)}\le\frac{P(1^n)}{a^n}.
+\end{equation}
+For each successive probability along the word of ones under $Q$ is at least the infimum $a$. Let $r_{j,E}$ be the prediction at $j+1$ under $Q$ given the first $j$ bits. The chain rule for the relative entropy and Pinsker's inequality for bits give
+\[
+ 2\sum_{j<n}\E_P(p_j-r_{j,E})^2\le\mathrm{KL}(P\,\|\,Q)\le\log P(1^n)-n\log a .
+\]
+Here $p_j$ acts on the prefix by stationarity. The point is that $E$ is the \emph{same} set at every step. As it exhausts $(-\infty,0]$, its translate relative to $j+1$ exhausts $(-\infty,-j-1]$. Thus for each fixed $n$
+\begin{equation}\label{sum}
+ 2\sum_{j=0}^{n-1}\E(p_j-L_j)^2\le\sum_{j=0}^{n-1}\log\frac{p_j(1^j)}a=o(n),
+\end{equation}
+since $p_j(1^j)$ decreases to $a$. The expectations on the left converge, by martingale convergence of $p_j$, nesting of $L_j$ and bounded convergence. Their averages force the limit to be zero. Hence $L_j$ increases to $t$ almost surely. The complementary process gives $U_j\downarrow t$ if $b>0$. Lemma~\ref{osc} gives almost sure continuity. Average the mean widths over $j<n$, split at $p_j$, and apply the Cauchy--Schwarz inequality to each side with \eqref{sum} and its complement. By nesting the last mean width is at most this average, which is \eqref{width}.
+
+If $a=0$, a stronger fact holds for every translation invariant total order on $\Z^d$, with the past $T$ of $0$. Each character lies in the closed span of its strict predecessors in $L^2(f)$. Removing finitely many predecessors from $T$ does not change this span. For restore them in increasing order. All predecessors of the next site are already in the span. So if ones are observed on $T$ except for finitely many holes, the limiting probabilities of a one at $0$ and at all holes are zero. For a given word put its ones into the forced set first. The remaining holes are zeros with a joint conditional probability that tends to one. Conditioning on these zeros leaves the limit at $0$ equal to zero. This proves
+\begin{equation}\label{zero}
+ \GM(f)=0\ \Longrightarrow\ L_S(x)=0\ \text{ for every word } x .
+\end{equation}
+Hence $D\ge t$ almost surely and $\P(D>0)\ge\E D\ge\int f>0$. If $b=0$ the complementary argument gives $U_S(x)=1$ and $\P(D>0)\ge\int(1-f)>0$. If $a=b=0$, then $D=1$ at every past. By Lemma~\ref{osc} this gives the statements on discontinuity.
+
+Finally let $\eta(s)=-s\log s-(1-s)\log(1-s)$. Concavity on the cylinder interval and Jensen's inequality give
+\begin{equation}\label{entropy}
+ \E\min\{\eta(L_j),\eta(U_j)\}\le H(X)=\E\,\eta(t)\le\E\,\eta(p_j)
+\end{equation}
+for the entropy rate $H(X)$, by the chain rule and stationarity. Both bounds converge to $H(X)$ if $ab>0$.
+\end{proof}
+
+\lead{A certificate.} The right side of \eqref{width} also bounds $\E|t-V|$ for any prediction $V$ inside the cylinder interval at $j=n-1$. If this bound is $\epsilon$, the two bounds in \eqref{entropy} at $j=n-1$ differ by at most $\eta(\min\{\epsilon,\frac12\})$. Indeed $|\eta(s)-\eta(s')|\le\eta(|s-s'|)$, by coupling two bits with a common uniform variable and recording whether they differ. Apply Jensen's inequality to the distance from $p_j$ to the endpoint with the smaller entropy. So the entropy is known up to an error that depends only on block probabilities and geometric means.
+
+In higher dimensions there is a simpler certificate.
+\begin{proposition}[Entropy from one cube]\label{cube}
+Let $f$ be a symbol on $\T^d$, $0\le g\le1$ a trigonometric polynomial of degree at most $m$ in each variable, and $\|f-g\|_1\le\delta\le\frac12$. Let $A_n$ be the entropy of one cube of side $n$ for $g$. Then
+\[
+ \frac{A_n}{(n+m)^d}-\eta(\delta)\le H(X)\le\frac{A_n}{n^d}+\eta(\delta).
+\]
+\end{proposition}
+\begin{proof}
+The coupling and entropy bounds in \cite[Proposition 3.4 and Lemma 6.9]{LS} give the error $\eta(\delta)$, by recording one bit of disagreement per site. For $g$ place the cubes with period $n+m$ along each axis. The kernel vanishes between different cubes, so they are independent. Discarding the other sites in a large box gives the lower bound in the limit. Tiling without gaps and subadditivity give the upper bound.
+\end{proof}
+Product Fej\'er means preserve $[0,1]$ and converge in $L^1$. With $m\to\infty$ and $m/n\to0$ both bounds converge to $H(X)$, since $A_n\le n^d\log2$. Numerical use needs a bound for the approximation error and can require exponentially many words.
+
+\section{A forced distant past}
+Let $\Z^d$ have a translation invariant total order and let $T$ be the strict past of $0$. We compare two experiments. One can keep a word on a finite $S\subset T$ and vary its continuation, as before. Or one can force the whole of $T\setminus S$ and leave $S$ unobserved. The second experiment enters \cite[Question 9.6]{LS}. For a word $x$ on a finite $F\subset S$ let $q_S^1(x)$ and $q_S^0(x)$ be the predictions given only $x$ and ones, or zeros, on $T\setminus S$, as monotone limits. Their limits $q^1(x),q^0(x)$ as $S\uparrow T$ exist by monotonicity. The empty word gives the \emph{gap}
+\[
+ \Delta=q^0(\varnothing)-q^1(\varnothing)\ge0 .
+\]
+
+\begin{proposition}[The gap obstructs continuity]\label{obstruct}
+For every word $x$ on a finite subset of $T$ and any order
+\[
+ \P(D>0\mid x)\ge\E[D\mid x]\ge q^0(x)-q^1(x).
+\]
+In particular every version of the prediction from the past is discontinuous with probability at least $\Delta$.
+\end{proposition}
+\begin{proof}
+Force ones on a finite part of $T\setminus S$. The prediction after revealing also $S\setminus F$ decreases in those bits. Their law given $x$ and the forcing is stochastically smaller than given $x$ alone, by negative association \cite[Theorem 2.1 and Proposition 2.6]{LS}. So the mean of the decreasing prediction under the first law is at least its mean under the second, which is at least $\E[L_S\mid x]$. Exhaust the exterior to get $q_S^1(x)\ge\E[L_S\mid x]$. The complement gives $q_S^0(x)\le\E[U_S\mid x]$. Subtract and use bounded convergence and $D\le1$.
+\end{proof}
+
+For $g=f$ and $g=1-f$ let $\mathcal H_g=L^2(1/g)$, where functions vanish on $\{g=0\}$ and the integral is over $\{g>0\}$. Define
+\[
+ \mathcal M_g=\overline{\{h\in\mathcal H_g:\widehat h(k)\ne0\text{ for only finitely many }k\in T\}},\qquad d_T(g)=\dist_{\mathcal H_g}(g,\mathcal M_g)^2 .
+\]
+\begin{theorem}[The gap as two distances]\label{dual}
+For every order $\Delta=d_T(f)+d_T(1-f)$. If $\GM(g)=0$, then $d_T(g)=\int g$. In particular $\Delta=0$ if and only if $f\in\mathcal M_f$ and $1-f\in\mathcal M_{1-f}$.
+\end{theorem}
+\begin{proof}
+Multiplication by $g$ maps $L^2(g)$ unitarily onto $\mathcal H_g$ and takes $1$ to $g$. The orthogonal complement of the characters with index in $T\setminus S$ becomes the subspace where these Fourier coefficients vanish. By the distance formula the prediction with ones on $T\setminus S$ for the symbol $g$ is the squared length of the projection of $g$ onto this subspace. The subspaces increase with $S$, and their union is dense in $\mathcal M_g$. So the limit is $\int g-d_T(g)$. It is zero if $\GM(g)=0$ by \eqref{zero}. The complementary process gives the prediction with zeros. Subtract.
+\end{proof}
+This is the closure argument of \cite[Theorems 7.7 and 8.7]{LS} with the Fourier restriction adapted to Question~9.6. On the line membership in the closure can be replaced by the existence of one nonzero admissible function \cite[Theorem 8.7]{LS}. In the plane this fails, as Section~15 shows.
+
+\section{The lexicographic plane}
+Let $d=2$ and $T=\{(j,k):j<0\text{ or }(j=0,\ k<0)\}$. Let $g=f$ or $g=1-f$ with $\GM(g)>0$. Take the normalized outer factor in the first variable, with $z=e^{ix}$,
+\[
+ \mathcal A(z,y)=\sum_{j\ge0}\mathcal A_j(y)z^j,\qquad|\mathcal A|^2=g,\qquad\log\mathcal A_0(y)=\tfrac12\int\log g(x,y)\,dx .
+\]
+Here $\mathcal A_0(y)>0$, and these assertions hold for almost every $y$. Measurability follows by radial limits in the outer integral formula \cite[(6.6)--(6.8)]{LS}. We have $|\mathcal A|\le1$ and $\log\mathcal A_0\in L^1$. A \emph{row} is a Fourier coefficient in $x$, viewed as a function of $y$.
+
+Call $r\ge1$ \emph{admissible} if there are $u_{-r},\dots,u_0\in L^2(dy)$ with $u_{-r}\ne0$ such that the rows
+\begin{equation}\label{rows}
+ h_j=\sum_{s=-r}^j\mathcal A_{j-s}\,u_s\qquad(-r\le j\le0)
+\end{equation}
+are trigonometric polynomials in $y$ for $j<0$, and $h_0$ has only finitely many negative frequencies. Let $r^*\in[0,\infty]$ be the supremum of $0$ and the admissible depths.
+
+\begin{theorem}[The gap in the plane]\label{row}
+For the lexicographic order and $\GM(g)>0$
+\[
+ d_T(g)=\sum_{j>r^*}\nn{\mathcal A_j}^2 .
+\]
+If $g$ does not depend on $x$, this is zero. Otherwise it is zero if and only if $r^*=\infty$. Equivalently, let $B_j(y)$ be the formal Taylor coefficients of $1/\mathcal A$. For every $n\ge0$ there is a nonzero trigonometric polynomial $p_n(y)$ with
+\begin{equation}\label{recip}
+ p_nB_j\in L^2(dy)\qquad(0\le j\le n).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Division by $\mathcal A$ maps $\mathcal H_g$ unitarily onto $L^2$ and takes $g$ to $\overline{\mathcal A}$. First consider $h$ before the closure that defines $\mathcal M_g$. If it has no rows below $-r$, neither has $u=h/\mathcal A$. In fact for almost every $y$ the function $v=z^ru$ has $\mathcal Av$ in the Hardy space $H^2$ in $x$. Since $\mathcal A$ is outer there are analytic polynomials $\pi_l$ with $\pi_l\mathcal A\to1$ in $L^2(dx)$. Then $\pi_l\mathcal Av\to v$ in $L^1(dx)$, so all negative coefficients of $v$ vanish. This argument is made for each $y$ separately and needs no measurable choice of $\pi_l$. The leading row of $\mathcal Au$ is $\mathcal A_0$ times that of $u$. So a function $h$ with leading row $-r$ gives rows \eqref{rows}, and conversely the finite sum of the rows of $u$ gives such a function.
+
+The image of $\mathcal M_g$ contains all strictly positive rows freely. It contains the row zero too. For choose an outer function $\zeta(y)$ of modulus $\mathcal A_0$. The choices $e_k(y)\,\zeta/\mathcal A_0$ for the row zero qualify for every integer $k$, and they span a dense subspace since the factor is unimodular. If the depth $r$ occurs, multiplying by $z$ gives every smaller positive depth by iteration. The new row zero comes from a polynomial. Use induction on the depth and subtract all higher rows in the closed space. In the row $-r$ the coefficient $h_{-r}/\mathcal A_0$ is nonzero almost everywhere, since $h_{-r}$ is a nonzero trigonometric polynomial. Multiplication by $e_k(y)$ preserves the restrictions, also the finiteness of the negative frequencies in the row zero. The resulting multiples span the whole leading row densely, since an annihilator would give a product in $L^1$ with all Fourier coefficients zero. Thus the closed image consists precisely of the rows $j\ge-r^*$, with all rows allowed at infinite depth. The squared distance of $\overline{\mathcal A}$ to it gives the formula.
+
+If $g$ does not depend on $x$ the tail is zero, and for $r^*=0$ the converse holds. Suppose $0<r^*<\infty$ and the tail vanishes. Then for almost every $y$ the function $\mathcal A$ is a polynomial in $z$ of degree at most $r^*$ without roots in the open disk. By factoring over its roots, the coefficients of $\mathcal A/\mathcal A_0$ are bounded by binomial coefficients. Formal inversion bounds each fixed $\mathcal A_0B_j$ uniformly in $y$. A leading polynomial $p$ at the depth $r^*$ satisfies $p/\mathcal A_0\in L^2$. Hence \eqref{recip} holds with $p_n=p$ for every $n$. But \eqref{recip} realizes every positive depth $n$ by $u=z^{-n}p_n\sum_{j=0}^nB_jz^j$, whose tested rows are $p_n$ followed by zeros. This is a contradiction.
+
+Conversely let the depth $n+1$ occur. Write $p=h_{-n-1}$ and solve for the rows of $u$ up to the row $-1$. For $0\le j\le n$
+\[
+ u_{-n-1+j}=pB_j+\sum_{i=1}^jh_{-n-1+i}\,B_{j-i} .
+\]
+Multiplying by $p^j$ shows by induction that $p^{j+1}B_j$ lies in $L^2$, since the other multipliers are bounded polynomials. Take $p_n=p^{n+1}$.
+\end{proof}
+The polynomial $p_n$ may change with $n$.
+
+\section{Changing the order}
+We adapt the exponential zero that Lyons and Steif \cite[Theorem 8.5]{LS} used on the line to distinguish strong $K$ from strong full $K$. Set $b(y)=\exp(-|\sin(y/2)|^{-1/2})$, with the value zero at $y=0$, and
+\[
+ f(x,y)=\tfrac14\,b(y)\,|1+\tfrac z2|^2 .
+\]
+We have $f\le\frac9{16}$ and $\log f\in L^1$. Yet no nonzero trigonometric polynomial $p(y)$ has $p/\sqrt b\in L^2$, since a zero of finite order cannot control the exponential. For $g=f$ the factor is $\mathcal A=\frac12\sqrt b\,(1+z/2)$. The condition on the leading row in \eqref{rows} excludes all positive depths. For $g=1-f$ the weight is bounded below, so trigonometric polynomials are dense in $\mathcal H_g$. Consequently
+\[
+ \Delta=\frac1{16}\int b(y)\,dy>0 .
+\]
+The function $\mathcal A\,\zeta/\mathcal A_0$, with $\zeta$ outer of modulus $\mathcal A_0$, is nonzero and satisfies the Fourier restriction, although the distance for $f$ is positive. By Proposition~\ref{obstruct} every version of the prediction is discontinuous with positive probability, although $\log f$ and $\log(1-f)$ are integrable. In a general order the exterior that is needed for successive prefixes can change with the predicted site. So the comparison \eqref{lr} with one fixed law is not available.
+
+Now give the second coordinate priority. Factor $b$ in $y$ and multiply its normalized outer factor by $\frac12|1+z/2|$. At any depth $r$ take only the row $u_{-r}=2/|1+z/2|$ in the new convention. All tested rows are constant in $x$, so $r^*=\infty$ and $\Delta=0$. This alone does not show almost sure continuity in the new order.
+
+\section{Changing the phase at fixed slice distributions}
+\begin{theorem}[Two phases]\label{pair}
+For each integer $m\ge1$ there are two symbols on $\T^2$ with $\GM(f)$ and $\GM(1-f)$ positive, with the same distribution in $x$ for almost every $y$ and identical $|\mathcal A_j(y)|$ for the factors of $f$. The reciprocal of the geometric mean in $x$ is integrable in $y$ for both. For $g=f$ their depths are $r^*=m-1$ and $r^*=m$. Both gaps $\Delta$ in the lexicographic order are positive, and the first is strictly larger.
+\end{theorem}
+\begin{proof}
+Choose a dense sequence $t_i$, $i\ge1$, on the circle of $y$, and let $|y-t_i|$ be the circular distance divided by $2\pi$. Set $\varpi(s)=1/(s\log^2(1/s))$ on $0<s<e^{-2}$ and zero elsewhere. Put
+\[
+ W=e^2+\sum_{i\ge1}2^{-i}\varpi(|y-t_i|),\qquad\ell=\tfrac12\log W,\qquad\Theta=\ell e^\ell .
+\]
+$W$ is integrable, so change it to $e^2$ on an exceptional null set. On each interval $\int\ell^2W=\infty$. For near a point $t_i$ in its interior $\log W\ge\frac12\log(1/s)$ for small $s$, which bounds $\ell^2W$ from below by a multiple of $1/s$. Thus $\ell\ge1$ has all moments and $\Theta\in L^1$ by the Cauchy--Schwarz inequality, but no nonzero trigonometric polynomial multiplies $\Theta$ into $L^2$.
+
+Choose normalized outer functions $\zeta,\zeta_*$ in $y$ of moduli $e^{-\ell}$ and $\ell$. Their logarithms are integrable and both functions belong to $H^2$. The outer formula also gives $1/\zeta\in H^2$, since $e^{2\ell}=W$ is integrable. For a measurable unimodular $c(y)$ take
+\[
+ \mathcal A(z,y)=\exp\big[-\ell(y)\,(1+\tfrac12c(y)z^m)\big],\qquad f_c=|\mathcal A|^2 .
+\]
+The analytic logarithm with the prescribed real part and a real constant term gives the normalized outer factor in $x$. We have $f_c\le e^{-\ell}\le e^{-1}$, and the geometric mean in $x$ is $1/W$. Hence $\GM(f_c)$ and $\GM(1-f_c)$ are positive, and $1-f_c$ contributes zero to $\Delta$. Rotation in $x$ absorbs any change of the phase for each fixed $y$. The nonzero coefficients occur precisely at $im$, $i\ge0$, and equal $e^{-\ell}(-\ell c/2)^i/i!$. Every positive depth $r<m$ is available by taking only $u_{-r}=e^\ell$.
+
+\emph{First phase.} Take $c=\zeta/|\zeta|$. At the depth $m$ let $p=h_{-m}$ be the leading polynomial. Then \eqref{rows} forces
+\[
+ u_0=e^\ell(h_0+\tfrac12p\,\ell c),\qquad\overline c\,u_0=\frac{h_0}\zeta+\tfrac12p\,\Theta\in L^2 .
+\]
+Up to a finite shift $h_0/\zeta$ is in $H^1$, since the shifted $h_0$ and $1/\zeta$ are in $H^2$. So the negative Fourier coefficients of $p\,\Theta$ are square summable. Multiplication by $\overline p$ preserves this. Now $|p|^2\Theta$ is real, so its positive coefficients are square summable too. By the Riesz--Fischer theorem and uniqueness of Fourier coefficients in $L^1$ the function $|p|^2\Theta$ is in $L^2$. This is impossible on an interval without roots of $p$. Thus $r^*=m-1$.
+
+\emph{Second phase.} Take $c=\zeta_*/\ell$. At the depth $m$ take only $u_{-m}=e^\ell$. This gives $h_{-m}=1$ and $h_0=-\frac12\zeta_*$, which is analytic. At the depth $m+1$ the condition for the row $-1$ would give
+\[
+ u_{-1}=e^\ell(q+\tfrac12p\,\ell c)
+\]
+for trigonometric polynomials $q=h_{-1}$ and $p=h_{-m-1}\ne0$. Here $e^\ell q\in L^2$ but $|p|\Theta\notin L^2$. Hence $r^*=m$. In both cases the failure at one depth rules out all larger depths by the shift argument in the proof of Theorem~\ref{row}.
+
+The first gap minus the second is exactly $\frac14\int e^{-2\ell}\ell^2\,dy>0$. The coefficient at $2m$ contributes to both tails, also when $m=1$.
+\end{proof}
+The two examples have positive gaps of different size at fixed slice distributions. They do not separate a zero gap from a positive one.
+
+\section{A finite cutoff for several coordinates}
+Proposition~\ref{mask} transfers a positive result from all other sites to a past. For a direct approach to a past one wants to truncate several coordinates at once without moving a prescribed zero. Consider the product symbol
+\[
+ f=\prod_i\big(\tfrac12|1-z_i|\big)^{2a_i},\qquad a_i>0,\quad z_i=e_1(x_i).
+\]
+At the maximum, where all $z_i=-1$, the multiplier $1-f$ vanishes. It bounds $|1+z_i|^2$ up to a constant. So a bound in terms of alternating differences is natural here, even when the norm of the array grows linearly with the size of the box. We prove the finite estimate that is needed. It does not decide continuity from the past.
+
+On a box of $m+2$ consecutive sites with index from zero let $S\mathbf x(i)=\mathbf x(i+1)$ with zero extension on the right, $\mathsf D=1-S$, and let $M_\phi$ be multiplication by a real cutoff $\phi$. Let $c_j(s)=[z^j](1-z)^{-s}$, so $\mathsf D^{-s}=\sum_{j=0}^{m+1}c_j(s)S^j$. The entries of $\mathbf x$ may lie in any Hilbert space. Put $T_b(\phi)=\mathsf D^{-b}M_\phi\mathsf D^b$ and $\Xi_b(\phi)=T_b(\phi)-M_\phi$.
+
+\begin{lemma}[Conjugated cutoff]\label{extra}
+If $0<b\le1$, $|\Delta\phi|\le\mathsf a$ and $|\Delta^2\phi|\le\mathsf k$ for the available forward differences $\Delta\phi(i)=\phi(i+1)-\phi(i)$, then in the operator norm on square summable arrays
+\[
+ \|\Xi_b(\phi)\|\le(m+1)\,b\,\mathsf a,\qquad\|\Xi_b(\phi)\mathsf D\|\le b\,(\mathsf a+m\,\mathsf k).
+\]
+\end{lemma}
+\begin{proof}
+The diagonal of $\Xi_b$ vanishes. Its entry at the lag $n+1$ is $\sum_{j=0}^{n+1}c_j(b)c_{n+1-j}(-b)\phi(i+j)$. Subtract $\phi(i+n+1)$ inside the sum, which changes nothing since $\mathsf D^{-b}\mathsf D^b=1$. Using $l\,c_l(-b)=-b\,c_{l-1}(1-b)$ for $l>0$ the entry becomes
+\[
+ h_{n+1}(i)=b\sum_{j=0}^nc_j(b)\,c_{n-j}(1-b)\,\frac{\phi(i+n+1)-\phi(i+j)}{n+1-j}.
+\]
+Start a count at zero. After $n$ steps increase the count $j$ by one with probability $(j+b)/(n+1)$ and leave it fixed otherwise. Its law is exactly the displayed weight $c_j(b)c_{n-j}(1-b)$. Indeed $(k+1)c_{k+1}(s)=(k+s)c_k(s)$, so the two incoming masses at the next count $j$ are $j/(n+1)$ and $(n+1-j)/(n+1)$ times the proposed new mass, where a missing term counts as zero. This also covers $b=1$.
+
+The quotient is the average of the first differences from $i+j$ to $i+n$, so it is at most $\mathsf a$ in absolute value. When the count advances, the whole interval shifts by one place and the average changes by at most $\mathsf k$. When it stays fixed, one value is appended. For an old length $r$ this value differs from the old average by at most $r\,\mathsf k$, and it enters with the weight $1/(r+1)$. Averaging along this coupling gives $|h_{n+2}-h_{n+1}|\le b\,\mathsf k$. Multiplication by $\mathsf D$ on the right leaves the first lag unchanged and takes differences of all later lags. Each lag acts by a shift followed by a multiplier. Summing the norms proves both inequalities.
+\end{proof}
+
+\lead{Truncating several coordinates.} Take a fixed number of coordinates, each on an interval $[-\lceil CN\rceil,\lfloor C'N\rfloor]$ with fixed $C>0$, $C'>2$ and an integer $N\ge1$. Let $\chi$ be a fixed smooth function that is one up to $1$ and zero from $2$ on, and put $\phi(i)=\chi(i/N)$. For every fixed $a>0$ we have on one interval
+\[
+ \|T_a(\phi)\|=O(1),\qquad\|\Xi_a(\phi)\mathsf D\|=O(N^{-1}).
+\]
+Indeed $\|\Delta^j\phi\|_\infty=O_j(N^{-j})$. The lemma gives $\|T_b(\Delta^j\phi)\|=O_j(N^{-j})$ for $0<b\le1$. For $a>1$ use $M_\psi\mathsf D=\mathsf DM_\psi+M_{\Delta\psi}S$ to get
+\[
+ T_a(\psi)=T_{a-1}(\psi)+\mathsf D^{-1}T_{a-1}(\Delta\psi)S,\qquad\Xi_a(\phi)\mathsf D=\Xi_{a-1}(\phi)\mathsf D+T_a(\Delta\phi)S .
+\]
+Since $\mathsf D^{-1}$ is a sum of $O(N)$ shifts, the first identity propagates all bounds for $\psi=\Delta^j\phi$. The second gives the bound for the difference by induction.
+
+Write $\Pi=\prod_i\mathsf D_i^{a_i}$, $\mathbf T=\prod_iT_{a_i}(\phi)$ and $\mathbf M=\prod_iM_{\phi,i}$, where each factor acts in its own coordinate. Then $\Pi\mathbf T\mathbf x=\mathbf M\Pi\mathbf x$ and
+\[
+ \nn{(\mathbf T-\mathbf M)\mathbf x}=O\Big(N^{-1}\nn{\mathbf x}+\sum_i\nn{(1+S_i)\mathbf x}\Big).
+\]
+Indeed telescope the products, move the single $\Xi_{a_i}$ past the other coordinates and use $2\mathbf x=(1+S_i)\mathbf x+\mathsf D_i\mathbf x$. In particular $\nn{\mathbf x}\le Ne$ and $\nn{(1+S_i)\mathbf x}\le e$ give an error $O(e)$. Let $H=\{x:\sum_i\lambda_ix_i\ge0\}$ with all $\lambda_i>0$. We may keep $\mathbf x$ unchanged below $H$ and use $\mathbf T\mathbf x$ on $H$. Every forward shift that starts in $H$ stays there or leaves the box with the value zero. Thus on $H$ the transformed rows still equal $\mathbf M\Pi\mathbf x$, which preserves every zero and the row at the origin. This calculation needs a right boundary. The passage to unrestricted arrays needs separate estimates of the tails.
+
+\section{Earlier work}
+Lyons and Steif \cite{LS} introduced these questions. For symbols bounded away from $0$ and $1$ they deduce continuity everywhere from Shirai and Takahashi \cite[Theorem 6.2]{ST}. Their phase criterion on the line \cite[Theorem 8.3]{LS} is already in terms of $\log f$ and $\log(1-f)$, and Theorem~\ref{line} transfers it to the prediction. Their Theorem 8.9 moves a half-space by a translation. Even one such move can discard infinitely many predecessors, whereas the gap in Section~13 deletes only finitely many sites at a time. We take Question~9.4 of \cite{LS} to mean the method illustrated in \cite[Proposition 6.10 and the discussion after Theorem 6.12]{LS}, despite the section number there. An approximation of the entropy on the line by reciprocals of trigonometric polynomials follows their Lemma 6.9. The coincidence of the strong full $K$ property with almost sure continuity in Theorem~\ref{as} uses their Corollary 7.14.
+
+Related results for a bounded positive interaction with continuous coordinate evaluations in the energy completion include the dual variational identity of Yoo \cite[Section 2 and Theorem 2.3]{Y} and the continuity statement of Chae and Yoo \cite[Lemma 3.4]{CY}. Here either odds multiplier can be unbounded, and even a single character can have infinite cost. Hereditary completeness for exponentials with varying frequencies is studied by Semenov \cite{S}.
+
+Linear prediction with missing observations has a substantial literature, see Kasahara, Pourahmadi and Inoue \cite{KPI} for duality in finite dimension and Cheng \cite{C} for incomplete quarterplane pasts. The issue here is what survives as the finite set of missing sites exhausts an ordered past, for two complementary weights. The row at the boundary of the lexicographic past obeys another Fourier restriction than the other rows.
+
+For processes of finite range the companion paper \cite{BW} bounds the average loss from forgetting the remote past, with constants that depend only on the range. Averages over observations alone do not control the spread on a cylinder. Theorem~\ref{rate} controls it, with constants that depend on the symbol.
+
+The literature searches in December 2026 were not exhaustive, and we make no claim of priority.
+
+\section{What is verified}
+\begin{scopetable}{Statement}{Verification}
+Theorems \ref{as}, \ref{all}, \ref{dim}, \ref{rate}, \ref{dual}, \ref{row}, \ref{pair}, Corollary~\ref{smooth} & Written proofs\\
+Theorem~\ref{line} & Lean, complete, \lean{Past.remote_past}, \lean{Past.discontinuity}\\
+Entropy bounds \eqref{entropy} and the certificate after them & Lean, \lean{Past.entropy_rate}, \lean{Past.certificate}\\
+Lemma~\ref{trace} and the last step in Theorem~\ref{as} & Written. Lean components under explicit hypotheses, \lean{AlmostEndpoints}\\
+Lemma~\ref{extra}, second bound & Written. Lean for finite rational scalar arrays, \lean{TiltPast.endpoint}\\
+Other lemmas and propositions, all examples & Written proofs\\
+Finite matrix identities & Exact rational arithmetic, four programs\\
+\end{scopetable}
+In \lean{AlmostEndpoints} the theorems \lean{rank_bound} and \lean{usable} give the count of dimensions in Lemma~\ref{trace}, \lean{inside} and \lean{box} the inequalities for the traces, \lean{vanishing} the step from box averages to a stationary nonnegative field, and \lean{support_transfer}, \lean{reciprocal}, \lean{collapse} and \lean{endpoints} the last step in the proof of Theorem~\ref{as}. The construction of the subspaces and the probability law remain on paper there. The theorem \lean{TiltPast.endpoint} proves the square of the second bound in Lemma~\ref{extra} for rational scalars, parameters and cutoffs with $b(\mathsf a+m\,\mathsf k)>0$, for a cutoff on the half-line with global bounds. Extend a finite cutoff by repeating its last first difference. The theorem \lean{Past.remote_past} covers every measurable symbol on the circle that is not almost everywhere $0$ or $1$ and every law with the determinantal inclusion probabilities. The theorem \lean{Past.Symbol.exists_unique} shows that there is exactly one such law. The geometric means, versions, continuity points, entropy rate and spread are those of Section~1. All Lean files use only the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
+
+The program \lean{plane.py} restricts the kernel of \eqref{planesymbol} to a $3\times3$ square. For all $256$ words it compares inclusion--exclusion with the two minima in Lemma~\ref{range}, and it checks the inequality in the proof of Proposition~\ref{mask} for all $4^8$ assignments of the neighbours. The program \lean{exteriors.py} compares the predictions for seven symbols on eleven sites, \lean{masks.py} does so for all $3^8$ choices of observations on eight neighbours, and \lean{past_check.py} checks \eqref{lr}, a finite form of \eqref{sum} and Proposition~\ref{obstruct} on eight sites. These finite checks certify no infinite limit.
+
+AI systems developed the arguments, programs, formal proofs and text under Sinity's direction, and other AI systems checked the earlier papers. There has been no independent human review. This paper replaces three preprints of December 2026, on the odds criterion, on finite range on the line and on the remote past. The proof of Theorem~\ref{dim} from the two tests is new. The earlier paper on finite range had a compactness proof, and for Corollary~\ref{smooth}(a) a second one by repeated commutators. Source and programs are at \href{https://github.com/Sinity/determinantal-entropy}{github.com/Sinity/determinantal-entropy}. The text is available under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}, the code under Apache 2.0.
+
+\references
+\bibentry{BW}{Sinity. \href{https://github.com/Sinity/determinantal-entropy}{\emph{How far back must one look? Determinantal processes of finite range}}. Research preprint, 2026.}
+\bibentry{C}{R. Cheng. \href{https://doi.org/10.1016/j.jmva.2015.03.007}{\emph{Prediction of stationary Gaussian random fields with incomplete quarterplane past}}. Journal of Multivariate Analysis 139 (2015), 245--258.}
+\bibentry{CF}{D. M. Cifarelli and S. Fortini. \href{https://doi.org/10.1016/j.spl.2010.09.012}{\emph{Recursive equations for the predictive distributions of some determinantal processes}}. Statistics \& Probability Letters 81 (2011), 8--15.}
+\bibentry{CY}{M. Chae and H. J. Yoo. \href{https://doi.org/10.4036/iis.2009.377}{\emph{Glauber and Kawasaki dynamics for determinantal point processes in discrete spaces}}. Interdisciplinary Information Sciences 15 (2009), 377--388.}
+\bibentry{KPI}{Y. Kasahara, M. Pourahmadi and A. Inoue. \href{https://arxiv.org/abs/0708.3895}{\emph{Applications of a finite-dimensional duality principle to some prediction problems}}. arXiv:0708.3895.}
+\bibentry{LS}{R. Lyons and J. E. Steif. \href{https://rdlyons.pages.iu.edu/pdf/dyn.pdf}{\emph{Stationary determinantal processes: phase multiplicity, Bernoullicity, entropy, and domination}}. Duke Mathematical Journal 120 (2003), 515--575. See also the \href{https://rdlyons.pages.iu.edu/errata/dyn.pdf}{errata}.}
+\bibentry{S}{A. V. Semenov. \href{https://arxiv.org/abs/2503.18131}{\emph{Hereditary completeness for systems of exponentials in weighted $L^2$-spaces}}. arXiv:2503.18131.}
+\bibentry{ST}{T. Shirai and Y. Takahashi. \href{https://doi.org/10.1214/aop/1055425789}{\emph{Random point fields associated with certain Fredholm determinants II: fermion shifts and their ergodic and Gibbs properties}}. Annals of Probability 31 (2003), 1533--1564.}
+\bibentry{Y}{H. J. Yoo. \href{https://arxiv.org/abs/math/0506189}{\emph{A variational principle in the dual pair of reproducing kernel Hilbert spaces and an application}}. arXiv:math/0506189.}
+\end{document}
