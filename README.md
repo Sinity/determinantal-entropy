@@ -12,6 +12,7 @@ two states, and two papers about predicting one-dependent sequences.
 | [Random exponentials at critical density](random-sampling.pdf) ([source](random-sampling.tex)) | Exponentials with independently chosen random frequencies of density *t* are complete in *L*²(*E*) exactly if *t* ≥ \|*E*\|; the Rényi entropy rates at orders near 0 | Written |
 | [Pair information of determinantal processes](pair-information.pdf) ([source](pair-information.tex)) | The dependence among all coordinates is at least the sum over pairs, and at most that sum times a logarithm | Written, with a [numerical check](pairs_check.py) |
 | [The remote past of a stationary determinantal process](remote-past.pdf) ([source](remote-past.tex)) | Almost sure continuity from the past on the line, entropy bounds and the effect of the order in the plane | Written, with an [exact finite check](past_check.py) |
+| [When is determinantal prediction continuous?](odds.pdf) ([source](odds.tex)) | Exact tests for almost sure and everywhere continuity given all other bits, with a planar counterexample of range two | Written, with an [exact finite check](odds/plane.py) |
 | [Finite-range determinantal processes on the line are quasi-local](quasilocality.pdf) ([source](quasilocality.tex)) | Conditional predictions are continuous everywhere. The worst change from distant observations is exponentially small in expectation | Written, with [an abstract lemma in Lean](SpectralSeparation.lean) and [two](exteriors.py) [checks](masks.py) |
 | [Finite range forgets exponentially fast](banded-history.pdf) ([source](banded-history.tex)) | If the kernel has range *b*, the last *w* coordinates predict the next one up to an error exponentially small in *w*, without a spectral gap | Written, with a [numerical check](banded_check.py) |
 | [Predicting one-dependent bits with a short memory](short-memory.pdf) ([source](short-memory.tex)) | The worst extra loss from remembering only the last *w* bits decays like 1/*w* | Written, with one [certified constant](enclose.py) |
@@ -101,6 +102,22 @@ to isolated positive powers of distance near finitely many contacts and
 are bounded away from zero elsewhere. The exponential estimate is for
 finite range on the line. The paper gives no classification for general symbols.
 
+## Continuity given every other bit
+
+[When is determinantal prediction continuous?](odds.pdf) treats the
+full-exterior parts of Question 9.8 in every lattice dimension. Except
+for deterministic laws, almost sure continuity is equivalent to the
+strong full K test of Lyons and Steif. Some nonzero trigonometric
+polynomial *h* must make |*h*|²/(*f*(1 − *f*)) integrable. Everywhere
+continuity has two tests on sets of Fourier frequencies. Both kinds
+of continuity pass to each fixed observation set.
+
+For smooth symbols on the line the two properties coincide. In the plane
+the kernel with symbol (1 − cos *x* − cos *y*)²/16 has range two.
+Prediction is continuous almost surely, yet every finite window of
+zeros along the horizontal axis and ones off it leaves a spread of
+at least 1/64 at the origin.
+
 ## Finite range
 
 If the Hermitian kernel vanishes at distances larger than *b*, predicting a
@@ -184,7 +201,15 @@ the abstract real pairing argument in Lemma 5 under the stated recurrences,
 first-order convergence, residual decay and window bounds. It does not
 construct the finite convolution or prove the probabilistic conclusions.
 
+The theorems in `odds.pdf` have written proofs. The paper is licensed
+under CC BY 4.0 and the code in `odds/` under Apache 2.0.
+
 ## Reproduce the checks
+
+For `odds.pdf` run `python3 -IB odds/plane.py` from this directory
+with Python 3.9 or later. On a three-by-three square it checks 256
+pairs of endpoint formulas and all 65,536 partial word and shell
+assignments. The inequality is strict in 52,670 assignments.
 
 For the quasi-locality paper run `python3 -IB exteriors.py` and `python3 -IB masks.py`
 from this directory with Python 3.9 or later. These exact finite checks

@@ -1,0 +1,317 @@
+% Copyright 2026 Sinity. Licensed under CC BY 4.0.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,xcolor,booktabs}
+\definecolor{ink}{HTML}{135675}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={When is determinantal prediction continuous?},pdfauthor={Sinity}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert_2}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Latt}{\Lambda}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{When is determinantal prediction continuous?}
+\author{Sinity}
+\date{28 December 2026\\[3pt]\small Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+Predict a missing bit of a stationary determinantal process on $\Z^d$ from all the others. Except for deterministic laws, the prediction admits an almost surely continuous version exactly when $|h|^2/[f(1-f)]$ is integrable for some nonzero trigonometric polynomial $h$, where $f$ is the scalar symbol. This is the strong full K criterion of Lyons and Steif. For continuity everywhere we give two tests on Fourier polynomials weighted by the spectral odds and their reciprocal. For smooth symbols on the line both kinds of continuity are equivalent to the absence of flat contacts with zero and one. In the plane even a kernel of range two can have an essential discontinuity. We also prove a comparison that transfers continuity to any fixed subset of observations.
+\end{abstract}
+
+\section{Two questions about a single missing bit}
+A distant change can have little influence for almost every observed configuration and still matter greatly at a particular configuration. For example, take
+\[
+ f(x,y)=(1-\cos x-\cos y)^2/16 .
+\]
+Outside a null set the prediction at the origin varies continuously. Yet if all observed sites on the horizontal axis are zeros and all others are ones, fixing an arbitrarily large window still leaves at least $1/64$ of uncertainty in the \emph{value of the prediction}. The obstruction is the projection of a curve of zeros of $f$ onto just part of a circle.
+
+Let $\Latt=\Z^d$, $d\ge1$, and use Haar probability measure on
+$\T^d=(\mathbb R/2\pi\Z)^d$. Write $e_k(x)=\exp(i k\cdot x)$.
+For measurable $0\le f\le1$ let $K$ on $\ell^2(\Latt)$ be multiplication by $f$ in the Fourier representation with basis $e_k$. The determinantal law of the bits $X$ is specified by
+\[
+ \Prob(X_i=1\ \text{for all }i\in F)=\det K_F
+ \qquad(F\subset\Latt\text{ finite}),
+\]
+with $K_F$ the compression. See \cite{LS} for background. Exclude $f=0$ and $f=1$ almost everywhere, whose laws admit constant predictions. At a site $j$ consider
+\[
+ t=\Prob(X_j=1\mid X_i,\ i\ne j).
+\]
+Continuity always means continuity of a version defined on the \emph{whole} exterior space, with the product topology. Almost sure continuity means continuity there at almost every exterior under its marginal law. By stationarity we may choose any $j$.
+
+\begin{theorem}[Almost sure continuity]\label{as}
+The full prediction has an almost surely continuous version if and only if there is a nonzero trigonometric polynomial $h$ with
+\begin{equation}\label{integral}
+ \int_{\T^d}\frac{|h|^2}{f(1-f)}<\infty .
+\end{equation}
+In this case $0<t<1$ almost surely. In particular every nontrivial finite-range kernel has almost surely continuous prediction in every dimension.
+\end{theorem}
+Indeed for a trigonometric polynomial symbol use $h=f(1-f)$. By \cite[Corollary 7.14]{LS}, \eqref{integral} characterizes the strong full K property. The assertion here identifies this known test with almost sure quasi-locality in Question~9.8 of \cite{LS}.
+
+For the everywhere question write
+\[
+ w=(1-f)/f,\qquad
+ \D_+=\{p:\int w|p|^2<\infty\},\qquad
+ \D_-=\{q:\int |q|^2/w<\infty\}.
+\]
+The domains consist only of trigonometric polynomials. An infinite weight requires vanishing almost everywhere on its infinite set. The support of a polynomial is its finite frequency set. When $0<f<1$ almost everywhere, define closed subspaces of unweighted $L^2(\T^d)$ by
+\[
+ \begin{split}
+ U(B)&=\overline{\{\sqrt w\,p:p\in\D_+,\ \supp p\subseteq B\}},\\
+ V(A)&=\overline{\{q/\sqrt w:q\in\D_-,\ \supp q\subseteq A\}} .
+ \end{split}
+\]
+They are orthogonal for disjoint $A,B$ since the weights cancel. A polynomial is normalized at $j$ if its $j$th Fourier coefficient is one.
+
+\begin{theorem}[Everywhere continuity]\label{all}
+The full prediction admits an everywhere continuous version if and only if $0<f<1$ almost everywhere and both of the following hold.
+\begin{enumerate}
+\item For every partition $\Latt=A\sqcup B$, one has $U(B)\oplus V(A)=L^2(\T^d)$.
+\item For every $j$ and partition $\Latt\setminus\{j\}=a\sqcup b$, there is a polynomial normalized at $j$ either in $\D_+$ supported on $b\cup\{j\}$ or in $\D_-$ supported on $a\cup\{j\}$.
+\end{enumerate}
+\end{theorem}
+
+These tests quantify over deterministic sets of frequencies. If $w,1/w\in L^1$, the second is automatic and the first is hereditary completeness of $(\sqrt w\, e_k)_k$. Indeed its biorthogonal dual is $(e_k/\sqrt w)_k$, both systems are complete by Fourier uniqueness, and every mixture must be complete. See \cite{S} for the terminology and a different problem in which the frequencies vary. More generally, replacing $w$ by $w'$ with $0<c\le w'/w\le C<\infty$ preserves the tests. The domains stay the same and $U,V$ transform by $T=\sqrt{w'/w}$ and $T^{-1}$ respectively. Thus $U^\perp=V$ is preserved since $T$ is self-adjoint and boundedly invertible.
+
+\paragraph{Scope and earlier work.}
+Theorems~\ref{as} and \ref{all} address the full-exterior parts of Question~9.8. For symbols bounded away from both endpoints, Lyons and Steif \cite[\S6]{LS} deduce continuity from Shirai and Takahashi \cite[Theorem 6.2]{ST}. Related results for a bounded positive interaction with continuous coordinate evaluations in the energy completion include the dual variational identity stated in \cite[Theorem 2.3]{Y} and the continuity statement in \cite[Lemma 3.4]{CY}. Our argument uses neither statement. Here either odds multiplier can be unbounded, and even a single character can have infinite cost. The earlier paper \cite{Q} proves everywhere continuity for finite range on the line and for isolated power contacts under two-sided comparisons. We use its Theorem~2 for the smooth line classification. Section~\ref{subsets} gives implications for the past and other observation sets. We do not give a necessary condition for continuity given just the past.
+
+\section{The exact interval on a cylinder}\label{cyl}
+All finite words have positive probability. Indeed a nonzero trigonometric polynomial is nonzero almost everywhere by the one-variable result and induction using Fubini. Thus $0<K_F<I$ by testing against squared polynomials. For ones on $A\subseteq F$ and zeros elsewhere on $F$, the probability is
+\[
+ \det(I-K_F)\det\big[(K_F(I-K_F)^{-1})_A\big]>0.
+\]
+To see this, expand $\det(I-K_F+ZK_F)$ for diagonal $Z$ as a generating function, first in $Z-I$ using inclusion probabilities and then in $Z$ by factoring out $I-K_F$.
+
+For $b,a$ excluding $j$, let
+\[
+ \begin{split}
+ E_+(b)&=\inf\left\{\int w|p|^2:p\in\D_+,\ \supp p\subseteq b\cup\{j\},\ \widehat p(j)=1\right\},\\
+ E_-(a)&=\inf\left\{\int |q|^2/w:q\in\D_-,\ \supp q\subseteq a\cup\{j\},\ \widehat q(j)=1\right\}.
+ \end{split}
+\]
+Use $\inf\varnothing=\infty$ and $1/(1+\infty)=0$. Write
+\begin{equation}\label{ends}
+ L(b)=\frac{1}{1+E_+(b)},\qquad H(a)=1-\frac{1}{1+E_-(a)} .
+\end{equation}
+
+\begin{lemma}\label{range}
+On the cylinder of ones on finite $a$ and zeros on finite $b$, disjoint and excluding $j$, the essential infimum and supremum of $t$ are $L(b)$ and $H(a)$. For a full exterior $(a,b)$ the limits of these bounds along shrinking cylinders are given by the same formulas, still using only finite polynomials.
+\end{lemma}
+\begin{proof}
+Work in two copies of $L^2$, with physical coordinates $s_i=(e_i,0)$. The range
+\[
+ R=\{(\sqrt f\,u,\sqrt{1-f}\,u):u\in L^2\}
+\]
+is closed by isometry, and its projection compressed to the first copy is $K$.
+For a current subspace $M$ with projection $P$, a one at $i$ changes $M$ to $M\cap s_i^\perp$, a zero to $M+\mathbb C s_i$. In fact these operations subtract the projection onto $Ps_i$ and add the projection onto $(I-P)s_i$, respectively. On the remaining physical coordinates, writing $C$ for the current compression, the updates are
+\[
+ C_{kl}-C_{ki}C_{il}/C_{ii},\qquad
+ C_{kl}+C_{ki}C_{il}/(1-C_{ii}).
+\]
+These give all conditional inclusion probabilities by Schur complementation, for a zero subtracting the joint inclusion probability with $i$ before dividing by $1-C_{ii}$. All denominators are positive by full support. Addition at one site commutes with intersection at another by orthogonality.
+
+Adding ones decreases the prediction and adding zeros increases it. Thus the infimum over finite refinements is obtained in the limit by forcing ones on all remaining sites except $j$. Indeed any finite refinement can only decrease on changing its added zeros to ones and adding further ones. The decreasing projections converge strongly to the projection on the intersection by Pythagoras. With $S_b=\operatorname{span}\{s_i:i\in b\}$ this intersection is
+\[
+ (R+S_b)\ \cap\ \{s_i:i\notin b\cup\{j\}\}^{\perp}.
+\]
+Here $R+S_b$ is closed since $b$ is finite. The physical part of the original $R$ vector must therefore be a polynomial $p$ on $b\cup\{j\}$. Its least squared hidden norm is $\int w|p|^2$, by taking $u=p/\sqrt f$ where $f>0$ and zero otherwise. Feasibility requires $p=0$ almost everywhere where $f=0$, and $\norm u^2=\int(1+w)|p|^2$ for this choice. The added coordinates cancel the physical coefficients on $b$ at no hidden cost.
+
+Consequently the least squared total norm for coefficient one at $j$ is $1+E_+(b)$. Its reciprocal is the squared projection length of $s_j$ by Cauchy--Schwarz and rescaling the projection, with zero length if the constraint is impossible. This proves the lower formula. Complementing the process replaces $K$ by $I-K$ by inclusion-exclusion and gives the upper formula.
+
+Every finite prediction is the mean of $t$ on a positive subcylinder. Conversely finite predictions along a full exhaustion converge almost surely to $t$ by martingale convergence. Thus the refinement extrema are exactly the essential bounds. Along a shrinking sequence around a full exterior, every admissible finite support eventually becomes available, proving the last assertion.
+\end{proof}
+
+Define one version everywhere by taking the limsup of the finite predictions on increasing cubes about $j$. On every cylinder this version lies between its essential bounds, since eventually all finite predictions used refine the cylinder. It is continuous at each exterior with $L=H$. Conversely continuity of any version at an exterior forces $L=H$ there, since every sufficiently small cylinder then has arbitrarily small essential width.
+
+If $\D_+=\{0\}$, the lower bound is always zero. Almost sure continuity would imply $t=0$ almost surely, contradicting $\E t=\int f>0$. Similarly $\D_-=\{0\}$ is impossible. Nonzero witnesses $p,q$ in the two domains imply $0<f<1$ almost everywhere. Their product $h=pq$ satisfies \eqref{integral} by boundedness of the polynomials and $1/[f(1-f)]=1/f+1/(1-f)$. Conversely $h$ works for both domains. This proves necessity in Theorem~\ref{as}.
+
+\section{What changes when one frequency is restored?}
+Assume $0<f<1$ almost everywhere. Given an exterior $(a,b)$ of ones and zeros, put
+\[
+ U=U(b),\quad V=V(a),\quad U'=U(b\cup\{j\}),\quad V'=V(a\cup\{j\}),\quad
+ M=(U\oplus V)^\perp .
+\]
+If a normalized plus polynomial $p$ exists as in the definition of $E_+(b)$, let
+$u=(I-P_U)\sqrt w\,p$, with $P_U$ denoting orthogonal projection. Two such polynomials differ by a plus polynomial supported on $b$. Thus $u$ is independent of the choice,
+$\norm u^2=E_+(b)$ by the distance formula, and $U'=U\oplus\mathbb C u$ by subtracting multiples of $p$ before closure. In its absence $U'=U$. The corresponding minus statements use $v=(I-P_V)(q/\sqrt w)$ and $V'$. Both residuals when defined lie in $M$.
+
+If both exist then
+\begin{equation}\label{pair}
+ \ip u v=\ip{\sqrt w\,p}{q/\sqrt w}=1,
+\end{equation}
+since $U\perp V'$, $V\perp U'$ and the only common frequency is $j$. Thus equality in \eqref{ends} is equivalent to $E_+(b)E_-(a)=1$, or collinearity of the residuals. If only one exists, equality requires and suffices that its residual be zero. If neither exists the interval is $[0,1]$.
+
+\begin{proof}[Proof of Theorem~\ref{all}]
+Everywhere continuity implies the necessary conditions just proved in Section~\ref{cyl}, and equality at every exterior. The preceding cases give test 2 and
+\[
+ U'\oplus V=U\oplus V'.
+\]
+Thus changing one bit preserves the mixed space. Starting with any full partition, finite changes can put the support of any plus polynomial into its zero set. The original mixed space therefore contains $\sqrt w\,p$ for every $p\in\D_+$. Take one nonzero such $p$. All translates $e_k\sqrt w\,p$ span densely, since a function orthogonal to them gives an $L^1$ product with all Fourier coefficients zero, and $\sqrt w\,p\ne0$ almost everywhere. This proves test 1.
+
+Conversely, test 1 makes both displayed sums the whole space. If both residuals exist each spans $M$, hence they are collinear by \eqref{pair}. If only one exists, the other side did not grow, so $M=0$. Test 2 rules out double absence. Thus the endpoints always agree.
+\end{proof}
+
+\section{A trace estimate for stationary partitions}\label{stationary}
+Under \eqref{integral}, the first test has a useful probabilistic substitute. In this section the partition can have \emph{any} translation-invariant law, with no ergodicity assumption.
+
+\begin{lemma}\label{trace}
+Suppose \eqref{integral} holds. For a stationary random partition $\Latt=A\sqcup B$, almost surely $U(B)\oplus V(A)=L^2$. Moreover almost surely every $j\in B$ has a plus polynomial supported on $B$ normalized at $j$, and every $j\in A$ has a minus polynomial supported on $A$ normalized at $j$.
+\end{lemma}
+\begin{proof}
+Put $Q_N=[-N,N]^d\cap\Latt$. Choose $0\ne p\in\D_+$ supported on $Q_r$, set $g=\sqrt w\,p$, and let $P_N$ project onto the deterministic space
+\[
+ L_N=\operatorname{span}\{e_k g:k\in Q_{N-r}\},\qquad N\ge r .
+\]
+Its dimension is $|Q_{N-r}|$ since $g\ne0$ almost everywhere. Nearly all its trace lies inside the frequency cube, in the sense that
+\begin{equation}\label{leak}
+ \sum_{j\notin Q_N}\norm{P_N e_j}^2=o(|Q_N|).
+\end{equation}
+Indeed, for fixed $R$ and $j\in Q_{N-r-R}$, the space contains $e_j$ times the span of $e_k g$ for $k\in Q_R$. Its projection diagonal at $j$ is at least the squared projection length of $e_0$ onto that latter span. This tends to one as $R\to\infty$ by Fourier uniqueness as above. Sum the bound inside $Q_N$, divide by $|Q_N|$, take $N\to\infty$ first and then $R\to\infty$. The total trace is $|Q_{N-r}|$, proving \eqref{leak}.
+
+In $L_N$ impose vanishing on $A\cap Q_N$ of the Fourier coefficients of the \emph{unweighted} polynomial
+$p\sum_{k\in Q_{N-r}} c_k e_k$. Its support already lies in $Q_N$. The resulting weighted subspace lies in $U(B)$ and has dimension at least
+\[
+ |Q_{N-r}|-|A\cap Q_N|=|B\cap Q_N|-(|Q_N|-|Q_{N-r}|).
+\]
+Its outside trace is bounded by \eqref{leak} by inclusion. Therefore, uniformly in the partition,
+\begin{equation}\label{lower}
+ \sum_{j\in Q_N}\norm{P_{U(B)} e_j}^2\ge |B\cap Q_N|-o(|Q_N|).
+\end{equation}
+Also the unweighted space has the same dimension, which cannot exceed the number of coordinates usable by its members. At most $|Q_N|-|Q_{N-r}|$ sites in $B\cap Q_N$ can lack a normalized plus polynomial even when all of $B$ is allowed.
+
+Repeat with reciprocal weight on $A$. Adding \eqref{lower} and its counterpart bounds the sum of the diagonals of the projection onto $(U(B)\oplus V(A))^\perp$ inside $Q_N$ by $o(|Q_N|)$. The same bound holds for the number of sites lacking their respective normalized polynomials. These nonnegative fields are measurable and stationary. Indeed one can fix bases for the admissible polynomials on each finite support, exhaust by boxes and take increasing projections. Translation of a support multiplies the weighted vectors by a character. Thus the expectation at any site equals the expected box average and is zero. Countably many sites suffice, and a projection vanishing on the Fourier basis is zero.
+\end{proof}
+
+\begin{proof}[Sufficiency in Theorem~\ref{as}]
+Now take $A$ to be the actual ones and $B$ the zeros. Delete $j$ to obtain $a,b$. Write $F_+,F_-$ for feasibility of the two normalized polynomials in \eqref{ends}. These are exterior events, each a countable union of cylinders. Lemma~\ref{trace} gives
+\[
+ \E[(1-t)\mathbf1_{F_+^c}]=\Prob(j\in B,F_+^c)=0,\qquad
+ \E[t\mathbf1_{F_-^c}]=\Prob(j\in A,F_-^c)=0 .
+\]
+Consequently $t<1$ implies $F_+$ almost surely and $t>0$ implies $F_-$ almost surely. But $F_+$ implies $t\ge L(b)>0$ and $F_-$ implies $t\le H(a)<1$ almost surely, by taking the finite cylinder bounds on one common set of full measure and then passing to the limit. Together these implications give both events and $0<t<1$ almost surely.
+
+Completeness for the actual filling suffices. If $j\in B$, then $U'\oplus V=L^2$ and $u$ spans $M$. If $j\in A$, then $v$ spans it instead. Both vectors are in $M$ and have pairing one, so they are collinear. Thus $L=H$ almost surely, and the limsup version is continuous at all such exteriors.
+\end{proof}
+
+\section{Observing fewer sites}\label{subsets}
+A choice of observations can be encoded by a ternary word on the exterior, with a star at each unobserved site. On any such word let $G$ be the limsup of predictions using the nonstar entries in increasing cubes. For every fixed set of observed sites this is a version by martingale convergence.
+
+\begin{proposition}\label{mask}
+Everywhere continuity of the full prediction implies continuity of $G$ on the entire ternary space. Almost sure continuity of the full prediction implies almost sure continuity for each fixed observation set, with the marginal law on that set.
+\end{proposition}
+\begin{proof}
+Fix a finite set $I$ in the exterior and a partial word $z$ on it. For a finite shell $J$ outside $I$ and $j$, let $W_J(z)$ be the difference of the predictions with all zeros and with all ones on $J$, leaving hidden inner sites unobserved. These bound every prediction using any subset of the shell by the monotonicity in Lemma~\ref{range}.
+
+For one hidden site $i$ let $u(s),l(s)$ be the two predictions after also setting $X_i=s$. Both decrease weakly with $s$. Write $p$ for the probability of $X_i=1$ given $z$ alone and $p_0,p_1$ for its probabilities with the respective shell forcings. Applying the same monotonicity at $i$ gives $p_0\ge p\ge p_1$. With $\E_p$ denoting Bernoulli averaging,
+\[
+ W_J(z)=\E_{p_0}u-\E_{p_1}l\le\E_p(u-l)=\E_p W_J(z,X_i).
+\]
+Iterate by conditional expectation over the hidden sites. Exhaust the outside by shells. The widths increase and at full inner words tend to the essential width $D_I$ of $t$ on the inner cylinder. Thus
+\[
+ W(z)=\lim_J W_J(z)\le \E[D_I(X_I)\mid z].
+\]
+This left side bounds the spread of $G$ among all ternary extensions of the same ternary inner word, with its stars kept fixed.
+
+Take $I$ increasing through cubes punctured at $j$. For everywhere continuity, the maximum of $D_I$ tends to zero by uniform continuity on the compact exterior space. For almost sure continuity, $\E D_I\to0$ by bounded convergence. For a fixed observation set the random partial word then has $\E W\to0$ by averaging the displayed bound. The spread on its shrinking cylinders decreases, so its limit is zero almost surely. This last assertion permits a different null set for each observation set.
+\end{proof}
+
+\section{Smooth symbols and a finite-range obstruction}
+\begin{corollary}\label{smooth}
+For a nontrivial $C^\infty$ symbol on the circle, the following are equivalent.
+\begin{enumerate}
+\item Neither $f$ nor $1-f$ has a flat zero (a zero at which all derivatives vanish).
+\item The full prediction admits an almost surely continuous version.
+\item The full prediction admits an everywhere continuous version.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+At a flat zero of either colour the denominator in \eqref{integral} is bounded above locally by a constant times every positive integer power of the distance, with a different constant for each power. A nonzero polynomial has finite vanishing order $m$ there. Taking power $2m+2$ forces divergence. Conversely, in the absence of flat zeros all zeros are isolated by Taylor's theorem and hence finite by compactness of the zero sets. Each has even order with positive leading coefficient. Taking half these orders as root multiplicities gives polynomials $P,Q$ such that $f/|P|^2$ and $(1-f)/|Q|^2$ extend to positive continuous functions. Theorem~2 of \cite{Q} gives everywhere continuity, which implies almost sure continuity.
+\end{proof}
+For instance the model of \cite[Theorem 8.5]{LS} with $f(x)=\exp(-|x|^{-1/2})$ near zero, $f(0)=0$, can be joined smoothly to $1/2$ elsewhere with $0<f<1$ off zero. Both logarithms are integrable. Thus prediction from the past alone is almost surely continuous by \cite[Theorem 1]{P}, while full prediction fails the almost sure test.
+
+\begin{proposition}\label{axis}
+For $f=(1-\cos x-\cos y)^2/16$ the kernel is supported in the lattice $\ell^1$ ball of radius two. Full prediction is almost surely continuous. At the exterior of zeros on the horizontal axis and ones off it, every version is discontinuous. On every cylinder about that word the essential infimum is zero and the essential supremum is at least $1/64$.
+\end{proposition}
+\begin{proof}
+The frequency bound follows by expansion and $0<f\le9/16$ almost everywhere. Apply Theorem~\ref{as}. Take $j=0$. A plus polynomial supported on the horizontal axis is a polynomial $p(x)$ independent of $y$. For $0<\cos x<1$ there is a simple zero of $1-\cos x-\cos y$ in $y$, so $\int 1/f(x,y)\,dy=\infty$. By Tonelli a finite-cost $p$ must vanish on almost all of this interval and hence identically. Thus $L=0$ even in the limit.
+
+On a finite cylinder let $a$ be its off-axis ones. Dropping its zeros can only lower the prediction. The result with just these ones is the Gram Schur complement
+\[
+ \inf_{r\in\operatorname{span}\{e_k:k\in a\}}\int f|1-r|^2
+ \ \ge\ \int_{\cos x<0}\frac{\cos^2 x}{16}\,dx=\frac1{64}.
+\]
+Indeed $1-r$ has $y$-average one, and where $\cos x<0$ the expression being squared in $16f$ is at least $-\cos x$. Apply Jensen in $y$. The cylinder mean bounds the essential supremum from below.
+
+More precisely, put $v=f/(1-f)$ and
+\[
+ E=\int\left(\int\frac{dy}{v(x,y)}\right)^{-1}dx .
+\]
+Then the limiting interval is $[0,E/(1+E)]$. The minus candidates are exactly the polynomials of $y$-average one. Weighted Cauchy--Schwarz in $y$ bounds their cost below by $E$. For the reverse inequality take
+\[
+ q_\varepsilon(x,y)=\frac{(v(x,y)+\varepsilon)^{-1}}
+ {\int(v(x,t)+\varepsilon)^{-1}\,dt},\qquad \varepsilon>0.
+\]
+It is bounded for fixed $\varepsilon$ and has $y$-average one. Approximate $q_\varepsilon-1$ in ordinary $L^2$ by finite sums with nonzero $y$-frequencies. This also approximates in $L^2(v+\varepsilon)$ since $v$ is bounded. The cost of $q_\varepsilon$ in that weight is the integral defining $E$ with $v+\varepsilon$ in place of $v$. It tends to $E$ by dominated convergence, using $\lVert v\rVert_\infty+1$ as a bound for the reciprocal inner integral for $0<\varepsilon\le1$. This proves the claimed formula by Lemma~\ref{range}.
+\end{proof}
+
+Here test 2 always holds since $v$ is bounded. Test 1 fails already with $B$ the entire horizontal axis. We proved $U(B)=0$, while $\sqrt w\,\mathbf1_{\{\cos x\le-1/2\}}$ is a nonzero $L^2$ vector perpendicular to $V(B^c)$ by integration in $y$. The example extends to $d>2$ by ignoring the extra variables in the symbol, averaging over all variables except $x$ in the lower bound and keeping zeros just on the first coordinate axis.
+
+\paragraph{A failure at the puncture.}
+Both global polynomial domains can be nontrivial even when test 2 fails. In two small disjoint discs about $(0,\pi)$ and $(\pi,0)$ take smooth cutoffs $\phi,\psi$ supported there, between zero and one and equal to one near their respective centers. Put
+\[
+ f=(1-\phi-\psi)/2+\phi\sin^2(x/2)+\psi\cos^2(y/2).
+\]
+Then $1-e^{ix}$ and $1-e^{iy}$ are plus and minus witnesses respectively, since on the first disc $f\ge\sin^2(x/2)$ and on the second $1-f\ge\sin^2(y/2)$, with the opposite colours bounded below. Put all nonzero horizontal frequencies among the ones and all nonzero vertical frequencies among the zeros. A finite-cost plus polynomial must vanish at $x=0$ on an interval in $y$ by the inverse square singularity, hence on that whole circle. But its constant coefficient in $y$ there would be one for a normalized candidate, since all other horizontal frequencies are forbidden. The minus case exchanges the coordinates. Thus the limiting interval is $[0,1]$ whatever the remaining bits.
+
+\section{Verification and credits}
+The arguments in this paper are written proofs. The table gives the scope of the accompanying evidence at publication.
+\begin{center}\small
+\begin{tabular}{@{}p{.58\linewidth}p{.36\linewidth}@{}}
+\toprule
+Statement & Verification scope\\
+\midrule
+Theorems~\ref{as} and \ref{all}, both full prediction criteria & Written proofs only\\
+Lemmas~\ref{range} and \ref{trace}, extrema and stationary partitions & Written proofs only\\
+Proposition~\ref{mask}, passage to observation subsets & Written proof only\\
+Corollary~\ref{smooth}, Proposition~\ref{axis} and other examples & Written proofs only\\
+Finite matrix identities and shell comparisons below & Exact rational arithmetic\\
+\bottomrule
+\end{tabular}
+\end{center}
+The exact check \texttt{odds/plane.py} restricts the planar kernel to a $3\times3$ square. For all 256 exteriors it compares inclusion-exclusion with the two Schur minima for the finite odds matrices $K_F^{-1}-I$ and $(I-K_F)^{-1}-I$. It checks the shell inequality for all $4^8$ assignments of the neighbours to observed ones, observed zeros, hidden sites and shell. These finite checks certify no infinite limit.
+
+AI systems developed the arguments, code and text under Sinity's direction. Separate AI readings checked the proofs. There has been no independent human review. The literature search on 28 December 2026 was not exhaustive. No priority is claimed.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{CY} M. Chae and H.~J. Yoo.
+\href{https://doi.org/10.4036/iis.2009.377}{Glauber and Kawasaki dynamics for determinantal point processes in discrete spaces}. \textit{Interdiscip. Inform. Sci.} 15 (2009), 377--388.
+\bibitem{LS} R. Lyons and J.~E. Steif.
+\href{https://rdlyons.pages.iu.edu/pdf/dyn.pdf}{Stationary determinantal processes: phase multiplicity, Bernoullicity, entropy, and domination}.
+\textit{Duke Math. J.} 120 (2003), 515--575. See also the \href{https://rdlyons.pages.iu.edu/errata/dyn.pdf}{errata}.
+\bibitem{S} A.~V. Semenov.
+\href{https://arxiv.org/abs/2503.18131}{Hereditary completeness for systems of exponentials in weighted $L^2$-spaces}. arXiv:2503.18131.
+\bibitem{ST} T. Shirai and Y. Takahashi.
+\href{https://doi.org/10.1214/aop/1055425789}{Random point fields associated with certain Fredholm determinants II: fermion shifts and their ergodic and Gibbs properties}.
+\textit{Ann. Probab.} 31 (2003), 1533--1564.
+\bibitem{Q} Sinity.
+\href{https://sinity.github.io/math/papers/quasilocality.pdf}{Finite-range determinantal processes on the line are quasi-local}. Research preprint (2026).
+\bibitem{P} Sinity.
+\href{https://github.com/Sinity/determinantal-entropy/blob/67a587897994e90adbf293949240847b98e05025/remote-past.pdf}{The remote past of a stationary determinantal process}. Research preprint (2026).
+\bibitem{Y} H.~J. Yoo.
+\href{https://arxiv.org/abs/math/0506189}{A variational principle in the dual pair of reproducing kernel Hilbert spaces and an application}. arXiv:math/0506189.
+\end{thebibliography}
+\end{document}
