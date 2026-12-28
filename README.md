@@ -11,6 +11,7 @@ two states, and two papers about predicting one-dependent sequences.
 | [The sine process maximizes entropy](sine-variance.pdf) ([source](sine-variance.tex)) | Among stationary processes whose counts vary no more, the discrete sine process has the largest entropy; a formula for it | Written, with a [numerical check](sine_check.py) |
 | [Random exponentials at critical density](random-sampling.pdf) ([source](random-sampling.tex)) | Exponentials with independently chosen random frequencies of density *t* are complete in *L*²(*E*) exactly if *t* ≥ \|*E*\|; the Rényi entropy rates at orders near 0 | Written |
 | [Pair information of determinantal processes](pair-information.pdf) ([source](pair-information.tex)) | The dependence among all coordinates is at least the sum over pairs, and at most that sum times a logarithm | Written, with a [numerical check](pairs_check.py) |
+| [Finite-range determinantal processes on the line are quasi-local](quasilocality.pdf) ([source](quasilocality.tex)) | Conditional predictions are continuous everywhere. The worst change from distant observations is exponentially small in expectation | Written, with [an abstract lemma in Lean](SpectralSeparation.lean) and [two](exteriors.py) [checks](masks.py) |
 | [Finite range forgets exponentially fast](banded-history.pdf) ([source](banded-history.tex)) | If the kernel has range *b*, the last *w* coordinates predict the next one up to an error exponentially small in *w*, without a spectral gap | Written, with a [numerical check](banded_check.py) |
 | [Predicting one-dependent bits with a short memory](short-memory.pdf) ([source](short-memory.tex)) | The worst extra loss from remembering only the last *w* bits decays like 1/*w* | Written, with one [certified constant](enclose.py) |
 | [The exact price of predicting from a few fresh reads](fresh-reads.pdf) ([source](fresh-reads.tex)) | The largest total loss of a predictor that rereads only a few symbols at each site, for all budgets and weights | Written, with a [check](reads_check.py); for bits with equal budgets also in [Lean](FreshReads.lean) |
@@ -66,6 +67,23 @@ mutual informations of all pairs. Then
 variances of the bits and *C* is an absolute constant. The kernel is any
 Hermitian matrix between 0 and *I*, of any size. The constant 1 on the left
 is best possible, and the logarithm on the right cannot be omitted.
+
+## Conditional probabilities and distant observations
+
+Reveal a word around a missing bit. How far apart can the predictions be
+if you change everything beyond the word? For stationary determinantal
+processes of finite range on the line, that spread tends to zero uniformly.
+Its mean over the inner word decays exponentially even if you may erase
+any of the observations. For the symbol (1 + cos θ)/2, the largest spread
+over words of radius *n* is exactly 1/(2*n* + 1) for two sides and
+1/(4*n* + 2) for the past.
+
+These are sufficient conditions in [Lyons and Steif, Question 9.8](https://rdlyons.pages.iu.edu/pdf/dyn.pdf#page=54).
+Theorem 7 also proves continuity for any observation set on the integer
+lattice in any dimension if the symbol and its complement are comparable
+to isolated positive powers of distance near finitely many contacts and
+are bounded away from zero elsewhere. The exponential estimate is for
+finite range on the line. The paper gives no classification for general symbols.
 
 ## Finite range
 
@@ -145,7 +163,18 @@ with unit weights and equal budgets (`Exact.exactFinite`, `upperExpected` and
 `entropy-extremes.pdf`, `sine-variance.pdf`, `random-sampling.pdf`,
 `pair-information.pdf`, `banded-history.pdf` and `short-memory.pdf` are written proofs only.
 
+In `quasilocality.pdf`, the theorems have written proofs. Lean checks
+the abstract real pairing argument in Lemma 5 under the stated recurrences,
+first-order convergence, residual decay and window bounds. It does not
+construct the finite convolution or prove the probabilistic conclusions.
+
 ## Reproduce the checks
+
+For the quasi-locality paper run `python3 -IB exteriors.py` and `python3 -IB masks.py`
+from this directory with Python 3.9 or later. These exact finite checks
+cover seven eleven-site laws and three nine-site laws respectively.
+Both scripts, the Lean module and its check script are licensed under
+Apache 2.0. The Lean command below checks all six axiom reports.
 
 From the repository root, with Git and Elan installed, use Lean and
 Mathlib 4.37.1. The Mathlib checkout supplies the pinned Lean toolchain.
@@ -158,6 +187,7 @@ lake exe cache get
 lake env lean -j1 ../Pair.lean
 lake env lean -j1 ../FreshReads.lean
 lake env lean -j1 ../IntervalPacking.lean
+lake env bash ../check.sh
 ```
 
 The expected commit is `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`.
@@ -170,4 +200,4 @@ print the axioms of their main theorems, with the same result.
 To build a paper from the repository root with TeX Live 2025, run
 `pdflatex -halt-on-error` three times on its `.tex` file.
 The texts of `common-words`, `entropy-extremes`, `sine-variance`,
-`random-sampling`, `pair-information`, `banded-history`, `short-memory` and `fresh-reads` are available under CC BY 4.0.
+`random-sampling`, `pair-information`, `banded-history`, `short-memory`, `fresh-reads` and `quasilocality` are available under CC BY 4.0.

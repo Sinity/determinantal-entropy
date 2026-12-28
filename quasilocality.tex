@@ -1,0 +1,356 @@
+% Copyright 2026 Sinity. Licensed under CC BY 4.0.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,xcolor,booktabs}
+\definecolor{ink}{HTML}{135675}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Finite-range determinantal processes on the line are quasi-local},pdfauthor={Sinity}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert_2}
+\newcommand{\real}{\operatorname{Re}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{Finite-range determinantal processes\\on the line are quasi-local}
+\author{Sinity}
+\date{28 December 2026\\[3pt]\small Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a stationary determinantal process on the integers, predict the bit at the origin from all other bits or from the past. If the kernel has finite range, the prediction has a version continuous at every configuration. The largest change obtainable by varying the observations beyond distance $n$ decays exponentially in expectation over the inner word. Its maximum over words can decay as slowly as $1/(2n+1)$ for two-sided prediction. The continuity theorem also holds for measurable symbols $f$ for which $f$ and $1-f$ are each comparable to the squared modulus of a polynomial. In any lattice dimension we allow finitely many isolated contacts of arbitrary positive power order with either endpoint. These results give sufficient conditions in Question~9.8 of Lyons and Steif. The proof separates two possibly unbounded sequences by repeatedly commuting a finite convolution with a smooth cutoff.
+\end{abstract}
+
+\section{How much can the exterior change?}
+Even if two sites are independent, observing the bits between them can make one informative about the other. Fix a word near the origin. How far apart can the predictions at the origin be for two completions of this same word? We will take the worst pair of completions \emph{before} averaging over the word.
+
+Write $\T=\{z:|z|=1\}$ with normalized Haar measure. Under the Fourier map sending the $j$th basis vector to $z^j$, let $K$ on $\ell^2(\Z)$ be multiplication by a measurable $f:\T\to[0,1]$. Thus $K_{ij}=\widehat f(i-j)$. The stationary determinantal law of $X\in\{0,1\}^{\Z}$ is specified by
+\[
+ \Prb(X_i=1\text{ for every }i\in F)=\det K_F
+ \qquad(F\subset\Z\text{ finite}),
+\]
+where $K_F$ denotes compression. See \cite{LS} for the construction. Throughout, the observed set $T$ is either $\Z\setminus\{0\}$ or $\{i:i<0\}$. Let $T_n=T\cap[-n,n]$, $n\ge0$, and put
+\[
+ g=\Prb(X_0=1\mid X_T),\qquad
+ D_n(w)=\mathop{\rm ess\,sup}_{X_{T_n}=w}g-
+        \mathop{\rm ess\,inf}_{X_{T_n}=w}g .
+\]
+These bounds use the law conditioned on the indicated word of positive probability. Write $D_n=D_n(X_{T_n})$. They are independent of the choice of version.
+
+\begin{theorem}\label{main}
+Suppose $K$ has finite range, equivalently $f$ is a trigonometric polynomial up to null sets. For each of the two observation sets,
+\begin{enumerate}
+\item $g$ has an everywhere continuous version in the product topology, and $\max_w D_n(w)\to0$.
+\item There are $C,c>0$ depending on $f$ such that $\E D_n\le C e^{-cn}$.
+\end{enumerate}
+For $f(e^{i\theta})=(1+\cos\theta)/2$ the exact maximum is $1/(2n+1)$ for two sides and $1/(4n+2)$ for the past.
+\end{theorem}
+
+Write $u\asymp v$ if $cv\le u\le Cv$ almost everywhere for some $0<c\le C<\infty$.
+\begin{theorem}\label{rough}
+The first conclusion of Theorem~\ref{main} holds whenever
+\begin{equation}\label{comp}
+ f\asymp |P|^2,\qquad 1-f\asymp |Q|^2
+\end{equation}
+for nonzero polynomials $P,Q$, possibly constant.
+\end{theorem}
+
+Every nonconstant real analytic symbol satisfies \eqref{comp}. Each of $f$ and $1-f$ has finitely many zeros of even order on the circle. Take each root with half that order in the corresponding polynomial. The quotients extend to strictly positive continuous functions. In particular this proves the first assertion of Theorem~\ref{main} from Theorem~\ref{rough}. Constant symbols give independent bits with a constant prediction, including the two deterministic laws.
+
+For a discontinuous example start with the first harmonic in Theorem~\ref{main} and replace $f$ by $wf/(1-f+wf)$, where $w$ takes values $1$ and $2$ on the two open semicircles separated by the imaginary axis. Both comparisons persist. We give no exponential estimate for general symbols satisfying \eqref{comp}.
+
+\paragraph{Relation to earlier work.}
+Lyons and Steif \cite[\S\S6,9]{LS} ask in Question~9.8 when these predictions have continuous or almost surely continuous versions. They call the two properties for everywhere continuity quasi-locality and one-sided quasi-locality. They explain how Shirai and Takahashi \cite[Theorem~6.2]{ST} give both when $f$ stays away from $0$ and $1$. Yoo \cite[\S2]{Y} develops a dual variational method with a bounded interaction operator and continuous point evaluations in its energy completion. The usual interaction multiplier $f/(1-f)$ can be unbounded here, as can its reciprocal. We work directly with the two bounded operators $K$ and $I-K$. The number and multiplicities of contacts with either endpoint are unrestricted in the polynomial case.
+
+The entropy estimate in \cite{B} controls average loss from forgetting the remote past, with constants uniform in the bandwidth. Averages over exteriors alone do not control the spread on a cylinder of two-sided observations. Our estimate on that spread uses a positive pattern probability that can depend on the symbol. Theorem~\ref{dim} below extends continuity to isolated power laws in every dimension. A classification for arbitrary measurable symbols remains beyond these results.
+
+\section{Finite predictions and their energy}
+Except for the constant cases, all symbols under consideration have $0<f<1$ almost everywhere. Then $0<K_F<I$ for every finite $F$ by integration against the squared modulus of a nonzero trigonometric polynomial. Write $Z$ for the diagonal indicator of the zero sites of a word on $F$. Inclusion and exclusion, or expansion in the diagonal entries, gives its probability as
+\[
+ (-1)^{\operatorname{tr}Z}\det(K_F-Z).
+\]
+It is positive since $2(K_F-Z)=(I-2Z)+(2K_F-I)$ is invertible, the first summand being unitary and the second of norm less than one.
+
+For $F\subset T$ let $q_F$ be the prediction given its word. On a fixed word $w$ on $T_n$, the width $D_n(w)$ equals the supremum minus the infimum of $q_{T_N}$ over all $N\ge n$ and all extensions of $w$. Indeed each finite prediction averages $g$ on a positive subcylinder, while $q_{T_N}\to g$ almost surely by martingale convergence. Equivalently take the limit of widths at common outer radius $N$, since the extrema expand under refinement. Moreover
+\[
+ \widetilde g(x)=\limsup_{N\to\infty} q_{T_N}(x|_{T_N})
+\]
+is a version lying within the essential bounds on \emph{every} such cylinder, at every point. It is continuous wherever the widths tend to zero. If they tend to zero everywhere, they do so uniformly by compactness, since the widths are decreasing continuous functions of the configuration. In that case the oscillation of $\widetilde g$ on each cylinder is exactly $D_n(w)$.
+
+Use the inner product conjugate linear in the first entry. Given $F$ and its word, take $u$ supported on $F\cup\{0\}$ with $u_0=1$ and $(Ku)_i=Z_{ii}u_i$ on $F$. This uniquely specifies $u_F=-(K_F-Z)^{-1}K_{F0}$. By the Schur complement in the probability ratio after adding a one at the origin,
+\[
+ q_F=(Ku)_0 .
+\]
+Split $u=a+b$ with $a$ on the ones and the origin, $b$ on the zeros. Then
+\begin{equation}\label{energy}
+ r=Ka-(I-K)b,\qquad r|_F=0,\qquad
+ q_F=r_0=\real\ip{a-b}{r}=\ip a{Ka}+\ip b{(I-K)b}.
+\end{equation}
+Disjointness removes the identity cross term and self-adjointness cancels the real parts of the other two.
+
+\paragraph{Comparison convention.}
+From now on $a,b,r$ denote the differences of these vectors for two extensions agreeing on $T_n$. The residual still vanishes on $T_n$, and $r_0$ is their prediction difference. Both $a_0$ and $b_0$ are zero. Within $[-n,n]$, $a$ is supported on observed ones and $b$ on observed zeros. We need no disjointness outside. By the triangle inequality applied to the pair of energy vectors $(K^{1/2}a,(I-K)^{1/2}b)$,
+\begin{equation}\label{budget}
+ \ip a{Ka}+\ip b{(I-K)b}\le4 .
+\end{equation}
+
+\paragraph{Allowing holes.}
+We prove both estimates in a stronger form. On $[-n,n]\setminus\{0\}$ take a mask $v$ with letters $0,1,*$, the last meaning unobserved. Write $W_n(v)$ for the diameter of all finite predictions that agree with the mask exactly inside and observe arbitrary finite sets outside. Thus one may change even \emph{which} distant sites are observed. Formulae \eqref{energy}--\eqref{budget} apply with $T_n$ replaced by the non-star sites, and both vectors vanish at each inner star. In particular $D_n(w)\le W_n(v)$ when $v$ records $w$ with stars off $T$.
+
+We show $\max_v W_n(v)\to0$ under \eqref{comp}. Consequently the finite predictions on increasing windows converge uniformly on the compact space of infinite masks, giving a continuous function there. On every fixed observation set it gives a version by martingale convergence. In the finite-range case, we also bound the expectation of the maximum of $W_n(v)$ over all masks made by erasing any subset of the inner bits of a single realization. This maximum involves only finitely many masks.
+
+\section{Cutting off sequences of finite energy}
+Let $S$ be the shift $(Sx)_i=x_{i-1}$, so $P(S)$ has multiplier $P(z)$. We write $P$ for either. In \eqref{comp} we can discard all roots off the circle. From now to the end of Section~\ref{proof}, $P,Q$ have only unit roots, with constants allowed. Their root sets are disjoint, since $1\le C(|P|^2+|Q|^2)$ holds everywhere by continuity. Write
+\[
+ K=P^*MP,\qquad I-K=Q^*LQ
+\]
+where $M,L$ have multipliers $f/|P|^2,(1-f)/|Q|^2$. Both are bounded and bounded below by a positive constant.
+
+\begin{lemma}\label{normal}
+Let $P$ be as above. Suppose $\norm{Pa_k}$ is bounded and for each $i$ in a set $U$ one has $a_k(i)=0$ for all sufficiently large $k$ depending on $i$. After subtraction of bilateral solutions of $Ph=0$ vanishing on $U$, some subsequence converges pointwise to $a$ with $a|_U=0$, and $Pa_k\rightharpoonup Pa$ in $\ell^2$.
+\end{lemma}
+\begin{proof}
+For degree $s=0$ use coordinate bounds directly. Otherwise bilateral solutions form a space $\mathcal H$ of dimension $s$, parametrized by values at $0,\ldots,s-1$ since both end coefficients are nonzero. Let $h_k$ agree with $a_k$ there. On each fixed finite interval $a_k-h_k$ stays bounded by solving the recurrence in both directions with bounded inhomogeneous term $Pa_k$.
+
+Finitely many evaluations on $U$ span the restrictions of all these evaluations to $\mathcal H$. On these test sites $h_k$ stays bounded. Split $\mathcal H$ into their common kernel and a fixed complement. The complement part of $h_k$ is bounded by the test values by finite dimensionality. Subtract just the kernel part from $a_k$. This preserves the required zeros and the filtered sequence, and now every coordinate stays bounded. Extract a diagonal subsequence. Finite shifts pass to pointwise limits and the uniform $\ell^2$ bound on the outputs upgrades coordinate convergence to weak convergence by density of finite vectors.
+\end{proof}
+
+Fix a real smooth function $\chi$ equal to one on $[-1,1]$ and zero outside $[-2,2]$. Let $X_N$ multiply the $i$th coordinate by $\chi(i/N)$.
+\begin{lemma}\label{cut}
+If $Pa\in\ell^2$, then $a_i=O((1+|i|)^{\deg P})$ and $P X_N a\to Pa$ in $\ell^2$.
+\end{lemma}
+\begin{proof}
+The constant case is immediate. Otherwise write $R_\lambda(z)=(z-\lambda)^{t_\lambda}$ for each distinct root with its multiplicity. Since the polynomials $P/R_\lambda$ have no common root, there are polynomials $B_\lambda$ with $\sum_\lambda B_\lambda P/R_\lambda=1$. Thus $a$ is a sum of $v_\lambda=B_\lambda(S)(P/R_\lambda)(S)a$ with $R_\lambda(S)v_\lambda\in\ell^2$. It suffices to prove the assertion for one factor and its vector, then apply the remaining bounded factors. Modulation $v_i=\lambda^{-i}y_i$ reduces this to $\Delta^t y\in\ell^2$ for $\Delta=S-I$ and $t=t_\lambda$.
+
+For $0\le j<t$ we have at both ends of the line
+\[
+ (\Delta^j y)_i=o\bigl(|i|^{t-j-1/2}\bigr).
+\]
+Indeed for $j=t-1$ sum the differences, splitting off a fixed initial interval and bounding the rest by $O(\sqrt{|i|})$ times an arbitrarily small tail norm. Repeated summation gives the lower orders. This proves the growth assertion. In the product rule for $\Delta^t(X_N y)$ the term with no differences on the cutoff tends to $\Delta^t y$ in $\ell^2$ by dominated convergence. Each term with $l\ge1$ cutoff differences is supported on $N-O(t)\le |i|\le 2N+O(t)$ and is bounded by $O(N^{-l})$ times a translate of $|\Delta^{t-l}y|$. Hence it is uniformly $o(N^{-1/2})$ on $O(N)$ sites. This product rule follows by iterating $\Delta(uv)=(\Delta u)Sv+u\Delta v$.
+\end{proof}
+
+\section{Separating the two endpoints}\label{proof}
+The two limits in Lemma~\ref{cut} do not justify pairing a small $\ell^2$ error against a growing sequence. We first prove the estimate that permits the mixed pairing.
+
+\begin{lemma}\label{sep}
+Let $H$ be a self-adjoint finite convolution. Suppose $a,b$ have polynomial growth, $Ha,(I-H)b\in\ell^2$, and
+\[
+ H X_N a\longrightarrow Ha,\qquad (I-H)X_N b\longrightarrow (I-H)b
+ \quad\text{in }\ell^2 .
+\]
+Then $\ip b{[H,X_N]a}\to0$.
+\end{lemma}
+\begin{proof}
+Put $C_0=X_N$ and $C_{j+1}=HC_j-C_jH$. These are finite matrices, with $C_j^*=(-1)^j C_j$. If the range is $d$, their row and column indices have absolute value at most $2N+jd$. Also
+\begin{equation}\label{operator}
+ \|C_j\|_{\ell^2\to\ell^2}=O_j(N^{-j}).
+\end{equation}
+Indeed, commuting $S^k$ with multiplication by $v$ followed by $S^l$ gives multiplication by $S^kv-v$ followed by $S^{k+l}$. Expand $H$ in finitely many shifts. Each commutation therefore adds one bounded-step difference to the cutoff, giving \eqref{operator} by the derivative bound of order $j$.
+
+For each fixed $j\ge1$, both $C_j a$ and $C_j b$ tend to zero in $\ell^2$. For $j=1$ use the assumed limits and strong convergence of $X_N$ on $\ell^2$, replacing $H$ by $H-I$ for $b$. For the induction use $C_{j+1}a=HC_j a-C_j Ha$ and \eqref{operator}, again using $H-I$ for $b$.
+
+Now expand finite sums to get, for $j\ge1$,
+\begin{equation}\label{step}
+ \ip b{C_j a}-\ip b{C_{j+1}a}
+ =\ip{(I-H)b}{C_j a}+\ip{C_j^* b}{Ha}=o(1).
+\end{equation}
+The right side only pairs square-summable vectors. If both sequences grow as $O((1+|i|)^s)$, restrict them to the support of $C_J$ and use \eqref{operator} to obtain $|\ip b{C_J a}|=O_J(N^{2s+1-J})$. Fix $J>2s+1$ and telescope \eqref{step} from $1$ to $J-1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rough}]
+If uniform decay of $W_n$ fails, choose comparison pairs with radii tending to infinity and $r_0\ge\delta>0$, interchanging the pair if necessary. Pass to a subsequence on which each inner mask coordinate eventually stabilizes. Use Lemma~\ref{normal} separately for the two sequences, taking as forbidden sets the complements in $\Z$ of the limiting ones and zeros, respectively. In particular both sets contain the origin. The required bounds on $Pa_k,Qb_k$ follow from \eqref{budget}. The resulting limits $a,b$ have disjoint supports. The \emph{original} residuals converge weakly to
+\[
+ r=A-B,\qquad A=P^*M(Pa),\qquad B=Q^*L(Qb).
+\]
+Indeed the subtractions leave the filtered vectors unchanged. Thus $r_0\ge\delta$ while $r$ vanishes on all observed sites of the limiting mask. Only square-summable inputs are passed to $M,L$.
+
+To apply Lemma~\ref{sep} even for a nonlocal $K$, construct a finite convolution $H$ with real symbol $h$ satisfying
+\[
+ h=U|P|^2,\qquad 1-h=V|Q|^2
+\]
+for real-valued Laurent polynomials $U,V$. The Laurent polynomials $|P|^2$ and $|Q|^2$ are coprime since their only roots in $\mathbb C\setminus\{0\}$ are their disjoint unit roots. Use B\'ezout's identity and take real parts on the circle. No positivity of $H$ is needed. By Lemma~\ref{cut} the hypotheses of Lemma~\ref{sep} hold, since $Ha=UP^*Pa$ and $(I-H)b=VQ^*Qb$.
+
+Let $D$ be the multiplier $(f-h)/(\overline Q P)$. It is bounded because
+\[
+ |f-h|\le C\min(|P|^2,|Q|^2)\le C|P Q|.
+\]
+Consequently
+\[
+ A=Ha+Q^*D(Pa),\qquad B=(I-H)b-P^*D^*(Qb).
+\]
+These are identities of bounded multipliers acting on $Pa,Qb$, respectively, obtained by dividing the symbol identities by $P$ or $Q$ almost everywhere. They avoid applying a nonlocal $K$ to growing sequences.
+
+By support, $0=\real\ip{X_N(a-b)}{A-B}$. Its diagonal terms converge by Lemma~\ref{cut} to
+\[
+ \ip{Pa}{M Pa}+\ip{Qb}{L Qb}.
+\]
+Substitute the last formulas for $A,B$ in the mixed terms only. Disjointness removes $\ip{X_N a}b$, leaving
+\[
+ \real\left(\ip b{[H,X_N]a}
+   +\ip{P X_N a}{D^*Qb}-\ip{Q X_N b}{D Pa}\right).
+\]
+The commutator tends to zero by Lemma~\ref{sep}. The other terms have opposite real limits by Lemma~\ref{cut}. Hence the sum of energies is zero, forcing $Pa=Qb=0$ and so $r=0$, a contradiction.
+\end{proof}
+
+\section{Exponential decay for a random inner word}
+Return to an exact trigonometric degree $m\ge1$. Here we use \emph{full} polynomial factors $P,Q$ with $K=P^*P$ and $I-K=Q^*Q$, of degree $m$ and with nonzero constant terms. To see the factorization, multiply the symbol by $z^m$ to get a polynomial of degree $2m$ nonzero at zero. Its off-circle roots pair under reciprocal conjugation, and its circle roots have even multiplicity by nonnegativity. Choose one from each pair and half of each circle multiplicity. The squared modulus of the resulting factor agrees with the symbol up to a positive constant by comparison of roots. Rescale and repeat for $1-f$.
+
+For a comparison put $e_j=|(Pa)_j|^2+|(Qb)_j|^2$, so $\sum e_j\le4$. Call a block of $12m$ consecutive sites successful if the sampled bits there are $6m$ zeros followed by $6m$ ones in increasing order. Cut at the join. The argument works simultaneously after any erasures in the block.
+
+\begin{lemma}\label{block}
+On the central $4m$ sites of a successful inner block the sum of $|a_j|^2+|b_j|^2$ is at most a fixed constant times the sum of $e_j$ over the whole block.
+\end{lemma}
+\begin{proof}
+Move the cut to between $0$ and $1$ in local coordinates. We have $a_j=0$ on $[1-6m,0]$ and $b_j=0$ on $[1,6m]$. Recover $a_1,\ldots,a_{2m}$ successively from $(Pa)_1,\ldots,(Pa)_{2m}$ by the nonzero constant coefficient. Recover $b_0,b_{-1},\ldots,b_{1-2m}$ from $(Qb)_m,(Qb)_{m-1},\ldots,(Qb)_{1-m}$ by the nonzero last coefficient. These are fixed finite linear maps.
+\end{proof}
+
+Use a successful block on each side inside the window, all their sites at distance greater than $2m$ from the origin. Let $I$ be the interval between their cuts and $A=1_I a$, $B=1_I b$. Let $E$ be the sum of $e_j$ \emph{strictly between the two whole blocks}, excluding both blocks, and $F$ their combined energy. Then
+\begin{equation}\label{growth}
+ |r_0|^2\le C_0 E,\qquad
+ E\le \norm{PA}^2+\norm{QB}^2\le C_1 F .
+\end{equation}
+Indeed $r_0=(P^*Pa-Q^*Qb)_0$ uses outputs within distance $m$, and the outputs counted in $E$ are unchanged by truncation. For the last bound, disjoint supports and $\ip{A-B}r=0$ give
+\[
+ \norm{PA}^2+\norm{QB}^2
+ =\real\ip{A-B}{K(A-a)-(I-K)(B-b)} .
+\]
+Only pairs straddling a cut within distance $m$ contribute. Bound each product by half the sum of squares and apply Lemma~\ref{block}. All constants are independent of the word and extensions.
+
+On each side place disjoint candidate blocks separated by $m$ unused sites, beginning beyond distance $2m$. There are $N\ge n/(13m)-2$ trials per side, taking equal counts. Pair successes from inside out until a side runs out, obtaining $k$ pairs. The next interior contains the preceding interior and \emph{both} preceding blocks as disjoint sets. Thus
+\[
+ E_{j+1}\ge E_j+F_j\ge (1+1/C_1)E_j .
+\]
+Since $E_k\le4$, \eqref{growth} gives $|r_0|\le C_2\rho^k$ for $\rho=(1+1/C_1)^{-1/2}<1$, increasing $C_2$ to cover $k=0$. This bounds every $W_n$ obtained by erasures of the sampled word.
+
+Within each side the success indicators are independent by block diagonality of the compressed kernel and the pattern determinant. Each has the same positive probability $p$. If the counts are $k_-,k_+$, then $\rho^k\le\rho^{k_-}+\rho^{k_+}$. The expected maximum over erasures is at most $2C_2(1-p+p\rho)^N$. This proves the exponential assertion of Theorem~\ref{main}.
+
+\section{The exact worst word at range one}
+For the stated first harmonic, the diagonal of $K$ is $1/2$ and both adjacent entries are $1/4$. Cifarelli and Fortini \cite{CF} give predictive recursions for one- and two-dependent processes. We derive the scalar recursion here to optimize the spread over completions.
+
+Deleting the origin separates the two arms. In the Schur complement for $q_{T_N}$, eliminate each arm from its far end towards zero. Each contributes a correction, subtracted from $1/2$. Starting with $x=0$, a one or zero respectively updates it to
+\[
+ T_\pm(x)=\frac{1/16}{\pm1/2-x}
+\]
+since the preceding elimination subtracts $x$ from the next diagonal entry of $K_F-Z$. Both maps preserve $[-1/4,1/4]$. Inputs separated by $h$ give outputs separated by at most $h/(1+4h)$: the product of the two absolute denominators is smallest when one input is the endpoint nearest the pole. Iterating $n$ common steps from separation at most $1/2$ leaves at most $1/(2+4n)$ per arm.
+
+This bound is attained in the limit on the all-ones inner word. Indeed $T_\pm^j(0)=\pm j/(4j+4)$, so long constant tails approach the two endpoints. The positive endpoint is fixed by $T_+$, giving equality at every common step in the limit. The two arms can use the same extremizing tails simultaneously. The finite-width characterization in Section~2 now gives the exact maxima in Theorem~\ref{main}. This calculation uses limits of positive cylinders and assigns no conditional meaning to a single null event.
+
+\section{Isolated power laws in any dimension}\label{powers}
+We give a second proof of continuity. Working on the Fourier side avoids polynomial factorization and permits nonintegral orders. A single smooth cutoff can leave a nonvanishing error at a critical order. Averaging over scales removes it.
+
+\begin{theorem}\label{dim}
+Let $K$ on $\ell^2(\Z^d)$ have multiplier $0\le f\le1$ on $\T^d$, $d\ge1$. Suppose $f$ and $1-f$ are each comparable to a weight $w$ of the following kind, with possibly different weights. On finitely many disjoint small balls about points $\xi$, take $w(x)=\operatorname{dist}(x,\xi)^{\alpha_\xi}$ with arbitrary $\alpha_\xi>0$, and elsewhere take $w=1$. The two lists of centres are disjoint. Then the finite predictions extend continuously to all ternary masks off the origin. In particular every fixed observation set has an everywhere continuous version.
+\end{theorem}
+Use flat torus distance and shrink the balls to make them all disjoint, which changes comparisons only by constants. The finite identities of Section~2 apply verbatim with cubes in place of intervals. This theorem concerns continuity alone. In several variables a trigonometric polynomial can have nonisolated zeros or different orders in different directions.
+
+\subsection*{Regularization at the contacts}
+Write $L^2(w)$ for squared integrability against $w$ times Haar measure. Given $A\in L^2(w)$, define a distribution $E(A)$ by integrating $A$ against a smooth test function modified as follows. In each contact ball put
+\[
+ \beta=(\alpha_\xi-d)/2,\qquad q=\max(0,\lfloor\beta\rfloor+1).
+\]
+Subtract the Taylor polynomial at the centre through degree $q-1$ inside the ball only, subtracting nothing if $q=0$. The remainder is $O(|x-\xi|^q)$ there. Since $2q-\alpha_\xi>-d$, weighted Cauchy--Schwarz gives a continuous functional on smooth tests, and each test is weakly continuous in $A$. Let $\mathcal V$ be the span of derivatives of point masses of orders $<q$ at their respective centres. For smooth $A$ its ordinary distribution differs from $E(A)$ by an element of $\mathcal V$.
+
+Choose a real even smooth compactly supported $\psi$ on $\mathbb R^d$, one near zero. Let $T_k$ multiply Fourier coefficients at $j$ by $\psi(j/2^k)$, and set $S_m=m^{-1}\sum_{k=1}^m T_k$.
+\begin{lemma}\label{dyadic}
+For any $v\in\mathcal V$, $S_m(E(A)+v)\to A$ in $L^2(w)$.
+\end{lemma}
+\begin{proof}
+The output at each scale is a trigonometric polynomial. Write $N=2^k$. Its convolution kernel $H_N$ for $T_k$ satisfies, for any multi-index $\gamma$ and any $L>0$,
+\begin{equation}\label{rapid}
+ |\partial^\gamma H_N(x)|\le C_{\gamma,L} N^{d+|\gamma|}
+ (1+N\operatorname{dist}(x,0))^{-L}.
+\end{equation}
+Indeed sum the $O(N^d)$ differentiated Fourier terms directly near zero. Away from zero multiply by $(1-e^{ix_l})^p$ in a largest angular coordinate. This takes $p$ differences of the coefficients, each costing a factor $N^{-1}$ by smoothness, giving the estimate for arbitrarily large integers $p$.
+
+Split $A$ into the part outside the balls, where ordinary $L^2$ convergence suffices, and one part per ball. Translate the centre in question to zero and use $|x|$ for torus distance to it. Then $w(x)\le C|x|^\alpha$ globally. Integrating \eqref{rapid} gives
+\[
+ \|\partial^\gamma H_N(\cdot-y)\|_{L^2(w)}
+ \le C_\gamma N^{|\gamma|-\beta}\qquad(|y|\le N^{-1}).
+\]
+For $|y|<1/N$ apply Taylor's formula in $y$ to $H_N(x-y)$ with the indicated subtractions. By the last bound and Cauchy--Schwarz this part has norm at most
+\[
+ C N^{q-\beta}\int_{|y|<1/N}|A(y)|\,|y|^q\,dy
+ \le C'\|A\|_{L^2(w,\,|y|<1/N)}\longrightarrow0 .
+\]
+For $q=0$ use the translated kernel bound directly.
+
+On the rest of the ball the unsubtracted convolution converges to $A$ restricted to the ball in $L^2(w)$. Indeed for $|y|\ge1/N$ there,
+\[
+ \sqrt{w(x)/w(y)}\le C(1+N\operatorname{dist}(x,y))^{\alpha/2}.
+\]
+Thus \eqref{rapid} and the convolution inequality with an integrable kernel give a uniform operator bound. Convergence follows by density from ordinary $L^2$ convergence for inputs supported away from the centre.
+
+Each remaining subtraction of order $j=|\gamma|<q$ is a multiple of $\partial^\gamma H_N$, with coefficient bounded up to constants by
+\[
+ \int_{1/N\le |y|<\delta}|A(y)|\,|y|^j\,dy ,
+\]
+where $\delta$ is the ball radius. This is $o(N^{\beta-j})$ for $j<\beta$ and $o(\sqrt{k})$ for $j=\beta$. Indeed split at a fixed small radius. The outer part is bounded and the inner part is bounded by an arbitrarily small weighted norm times a constant times $(\int_{1/N}^\delta r^{2j-2\beta-1}\,dr)^{1/2}$. Fixed derivatives in $v$ only add constants to the coefficients. For $j<\beta$ the norm estimate already gives convergence to zero.
+
+For $j=\beta$ let $G_k=\partial^\gamma H_{2^k}$. Then
+\[
+ |\ip{G_k}{G_l}_{L^2(w)}|\le C 2^{-(d+j)|k-l|}.
+\]
+For $k\le l$, bound $G_k$ by its supremum and integrate $|G_l|$ against $C|x|^{d+2j}$ using \eqref{rapid}. Hence for coefficients $c_k=o(\sqrt{k})$ the squared norm of $m^{-1}\sum_{k\le m}c_kG_k$ is at most $C'm^{-2}\sum_{k\le m}|c_k|^2=o(1)$ by summability in $k-l$. There are only finitely many derivatives and centres.
+\end{proof}
+
+\subsection*{Restoring the zero coefficients}
+Suppose comparisons on growing cubes give $r_0\ge\delta>0$ and take a limiting mask as before. Regard the Fourier transforms of the comparison vectors as trigonometric polynomials $A_n,B_n$. By \eqref{budget} take weak limits $A,B$ in $L^2(f),L^2(1-f)$ respectively. Their residuals converge weakly in ordinary $L^2$ to $r=fA-(1-f)B$, since multiplication by $f$ maps $L^2(f)$ boundedly into $L^2$, and likewise for $1-f$. The constant coefficient of $r$ is at least $\delta$ and its coefficients at observed sites vanish.
+
+There exists $a=E(A)+v$ with Fourier coefficients zero outside the limiting ones. Indeed $v_n=A_n-E(A_n)\in\mathcal V$. On every forbidden coefficient test, $v_n$ converges in that coordinate to minus the corresponding coefficient of $E(A)$, because the coefficient of $A_n$ is eventually zero. Choose finitely many of the tests spanning their restrictions to $\mathcal V$. The image of $\mathcal V$ on this finite list is closed. Choose $v$ realizing those limits. Every other forbidden test on $v_n$ is a linear combination of the selected ones, so $v$ realizes its limit too. Construct $b$ from $B$ and the complementary weight in the same way, supported in coefficient space on the limiting zeros.
+
+\subsection*{Separating singular supports}
+The finite pairing $\real\ip{S_m(a-b)}r$ is zero by coefficient support. The diagonal terms converge by Lemma~\ref{dyadic} to $\|A\|_{L^2(f)}^2+\|B\|_{L^2(1-f)}^2$. Consider the real part of
+\[
+ \ip{S_m a}{(1-f)B}+\ip{S_m b}{f A}.
+\]
+Choose a smooth real $h$ zero near the contacts of $f$ and one near those of $1-f$. Replacing $f$ by $h$ in this display changes its real part by $o(1)$, since $|f-h|\le C\sqrt{f(1-f)}$ and the two error terms have opposite real limits by weighted convergence. Now $ha=hA$ and $(1-h)b=(1-h)B$ as distributions. Since $\ip{S_m a}b=0$, the remaining real part is
+\[
+ \real\ip b{(S_m h-h S_m)a}.
+\]
+All pairings here have at least one smooth entry.
+
+In fact the last commutator pairing tends to zero with $T_k$ in place of $S_m$. Split $a$ by smooth cutoffs into an ordinary $L^2$ part and a distribution supported strictly inside the region where $h=0$. Split $b$ similarly inside $h=1$. For the two $L^2$ parts use strong convergence of $T_k$ to the identity. For the singular part $a_s$, the commutator equals $-h T_k a_s$, tending to zero with all derivatives by \eqref{rapid} and positive separation from the support of $h$. Indeed a distribution on the compact torus is bounded by finitely many derivative norms, and one can localize the kernel to a slightly larger neighbourhood of the singular support. For the remaining term move the skew-adjoint commutator onto the singular part of $b$, where it equals $(1-h)T_k b_s$, and use the same estimate. Averaging preserves convergence. Both energies must therefore vanish, contradicting the constant coefficient of $r$. This proves Theorem~\ref{dim}.
+
+\section{Verification and scope}
+The proofs are written arguments. The accompanying programs check the following parts separately.
+\begin{center}
+\small
+\begin{tabular}{@{}p{.34\linewidth}p{.60\linewidth}@{}}
+\toprule
+Statement & Verification\\
+\midrule
+Theorems~\ref{main}, \ref{rough} and \ref{dim} & Written proofs only. No formalization of the probability law, compactness or block estimates.\\[3pt]
+Lemma~\ref{sep} & The abstract real pairing argument is formalized in \texttt{SpectralSeparation.lean}. The concrete finite differences, cutoff limits and growth estimates are proved here.\\[3pt]
+Finite predictions & \texttt{exteriors.py} checks seven symbols on eleven sites. \texttt{masks.py} checks all $3^8$ masks on eight neighbours for three symbols.\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the namespace \texttt{SpectralSeparation.Tests}, use the real part of the inner product, $u=Ha$, $v=(I-H)b$, and $B_j(x,y)=\real\ip{x}{C_j y}$. The lemmas \texttt{swap}, \texttt{split}, \texttt{strong} and \texttt{descend} give adjoint parity, \eqref{step} as an identity of real parts, the induction in norm and the backward iteration. The lemma \texttt{telescope} sums the identity exactly and \texttt{window} uses supplied norm bounds for the last order. The concrete instance of the abstract tests is outside Lean.
+
+The Python checks recover atom probabilities by inclusion and exclusion from principal minors, independently of the prediction recursion. They compare every finite exterior, with outer radius ten for the past and five for two sides in the eleven-site check. They cannot certify an infinite limit.
+
+\paragraph{Authorship.}
+AI systems developed the proofs, software and text under Sinity's direction. Separate AI readings checked the arguments. There has been no independent human review. A literature search on 28 December 2026 was not exhaustive. We make no priority claim.
+
+\begin{thebibliography}{9}
+\bibitem{CF} D.~M. Cifarelli and S. Fortini.
+\href{https://doi.org/10.1016/j.spl.2010.09.012}{Recursive equations for the predictive distributions of some determinantal processes}.
+\textit{Statist. Probab. Lett.} 81 (2011), 8--15.
+\bibitem{LS} R. Lyons and J.~E. Steif.
+\href{https://rdlyons.pages.iu.edu/pdf/dyn.pdf}{Stationary determinantal processes: phase multiplicity, Bernoullicity, entropy, and domination}.
+\textit{Duke Math. J.} 120 (2003), 515--575. See also the \href{https://rdlyons.pages.iu.edu/errata/dyn.pdf}{errata}.
+\bibitem{ST} T. Shirai and Y. Takahashi.
+\href{https://doi.org/10.1214/aop/1055425789}{Random point fields associated with certain Fredholm determinants II: fermion shifts and their ergodic and Gibbs properties}.
+\textit{Ann. Probab.} 31 (2003), 1533--1564.
+\bibitem{B} Sinity.
+\href{https://sinity.github.io/math/papers/finite-range.pdf}{Determinantal processes of finite range forget exponentially fast}. Research preprint (2026).
+\bibitem{Y} H.~J. Yoo.
+\href{https://arxiv.org/abs/math/0506189}{A variational principle in the dual pair of reproducing kernel Hilbert spaces and an application}. arXiv:math/0506189.
+\end{thebibliography}
+\end{document}
