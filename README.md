@@ -11,6 +11,7 @@ two states, and two papers about predicting one-dependent sequences.
 | [The sine process maximizes entropy](sine-variance.pdf) ([source](sine-variance.tex)) | Among stationary processes whose counts vary no more, the discrete sine process has the largest entropy; a formula for it | Written, with a [numerical check](sine_check.py) |
 | [Random exponentials at critical density](random-sampling.pdf) ([source](random-sampling.tex)) | Exponentials with independently chosen random frequencies of density *t* are complete in *L*²(*E*) exactly if *t* ≥ \|*E*\|; the Rényi entropy rates at orders near 0 | Written |
 | [Pair information of determinantal processes](pair-information.pdf) ([source](pair-information.tex)) | The dependence among all coordinates is at least the sum over pairs, and at most that sum times a logarithm | Written, with a [numerical check](pairs_check.py) |
+| [The remote past of a stationary determinantal process](remote-past.pdf) ([source](remote-past.tex)) | Almost sure continuity from the past on the line, entropy bounds and the effect of the order in the plane | Written, with an [exact finite check](past_check.py) |
 | [Finite-range determinantal processes on the line are quasi-local](quasilocality.pdf) ([source](quasilocality.tex)) | Conditional predictions are continuous everywhere. The worst change from distant observations is exponentially small in expectation | Written, with [an abstract lemma in Lean](SpectralSeparation.lean) and [two](exteriors.py) [checks](masks.py) |
 | [Finite range forgets exponentially fast](banded-history.pdf) ([source](banded-history.tex)) | If the kernel has range *b*, the last *w* coordinates predict the next one up to an error exponentially small in *w*, without a spectral gap | Written, with a [numerical check](banded_check.py) |
 | [Predicting one-dependent bits with a short memory](short-memory.pdf) ([source](short-memory.tex)) | The worst extra loss from remembering only the last *w* bits decays like 1/*w* | Written, with one [certified constant](enclose.py) |
@@ -67,6 +68,21 @@ mutual informations of all pairs. Then
 variances of the bits and *C* is an absolute constant. The kernel is any
 Hermitian matrix between 0 and *I*, of any size. The constant 1 on the left
 is best possible, and the logarithm on the right cannot be omitted.
+
+## The remote past
+
+On the integer line, the prediction of the next bit has a version continuous
+at almost every past exactly when both *f* and 1 − *f* have positive geometric
+means, apart from the two deterministic laws. In that case the entropy lower
+bounds from extreme continuations converge. In higher dimensions we give
+finite entropy bounds by packing cubes. In the plane the effect of forcing
+the remote past can disappear when the order of the coordinates changes.
+See [Lyons and Steif, Questions 9.4, 9.6 and 9.8](https://rdlyons.pages.iu.edu/pdf/dyn.pdf#page=53).
+
+Run `python3 -IB past_check.py` with Python 3.9 or later. This checks 56
+conditioned laws on finite blocks using exact arithmetic. The infinite
+results have written proofs only. The article is available under CC BY 4.0
+and the program under Apache 2.0.
 
 ## Conditional probabilities and distant observations
 

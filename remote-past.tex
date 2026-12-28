@@ -1,0 +1,533 @@
+% Copyright 2026 Sinity. Licensed under CC BY 4.0.
+\documentclass[11pt,a4paper]{article}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,xcolor,booktabs}
+\definecolor{ink}{HTML}{135675}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={The remote past of a stationary determinantal process},pdfauthor={Sinity}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\GM}{\operatorname{GM}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\norm}[1]{\lVert #1\rVert_2}
+\newcommand{\one}{\mathbf 1}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{The remote past of a stationary\\determinantal process}
+\author{Sinity}
+\date{28 December 2026\\[3pt]\small Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+Can very old observations change the prediction of the next bit after a typical long history? On the integer line a stationary determinantal process other than a deterministic constant has an almost surely continuous prediction from its past exactly when the logarithms of the symbol and its complement are integrable. A likelihood ratio bound proves convergence of the extreme-continuation entropy bounds. We also give finite entropy bounds in any dimension. For an ordered lattice we express the effect of forcing the past outside growing finite sets as a pair of weighted Fourier distances. In the lexicographically ordered plane, for each weight with positive geometric mean the squared distance is a tail of the energy of an outer factor. The effect can persist with both logarithms integrable, disappear on reversing the priority of the coordinates, and vary even with the value distribution in each slice fixed.
+\end{abstract}
+
+\section{Three questions about the past}
+Consider the stationary binary process $X$ on $\Z^d$ specified by a measurable
+$f:\T^d\to[0,1]$ and the rule
+\[
+ \Prob(X_i=1\ \text{for all }i\in F)
+ =\det[\widehat f(i-j)]_{i,j\in F}\qquad(F\text{ finite}).
+\]
+Here $\T=\mathbb R/\Z$, measure is normalized Haar measure,
+$e_k(t)=\exp(2\pi i k\cdot t)$ and $\widehat f(k)=\int f\overline{e_k}$.
+Use the product topology on binary configurations. Fix a translation-invariant total order and let $T$ be the strict past of $0$.
+There are two ways to ask how much the distant part matters. We can retain a
+word on a finite set $S\subset T$ and vary its continuation. Or we can force
+the whole of $T\setminus S$ and leave $S$ unobserved. These experiments enter
+different questions of Lyons and Steif \cite[\S9]{LS}.
+
+\begin{thm}\label{line}
+On $\Z$ with the usual past, exclude $f=0,1$ a.e. Put
+\[
+ a=\GM(f),\quad b=\GM(1-f),\qquad \GM(g)=\exp\int\log g
+ \quad(\exp(-\infty)=0).
+\]
+The conditional probability $G=\Prob(X_0=1\mid X_T)$ has a version continuous
+at almost every past if and only if $ab>0$. In that case the entropy lower
+bounds obtained by continuing each recent word by all ones and by all zeros
+converge to the entropy rate. For words of length $n-1$ with $n\ge1$, the mean spread of
+the two predictions is at most
+\begin{equation}\label{width}
+ \sqrt{\frac{\log(\Prob(1^n)/a^n)}{2n}}+
+ \sqrt{\frac{\log(\Prob(0^n)/b^n)}{2n}}.
+\end{equation}
+Here $\Prob(z^n)$ is the probability of $n$ consecutive copies of $z$.
+\end{thm}
+
+This addresses the almost sure one-sided part of Question~9.8 and the line
+part of Question~9.4. We take this to mean the method illustrated in
+\cite[Proposition 6.10 and the discussion after Theorem 6.12]{LS}, despite
+the section number in the question. Proposition~\ref{cube} gives a separate
+answer for higher-dimensional entropy. Lyons and Steif already give an
+approximation on the line after their Lemma 6.9, using reciprocals of
+trigonometric polynomials. Our cube estimate uses finite dependence. For Question~9.6, Theorem~\ref{dual}
+gives an equivalent approximation criterion for every order.
+Theorem~\ref{row} evaluates the gap for the lexicographic plane.
+Sections~\ref{examples} and~\ref{pairsection} show how the order and the
+phases of the outer coefficients enter.
+
+\paragraph{Relation to earlier work.}
+Lyons and Steif already identify the phase criterion on the line
+\cite[Theorem 8.3]{LS}. Their Theorem 8.9 moves a half-space by translation.
+Even one such move can discard infinitely many predecessors, whereas
+Question~9.6 deletes only finitely many at a time. They also explain how
+Shirai and Takahashi \cite[Theorem 6.2]{ST} give continuity for symbols
+bounded away from both endpoints. For finite range on the line the
+stronger conclusion of everywhere continuity holds \cite{Q}. Our argument
+for integrable logarithms controls the mean spread and does not settle
+everywhere continuity in general or the two-sided problem.
+
+Linear prediction with missing observations has a substantial literature.
+See Kasahara, Pourahmadi and Inoue \cite{KPI} for finite-dimensional duality
+and Cheng \cite{C} for incomplete quarterplane prediction and extensions.
+We use classical duality and outer factors. The issue here is what survives
+as the finite set of missing sites exhausts an ordered past, for two
+complementary weights. In particular the row at the boundary of the
+lexicographic past obeys a different Fourier restriction from the others.
+
+\section{Extreme continuations and versions}\label{versions}
+We omit the two deterministic laws throughout. They have constant continuous
+versions and one of the proposed forcings is impossible. Otherwise every
+finite word has positive probability. Indeed the kernel $K$ on a finite set
+and $I-K$ are positive definite by the zero-set property of nonzero
+trigonometric polynomials applied with weights $f$ and $1-f$. The probability
+of exactly the occupied set $B$ there is $\det(I-K)$ times the $B$-principal
+minor of $K(I-K)^{-1}$, by determinant expansion. Complementing the process
+replaces $f$ by $1-f$.
+
+We use negative regression \cite[Theorem 2.1 and Proposition 2.6]{LS}.
+After any fixed finite word, increasing the bits specified at other sites
+stochastically decreases the law on the remaining sites. In particular
+imposing ones decreases it compared with leaving the sites unspecified,
+by averaging over their values. Zeros have the reverse effect.
+
+On a cylinder $X_S=w$ with $S\subset T$ finite write $p_S(w)$ for the
+ordinary prediction at $0$. Define
+\[
+ L_S(w)=\inf_{E\subset T\setminus S,\ E\text{ finite}}
+ \Prob(X_0=1\mid X_S=w,X_E=\one).
+\]
+Use the supremum and exterior zeros to define $U_S(w)$. The infimum and
+supremum are monotone limits along any finite exhaustion of the exterior.
+All infinite forcings below have this meaning.
+
+\begin{lem}\label{osc}
+$L_S,U_S$ are the essential infimum and supremum of $G$ on the cylinder.
+At every past the least possible oscillation of a version is
+\[
+ D=\lim_{S\uparrow T}(U_S-L_S).
+\]
+One version attains this simultaneously everywhere. Thus almost sure
+continuity of some version is equivalent to $D=0$ almost surely.
+\end{lem}
+\begin{proof}
+Each defining probability is an average of $G$ on a positive subcylinder.
+Conversely all finite refinements have predictions between the two bounds,
+by regression. Taking a martingale limit gives the essential bounds.
+Consequently these intervals nest pointwise under refinement. Any increasing
+finite exhaustion is cofinal, so their limiting width is well defined.
+On each cylinder the diameter of the values of any version is at least the
+essential width. Taking the infimum over neighbourhoods bounds its oscillation
+from below by $D$. Take the pointwise limsup
+of ordinary finite predictions along a fixed exhaustion. This is a version
+by martingale convergence and lies in every corresponding cylinder interval
+at every point. It therefore has oscillation at most $D$.
+\end{proof}
+
+For a fixed word $W$ on $F\subset S$ let $q_S^1(W)$ denote the prediction
+given only $W$ and ones on $T\setminus S$. Use $q_S^0(W)$ for zeros. Their
+limits $q^1(W),q^0(W)$ as $S\uparrow T$ exist by monotonicity.
+The empty word gives the gap $\Delta=q^0(\varnothing)-q^1(\varnothing)$
+of Question~9.6.
+
+\begin{prop}\label{obstruct}
+For every such word and any order,
+\[
+ \Prob(D>0\mid W)\ \ge\ \E[D\mid W]\ \ge\ q^0(W)-q^1(W).
+\]
+In particular every version is discontinuous with probability at least $\Delta$.
+\end{prop}
+\begin{proof}
+First force ones on a finite part of the exterior. The prediction after
+also revealing $S\setminus F$ is decreasing in those bits. Their law given
+$W$ and the forcing is stochastically smaller than given $W$ alone.
+Averaging the decreasing prediction against the former law therefore gives
+at least its average against the latter, which is at least $\E[L_S\mid W]$.
+Exhaust the exterior to get $q_S^1(W)\ge\E[L_S\mid W]$. Complement to get
+$q_S^0(W)\le\E[U_S\mid W]$. Subtract and use bounded convergence and $D\le1$.
+\end{proof}
+
+\section{A fixed exterior on the line}\label{kl}
+Two classical prediction facts will also be used later. For symbol $g$,
+the probability of a one at $i$ given ones on $E$ equals the squared
+distance in $L^2(g)$ of $e_i$ from the closed span of the $e_k$, $k\in E$
+\cite[Theorem 2.8]{LS}. Here $i\notin E$. For all strict predecessors the
+answer is $\GM(g)$ by the ordered Szeg\H{o} infimum
+\cite[proof of Theorem 5.11]{LS}. This holds for every order.
+
+\begin{proof}[Proof of Theorem~\ref{line}]
+Write $S_j=[-j,-1]$, with $S_0$ empty, and use subscripts $j$ for these
+sets. Suppose $a>0$. Take the ordinary law $P$ of the block $[1,n]$ and
+its law $Q$ given ones on a finite $E\subset(-\infty,0]$. Bayes' formula
+and regression for the increasing event on $E$ give
+\begin{equation}\label{lr}
+ \frac{P(w)}{Q(w)}
+ =\frac{\Prob(X_E=\one)}{\Prob(X_E=\one\mid X_{[1,n]}=w)}
+ \le\frac{P(1^n)}{Q(1^n)}\le\frac{P(1^n)}{a^n}.
+\end{equation}
+Indeed every successive probability along the word of ones under $Q$ is at
+least the all-past infimum $a$. Let $r_{j,E}$ be the prediction at $j+1$
+under $Q$ given the first $j$ bits. The chain rule for relative entropy
+and the binary Pinsker inequality in nats give
+\[
+ 2\sum_{j<n}\E_P(p_j-r_{j,E})^2
+ \le {\rm KL}(P\Vert Q)\le \log P(1^n)-n\log a .
+\]
+Here $p_j$ acts on the prefix by stationarity. Crucially, $E$ is the
+\emph{same} set at every step. As it exhausts $(-\infty,0]$, its translate
+relative to $j+1$ exhausts $(-\infty,-j-1]$. Thus for each fixed $n$,
+\begin{equation}\label{sum}
+ 2\sum_{j=0}^{n-1}\E(p_j-L_j)^2
+ \le\sum_{j=0}^{n-1}\log\frac{p_j(1^j)}a=o(n),
+\end{equation}
+since $p_j(1^j)\downarrow a$. The expectations on the left converge by
+bounded convergence, martingale convergence of $p_j$ and nesting of $L_j$.
+Their Ces\`aro mean forces their limit to be zero. Hence $L_j\uparrow G$
+almost surely. Complementation gives $U_j\downarrow G$ when $b>0$.
+Lemma~\ref{osc} gives the claimed continuity. Average the mean widths over
+$j<n$, split at $p_j$, and apply Cauchy--Schwarz to each side using
+\eqref{sum} and its complement. Nesting bounds the last mean width by
+that average, proving \eqref{width}.
+
+If $a=0$, a useful stronger fact holds in every order. Each character lies
+in the closed span of its strict predecessors in $L^2(f)$. Removing finitely
+many predecessors from $T$ leaves its closed span unchanged. Restore them
+in increasing order, since all predecessors of the next site are already
+in the span. Thus under ones on $T$ except for finitely many holes, the
+limiting occupation probabilities at $0$ and at all the holes are zero.
+For a specified word put its ones into the forced set first. The remaining
+holes must be zero with joint conditional probability tending to one by
+the union bound. Conditioning further on these zeros leaves the limit at
+$0$ equal to zero. This proves $L_S(w)=0$ for every word. Hence
+$\E D\ge\E G=\int f>0$. If $b=0$ the complementary argument gives
+$U_S(w)=1$ and $\E D\ge\int(1-f)>0$.
+
+Finally let $h(t)=-t\log t-(1-t)\log(1-t)$, with $0\log0=0$.
+Concavity on the cylinder interval and conditional Jensen give
+\begin{equation}\label{entropy}
+ \E\min\{h(L_j),h(U_j)\}\le H(X)=\E h(G)\le \E h(p_j).
+\end{equation}
+The identity follows from the entropy chain rule and stationarity.
+Both bounds converge to $H(X)$ for $ab>0$ by the almost sure limits.
+\end{proof}
+
+The right side of \eqref{width} also bounds $\E|G-V|$ for any prediction
+$V$ inside the cylinder interval at $j=n-1$.
+If this bound is $\epsilon$, the difference between the two bounds in
+\eqref{entropy} at $j=n-1$ is at most $h(\min\{\epsilon,1/2\})$.
+Indeed $|h(s)-h(t)|\le h(|s-t|)$ by coupling two bits with a common
+uniform random variable and recording whether they differ. Apply Jensen
+to the distance from $p_j$ to the endpoint giving smaller entropy.
+This certificate needs only the block probabilities and geometric means.
+
+\begin{prop}\label{cube}
+In any dimension take a trigonometric polynomial $0\le g\le1$ of degree
+at most $m$ in each variable and a certified upper bound
+$\|f-g\|_1\le\delta\le1/2$. Let $A_n$ be the entropy of one side-$n$ cube
+for $g$. Then
+\[
+ \frac{A_n}{(n+m)^d}-h(\delta)\ \le H(X)\le\
+ \frac{A_n}{n^d}+h(\delta).
+\]
+\end{prop}
+\begin{proof}
+The coupling and entropy bounds in \cite[Proposition 3.4 and Lemma 6.9]{LS}
+give the error $h(\delta)$, equivalently by recording one disagreement bit
+per site. For $g$, place the cubes at period $n+m$ along each axis.
+Different cubes have zero cross-kernel. Block determinants and inclusion
+and exclusion give joint independence. Discarding the other sites in a
+large box gives the lower bound in the volume limit. Tiling without gaps
+and using subadditivity gives the upper bound. Product Fej\'er means
+preserve $[0,1]$ and converge in $L^1$. Take $m\to\infty$ and $m/n\to0$,
+using $A_n\le n^d\log2$. Numerical use needs an error bound on the
+approximation and can require exponentially many words.
+\end{proof}
+
+\section{Deleting finite sets from an ordered past}
+This is the weighted closure argument of Lyons and Steif
+\cite[Theorems 7.7 and 8.7]{LS} with the Fourier restriction adapted to
+Question~9.6. On the line their Theorem 8.7 even allows membership in the
+closure to be replaced by existence of one nonzero admissible function.
+We will see why this simplification can fail in the plane.
+
+For $g=f,1-f$, write $\mathcal H_g=L^2(1/g)$ with functions required to
+vanish on $\{g=0\}$ and the integral taken over $\{g>0\}$. Define
+\[
+ \mathcal M_g=\overline{\{h\in\mathcal H_g:
+ \widehat h(k)\ne0\text{ for only finitely many }k\in T\}}^{\,\mathcal H_g},
+ \qquad d_T(g)=\dist_{\mathcal H_g}(g,\mathcal M_g)^2.
+\]
+\begin{thm}\label{dual}
+For every order, $\Delta=d_T(f)+d_T(1-f)$. If $\GM(g)=0$ then
+$d_T(g)=\int g$. In particular uniqueness means exactly that both weights
+belong to their respective closed spaces.
+\end{thm}
+\begin{proof}
+Multiplication by $g$ maps $L^2(g)$ unitarily onto $\mathcal H_g$, taking
+$1$ to $g$. The orthogonal complement of the characters indexed by
+$T\setminus S$ goes to the subspace where the corresponding Fourier
+coefficients vanish. By the distance formula the prediction under exterior
+ones for symbol $g$ is the squared projection norm of $g$ onto this subspace.
+The subspaces increase with $S$ and their union is dense in $\mathcal M_g$.
+The limiting prediction is therefore $\int g-d_T(g)$. It is zero at
+vanishing geometric mean by the finite-hole argument above. Use the
+complementary prediction for exterior zeros and subtract.
+\end{proof}
+
+\subsection{The lexicographic plane}
+Take $T=\{(j,k):j<0\text{ or }(j=0,\ k<0)\}$. For $\GM(g)>0$ take the
+normalized outer factor in the first variable, with $z=e_1(x)$,
+\[
+ A(z,y)=\sum_{j\ge0} A_j(y)z^j,\qquad
+ |A|^2=g,\qquad \log A_0(y)=\tfrac12\int \log g(x,y)\,dx.
+\]
+Here $A_0(y)>0$ and these assertions hold for almost every $y$. Measurability follows by taking
+radial limits in the outer integral formula \cite[(6.6)--(6.8)]{LS}.
+We have $|A|\le1$ and $\log A_0\in L^1$. A row is a Fourier coefficient
+in $x$, viewed as a function of $y$.
+
+Call $r\ge1$ admissible if there exist $u_{-r},\ldots,u_0\in L^2(dy)$,
+$u_{-r}\ne0$, for which the rows
+\begin{equation}\label{rows}
+ h_j=\sum_{s=-r}^j A_{j-s}u_s\qquad(-r\le j\le0)
+\end{equation}
+are trigonometric polynomials in $y$ for $j<0$, and $h_0$ has only finitely
+many negative frequencies. Let $R$ be the supremum of the admissible depths
+and $0$, allowing $+\infty$.
+
+\begin{thm}\label{row}
+For the lexicographic order and $\GM(g)>0$,
+\[
+ d_T(g)=\sum_{j>R}\norm{A_j}^2 .
+\]
+If $g$ is not a function of $y$ alone up to null sets, this contribution vanishes exactly
+when $R=\infty$. Equivalently, writing $B_j(y)$ for the formal Taylor
+coefficients of $1/A$, for every $n\ge0$ there must exist a nonzero
+trigonometric polynomial $P_n(y)$ with
+\begin{equation}\label{recip}
+ P_n B_j\in L^2(dy)\qquad(0\le j\le n).
+\end{equation}
+If $g$ is independent of $x$ the contribution is always zero.
+\end{thm}
+\begin{proof}
+Division by $A$ maps $\mathcal H_g$ unitarily onto ordinary $L^2$ and
+takes $g$ to $\overline A$. First consider $h$ before the closure defining
+$\mathcal M_g$. If it has no rows below $-r$, neither does $u=h/A$.
+In fact for almost every $y$, $v=z^ru$ has $Av$ in the Hardy space $H^2$
+in $x$. By outer cyclicity choose analytic polynomials $p_\ell$ with
+$p_\ell A\to1$ in $L^2(dx)$. Then $p_\ell Av\to v$ in $L^1(dx)$,
+so all negative coefficients of $v$ vanish. This is a fibrewise argument
+and requires no measurable choice of $p_\ell$. The leading row of $Au$
+is $A_0$ times that of $u$. This proves necessity of \eqref{rows} for a
+leading row $-r$, and taking the finite row sum for $u$ proves sufficiency.
+
+The image of $\mathcal M_g$ contains all strictly positive rows freely.
+It contains row zero too. Choose an outer function $C(y)$ of modulus $A_0$.
+The row-zero choices $e_k(y)C/A_0$ qualify for every integer $k$ and span
+densely by unimodularity. If depth $r$ occurs, multiplying by $z$ gives
+every smaller positive depth by iteration. The new row zero comes from a
+polynomial. Induct on depth, subtracting all higher rows in the closed space.
+At row $-r$ the coefficient $h_{-r}/A_0$ is nonzero almost everywhere,
+since $h_{-r}$ is a nonzero trigonometric polynomial. Multiplication by
+any $e_k(y)$ preserves the restrictions, including finiteness of the
+negative frequencies in row zero. The resulting multiples span the whole
+leading row densely. Indeed an annihilator would give an $L^1$ product with
+all Fourier coefficients zero. Thus the closed image consists precisely of
+the rows $j\ge-R$, with all rows allowed at infinite depth. The squared
+distance of $\overline A$ gives the formula.
+
+Independence of $x$ gives a zero tail, and at $R=0$ the converse holds. Suppose $0<R<\infty$
+and the tail vanishes. Then almost every fibre of $A$ is a polynomial of
+degree at most $R$ with no roots in the open disk. The coefficients of
+$A/A_0$ are bounded by the binomial coefficients of order $R$, by factoring
+over its roots. Formal inversion bounds each fixed $A_0 B_j$ uniformly
+in $y$. A leading polynomial $P$ at depth $R$ satisfies $P/A_0\in L^2$.
+Hence \eqref{recip} holds with $P_n=P$ for every $n$. But \eqref{recip}
+realizes every positive depth $n$ by taking
+$u=z^{-n}P_n\sum_{j=0}^n B_j z^j$. The tested rows are $P_n$ followed by
+zeros, a contradiction.
+
+Conversely, from depth $n+1$ write $P=h_{-n-1}$ and solve for the rows of
+$u$ through row $-1$. For $0\le j\le n$,
+\[
+ u_{-n-1+j}=P B_j+\sum_{i=1}^j h_{-n-1+i} B_{j-i}.
+\]
+Multiplying by $P^j$ shows inductively that $P^{j+1}B_j$ lies in $L^2$,
+since the other multipliers are bounded polynomials. Take $P_n=P^{n+1}$.
+This argument imposes no common multiplier as $n$ varies.
+\end{proof}
+
+\section{Changing the order}\label{examples}
+We adapt the one-dimensional exponential zero used by Lyons and Steif
+\cite[Theorem 8.5]{LS} to distinguish strong $K$ from strong full $K$.
+Set $b_*(y)=\exp(-|\sin\pi y|^{-1/2})$, with value zero at the singularity,
+and take
+\[
+ f(x,y)=\tfrac14 b_*(y)|1+z/2|^2.
+\]
+We have $f\le9/16$ and $\log f\in L^1$. Yet no nonzero trigonometric
+polynomial $P(y)$ has $P/\sqrt{b_*}\in L^2$, since even a zero of finite
+order cannot control the exponential. For $g=f$ the factor is
+$A=\sqrt{b_*}(1+z/2)/2$. The leading-row condition in \eqref{rows} excludes
+all positive depths. For $g=1-f$ the weight is bounded below, so ordinary
+trigonometric polynomials are dense in $\mathcal H_g$. Consequently
+\[
+ \Delta=\frac1{16}\int b_*(y)\,dy>0.
+\]
+For comparison take $A C/A_0$ with $C$ outer of modulus $A_0$ as above. This
+nonzero function satisfies the Fourier restriction despite the positive
+distance for $f$. By Proposition~\ref{obstruct}, every version of the
+prediction is discontinuous with positive probability. In a general ordered block
+the exterior required for the successive prefixes can change with the
+predicted site, preventing the fixed-law comparison in \eqref{lr}.
+
+Give the second coordinate priority instead. Now factor $b_*$ in $y$
+and multiply its normalized outer factor by $|1+z/2|/2$. At any depth $r$
+take just the row $u_{-r}=2/|1+z/2|$ in this new convention. All the tested
+rows are constants in $x$, so $R=\infty$ and $\Delta=0$. This computation
+alone makes no assertion of almost sure continuity in the new order.
+
+\section{Changing the phase at fixed slice distributions}\label{pairsection}
+\begin{thm}\label{pair}
+For each integer $m\ge1$ there are two lexicographic symbols with both
+geometric means positive, the same distribution in $x$ for almost every $y$
+and identical $|A_j(y)|$ for the occupation factors. The reciprocal of the
+geometric mean in $x$ is integrable in $y$ for both. Their occupation depths
+are $m-1$ and $m$. Both gaps are positive and the first is strictly larger.
+\end{thm}
+\begin{proof}
+Choose a dense sequence $t_i$ on the $y$ circle, starting at $i=1$.
+For circular distance $s$, set $w(s)=1/(s\log^2(1/s))$ on $0<s<e^{-2}$
+and zero elsewhere. Put
+\[
+ W=e^2+\sum_{i\ge1}2^{-i}w(|y-t_i|),\qquad L=\tfrac12\log W,\qquad
+ F=L e^L.
+\]
+$W$ is integrable, so change it to $e^2$ on any exceptional null set.
+On each interval $\int L^2 W=\infty$. Indeed near a $t_i$ in its interior
+we have $\log W\ge\tfrac12\log(1/s)$ for sufficiently small $s$, giving
+a lower bound by a positive multiple of $1/s$ for $L^2W$. Thus $L\ge1$
+has all finite moments and $F\in L^1$ by Cauchy--Schwarz, but no nonzero
+trigonometric polynomial multiplier makes $F$ square integrable.
+
+Choose normalized outer functions $C,D_*$ in $y$ of moduli $e^{-L},L$.
+Their log moduli are integrable and both functions belong to $H^2$.
+The outer formula also gives $1/C\in H^2$ since $e^{2L}=W$ is integrable.
+For a measurable unimodular $c(y)$ take
+\[
+ A(z,y)=\exp[-L(y)(1+c(y)z^m/2)],\qquad f_c=|A|^2.
+\]
+The analytic logarithm with the prescribed real part and real constant
+term gives the normalized outer factor in $x$. We have $f_c\le e^{-L}\le
+e^{-1}$ and $\GM_x(f_c)=1/W$. Hence both geometric means are positive
+and the complement contributes zero. Rotation in $x$ absorbs any change
+of phase for each fixed $y$. The nonzero coefficients occur precisely at
+$km$ and equal $e^{-L}(-Lc/2)^k/k!$, $k\ge0$. Every positive depth $r<m$
+is available by taking only $u_{-r}=e^L$.
+
+\paragraph{First phase.}
+Take $c=C/|C|$. At depth $m$ let $P=h_{-m}$ be the leading polynomial.
+Equation~\eqref{rows} forces
+\[
+ u_0=e^L(h_0+PLc/2),\qquad
+ \overline c\,u_0=h_0/C+PF/2\in L^2 .
+\]
+Up to a finite shift $h_0/C$ is in $H^1$, since the shifted $h_0$ and
+$1/C$ are in $H^2$. The negative Fourier tail of $PF$ is therefore square
+summable. Multiplication by $\overline P$ preserves that property. Now
+$|P|^2F$ is real, so the positive tail is square summable too. By
+Riesz--Fischer and uniqueness of Fourier coefficients in $L^1$, $|P|^2F$
+is in $L^2$, impossible on any interval avoiding the roots. Thus $R=m-1$.
+
+\paragraph{Second phase.}
+Take $c=D_*/L$. At depth $m$ take only $u_{-m}=e^L$. This gives
+$h_{-m}=1$ and $h_0=-D_*/2$, which is analytic. At depth $m+1$ the
+row $-1$ condition would give
+\[
+ u_{-1}=e^L(Q+PLc/2)
+\]
+for trigonometric polynomials $Q=h_{-1}$ and $P=h_{-m-1}\ne0$.
+Here $e^LQ\in L^2$ but $|P|F\notin L^2$. Hence $R=m$. In both cases
+the failure at the next depth rules out all larger depths by the shift
+argument in Theorem~\ref{row}.
+
+Subtracting the second gap from the first leaves exactly
+$\int e^{-2L}L^2\,dy/4>0$. The coefficient at $2m$ contributes to both
+tails, including when $m=1$.
+\end{proof}
+
+\section{Scope and verification}
+Does $\Delta=0$ suffice for almost sure continuity for a general order?
+Proposition~\ref{obstruct} gives necessary tests after every finite word.
+The examples distinguish positive gap sizes at fixed slice distributions.
+They do not separate zero from positive gap at fixed slice distributions.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.39\linewidth}p{.56\linewidth}@{}}
+\toprule
+Statement & Verification\\
+\midrule
+Theorem~\ref{line}, Lemma~\ref{osc} and Propositions~\ref{obstruct}, \ref{cube}
+ & Written proofs only. The finite checks below illustrate the probability inequalities.\\[3pt]
+Theorems~\ref{dual}, \ref{row}, \ref{pair} and Section~\ref{examples}
+ & Written proofs only. No formal verification of the weighted spaces, limits or examples.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Run \texttt{python3 -IB past\_check.py} with Python 3.9 or later.
+The program computes eight-site atom masses by principal minors and
+inclusion and exclusion. For four symbols it checks every nonempty subset
+of three exterior sites, both forcing values and every word on the next
+five sites. It checks the extremal likelihood ratio, a finite form of
+\eqref{sum} with twice the sum of prediction errors squared in expectation
+bounded by the log maximum likelihood ratio, and the averaging inequalities
+of Proposition~\ref{obstruct} for every prefix before the final target.
+All comparisons use integers or rational numbers, including a lower bound
+for the logarithm. No finite computation verifies the infinite statements.
+
+\paragraph{Authorship and search.}
+AI systems developed the arguments, software and text under Sinity's
+direction. Separate AI readers checked the arguments. There has been no
+independent human review. A literature search on 28 December 2026 for
+one-sided continuity, phase multiplicity, entropy bounds and prediction
+with missing observations was not exhaustive. We make no priority claim.
+
+\begin{thebibliography}{9}
+\bibitem{C} R. Cheng.
+\href{https://doi.org/10.1016/j.jmva.2015.03.007}{Prediction of stationary Gaussian random fields with incomplete quarterplane past}.
+\textit{J. Multivariate Anal.} 139 (2015), 245--258.
+\bibitem{KPI} Y. Kasahara, M. Pourahmadi and A. Inoue.
+\href{https://arxiv.org/abs/0708.3895}{Applications of a finite-dimensional duality principle to some prediction problems}.
+arXiv:0708.3895.
+\bibitem{LS} R. Lyons and J.~E. Steif.
+\href{https://rdlyons.pages.iu.edu/pdf/dyn.pdf}{Stationary determinantal processes: phase multiplicity, Bernoullicity, entropy, and domination}.
+\textit{Duke Math. J.} 120 (2003), 515--575.
+See also the \href{https://rdlyons.pages.iu.edu/errata/dyn.pdf}{errata}.
+\bibitem{ST} T. Shirai and Y. Takahashi.
+\href{https://doi.org/10.1214/aop/1055425789}{Random point fields associated with certain Fredholm determinants II: fermion shifts and their ergodic and Gibbs properties}.
+\textit{Ann. Probab.} 31 (2003), 1533--1564.
+\bibitem{Q} Sinity.
+\href{https://sinity.github.io/math/papers/quasilocality.pdf}{Finite-range determinantal processes on the line are quasi-local}.
+Research preprint (2026).
+\end{thebibliography}
+\end{document}
