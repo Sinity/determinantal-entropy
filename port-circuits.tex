@@ -1,0 +1,186 @@
+% Copyright 2026 Sinity. Licensed under CC BY 4.0.
+% Rebuild with TeX Live 2025 by running pdflatex -halt-on-error port-circuits.tex three times.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{sea}{HTML}{145C70}
+\usepackage[colorlinks,allcolors=sea,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Circuits and prediction for determinantal projections},pdfauthor={Sinity}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\DeclareMathOperator{\rk}{rank}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\set}[1]{\{#1\}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{Circuits and prediction\\for determinantal projections}
+\author{Sinity}
+\date{28 December 2026\\[3pt]\small Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose the block of a determinantal projection kernel joining a finite window to its exterior has rank one. After independent thinning inside the window, hide each site in turn. How much can exterior information change its predicted probability? We compute the sharp sum of mean prediction widths for every prescribed profile of target cut ranks at common retention. A longest circuit through one extra element gives the answer, maximizing over complex matroids with that profile. Fixing the matroid itself introduces a second term from a longest cocircuit. Column scalings of any one representation suffice to approach both bounds.
+\end{abstract}
+
+\section{The two optimization problems}
+Let $L$ be an orthogonal projection on $\ell^2(E)$ for a finite or countable set $E$. The random set $Y$ has inclusion probabilities $\Prob(A\subseteq Y)=\det L_{A,A}$ for finite $A$. Inside a window $F$ of $n$ sites retain each point independently with probability $0<\rho<1$, independently of $Y$. Outside $F$ keep every point. Write $X_i$ for the resulting indicators. For $j\in F$ let $\Delta_j$ be the essential supremum minus the essential infimum of
+\[
+             \Prob(X_j=1\mid X_i,\ i\in E\setminus\set{j})
+\]
+on the cylinder specified by the observed word on $F\setminus\set{j}$. We seek the supremum of $T(L)=\sum_{j\in F}\E\Delta_j$. Prescribe
+\[
+   \lambda(A)=\rk L_{A,E\setminus A}\quad(A\subseteq F),
+   \qquad \lambda(F)=1.
+\]
+We assume this profile occurs for at least one projection.
+
+Adjoin an element $e$ to $F$ and put $N=F\cup\set{e}$. Let $\mathcal M_\lambda$ consist of the complex-representable matroids $M$ on $N$ whose rank function $r$ satisfies
+\[
+       r(A)+r(N\setminus A)-r(N)=\lambda(A)\qquad(A\subseteq F).
+\]
+Thus $e$ is neither a loop nor a coloop. The circuits through $e$, with $e$ removed, form the matroid port at $e$. Write $c(M)$ for the largest size of a member of this family and $d(M)=c(M^*)$ for its dual counterpart. Both counts exclude $e$. Put
+\[
+ \eps=1-\rho,\qquad h(m)=\sum_{i=1}^m\rho^i,\qquad
+ g(m)=\frac{\rho m}{\eps m+\rho}.
+\]
+
+\begin{theorem}\label{main}
+The sharp value for the prescribed profile is
+\[
+    \sup_{L\text{ with profile }\lambda} T(L)
+       =h\Big(\max_{M\in\mathcal M_\lambda} c(M)\Big).
+\]
+More precisely, each $L$ determines a matroid $M(L)\in\mathcal M_\lambda$ by the construction below. For every $M\in\mathcal M_\lambda$,
+\[
+    \sup_{M(L)=M} T(L)=\max\{h(c(M)),g(d(M))\}.
+\]
+In each case a single exterior site suffices to approach the supremum.
+\end{theorem}
+
+For example, take $e$ parallel to $n$ nonzero columns of rank one. Then $c=1$ and $d=n$. For $n>1$ the term $g(n)$ beats $\rho$. The dual has the same cut ranks and $c=n$, giving the larger value $h(n)$.
+
+\paragraph{Context.}
+The basis law and monotonicity of determinantal measures are classical \cite{L}. Matroid ports originate in the switching game \cite{P}. The cut-rank bound of \cite{S} uses convexity in individual retention probabilities. For general Hermitian contractions the profile problem was solved in \cite[Theorem~1]{C}. For projections, \cite[Proposition~3]{C} gave a bound in terms of two ranks and the sharp three-target example. We retain the full projection constraint and solve the rank-one problem by treating the two conditional basis laws differently. A literature search on 28 December 2026 was not exhaustive. We make no priority claim.
+
+\section{Replacing the exterior by one site}
+Write $H=L_{F,F}$ and $R=L_{F,E\setminus F}$. Since $H-H^2=RR^*$ has rank one, $H=P+s vv^*$ for a rank $k-1$ projection $P$, a unit vector $v$ perpendicular to its range and $0<s<1$. Choose a matrix $V$ of orthonormal rows with $V^*V=P$. Use the column matroid $M(L)$ of
+\[
+       Q=\begin{pmatrix} V&0\\ \sqrt{s}\,v^*&\sqrt{1-s}\end{pmatrix},
+\]
+with last column $e$. Changes of row basis or phase do not change this matroid. The projection $Q^*Q$ has compression $H$. For any $A\subseteq F$ the number of eigenvalues of $H_{A,A}$ strictly between zero and one equals $\lambda(A)$ by the same projection identity. Its nullity is $|A|-r(A)$ and the multiplicity of one is $k-r(N\setminus A)$, the dimension of the row space supported on $A$. This proves the claimed connectivity formula. Conversely, orthonormalize the rows of any full row rank representation of $M\in\mathcal M_\lambda$ and rotate the last column onto the last coordinate. Its squared norm is strictly between zero and one. This gives exactly the displayed form, recovering $M$.
+
+The process for $Q^*Q$ chooses a basis with probability the squared absolute value of its minor, by the inclusion formula and fixed size $k$. Before row normalization the probabilities are proportional to these squares. Conditional on $e$ absent or present the laws on $F$ are respectively
+\[
+             U:\ P+vv^*,\qquad D:\ P,
+\]
+with prior probabilities $s,1-s$, by expansion of the minors. Scaling the column $e$ by a positive factor changes the prior odds arbitrarily without changing either law.
+
+The original target law is $sU+(1-s)D$ since inclusion determinants are affine in $s$. After any positive finite exterior observation it is still a mixture. Indeed all cross columns are multiples of $v$ and remain so after each exterior Schur update. The new target kernel is $P+t vv^*$ with $0\le t\le1$ by positivity and contractivity. After observing the punctured target word the prediction is therefore between the two component predictions, using only components that support that word. This holds also for the full exterior by bounded martingale convergence along a finite exhaustion.
+
+The upper prediction is at least the lower whenever both exist. Thinning selected coordinates acts by diagonal congruence with entries the square roots of their retentions. Conditioning on a one takes a Schur complement, which preserves order by minimizing the quadratic form over the pivot coordinate. For a zero apply this argument to the complementary kernels in reverse order. Positive words ensure the required pivots exist.
+
+Let $T_U,T_D$ sum the expected differences of the two predictions of $X_j$, averaging the punctured words under the indicated law and setting the gap to zero when only one law supports the word. We have
+\[
+             T(L)\le sT_U+(1-s)T_D
+\]
+with equality for the one-site exterior, since there the observed bit identifies the component.
+
+\section{The upper law and circuits}
+For an upper basis $B$, let $C_B$ be the unique circuit in $B\cup\set{e}$ with $e$ removed. We prove
+\begin{equation}\label{upper}
+           T_U\le \E_{B\sim U} h(|C_B|)\le h(c(M)).
+\end{equation}
+Compare $U$ to $D_\delta=(1-\delta)D+\delta U$ for $0<\delta<1$. This has kernel $P+\delta vv^*$ and supports every $U$-positive word. On a word supported only by $U$ the comparison is exactly $U$. On all other $U$-positive words the comparison prediction tends to that of $D$ as $\delta\downarrow0$.
+
+For retentions $z\in[0,1]^F$ let $W_j(z)$ be the mean under $U$ of the prediction gap for the \emph{latent} indicator at $j$, using the two laws $U,D_\delta$ and observing the other retained bits. Following \cite{S}, consider
+\[
+                  G(z)=\sum_j (1-z_j)W_j(z).
+\]
+Its $i$-summand is affine in $t=z_i$. For $j\ne i$ fix the observations away from $i,j$, whose probabilities do not depend on $t$. Write $u\ge l$ for the conditional latent means at $i$ under $U,D_\delta$. Under $D_\delta$ let the mean at $j$ be $m$ and the covariance of the two indicators be $-a\le0$ by the determinantal two-point formula. For $0<l<1$, averaging the comparison updates with the \emph{actual} weights gives
+\[
+ tu(m-a/l)+(1-tu)\left(m+\frac{ta}{1-tl}\right)
+                 =m-\frac{a(u-l)}{l}\frac{t}{1-tl}.
+\]
+The actual prediction averages to its initial value, so the gap is convex in $t$. If $l=0$ or $1$ the actual bit is the same constant by domination of supports, and neither prediction changes on a positive branch. This proves separate convexity including both endpoints.
+
+Apply the chord bound successively at $z_i=\rho$. It bounds $G(\rho\mathbf1)$ by its mean when each coordinate is independently set to one with probability $\rho$ and zero otherwise. At this corner the revealed sites are observed perfectly. The sum of gaps on the unrevealed sites is at most one because the actual sample size is $k$ and the comparison size is $k$ or $k-1$, with the same revealed ones. If all of $C_B$ are revealed, no lower basis can contain the revealed ones, since adding $e$ creates a dependence. The conditional comparison then agrees with $U$. Given $B$ this event has probability $\rho^{|C_B|}$. Multiplying by $\rho/\eps$ to convert $G(\rho\mathbf1)$ to the observed objective and letting $\delta\downarrow0$ proves \eqref{upper} by finite summation.
+
+\section{The lower law and cocircuits}
+Let $S$ be the full set of retained ones under $D$. For each possible $S$, first condition the two \emph{latent} laws just on containing $S$. This is possible under $U$ since $S$ is independent and $F$ spans. On $F\setminus S$ these are nested projections of ranks differing by one. Indeed conditioning on inclusion restricts each row space to the vectors zero on $S$, then deletes $S$, by the Schur formula. Both ranks drop by $|S|$. For $j\notin S$ denote the resulting upper and lower inclusion probabilities by $x_j,y_j$. Thus $a_j=x_j-y_j\ge0$ and $\sum a_j=1$.
+
+Given the retained word $S$ away from $j$, the upper and lower predictions at $j$ are $f(x_j),f(y_j)$ with
+\[
+                        f(x)=\frac{\rho x}{\eps+\rho x}.
+\]
+Indeed, within either fixed sample size, having $j$ occupied saves one failure factor $\eps$ in the likelihood of the word. The lower probability of this punctured word equals the probability of the full word $S$ divided by $1-f(y_j)$. Summing once for each pair $(S,j)$ with $j\notin S$ gives
+\begin{equation}\label{lower}
+ T_D=\E_S\sum_{j\notin S}\frac{f(x_j)-f(y_j)}{1-f(y_j)}
+      =\E_S\sum_{j\notin S}\frac{\rho a_j}{\eps+\rho x_j}.
+\end{equation}
+
+Fix $S$. Write $V_0$ for an orthonormal lower row matrix of rank $b$ and append a perpendicular unit row $w$ to obtain the upper matrix $W$. Then $a_j=|w_j|^2$. Replace the last row of $W$ by the coordinate row at $j$ to form $W'$. Expanding $\det(W(W')^*)=w_j$ by Cauchy--Binet yields
+\[
+ w_j=\sum_{\substack{|B|=b\\j\notin B}}
+       \pm\det W_{B\cup\set{j}}\ \overline{\det (V_0)_B},
+\]
+where subscripts select columns in $F\setminus S$. Restrict the sum to nonzero upper minors. Their squared moduli sum to $x_j$. Cauchy--Schwarz now gives, with $0/0=0$,
+\[
+ \frac{a_j}{x_j}\le
+ \Prob_{B}\{S\cup B\cup\set{j}\text{ is a basis of }M\},
+\]
+where $B$ has the conditional lower basis law. Indeed the squared lower minors on the restricted index set sum to exactly this probability. Here $S\cup B\cup\set{e}$ is a basis. The eligible additions $j$ are the replacements for $e$, hence form its fundamental cocircuit with $e$ removed. Summing over $j$ gives $\sum a_j/x_j\le d(M)$. The function $g$ is increasing and concave on $[0,\infty)$. Jensen's inequality with weights $a_j>0$ gives
+\[
+           \sum_{a_j>0} a_j g(1/x_j)
+                  \le g\left(\sum_{a_j>0} a_j/x_j\right)\le g(d(M)).
+\]
+The left side is precisely the inner sum of \eqref{lower}, proving $T_D\le g(d(M))$.
+
+\section{Sharpness and duality}
+Start with any representation of $M$. Every finite scaling below uses positive factors and preserves all column dependencies. With a one-site exterior we may take the prior of either component arbitrarily close to one after fixing the other scales. We evaluate gaps before taking limits of priors.
+
+\paragraph{Circuit limit.}
+Choose a circuit $C\cup\set{e}$ with $|C|=c(M)$ and extend $C$ to a basis $B$ in $F$. Scale the columns outside $B\cup\set{e}$ towards zero. In the limit only bases obtained by omitting one member of $C\cup\set{e}$ from $B\cup\set{e}$ survive, by uniqueness of the dependence. Number $C$ from $1$ to $c(M)$. At fixed $0<t<1$ choose constant scales on this circuit so that the weights for omitting $e,1,2,\ldots$ are proportional to $1,t,t^2,\ldots$ respectively. This is possible since each omission weight, up to a common factor, varies inversely as the squared scale of the omitted column.
+
+Under $U$ all of $B$ is present in the limit. For a hole $j\in C$, if every earlier site of $C$ is observed one, the lower law must omit $j$ or a later site. Its posterior concentrates on omitting $j$ as $t\downarrow0$, since the positive thinning likelihoods for each compatible omission are independent of $t$. The upper prediction is $\rho$. These words have total upper probability $\rho^{j-1}$. Both completions have positive mass at each fixed $t$, so their predictions and the word probabilities converge as the outside scales vanish. All other contributions are nonnegative. Taking first the outside limit and then $t\downarrow0$ gives a lower bound $\sum_j\rho^j=h(c(M))$ for the supremum of $T_U$.
+
+\paragraph{Cocircuit limit.}
+Choose a basis $B\cup\set{e}$ with $d(M)$ replacements for $e$. Such a basis exists by extending a largest dual circuit minus $e$ to a dual basis avoiding $e$ and taking complements. Scale all columns of $B$ together towards infinity. Then $D$ concentrates on $B$ and $U$ on $B$ plus one replacement, since these bases use the maximum possible number of scaled columns. By constant scales on the replacements make the corresponding upper minors equal in modulus. The extra point is then uniform. Every limiting lower puncture has positive upper probability since $\eps>0$, so its predictions converge. For $S\subseteq B$ in \eqref{lower}, only replacements contribute, each with $x_j=a_j=1/d(M)$. This gives $g(d(M))$, completing the fixed-matroid proof.
+
+\paragraph{Passing to the profile.}
+For integers $m\ge1$ we have $g(m)\le h(m)$, equivalently
+$\rho^{m-1}(1+(m-1)\eps)\le1$, by Bernoulli's inequality applied to $(1+\eps/\rho)^{m-1}$. The dual is represented by the orthogonal complement and has the same connectivity since its rank on $A$ is $|A|-r(N)+r(N\setminus A)$. Thus $d(M)$ is also a circuit size excluding $e$ for a member of $\mathcal M_\lambda$. The finite maximum of $c(M)$ therefore gives Theorem~\ref{main}.
+
+\begin{corollary}
+If $\lambda(A)=\min\{|A|,n+1-|A|,q\}$ for an integer $1\le q\le(n+1)/2$, then the sharp value is $h(n+1-q)$.
+\end{corollary}
+\begin{proof}
+The maximum cut $q$ bounds both rank and corank from below, so $c(M)\le r(N)\le n+1-q$. The uniform matroid of rank $n+1-q$ on $N$, represented by Vandermonde columns at distinct real numbers, has exactly these cuts and achieves this circuit size.
+\end{proof}
+For $n=3,q=2$ this recovers $\rho+\rho^2$. The characterization does not provide an efficient way to maximize over compatible matroids. The case $\lambda(F)>1$ for projections remains open here.
+
+\section{Verification and credits}
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Verification\\
+\midrule
+Theorem~\ref{main}, both suprema & Written proof only\\
+Corollary 2, uniform profiles & Written proof only\\
+\bottomrule
+\end{tabular}
+\end{center}
+AI systems developed the arguments and text under Sinity's direction. Separate AI sessions checked the arguments and the manuscript. There has been no independent human review or formal verification. Text licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+
+\begin{thebibliography}{9}
+\bibitem{P} A. Lehman. \href{https://doi.org/10.1137/0112059}{A solution of the Shannon switching game} (1964).
+\bibitem{L} R. Lyons. \href{https://arxiv.org/abs/math/0204325}{Determinantal probability measures} (2003).
+\bibitem{S} Sinity. \href{https://github.com/Sinity/determinantal-entropy/blob/c915b07190b6d91da7eaa2b69d4e21368fb49da7/separators.pdf}{A sharp cut-rank bound for determinantal prediction}. Research preprint (2026).
+\bibitem{C} Sinity. \href{https://github.com/Sinity/determinantal-entropy/blob/eddc246a2934666a61b223d5cecd679530948eb3/cut-profile.pdf}{Determinantal prediction with prescribed cut ranks}. Research preprint (2026).
+\end{thebibliography}
+\end{document}
