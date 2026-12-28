@@ -1,0 +1,300 @@
+% Copyright 2026 Sinity. CC BY 4.0
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,xcolor,booktabs}
+\definecolor{ink}{HTML}{135675}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={The densest two-dependent hard-core renewal process},pdfauthor={Sinity}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\pmx}{p_{\max}}
+\raggedbottom
+\title{The densest two-dependent\\hard-core renewal process}
+\author{Sinity}
+\date{Research preprint \quad 28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A random subset of the integers can have no consecutive points, be independent across distances greater than two, and have density $0.355293425804\ldots$. This exceeds the $1/3$ suggested in a question of Holroyd and Liggett. We prove sharpness and uniqueness under the extra assumption of renewal. Exactly two possible return lengths disappear at the optimum, 6 and 7. We also determine the density boundary at fixed distance-two interaction by explicit formulas or finitely many polynomial tests. Near a triple root, the first vanishing return escapes to infinity and its rounding to an integer affects the leading density correction.
+\end{abstract}
+
+\section{The density problem}
+Write $X_i$ for the indicator of a point at $i\in\Z$. Assume stationarity,
+the hard-core condition $X_iX_{i+1}=0$, and two-dependence, meaning independence of the families on any two sets at mutual distance at least three. Write $p=\Prob(X_0=1)$. For $p>0$ we say the process is a \emph{renewal} if, conditional on $X_0=1$, the successive gaps to the right are independent with a common distribution.
+
+\begin{theorem}\label{best}
+Among these renewals the greatest density is
+\[
+ p_* = P(\alpha)=0.355293425804\ldots,\qquad P(a)=(1-2a+3a^2)/2,
+\]
+where $\alpha$ is the unique root in $(0.45432,0.45434)$ of
+\[
+ Q(a)=1-4a+4a^2+4a^3-9a^4.
+\]
+There is a unique maximizing renewal law. Its gap distribution has support
+$\{2,3,4,\ldots\}\setminus\{6,7\}$.
+\end{theorem}
+
+Holroyd and Liggett \cite[Open Problems (iii)]{HL} ask whether $1/3$ is the maximum even without renewal. One color of their symmetric two-dependent three-coloring has this density. Theorem~\ref{best} answers that yes-or-no question negatively by construction. It leaves the unrestricted optimum and its uniqueness undecided. A hard-core set need not come with a partition into three such sets.
+
+\section{From moments to first returns}
+For $p>0$ let $u_j=\Prob(X_j=1\mid X_0=1)$ for $j\ge0$. We have
+$u_0=1$, $u_1=0$, $u_2=a$ and $u_j=p$ for $j\ge3$. At any prescribed return the unused gaps are fresh, as one sees by summing over the disjoint possibilities for the number of gaps used. Thus the probability of including ordered sites is $p$ times the product of $u_j$ over successive spacings $j$. For any finite $S$ without neighbors this says
+\begin{equation}\label{mom}
+ \Prob(X_i=1\text{ for all }i\in S)=p^{|S|}\theta^{e_2(S)},
+ \quad e_2(S)=|\{i:i,i+2\in S\}|,\quad \theta=a/p .
+\end{equation}
+Every pair at distance two in such an $S$ is successive. We use $0^0=1$ and give sets with neighbors probability zero.
+
+Conversely these moments determine every cylinder by inclusion-exclusion. They are translation invariant and multiply across separated sets, so any realizing law is stationary and two-dependent (extend from cylinders by the monotone class theorem). Conditional on a point at a fixed site, the moments on its two sides multiply as well, by the spacing product. Thus past and future are then independent. There are infinitely many future points almost surely since the sites $3,6,\ldots$ are iid Bernoulli$(p)$. Splitting over the location of each next point gives regeneration. Prescribing only pair probabilities would not justify this argument.
+
+Write $f_n$ for the probability of first return at $n$ given a point at zero, $f_0=0$. For $0<p\le1$, $0\le a\le1$, put $b=a-p$. The ordinary series $U$ of $u$ and $F$ of $f$ satisfy $U=1+FU$ by splitting at the first return. Hence
+\begin{equation}\label{inv}
+ U=1+az^2+\frac{pz^3}{1-z},\quad
+ D=1-z+az^2-bz^3,\quad F=1-\frac{1-z}{D}.
+\end{equation}
+\textbf{Criterion.} Nonnegativity of all coefficients of $F$ suffices for existence.
+Indeed, formal inversion gives $0\le f_n\le u_n$ for $n\ge1$ by the renewal equation. Thus we may let $z\uparrow1$ to get $F(1)=1$ and, for $G$ with this distribution,
+\[
+ h_j=[z^j]1/D=\Prob(G>j),\qquad \mathbb E G=\sum_{j\ge0} h_j=1/p
+\]
+by monotone convergence. On the nonnegative integers count down by one, emitting zero at positive states. At state zero emit one and jump to a fresh $G-1$. The probabilities $\pi_j=p h_j$ sum to one and satisfy $\pi_{j+1}+pf_{j+1}=\pi_j$. The stationary two-sided extension therefore has point density $p$. Its renewal equation recovers $U$, hence \eqref{mom} and two-dependence. This also proves uniqueness at fixed parameters.
+
+\section{Why two gaps decide the optimum}
+From \eqref{inv}, $f_1=0$, $f_2=a$, $f_3=p$ and
+$f_n=f_{n-1}-a f_{n-2}+b f_{n-3}$ for $n\ge4$. In particular
+\begin{align*}
+ f_4&=p-a^2,& f_5&=p(1-2a),\\
+ f_6&=p(1-2a)-p^2+a^3,& f_7&=p(1-2a-2p+3a^2).
+\end{align*}
+On $p=P(a)$ we have $f_7=0$ and $4f_6=Q(a)$. The derivative
+$-4+8a+12a^2(1-3a)$ is negative throughout $[1/3,1/2]$. Substitution gives opposite signs, positive then negative, at the stated rational endpoints. In particular $0.355<p_*<0.356$.
+
+Suppose $p\ge p_*$. The lag-one and lag-two covariances are $-p^2$ and $p(a-p)$. Divide the variance of the count in $N$ sites by $Np$ and let $N\to\infty$ to obtain $1+2a-5p\ge0$. Thus $a>1/3$, while $f_5\ge0$ forces $a\le1/2$. For $a\le\alpha$ we get $p\le P(a)\le P(\alpha)$ from $f_7$, strictly below the target if $a<\alpha$. For $a>\alpha$, $f_6$ decreases in $p$ in this range. At $p_*$ it is convex in $a$, zero at $\alpha$ and negative at $1/2$ since $p_*^2>1/8$. The chord excludes the entire remaining interval.
+
+\paragraph{Attainment.}
+Here is a useful identity whenever $f_6=0$. Take $h_j=[z^j]1/D$ formally, so $f_j=h_{j-1}-h_j$ for $j\ge1$. With $M=\sum_{j=0}^4 h_j z^j$ we have
+\[
+ MD=1-h_5z^5-bh_4z^7,\qquad
+ h_4=1-a-2p+a^2,\quad h_5=h_4-p(1-2a).
+\]
+Indeed the degree-six coefficient is $a h_4-b h_3=f_6$. Since $MDF=M(az^2-bz^3)$ has degree at most seven,
+\begin{equation}\label{jump}
+ f_n=h_5f_{n-5}+bh_4f_{n-7}\qquad(n\ge8).
+\end{equation}
+At $(\alpha,p_*)$ the rational bounds above give $h_4,h_5,b>0$ and $f_2,\ldots,f_5>0$. Both $f_6$ and $f_7$ vanish. Induction in \eqref{jump} gives strict positivity from eight on, since the two earlier indices differ by two and cannot both belong to $\{1,6,7\}$. The criterion completes Theorem~\ref{best}.
+
+\section{Holding the interaction fixed}
+Fix $\theta\ge0$ finite in \eqref{mom}, now allowing the empty process.
+Thinning independently at each point preserves the formula with a smaller $p$. The criterion gives closedness by polynomial inequalities in $p$ with $a=\theta p\le1$. Thus the feasible set is an interval $[0,\pmx(\theta)]$.
+
+\begin{theorem}\label{curve}
+For $0\le\theta\le9/8$ the boundary is given by
+\[
+ \theta=\frac{2-3v}{2(1-v)^2},\qquad \pmx=2v(1-v)^2,\qquad 1/3\le v\le2/3.
+\]
+For $\theta\ge2$ it is $\pmx=1/\theta^2$. For $9/8<\theta<2$ let $\beta=1-1/\theta$. Then
+\[
+ \beta(1-\beta)\le\pmx<\sqrt\beta(1-\beta).
+\]
+In this open range the upper spectral constraint $a\le\sqrt\beta$ and finitely many tests $f_n\ge0$ decide feasibility, with an effective cutoff for algebraic $\theta$. At the maximum some $f_n$ with $n\ge2$ vanishes and the least such index is a simple zero as a function of density.
+\end{theorem}
+
+For example, at $\theta=4/3$ take $a_0=(33-\sqrt{321})/32$.
+Here $16f_6=a(16a^2-33a+12)$, excluding $a_0<a\le1$.
+At $a=a_0$, $p=3a_0/4$, direct substitution using
+$0.471<a_0<0.472$ gives $b,h_4,h_5,f_2,f_3,f_4,f_5,f_7>0$.
+Equation~\eqref{jump} proves attainment with only gap six missing among $n\ge2$.
+
+\paragraph{The positive pole.}
+For a feasible positive density the rational function $1/D$ has nonnegative Taylor coefficients. It has a pole at its finite radius of convergence. Indeed if regular at that positive real point, its derivatives there would equal the termwise sums by monotone convergence from below. Taylor expansion a little farther to the right and binomial expansion with nonnegative terms would then give convergence beyond the radius. Since $D=(1-z)(1+az^2)+pz^3>0$ on $[0,1]$, the reciprocal $x$ of this pole lies in $(0,1)$. It is a root of largest modulus of
+\[
+ X^3-X^2+aX-b=0.
+\]
+The three roots sum to one, so $x\ge1/3$.
+
+\paragraph{The branch through the triple root.}
+For $0<\theta\le9/8$ use $\beta=1-1/\theta\le1/9$. Then
+\begin{equation}\label{root}
+ a=A(x)=\frac{x^2(1-x)}{x-\beta},\qquad
+ A'(x)=\frac{x[-2x^2+(1+3\beta)x-2\beta]}{(x-\beta)^2}.
+\end{equation}
+The bracket is nonnegative at $1/3$ and negative at $2/3$, so the maximum on $[1/3,1]$ is at its larger root $v$, allowing a double root. Solving gives $\beta=v(1-2v)/(2-3v)$, $a=2v-3v^2$ and the displayed parametrization, with $\theta$ strictly decreasing in $v$. At $\theta=0$ the cubic directly gives $p=x^2(1-x)\le4/27$.
+
+At the proposed boundary $D=(1-vz)^2(1-(1-2v)z)$. For $v\le1/2$, $h_n$ sums all degree-$n$ monomials in three slots $v,v,1-2v$. Multiplying $h_{n-1}$ by their sum, one, counts each monomial once for each occupied slot. Hence $f_n=h_{n-1}-h_n\ge0$. For $v>1/2$ pair two factors to get $1-(1-v)z-v(2v-1)z^2$, whose reciprocal is coefficientwise nonnegative. So is the remaining reciprocal factor, and $F=(az^2-bz^3)/D$ has nonnegative numerator coefficients here.
+
+\paragraph{Large interaction.}
+For $\theta\ge2$, $f_4\ge0$ forces $p\le1/\theta^2$. At equality $a=1/\theta\le1/2$, $b=a(1-a)\ge a^2$, and
+\[
+ (1+az)D=1-(1-a)z-(b-a^2)z^3-abz^4.
+\]
+Thus $1/D$ is coefficientwise nonnegative. Since $f_4=0$ and $f_5\ge0$, the recurrence gives $D\sum_{n\ge5} f_n z^n=f_5z^5+bf_3z^6$, as required.
+
+\paragraph{Intermediate interaction.}
+Now $1/9<\beta<1/2$. At $a=\beta$ we have $b=a^2$ and
+\[
+ F=\frac{az^2(1-a^2z^2)}{1-(1-a)z-a^3z^4}.
+\]
+Each reciprocal denominator coefficient from degree two on is at least $(1-a)^2$ times the one two places back, and $1-a>a$. This proves the lower bound. For $a>0$ the cubic has just one real root, in $(\beta,1)$, by signs outside and the negative discriminant $(1-\beta)(1-9\beta)$ of the derivative bracket in \eqref{root}. Denote it by $x$ even for candidate parameters. Write the other roots as $s e^{\pm i\phi}$, $0<\phi<\pi/2$. Then
+\[
+ s^2=a\beta/x,\quad 2s\cos\phi=1-x,\quad
+ q^2=(s/x)^2=\frac{\beta(1-x)}{x(x-\beta)}.
+\]
+Dominance requires $q\le1$, or $x\ge\sqrt\beta$, equivalently $a\le\sqrt\beta$ by \eqref{root}. Put $L=1-2q\cos\phi+q^2$. Expanding the three factors of $1/D$ gives
+\begin{equation}\label{sine}
+ \frac{Lh_j}{x^j}
+ =L\sum_{i=0}^j q^i\frac{\sin((i+1)\phi)}{\sin\phi}
+ =1-q^{j+1}\frac{\sin((j+2)\phi)-q\sin((j+1)\phi)}{\sin\phi}.
+\end{equation}
+For $q=1$ the sum without $L$ is
+$\sin((j+1)\phi/2)\sin((j+2)\phi/2)/(\sin(\phi/2)\sin\phi)$.
+With $k=\lfloor2\pi/\phi\rfloor$, either $h_{k-1}<0$ or $2\pi/\phi=k$ and $h_{k-1}=0<h_k$. Both contradict nonnegative decreasing tails.
+
+\paragraph{A finite decision.}
+At $a=\sqrt\beta$ some $f_j$ must therefore be negative. Find one by enumeration and choose $\beta<B<\sqrt\beta$ so it stays negative on $[B,\sqrt\beta]$. On $[\beta,B]$ choose uniform bounds $q\le q_0<1$, $x\le x_0<1$, $\sin\phi\ge c>0$ by compactness. Equation~\eqref{sine} gives
+\[
+ \left|Lf_n/x^{n-1}-(1-x)\right|\le 4q_0^n/c.
+\]
+Test through $N$ with $4q_0^N/c<1-x_0$, retaining $j$ too. Smaller $a$ were covered by thinning. For algebraic $\theta$ isolate real polynomial roots to choose $B$ and decide the tests. Rational subdivision of the corresponding compact $x$ interval in \eqref{root} gives the strict bounds because the denominators stay positive. Thus the procedure terminates.
+
+At the maximum a test must bind by continuity. For the least such $m\ge2$, we have $m\ge4$. At fixed $\theta$, $U-1$ is linear in $p$ with zero constant term in $p$. Hence $p\partial_p F=F(1-F)$, giving
+\[
+ p\partial_p f_m=-\sum_{i=2}^{m-2} f_i f_{m-i}<0
+\]
+by the term $i=2$. This proves Theorem~\ref{curve}.
+
+\section{Where the first return probability vanishes}
+As $\theta\downarrow9/8$ from above, the three reciprocal poles coalesce at the spectral boundary. A rotation angle there predicts which gap is lost.
+
+\begin{theorem}\label{phase}
+Set $r=\sqrt{1-1/\theta}$, $t=\arccos((1-r)/(2r))$,
+$T=2\pi/t$ and $d=\operatorname{dist}(T,\Z)$. At $\pmx(\theta)$ every $n\ge2$ with $f_n=0$ satisfies, uniformly as $t\downarrow0$,
+\[
+ (n-T)^2=d^2+O(t),\qquad
+ r(1-r^2)-\pmx(\theta)=\frac{2}{81\pi}(1-d^2)t^5+O(t^6).
+\]
+In particular $n\sim\pi\sqrt{3/8}\,(\theta-9/8)^{-1/2}$.
+\end{theorem}
+
+\begin{proof}
+At fixed $r$, start at $x=r$ and increase $x$, thus decreasing $a=A(x)$ and $p=(1-r^2)a$. Put $\lambda=-\log q$. We have
+\[
+ q^2=\frac{r^2(1-x)}{x(x-r^2)},\qquad
+ \cos^2\phi=\frac{(1-x)(x-r^2)}{4r^2x}
+ =\cos^2 t-\frac{(x-r)^2}{4r^2x}.
+\]
+Initially $\lambda=0$ and $\phi=t$. The derivative
+$\partial_x\lambda=((1-x)^{-1}+x^{-1}+(x-r^2)^{-1})/2$
+tends to $9/2$. Uniformly for $0\le\lambda\le t^3$ we get
+$x-r=O(t^3)$ and $\phi=t+O(t^5)$, the latter by the squared cosine identity and $\sin t\sim t$.
+
+Subtracting \eqref{sine} at $n-1,n$ and dividing by the positive main term shows $f_n\ge0$ exactly when
+\begin{equation}\label{ineq}
+ e^{-n\lambda}\big[q\cos((n+1)\phi)+K\sin((n+1)\phi)\big]\le1,\qquad
+ K=\frac{1+xq^2-(1+x)q\cos\phi}{(1-x)\sin\phi}.
+\end{equation}
+At $x=r$ we have $K=(1+r)\tan(t/2)/(1-r)=\tan t$.
+Changing $q,x$ by $O(t^3)$ and $\phi$ by $O(t^5)$ gives $K=\tan t+O(t^2)$. Write the bracket as $R\cos(n\phi-\eta)$, with
+\[
+ R=\sqrt{q^2+K^2},\qquad \eta=\arctan(K/q)-\phi,\qquad
+ \log R=t^2/2+O(t^3),\quad \eta=O(t^2).
+\]
+For equality or violation the cosine must be at least $1/R$, putting the phase within $t+O(t^2)$ of a multiple of $2\pi$. Since $n\ge2$ that multiple must be positive, so $n\ge T-O(1)$. At $\lambda=t^3$ this gives $n\lambda\ge(2\pi-o(1))t^2>\log R$, a contradiction. All tests pass there. Thus the optimizer has $0\le\lambda_*\le t^3$, and by Theorem~\ref{curve} some test binds.
+
+For $n=T+O(1)$ the phase differs from $2\pi$ by $(n-T)t+O(t^2)$. The logarithm of the left side of \eqref{ineq} at the optimum is therefore
+\[
+ (1-(n-T)^2)t^2/2-T\lambda_*+O(t^3).
+\]
+Testing the nearest integer to $T$ gives $\lambda_*\ge(1-d^2)t^3/(4\pi)-O(t^4)$. Since $d\le1/2$, every zero with $n\ge2$ satisfies $n\le\log R/\lambda_*\le(4/3+o(1))T$. Only the first positive multiple remains possible, so each zero has $n=T+O(1)$. Applying the expansion there and using $|n-T|\ge d$ proves the index estimate and
+$\lambda_*=(1-d^2)t^3/(4\pi)+O(t^4)$.
+
+Finally $r=1/(1+2\cos t)=1/3+t^2/9+O(t^4)$, so
+$\theta-9/8=3t^2/32+O(t^4)$. At the optimizer $x-r=(2/9+O(t^2))\lambda_*$, while $A'(r)=(1-3r)/(1-r)=-t^2/2+O(t^4)$ and $A''$ stays bounded. Taylor expansion of $(1-r^2)(A(r)-A(x))$ gives the stated deficit.
+\end{proof}
+
+For small $t$ only $\lfloor T\rfloor,\lceil T\rceil$ can bind, with the nearer integer forced outside an $O(t)$ neighborhood of half-integers. Integer and half-integer sequences of $T$ give different limiting coefficients of $t^5$. No fixed finite list of gaps suffices even with the spectral bound. Near $9/8$ every listed gap of length at least two is strictly positive at the maximum and remains so after a small increase still below that bound. For instance, at $r=1667/5000$ and $a=r$ all tests from 2 through 255 are strictly positive and gap 256 is negative.
+
+\section{One switch per turn}
+The rounding ambiguity in Theorem~\ref{phase} can be resolved. In this section we count only gaps $n\ge2$.
+
+\begin{theorem}\label{switch}
+For every sufficiently large integer $k$, as $T=k+u$ runs from $k$ to $k+1$, the only vanishing gap at the maximum changes from $k$ to $k+1$ at a single switch. At the switch both vanish and no others do. Its location satisfies
+\[
+ u=\frac12+\frac{15}{256\pi}t^3+O(t^4),\qquad t=2\pi/(k+u).
+\]
+Thus the density boundary has infinitely many corners accumulating at $\theta=9/8$.
+\end{theorem}
+
+\begin{proof}
+Set $\lambda=w t^3$. For $|y|,|w|\le1$ define
+\[
+ H(t,y,w)=\frac{\log R+\log\cos\big(yt+(T+y)(\phi-t)-\eta\big)
+                 -(T+y)wt^3}{t^2}.
+\]
+When $T+y$ is integral this is the logarithmic test divided by $t^2$.
+All quantities in this expression extend analytically through $t=0$ after removing singularities. Indeed $r$ is analytic and $x$ follows by implicit inversion since $\partial_x\lambda=9/2$ at the limit. The squared cosine identity shows $\sin^2\phi/t^2$ is analytic with value one. Take the arcsine of $t$ times its positive analytic square root. The estimates in the preceding proof apply also to bounded signed $w$ by the same Taylor expansions. In particular $\phi-t=O(t^5)$, the numerator defining $K$ is $O(t^2)$ and the numerator of $H$ is $O(t^2)$. These removable divisions give uniform expansions on the compact parameter box, also after differentiation in $y,w$.
+
+We have $H(0,y,w)=(1-y^2)/2-2\pi w$. Hence for small $t$ the test is strictly decreasing in $w$ with a unique analytic root $W(t,y)$ in $(-1,1)$. At the optimizer $w\in[0,1]$ and one of the two neighboring tests binds by Theorem~\ref{phase}. Thus $w$ is the larger of $W(t,-u)$ and $W(t,1-u)$, including at the endpoints. Their difference in that order tends uniformly to $(1-2u)/(4\pi)$ and its $u$ derivative tends to $-1/(2\pi)$ since $dt/du=-t^2/(2\pi)$. There is exactly one transverse crossing. It persists as a corner since at positive $t$ the density has negative partial derivative in $w$ and $\theta$ has negative derivative in $u$.
+
+To locate it, the squared cosine identity gives
+\[
+ x-r=\tfrac29 wt^3+O(t^5),\qquad \phi-t=\tfrac16 w^2 t^5+O(t^7).
+\]
+With $J(x)=(1+x)/(1-x)$, use
+\[
+ K/q=J(x)\tan(\phi/2)+\frac{q^{-1}-1+x(q-1)}{(1-x)\sin\phi}.
+\]
+Since $J(x)-J(r)=wt^3+O(t^5)$ and $J(r)\tan(t/2)=\tan t$, this gives
+$K/q=\tan t+wt^2+\tfrac23wt^4+O(t^5)$ and
+$\eta=wt^2-\tfrac13wt^4+O(t^5)$. The cosine argument in $H$ is now
+\[
+ yt-wt^2+(w+\pi w^2)t^4/3+O(t^5).
+\]
+In $\log\cos z=-z^2/2-z^4/12+O(z^6)$ the term $ywt^3$ cancels the corresponding linear term in the numerator of $H$. Its odd part after division is
+\[
+ \frac{H(t,y,w)-H(t,-y,w)}2
+ =\frac{y}{3}\big[(y^2-1)w-\pi w^2\big]t^3+O(t^4).
+\]
+At $u=1/2$ both roots tend to $w_0=3/(16\pi)$. At $w=W(t,1/2)$ the test at $-1/2$ thus exceeds the one at $1/2$ by $5w_0t^3/16+O(t^4)$. Divide first by $2\pi+O(t)$ for the root difference, then by $1/(2\pi)+O(t)$ for the positive shift in $u$. Replacing $t$ at the midpoint by its value at the switch preserves the error order.
+\end{proof}
+
+\section{Precedents and verification}
+At $\theta=1$ and $0$ the moment rule is the one-dependent hard-core law on the path and its square, respectively, using graph distance in each case. The values $1/4$ and $4/27$ agree with the classical thresholds \cite[Section 9]{HL}, \cite[Theorem 29]{T} (complement the site convention). Equation~\eqref{mom} specializes the product prescription of \cite[(3.1)]{K} to pair factors $0,\theta,1,1,\ldots$ at positive distances. For a continuum counterpart of renewal inversion see \cite[Section 2]{C}. Here the finite range and exclusion of neighbors lead to a cubic and an optimization over its first returns.
+
+A nonexhaustive search on 28 December 2026 for subsequent answers, hard-core marginals, finite-dependent renewals and lattice realizability located no matching sharp renewal calculation. Recent work on Markov representations of the colorings \cite{Li} concerns a different question in \cite{HL}. We claim no historical priority.
+
+\paragraph{Reproduction.}
+Run \texttt{python3 renewal/check.py} from the repository root for the rational root bracket, density digits, the quadratic example and finite spectral probes. The infinite statements follow from the proofs above. In the pinned Mathlib environment run \texttt{lake env bash /path/to/renewal/check.sh} for the algebraic supplement in Lean 4.37.1 with Mathlib \texttt{58f6e1abecd1}. In namespace \texttt{Renewal}, \texttt{Allowed} means $1+2a-5p\ge0$ and all recurrence values $f_n\ge0$ for $n\ge2$ over real parameters.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Claim & Verification beyond the text\\
+\midrule
+Bracketed root of $Q$ & \texttt{exists\_root}, \texttt{unique\_root}\\
+Bound from variance and gaps 5--7 & \texttt{sharp}\\
+Recurrence identity and exact support & \texttt{jump}, \texttt{support}\\
+Attainment and rigidity over \texttt{Allowed} & \texttt{optimum}\\
+Probability arguments of Theorem~\ref{best} & Written proof only\\
+Theorems~\ref{curve}--\ref{switch}, worked example & Written proofs only\\
+\bottomrule
+\end{tabular}
+\end{center}
+AI systems developed the arguments, formal proofs, checks and text under Sinity's direction. There has been no independent human review. Text licensed under CC BY 4.0, code under Apache 2.0.
+
+\begin{thebibliography}{9}\small
+\bibitem{HL} A. E. Holroyd and T. M. Liggett,
+\href{https://arxiv.org/abs/1403.2448}{Finitely dependent coloring}, Forum Math. Pi 4 (2016), e9.
+\bibitem{T} C. Temmel, \href{https://arxiv.org/abs/1105.1683}{Shearer's measure and stochastic domination of product measures}.
+\bibitem{K} T. Kuna, J. L. Lebowitz and E. R. Speer,
+\href{https://arxiv.org/abs/math-ph/0612075}{Realizability of point processes}.
+\bibitem{C} O. Costin and J. L. Lebowitz,
+\href{https://sites.math.rutgers.edu/~lebowitz/PUBLIST/jll.pub_504.pdf}{On the construction of particle distributions with specified single and pair densities}.
+\bibitem{Li} S. Li, \href{https://hexagonmath.org/pdf/2612.05137v1}{Countable Markov chains and finitary codings with exponential tails for the Holroyd--Liggett colorings}.
+\end{thebibliography}
+\end{document}
