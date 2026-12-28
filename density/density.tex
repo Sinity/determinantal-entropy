@@ -1,0 +1,310 @@
+% Copyright 2026 Sinity. CC BY 4.0
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=27mm,vmargin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,xcolor,booktabs}
+\definecolor{ink}{HTML}{135675}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Density bounds for finitely dependent hard-core processes on the line},pdfauthor={Sinity}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\adj}{\operatorname{adj}}
+\raggedbottom
+\title{Density bounds for finitely dependent\\hard-core processes on the line}
+\author{Sinity}
+\date{Research preprint \quad 28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How densely can a stationary random subset of the integers avoid consecutive points while being independent across distances greater than $k$? The maximum belongs to $[0.360423,0.3616)$ for $k=2$ and $[0.3817,0.4)$ for $k=3$. The first lower bound is realized by a function of a rational Markov chain with 21 states. We also obtain a sharp cubic threshold and a unique maximizing law when alternating runs have a geometric tail from their first step. For upper bounds we replace products of inclusion probabilities by variables indexed by multisets of shapes. This linear relaxation is complete as the window grows. At a fixed width of 28, five square inequalities strictly strengthen it.
+\end{abstract}
+
+\section{The question and the bounds}
+A stationary binary process $(X_i)_{i\in\Z}$ is \emph{hard-core} if almost surely it has no adjacent ones. It is $k$-dependent if any two sets of sites at mutual distance greater than $k$ generate independent families of variables. Denote the largest possible density $p=\PP(X_0=1)$ under both conditions by $M(k)$. This maximum exists. The set of laws is nonempty and compact, since stationarity, exclusion and the independence equalities for finite cylinders are closed conditions. Independence for arbitrary sets follows by the monotone class theorem. Independent thinning preserves all three conditions, so every smaller density is attainable too.
+
+Holroyd and Liggett \cite[Open Problems (iii)]{HL} ask for $M(k)$ when $k\ge2$ and for uniqueness at the maximum. At range two, a previous paper \cite[Theorem 1]{Ren} obtains $0.355293425804\ldots$ as the exact maximum when successive gaps to the right of a specified point are iid. We allow correlations among gaps. Our bounds do not use the renewal theorem.
+\begin{theorem}\label{main}
+The unrestricted maxima satisfy
+\[
+  0.360423\le M(2)<0.3616,\qquad
+  0.3817\le M(3)<0.4.
+\]
+\end{theorem}
+Neither maximum is determined here. To see the effect of memory, consider alternating runs at range two. For $p>0$ put
+\[
+ q_n=\PP(X_{2j}=1\ \text{for all }1\le j\le n\mid X_0=1),\qquad q_0=1.
+\]
+For a renewal, $q_n=q_1^n$. We allow the first step to have its own probability.
+
+\begin{theorem}\label{runs}
+Among stationary two-dependent hard-core laws with $q_{n+1}=r q_n$ for some $r$ and all $n\ge1$, the maximum density is the unique root $s$ in $(0.35775,0.35776)$ of
+\[
+ G(s)=80s^3-56s^2+7s+1=0.
+\]
+It equals $0.357758075701035\ldots$. The maximizing law is unique and has $q_n=2^{-n}/(8s^2)$ for $n\ge1$.
+\end{theorem}
+This intermediate class strictly improves on renewal but still falls short of the unrestricted maximum. Our proof proceeds from constructions to obstructions. Section~\ref{geom} proves Theorem~\ref{runs}. Section~\ref{dual} finishes Theorem~\ref{main} and proves completeness of the upper tests.
+
+\section{A rational chain at range two}
+For a finite set $S$, write $m(S)$ for the probability of ones throughout $S$. We call these numbers inclusion moments. They determine the law by inclusion-exclusion. Consider the transition matrix $P$ in the accompanying file \texttt{chain.txt}. The first line is the dimension. The remaining lines are triples of zero-based row, column and rational entry, with omitted entries zero. Observe a one in states 0 and 1 only. Write $H(n)$ for the leading two-by-two block of $P^n$, and set
+\[
+ p=\frac{360423}{10^6},\quad w=\frac{37757}{10^6},\quad
+ \pi=(w,1-w),\quad J=p\one\pi,\quad a=\frac{673905}{10^7},\quad b=\frac12,
+\]
+where $\one$ is the column of ones. Here is the full finite test, implemented in \texttt{chain.py}. The 21 rows sum to one and all 64 listed entries are positive. Starting with each of the first two coordinate rows, multiply by $P$ successively and read off the first two coordinates. This gives
+\[
+ H(1)=0,\qquad H(2)=\operatorname{diag}(a,b),\qquad H(n)=J\quad(3\le n\le24).
+\]
+In fact $H(n)=J$ for every $n\ge3$. The entries of $H(n+1)-H(n)$ satisfy the order-21 recurrence from the characteristic polynomial of $P$ by Cayley--Hamilton. The test supplies 21 consecutive zero differences.
+
+Take a limit point of the Ces\`aro averages of the distributions starting from state 0. It is stationary by telescoping, with first two entries $p\pi$ by the block test. Use this distribution for a stationary chain on $\Z$. For nonempty $S$ with increasing sites separated by successive gaps $d_1,\ldots,d_t$, we have
+\begin{equation}\label{matrix}
+ m(S)=p\pi H(d_1)\cdots H(d_t)\one.
+\end{equation}
+The zero block excludes neighbors. Every gap greater than two splits the product into the two inclusion moments on its sides. If two sets at distance greater than two interlace, split at each change of set. Each resulting piece also splits off in the calculation on its own set, since skipping a piece only increases the gap. This proves factorization, hence independence by inclusion-exclusion. We have the first lower bound.
+
+In this example $q_n=wa^n+(1-w)b^n$. In particular $q_2-q_1^2=w(1-w)(a-b)^2>0$. The two probabilities of a short gap retain information about the state at a point. The strict inequality $q_1q_3>q_2^2$ also rules out a constant ratio starting at step one.
+
+\section{From visits to returns}\label{return}
+To construct other examples, replace the blocks in \eqref{matrix} by real square matrices $U_n$. Allow any real row $\pi$ and column $e$ with $\pi e=1$, replacing $\one$ by $e$. Require $0<p\le1$, $U_0=I$, $U_1=0$ and $U_n=p e\pi$ for $n>k$. Take $m(\varnothing)=1$. In formal power series put
+\[
+ U(z)=\sum_{n\ge0} U_nz^n,\qquad
+ F(z)=I-U(z)^{-1}=\sum_{n\ge1} F_nz^n.
+\]
+\begin{lemma}\label{buffer}
+The prescribed moments are realized by a stationary $k$-dependent hard-core process if and only if
+\[
+ \pi F_{d_1}\cdots F_{d_t}e\ge0
+ \qquad(t\ge0,\ d_i\ge1).
+\]
+\end{lemma}
+\begin{proof}
+Expand each zero indicator as one minus the one indicator. This defines signed weights on all finite words, consistent under summing out letters and of total mass one. For a word with occupied endpoints and successive gaps $d_i$ the weight is $p$ times the displayed product. Indeed a gap $d$ can be refined by inserting optional ones, with a sign $(-1)^{j-1}$ for a composition into $j$ parts. The sum of the ordered products over these compositions is $F_d$ by geometric expansion of the inverse. Different gaps refine separately. Necessity follows.
+
+Conversely, fix an interval word. Require one extra point on each side at distance $k+1$ from the interval and sum over all fillings of the two buffers. Every completed word has nonnegative weight by the endpoint formula. In the inclusion expansion both extra points split off by the rank-one reset, even for the empty internal selection. Thus the sum is $p^2$ times the original word weight. All word weights are therefore nonnegative. Consistency gives a process, translation invariance gives stationarity, and the zero and reset matrices give exclusion and independence as in \eqref{matrix}.
+\end{proof}
+Entrywise nonnegativity of $\pi,e,F_n$ suffices. The unrestricted sign convention in the lemma will also let us derive necessary conditions without assuming that hidden states have a probabilistic interpretation.
+
+\section{A positive matrix power at range three}
+Set $e=\one$, $\pi=(w,1-w)$, $p=0.3817$, $w=0.8266906$ and use
+\[
+ U_2=A=10^{-7}\begin{pmatrix}4994249&766383\\2804596&77068\end{pmatrix},\qquad
+ U_3=C=10^{-7}\begin{pmatrix}2630881&798341\\3962968&427152\end{pmatrix}.
+\]
+All longer lags reset. We prove that every $F_n$ is entrywise nonnegative. Let $B=I+Az^2+Cz^3$ and
+\[
+ D(z)=(1-z)\det B+pz^4\pi\adj(B)\one,\qquad Q(x)=x^7D(1/x).
+\]
+Indeed $(1-z)U=(1-z)B+pz^4\one\pi$ has determinant $(1-z)D$ by rank one. Thus $U^{-1}=\adj((1-z)U)/D$ and each entry of $DF$ has degree at most seven. For any entry sequence $f_n$ of $F_n$ the forward shift $E$ satisfies $Q(E)f_n=0$ for $n\ge1$.
+
+A monic multiple of $Q$ with all lower coefficients nonpositive would give a direct positive recurrence. This route fails. Exact substitution gives opposite signs at the ends of each of $(0.16,0.18)$, $(0.30,0.32)$ and $(0.40,0.41)$, whereas such a multiple has at most one positive root. Instead, use the basis
+\[
+ b_0=1,\quad b_{i+1}=(x-c_i)b_i,\qquad
+ (c_0,\ldots,c_5)=(32,15,15,10,10,10)/100.
+\]
+Let row $i$ of $R$ be the coefficients of $xb_i$ reduced modulo $Q$ in this basis. For each of the four sequences, let $Y_n$ be the column with entries $b_i(E)f_n$, $0\le i\le6$. Then $Y_{n+1}=R Y_n$. The exact checks in \texttt{three.py} are as follows.
+\begin{itemize}
+\item From $F_n=U_n-\sum_{j=1}^{n-1}F_jU_{n-j}$ we get $F_1=0$ and strictly positive entries from $F_2$ through $F_{51}$.
+\item All four columns are strictly positive at each start $38,\ldots,45$. The matrix $R^8$ is entrywise strictly positive.
+\end{itemize}
+Iterate by eights from these starts. Coordinate zero is $f_n$ itself. This proves positivity for every $n\ge2$ and hence the second lower bound by Lemma~\ref{buffer}. For general results on positivity certificates by contracting cones see Ibrahim and Salvy \cite{IS}.
+
+\section{A sharp threshold for geometric runs}\label{geom}
+\subsection{Observable inequalities}
+At range two, $p$ and $(q_n)$ determine all inclusion moments. Adjacent selections have moment zero. Otherwise split at gaps of at least three. A block with $n$ successive gaps of two contributes $p q_n$.
+
+Suppose first that $p\ge s$, where $s$ is as in Theorem~\ref{runs}, and write $a=q_1$, $b=q_2$. The variance of the number of points on a long interval, divided by its length times $p$, has limit $1+2a-5p$. This follows from the two nontrivial covariances $-p^2$ and $pa-p^2$. The probabilities of a first gap of five and seven conditional on a point at zero are respectively
+\[
+ p(1-2a),\qquad p(1-2a-2p+a^2+2b).
+\]
+At distance five only positions two and three can intervene. At distance seven the possible intervening positions are two through five. Their nonadjacent pairs $(2,4),(2,5),(3,5)$ contribute $b,a^2,b$ after removing the factor $p$. Nonnegative variance and these two tests imply
+\[
+ 0.39<a\le1/2,\qquad b\ge p-(1-a)^2/2>1/6.
+\]
+Thus $r=b/a>1/3$. With $c=a/r$ the ratio hypothesis says $q_n=c r^n$ for $n\ge1$.
+
+Use Lemma~\ref{buffer} with $e=\one$, $\pi=(c,1-c)$ and $U_2=\operatorname{diag}(r,0)$. These data give the requisite moments even if $c>1$. Put $v=pc$, $w=r(p-v)$ and
+\[
+ D=1-z+rz^2+(p-r)z^3+wz^5.
+\]
+Direct inversion gives
+\begin{equation}\label{inv}
+ F(z)=\frac{1}{D}
+ \begin{pmatrix}
+ rz^2+(v-r)z^3+wz^5 &(p-v)z^3\\
+ vz^3 &(p-v)z^3(1+rz^2)
+ \end{pmatrix}.
+\end{equation}
+Let $f_n$ be the upper-left entry of $F_n$. It must be nonnegative. Indeed $F_2=U_2$, so an interval word starting and ending with one and having exactly the successive gaps $(2,n,2)$ has probability $pcr^2 f_n$. This isolates one matrix entry by an observable event even for a signed representation. Equating coefficients in \eqref{inv} gives
+\begin{align*}
+ f_5&=v(1-2r), & f_6&=r^3+v(1-2r-p),\\
+ f_7&=v(1-2r-2p+3r^2), & f_{11}&=v L(r,p,w).
+\end{align*}
+Here
+\begin{align*}
+ L(r,p,w)={}&1-2r+3r^2-4r^3+5r^4-p(6-12r+12r^2)\\
+ &+p^2(6-4r)-w(4-6r-2p).
+\end{align*}
+
+\subsection{Forcing equality}
+From $f_5,f_7$ we get $r\le1/2$ and $p\le (1-2r+3r^2)/2$. The latter polynomial increases above $1/3$ and at $0.46$ is below $0.35775$. Hence $0.46<r\le1/2$ and $s\le p\le3/8$. Now $B=2r+p-1>0$. From $f_6$ we have $v\le r^3/B$. Since $4-6r-2p>0$, the last test gives
+\[
+ 0\le B L(r,p,w)\le H:=B L(r,p,rp-r^4/B).
+\]
+Set $x=1/2-r\in[0,1/25)$. Expanding gives
+\begin{align*}
+ H={}&G(p)/16+(-5/4+15p/2-12p^2+2p^3)x\\
+     &+(-1/2+11p/2-10p^2)x^2+(10p-2)x^3+(1+3p)x^4-4x^5 .
+\end{align*}
+The cubic $G$ is strictly decreasing on $[0.35775,3/8]$ by its derivative and changes sign from positive to negative before $0.35776$. Both coefficients of $x,x^2$ are decreasing there and at $0.35775$ are respectively less than $-0.011$ and $0.19$. Thus
+\[
+ H\le G(p)/16 + x\left(-0.011+0.19/25+\frac{7/4}{25^2}+\frac{17/8}{25^3}\right)
+ \le G(p)/16-x/2500.
+\]
+Consequently $p=s$, $r=1/2$ and both inequalities involving $H$ are equalities. The strictly negative coefficient of $w$ in $L$ forces $v=r^3/B=1/(8p)$, giving $c=1/(8p^2)$. This proves uniqueness if the law exists.
+
+\subsection{Attainment}
+Take the forced parameters, for which $0<v<p$ and $w=(p-v)/2$. By \eqref{inv} it suffices to check the coefficients of $1/D$ and the upper-left entry of $F$. For either sequence $y$, after the numerator ends,
+\begin{equation}\label{rec}
+ y_n=y_{n-1}-\tfrac12 y_{n-2}+(\tfrac12-p)y_{n-3}-w y_{n-5}.
+\end{equation}
+Use the closed cone on five successive coordinates specified by $u_0\ge0$ and
+\[
+ .99\, (.503)^j u_0\le u_j\le1.01\, (.503)^j u_0\qquad(1\le j\le4).
+\]
+The following finite tests are carried out by \texttt{runs.py}.
+\begin{enumerate}
+\item Through index 260, the reciprocal coefficients are positive. The upper-left coefficients are positive except for zeros at $0,1,5,6,11$. The first two zeros follow from \eqref{inv}, the others from the formulas for $f_n$ and $G(s)=0$. Both vectors starting at 256 lie strictly inside the cone.
+\item Start \eqref{rec} at $n=5$ with $u_0=1$ and either endpoint independently at each remaining coordinate. Each of the 16 resulting sequences is positive through index 260 and the vector starting at 256 lies strictly inside the cone.
+\end{enumerate}
+The rays in the second test generate the cone by convexity of its normalized box. By linearity every nonzero vector in the cone gives a positive block and returns to the cone after 256 shifts. Iterating proves the required inequalities. Lemma~\ref{buffer} now gives the law, completing Theorem~\ref{runs}.
+
+For precision, the checker brackets $s$ by bisection on the integer grid of mesh $10^{-240}$, verifies opposite signs at the two endpoints, and uses interval arithmetic with products rounded outward on that grid. The exact zeros are deduced algebraically, never inferred from an interval containing zero. For the polynomial identities through gap eleven the checker also interpolates at 13 integers per variable $r,p,v$. The separate degrees are at most 12 by the coefficient recurrence, since $w=r(p-v)$ has degree at most one in each variable and each step increases each degree by at most one.
+
+\section{Upper tests and their completeness}\label{dual}
+\subsection{Integer certificates}
+For each set $S$ of nonadjacent sites in a window of length $N$, split at gaps greater than $k$. The shape of a component is its translate with minimum zero, equivalently its \emph{ordered} list of gaps. Let $r(S)$ count singleton components and $T(S)$ be the multiset of remaining shapes. By independence and stationarity,
+\[
+ m(S)=p^{r(S)} X_{T(S)}
+\]
+where $X_T$ is the product of the corresponding shape moments, with $X_\varnothing=1$. At range two only component sizes matter. At range three, gaps $(2,3)$ and $(3,2)$ are kept distinct.
+
+The word with ones exactly at $W$ has probability
+\begin{equation}\label{word}
+ A_W=\sum_{S\supseteq W,\ S\text{ nonadjacent}}
+ (-1)^{|S|-|W|}p^{r(S)}X_{T(S)}.
+\end{equation}
+Relax the problem by giving each nonempty multiset its own real variable, reusing that variable wherever it occurs. Impose $A_W\ge0$ for all words. These constraints imply normalization by inversion and $0\le X_T\le1$ for every occurring multiset. Indeed deleting all singleton components gives a placement with moment $X_T$, a sum of word weights.
+
+For $p=h/d$ the attached files \texttt{upper.txt} and \texttt{upper3.txt} begin with $h,d$ and then list binary words and positive integer weights $\lambda_W$. Form
+\[
+ d^{\lceil N/2\rceil}\sum_W\lambda_W A_W=C+\sum_{T\ne\varnothing}C_T X_T,\qquad
+ U=C+\sum_{T\ne\varnothing}\max(0,C_T).
+\]
+The left side must be nonnegative and is at most $U$. The exponent clears all denominators since $r(S)\le\lceil N/2\rceil$. Exact summation gives
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$k$ & $N$ & $h/d$ & Words & $U$\\
+\midrule
+2 & 28 & $181/500$ & 104 & $-25392834733604096381753204973812500000000$\\
+3 & 16 & $2/5$ & 162 & $-3841875$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, the second row has constant $-66213750$ and total positive remainder $62371875$. Both rows are contradictions. Attainment and thinning give $M(2)<0.362$ and the strict upper bound on $M(3)$ in Theorem~\ref{main}.
+
+Here are two ways to reproduce the sums. In \texttt{direct.py}, condition on whether the first position is selected in $S$. If selected, enumerate the first component by appending gaps $2,\ldots,k$ or terminating it and excluding the next $k$ sites, truncated at the window boundary. Skip choices excluding any required position and include a minus sign for each extra selection. Recurse on the suffix. In \texttt{independent.py}, instead initialize the array of all nonadjacent masks with $(-1)^{|W|}\lambda_W$ (zero for unlisted words). For each bit add the value with that bit cleared to each entry having the bit set. After all bits, multiplying by $(-1)^{|S|}$ gives the signed weight for $S$ in \eqref{word}. Group by multiset and rescale. The two programs read bits in opposite directions, which globally reflects the shapes and only permutes the columns. The arrays have 832040 and 2584 entries respectively.
+
+\subsection{Squares strengthen the test at a fixed width}\label{squares}
+At range two let $a_j$ be the inclusion probability on $j$ sites spaced by two. A multiset $T$ of sizes $j\ge2$ gives the monomial $a_T=\prod_{j\in T}a_j$. The shortest placement of $T$ has width $\sum_{j\in T}(2j+1)-2$ when $T$ is nonempty. Each component occupies $2j-1$ sites including its internal holes and successive components need two intervening sites. Write $\uplus$ for multiset addition.
+
+For any collection $\mathcal B$ with all $U\uplus V$ for $U,V\in\mathcal B$ fitting within the window, impose the additional inequalities
+\begin{equation}\label{psd}
+ \sum_{U,V\in\mathcal B} b_U b_V X_{U\uplus V}\ge0\qquad (b\in\mathbb R^{\mathcal B}).
+\end{equation}
+For a genuine law the left side is $(\sum_U b_U a_U)^2$. Equivalently, the matrix $(X_{U\uplus V})$ must be positive semidefinite. In the search, a negative eigenvalue of this matrix at a relaxed solution suggests a new linear inequality by fixing its eigenvector. The final certificates use only integer vectors. The eigenvalue computations are unnecessary for verification.
+
+An upper bound valid even in the ordinary relaxation is
+\begin{equation}\label{cap}
+ 0\le X_T\le p^{e(T)},\qquad e(T)=\sum_{j\in T}\lceil j/2\rceil .
+\end{equation}
+Indeed, from a placement of $T$ retain the first, third, fifth and subsequent odd-numbered selected sites in each component. All retained sites are at least three apart. Their joint inclusion probability is the prescribed singleton power, and the original event is contained in this event by nonnegativity of the word weights.
+
+Each JSON certificate gives $N,p$, positive integer weights $\lambda_W$ for words, and a list of nonnegative integer weights $d_i$ with integer vectors $b_i$ indexed by multisets. Expand
+\[
+ \sum_W\lambda_W A_W+
+ 10^{-32}\sum_i d_i\sum_{U,V} b_{i,U} b_{i,V}X_{U\uplus V}
+ =c_\varnothing+\sum_{T\ne\varnothing}c_T X_T .
+\]
+By \eqref{cap} a contradiction follows if
+\[
+ B=\frac{c_\varnothing+\sum_{T\ne\varnothing}\max(0,c_T)p^{e(T)}}{\sum_W\lambda_W}<0.
+\]
+Exact rational arithmetic gives the strict bounds in the last column.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+File & $N$ & $p$ & Words & Squares & Upper bound on $B$\\
+\midrule
+\texttt{separation.json} & 28 & $7237/20000$ & 99 & 5 & $-2\cdot10^{-11}$\\
+\texttt{square.json} & 32 & $226/625$ & 166 & 6 & $-4\cdot10^{-13}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The second row excludes $0.3616$, completing Theorem~\ref{main}. The checker \texttt{verify.py} splits off the first run. The separate \texttt{square.py} reads one site at a time, keeping the closed multiset, the length of the pending run and the last occupancy bit. Two successive unselected sites close a run. It accumulates the signs of optional selections and expands each square by diagonal and paired off-diagonal terms.
+
+\begin{theorem}\label{sep}
+At $k=2$, $N=28$, $p=0.36185$ the ordinary relaxation is feasible even with strictly positive weights on every admissible word. Adding just the five inequalities in the first row makes it infeasible.
+\end{theorem}
+\begin{proof}
+The contradiction was established above. For feasibility, use the table in \texttt{pseudo.json}, with each stored integer divided by $10^{22}$. Form the array of moments $p^{r(S)}X_{T(S)}$ on all nonadjacent masks. For each bit and each mask containing it, subtract the value at that mask from the value with the bit cleared. This computes \eqref{word}. The 832040 entries sum to one and their minimum is
+\[
+ \frac{8315949}{78125000000000000000}>0 .
+\]
+The script \texttt{check\_pseudo.py} uses this transform. An independent replay in \texttt{window.py} splits the array recursively by the last bit and subtracts the ending-one block from the corresponding entries of the ending-zero block after both subproblems are inverted. In particular this is a separation of tests on identical columns, without extending the window.
+\end{proof}
+\subsection{Why linear tests suffice in the limit}
+\begin{theorem}\label{complete}
+Fix $k\ge1$ and $0\le p\le1$. A stationary $k$-dependent hard-core process of density $p$ exists if and only if the linear relaxation \eqref{word} is feasible for every $N$. Thus for rational $p$ every impossible density has a finite rational linear certificate.
+\end{theorem}
+\begin{proof}
+Necessity was proved above. For sufficiency, fix a shorter length $\ell$ and take $m\ge4$ disjoint $\ell$-windows separated by $k$ unused sites in a feasible window of length $m\ell+(m-1)k$. Sample a word with the relaxed word weights. Let $Z(A)$ be the fraction of these shorter windows containing ones at each position of $A\subseteq\{1,\ldots,\ell\}$. These are the inclusion moments of a random empirical law on $\ell$-words.
+
+For $A,B$ at distance greater than $k$,
+\[
+ \EE\big[(Z(A\cup B)-Z(A)Z(B))^2\big]\le 13/m .
+\]
+Indeed the three terms of the expanded square average over two, three and four independent uniform window indices, respectively. On distinct indices each expectation has the same value. Its multiset consists of two copies each of the components of $A$ and $B$, including the same singleton count. If either set contains neighbors all terms vanish. Collisions change each average by at most their probability, bounded for $j$ indices by $\binom j2/m$. The common value cancels and the errors sum to at most $(1+2\cdot3+6)/m$.
+
+Likewise $\EE[(Z(A)-Z(A+t))^2]\le4/m$ for every translate inside the shorter window, using two indices in every term. For a singleton $Z$ the mean is $p$ and the variance is $p(1-p)/m$, since two distinct indices give moment $p^2$. No product relation among free variables has been used.
+
+At fixed $\ell$ there are only finitely many such squared errors. Choose an empirical law with total error no larger than the expected total. Let $m$ tend to infinity and pass to a limit in the compact simplex of laws on $\ell$-words. The limit has exactly the required translation, density and factorization identities and is supported on hard-core words. Now take increasing centered windows and a diagonal subsequence of their restrictions to every fixed subwindow. The limits are consistent and define a law on $\Z$. All the identities pass to the limit. Inclusion-exclusion and the monotone class theorem give the required independence.
+
+Finally for rational $p$ an infeasible window is a finite rational linear system. Farkas' lemma gives nonnegative rational row weights annihilating the free columns with a strictly negative constant. Denominators can be cleared.
+\end{proof}
+This argument uses the symmetry of repeated shapes on a single line. It is related to the use of replicated variables in inflation for causal compatibility \cite{NW}. It gives no practical bound on the window size needed near $M(k)$.
+
+\section*{Verification and attribution}
+The exact arithmetic is part of the proof. The accompanying Python programs use integers and rational numbers, including outward-rounded integer intervals in the algebraic example. The search for witnesses plays no role in verification. The file \texttt{Density.lean} derives the four gap tests from the scalar recurrence and proves the real polynomial envelope in Section~\ref{geom} and an abstract induction for block certificates. The probabilistic arguments, the concrete arithmetic certificates and Theorem~\ref{complete} are outside that formalization.
+
+AI systems developed the arguments, software, formal proofs and text under Sinity's direction. No independent human review is claimed. Text licensed under CC BY 4.0, code under Apache 2.0.
+
+\begin{thebibliography}{9}\small
+\bibitem{HL} A. E. Holroyd and T. M. Liggett,
+\href{https://arxiv.org/abs/1403.2448}{Finitely dependent coloring}, Forum Math. Pi 4 (2016), e9.
+\bibitem{Ren} Sinity,
+\href{https://github.com/Sinity/determinantal-entropy/blob/20122383eaf10fd588862622053774ff96b17e91/renewal.tex}{The densest two-dependent hard-core renewal process}, research preprint, 2026.
+\bibitem{IS} A. Ibrahim and B. Salvy,
+\href{https://arxiv.org/abs/2306.05930}{Positivity certificates for linear recurrences}, SODA 2024.
+\bibitem{NW} M. Navascu\'es and E. Wolfe,
+\href{https://arxiv.org/abs/1707.06476}{The inflation technique completely solves the causal compatibility problem}, arXiv:1707.06476.
+\end{thebibliography}
+\end{document}
