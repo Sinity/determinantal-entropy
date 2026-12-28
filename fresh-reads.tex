@@ -1,0 +1,147 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[colorlinks,allcolors=blue!45!black]{hyperref}
+\hypersetup{pdftitle={The exact price of predicting from a few fresh reads},pdfauthor={Sinity}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks
+\title{The exact price of predicting\\from a few fresh reads}
+\author{Sinity}
+\date{28 December 2026\\[2pt]\small Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+A predictor knows the law of a random word and guesses its symbols one after the other. It keeps no memory. Before the guess at site $i$ it may read $w_i$ earlier symbols, chosen adaptively. We compare its logarithmic loss with that of a predictor that sees the whole past. Suppose that the two sides of every single site are independent. Then for arbitrary budgets and arbitrary weights on the sites, the largest possible weighted excess is the largest total weight of disjoint intervals, where site $i$ owns the interval of $w_i+2$ sites that ends at $i$, multiplied by the entropy of one uniform symbol. The same holds for all budgets at once, which gives the convex hull of all possible loss profiles. If instead at most $h$ bits of information cross each point between two neighbouring sites, the intervals may share endpoints. For equal budgets $w$ on $n$ sites and unit weights, the two answers for bits are $\lfloor n/(w+2)\rfloor$ and $h\lfloor (n-1)/(w+1)\rfloor$.
+\end{abstract}
+
+\section{Results}
+Let $X=(X_1,\dots,X_n)$ be a random word over an alphabet of $q\ge2$ symbols, with a known law. Entropies are in bits, and $B=\log_2q$. We write $X_{a:b}$ for $(X_a,\dots,X_b)$, which is empty if $a>b$. At site $i$ a predictor starts without any information about the word. It reads at most $w$ of the symbols $X_1,\dots,X_{i-1}$, and may choose each position after seeing the previous answers, also at random. Then it states a probability distribution for $X_i$ and pays $-\log_2$ of the probability of the true symbol. Let $R_i(w)$ be its least expected loss, minus the least expected loss $H(X_i\mid X_{1:i-1})$ with the whole past. So $R_i(w)$ is nonnegative and nonincreasing in $w$, and it is $0$ for $w\ge i-1$. All $R_i(w)$ below belong to the same law, and different sites and budgets do not influence each other.
+
+The law is \emph{one-dependent} if $X_{1:j-1}$ and $X_{j+1:n}$ are independent for every $j$. No stationarity is assumed.
+
+\begin{theorem}\label{weighted}
+Let $w_i\ge0$ be integers and $c_i\ge0$ real numbers. Over all one-dependent laws,
+\[
+ \max_X\ \sum_i c_iR_i(w_i)\;=\;B\cdot\max_S\ \sum_{i\in S}c_i ,
+\]
+where $S$ runs over the sets of sites $i\ge w_i+2$ for which the intervals $[\,i-w_i-1,\,i\,]$ are pairwise disjoint.
+\end{theorem}
+For $c_i=1$ and $w_i=w$ the value is $B\lfloor n/(w+2)\rfloor$, which was known for bits \cite[Proposition~3]{P}. The right side is computed in linear time. Let $D_0=0$ and let $D_i$ be the larger one of $D_{i-1}$ and $c_i+D_{i-w_i-2}$, where the second option exists only for $i\ge w_i+2$. Then the value is $BD_n$. For example, with $w_i=0$ and weights $(0,3,5,3)$ the best intervals are $[1,2]$ and $[3,4]$, and the value is $6B$.
+
+The next theorem looks at all budgets at the same time. For $a<b$ put
+\[
+ r_{ab}=R_b(b-a-1)-R_b(b-a)\ge0 ,\qquad\text{so that}\qquad R_b(w)=\sum_{a\le b-w-1}r_{ab} .
+\]
+This is what the predictor at $b$ gains from the budget that lets it reach back to $a$. The numbers $r_{ab}$ contain the same information as all $R_i(w)$. Call the point $(r_{ab})_{a<b}$ the \emph{profile} of the law.
+
+\begin{theorem}\label{hull}
+The convex hull of the profiles of all one-dependent laws is the polytope
+\[
+ \Big\{\,r\ge0:\ \sum_{a\le j\le b}r_{ab}\le B\ \text{ for all }j\Big\} .
+\]
+Its vertices are $B$ times the indicators of families of pairwise disjoint intervals $[a,b]$, $a<b$. Each vertex is the profile of one law.
+\end{theorem}
+So every linear function of the numbers $R_i(w)$, with coefficients of any sign, attains its maximum over all one-dependent laws at such a family. For example, this covers budgets that are drawn at random independently of the word. The convex hull is needed. For $q=2$ and $n=3$ the midpoint of the vertices for $[1,2]$ and $[2,3]$ is not the profile of any one-dependent law (Section~\ref{limits}).
+
+One-dependence concerns the two sides of a site that is left out. Now let the dependence be arbitrary, but bound the information $I(X_{1:j};X_{j+1:n})$ that crosses the point between two neighbouring sites.
+\begin{theorem}\label{cuts}
+Let $0\le h\le B$. For $w_i$ and $c_i$ as in Theorem~\ref{weighted}, over all laws with $I(X_{1:j};X_{j+1:n})\le h$ for $1\le j<n$,
+\[
+ \max_X\ \sum_ic_iR_i(w_i)\;=\;h\cdot\max_S\ \sum_{i\in S}c_i ,
+\]
+where now the intervals $[\,i-w_i-1,\,i\,]$ for $i\in S$ may have endpoints in common, but no other sites. For $c_i=1$ and $w_i=w$ the value is $h\lfloor(n-1)/(w+1)\rfloor$.
+\end{theorem}
+
+\paragraph{Related work.} The quantities $I(X_a;X_b\mid X_{a+1:b-1})$ and the zero-sum words used below are not new. Weilenmann and Colbeck \cite[Appendix~A]{WC} use both to describe the entropy cone of a path of hidden causes. Sharan, Kakade, Liang and Valiant \cite{SKLV} bound the average loss of a window by the information between past and future divided by the window length, and their proof also expands the information across a cut. Here the alphabet is fixed, the optimum is exact and attained for all budgets and weights, and the lower bounds hold against adaptive reads at arbitrary positions. For stationary one-dependent bits the exact constant is not known; see \cite{S}. For determinantal processes with a tridiagonal kernel the loss decays exponentially in $w$ \cite{P}.
+
+\paragraph{How this was made.} AI systems developed the arguments and the text under the author's direction. The proofs were checked by other AI systems and have had no independent human review. Section~\ref{checks} says which parts are verified in Lean. Our search of the literature was selective, and we make no claim of priority.
+
+\section{A site can be charged at most one symbol}
+\emph{Trees.} Fix the random choices of a predictor. Its reads then form a decision tree, and the best forecast at a leaf is the conditional distribution of $X_i$. So $R_i(w)$ is attained by a tree. A repeated read is useless, and more reads never hurt.
+\begin{lemma}\label{suffix}
+If $X$ is one-dependent, then reading the last $w$ earlier symbols, or all if there are fewer, is optimal at every site. Therefore $r_{ab}=I(X_a;X_b\mid X_{a+1:b-1})$.
+\end{lemma}
+\begin{proof}
+This is \cite[Lemma~2]{P}, and the proof works for every alphabet. We use induction on $w$, for all one-dependent words. The case $w=0$ is trivial. Let $w<i-1$, and let the first read be at site $a$. Condition on the answer and delete site $a$. The rest is again one-dependent, since the condition concerns only one side of any other site. So by induction the last $w-1$ remaining symbols are the best further reads. If $a\ge i-w$, all reads together are the last $w$ symbols. If $a<i-w$, then $X_a$ is independent of $X_{i-w+1:i}$, because site $i-w$ lies between them. So the loss is that of the last $w-1$ symbols, which is not smaller than that of the last $w$. The formula for $r_{ab}$ is the difference between the losses with the last $b-a-1$ and the last $b-a$ symbols.
+\end{proof}
+\begin{lemma}\label{point}
+If $X$ is one-dependent, then $\sum_{a\le j\le b}r_{ab}\le B$ for every $j$.
+\end{lemma}
+\begin{proof}
+Let $Y=X_j$, and let $U=X_{1:j-1}$ and $V=X_{j+1:n}$ be the two sides. By the chain rule the terms with $b=j$ add up to $I(U;Y)$. For fixed $b>j$ the terms with $a\le j$ add up to $I(U,Y;X_b\mid X_{j+1:b-1})$, and the sum of these over $b$ is $I(U,Y;V)$. Hence the sum is
+\[
+ I(U;Y)+I(U,Y;V)=I(U;V)+I(Y;U,V)=I(Y;U,V)\le H(Y)\le B .\qedhere
+\]
+\end{proof}
+
+\section{Prices}\label{prices}
+Let $\rho_{ab}$, $1\le a<b\le n$, be real numbers. The \emph{reward} of a family of intervals is the sum of its $\rho_{ab}$. Let $D_j$ be the largest reward of a family of pairwise disjoint intervals inside $[1,j]$. The empty family is allowed, so $0=D_0\le D_1\le\cdots\le D_n$.
+\begin{lemma}\label{price}
+If $r_{ab}\ge0$ and $\sum_{a\le j\le b}r_{ab}\le B$ for all $j$, then $\sum_{a<b}\rho_{ab}r_{ab}\le BD_n$.
+\end{lemma}
+\begin{proof}
+Give site $j$ the price $p_j=D_j-D_{j-1}\ge0$. Adding $[a,b]$ to a best family inside $[1,a-1]$ shows $D_b\ge D_{a-1}+\rho_{ab}$. So the prices in $[a,b]$ add up to at least $\rho_{ab}$. Hence
+\[
+ \sum_{a<b}\rho_{ab}r_{ab}\le\sum_{a<b}r_{ab}\sum_{j=a}^bp_j=\sum_jp_j\sum_{a\le j\le b}r_{ab}\le B\sum_jp_j=BD_n .\qedhere
+\]
+\end{proof}
+\begin{lemma}\label{blocks}
+Let $\mathcal F$ be a family of pairwise disjoint intervals $[a,b]$, $a<b$. There is a one-dependent law with $r_{ab}=B$ for $[a,b]\in\mathcal F$, and $r_{ab}=0$ otherwise.
+\end{lemma}
+\begin{proof}
+On each interval of $\mathcal F$ take a uniformly random word with sum $0$ modulo $q$, and uniform symbols on the other sites, all independent of each other. If one symbol of a zero-sum word is left out, the others are independent and uniform. So the two sides of a site are independent. At the end $b$ of an interval $[a,b]$ the whole past determines $X_b$. Consider a leaf of a tree with at most $b-a-1$ reads. It fixes the symbols that were read, and nothing else. At least one symbol of $X_{a:b-1}$ was not read, so $X_b$ is uniform given the leaf, and the loss is $B$. With $b-a$ reads the loss is $0$. Every other site is uniform given its past, and reading does not help there.
+\end{proof}
+
+\paragraph{Proof of Theorem~\ref{hull}.} By Lemma~\ref{point} all profiles lie in the polytope. Let a linear function have the coefficients $\rho_{ab}$. By Lemma~\ref{price} it is at most $BD_n$ on the polytope, and by Lemma~\ref{blocks} the profile of a law with a best family $\mathcal F$ attains this value. So every linear function attains its maximum over the polytope at one of these finitely many profiles, and the polytope is their convex hull. Each of them is a vertex. All coordinates are at most $B$ on the polytope, and the sum of the coordinates in $\mathcal F$ minus the sum of the others is largest only there.\qed
+
+\paragraph{Proof of Theorem~\ref{weighted}.} We have $\sum_ic_iR_i(w_i)=\sum_{a<b}\rho_{ab}r_{ab}$ with $\rho_{ab}=c_b$ if $a\le b-w_b-1$ and $\rho_{ab}=0$ otherwise. By Theorem~\ref{hull} the maximum is $B$ times the largest reward of a family of disjoint intervals. Intervals with reward $0$ can be removed, and the others can be shortened to $[b-w_b-1,b]$ without changing the reward.\qed
+
+\paragraph{Approximate independence.} For an arbitrary law let $z_{ab}=I(X_a;X_b\mid X_{a+1:b-1})$. Reading the last $w$ symbols shows $R_b(w)\le\sum_{a\le b-w-1}z_{ab}$, and the proof of Lemma~\ref{point} gives $\sum_{a\le j\le b}z_{ab}\le B+I(X_{1:j-1};X_{j+1:n})$. With the prices from above, we get
+\[
+ \sum_ic_iR_i(w_i)\le BD_n+\sum_jp_j\,I(X_{1:j-1};X_{j+1:n})
+\]
+for every law. So a small dependence between the sides changes the bound only slightly. Independence of all pairs of symbols is not enough. For independent fair bits $S,T,W$ the word $(S,T,W,S\oplus T,T\oplus W)$ has pairwise independent symbols, but without reads the last two sites cost two bits in total. Under one-dependence the bound for these two sites is one bit, since their intervals $[3,4]$ and $[4,5]$ meet.
+
+\section{Information across ordinary cuts}
+\paragraph{Upper bound in Theorem~\ref{cuts}.} Let $j<n$. For $b>j$ the predictor at $b$ can read $X_{j+1:b-1}$. Hence
+\[
+ \sum_{a\le j<b}r_{ab}=\sum_{b>j}R_b(b-j-1)\le\sum_{b>j}I(X_{1:j};X_b\mid X_{j+1:b-1})=I(X_{1:j};X_{j+1:n})\le h .
+\]
+This holds for every law, although here $r_{ab}$ need not be the conditional information. Now repeat the proof of Lemma~\ref{price} with prices on the $n-1$ steps $(j,j+1)$. Let $D'_j$ be the largest reward of intervals inside $[1,j]$ that share at most endpoints, and $p'_j=D'_{j+1}-D'_j$. Then $D'_b\ge D'_a+\rho_{ab}$, so the prices of the steps in $[a,b]$ add up to at least $\rho_{ab}$, and the sum is at most $hD'_n$. The passage from $\rho_{ab}$ to the $c_i$ is the same as before.
+
+\paragraph{Attainment.} Let $\mathcal F$ be a family of intervals that share at most endpoints. A site in the interior of an interval of $\mathcal F$ then belongs to no other interval. We construct the symbols from left to right, with addition modulo $q$. If $j$ is not the right end of an interval in $\mathcal F$, let $X_j$ be uniform and independent of everything before. If $[a,j]\in\mathcal F$, put
+\[
+ X_j=N_j-(X_a+X_{a+1}+\dots+X_{j-1}),
+\]
+with a new independent variable $N_j$ of entropy $B-h$. Such a variable exists by continuity. By induction every $X_j$ is uniform, and an interval may start at the right end of the previous one.
+
+Let $[a,b]\in\mathcal F$. Given the whole past, the entropy of $X_b$ is $H(N_b)=B-h$. Now consider a leaf of a tree with at most $b-a-1$ reads. If an interior symbol $X_l$, $a<l<b$, was not read, then $X_l$ is uniform given the leaf and given all other symbols before $b$, since none of them depends on $X_l$. So $X_b$ is uniform given the leaf. If all interior symbols were read, then there were no other reads. The symbol $X_a$ is uniform and independent of the interior symbols, so again $X_b$ is uniform. In both cases the excess is exactly $h$. Reading $X_{a:b-1}$ makes it $0$. All other sites have excess $0$. So $r_{ab}=h$ for the intervals in $\mathcal F$, and all other $r_{ab}$ vanish.
+
+It remains to check the information across the cuts. For $b>j$ the term $I(X_{1:j};X_b\mid X_{j+1:b-1})$ is $0$ if $b$ is not a right end or if its interval $[a,b]$ has $a>j$. If $a\le j$, then it is $h$, by the previous paragraph with the tree that reads $X_{j+1:b-1}$. At most one interval of $\mathcal F$ contains both $j$ and $j+1$. So the information across the cut is at most $h$. For unit weights and $w_i=w$, each interval uses $w+1$ of the $n-1$ steps, and consecutive intervals attain $\lfloor(n-1)/(w+1)\rfloor$.\qed
+
+\section{Why the convex hull is needed}\label{limits}
+Let $q=2$ and $n=3$, and suppose that a one-dependent law has $r_{12}=r_{23}=\frac12$ and $r_{13}=0$. Then $X_1$ and $X_3$ are independent, and by Lemma~\ref{suffix} they are also independent given $X_2$. Let $p$ be the probability of $X_2=1$, and let $f_y$ and $g_y$ be the probabilities of $X_1=1$ and of $X_3=1$ given $X_2=y$. The covariance of $X_1$ and $X_3$ is
+\[
+ 0=p(1-p)(f_1-f_0)(g_1-g_0) .
+\]
+So $X_2$ is independent of $X_1$ or of $X_3$, and one of $r_{12}$, $r_{23}$ is $0$. This is a contradiction. A mixture of the two laws for the vertices does not help, because a mixture of one-dependent laws need not be one-dependent. In Theorem~\ref{hull} only the profiles are averaged.
+
+\section{Checks}\label{checks}
+\paragraph{Lean.} Two parts are verified in Lean~4 with Mathlib. The file \href{https://github.com/Sinity/determinantal-entropy/blob/master/FreshReads.lean}{\texttt{FreshReads.lean}} proves Theorem~\ref{weighted} for bits, unit weights and equal budgets (\texttt{Exact.exactFinite}, with the two bounds \texttt{upperExpected} and \texttt{lowerExpected}). There a predictor states a loss for each of the two values. The upper bound is attained by a predictor that uses only conditional probabilities and fair guesses. The lower bound holds against all adaptive trees and all finite losses $\ell_0,\ell_1$ with $\ell_0+\ell_1\ge2$, which includes all forecasts with positive probabilities. The file \href{https://github.com/Sinity/determinantal-entropy/blob/master/IntervalPacking.lean}{\texttt{IntervalPacking.lean}} proves Lemma~\ref{price} for rewards as in Theorem~\ref{weighted} (\texttt{IntervalPacking.packing}). The other results have written proofs only.
+
+\paragraph{Program.} The program \href{https://github.com/Sinity/determinantal-entropy/blob/master/reads_check.py}{\texttt{reads\_check.py}} computes the values by linear-time recursion and compares them with a search over all families. It also finds the best trees by exhaustive search for random laws and for the laws in the two constructions. With them it checks Lemmas~\ref{suffix} and~\ref{point}, the upper bounds in Theorems~\ref{weighted} and~\ref{cuts} and for approximate independence, and the profiles that attain the maxima. These numerical tests are not part of the proofs.
+
+The source of this paper is in \href{https://github.com/Sinity/determinantal-entropy}{\texttt{Sinity/determinantal-entropy}}. The text is available under CC BY 4.0.
+
+\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{P} Sinity, \href{https://sinity.github.io/math/preprints/history/path.pdf}{The cost of limited history on a determinantal path}, working paper, 2026.
+\bibitem{S} Sinity, \href{https://github.com/Sinity/determinantal-entropy/blob/master/short-memory.pdf}{The price of a short memory for one-dependent bits}, preprint, 2026.
+\bibitem{SKLV} V. Sharan, S. Kakade, P. Liang and G. Valiant, Prediction with a short memory, \href{https://arxiv.org/abs/1612.02526}{arXiv:1612.02526}.
+\bibitem{WC} M. Weilenmann and R. Colbeck, Inability of the entropy vector method to certify nonclassicality in linelike causal structures, \href{https://arxiv.org/abs/1603.02553}{arXiv:1603.02553}.
+\end{thebibliography}
+\end{document}

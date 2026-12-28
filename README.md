@@ -1,7 +1,7 @@
 # Entropy of determinantal processes
 
 Papers about stationary determinantal processes on the integer lattice with
-two states, and one paper about one-dependent sequences of bits.
+two states, and two papers about predicting one-dependent sequences.
 
 | Paper | Result | Proof |
 | --- | --- | --- |
@@ -13,6 +13,7 @@ two states, and one paper about one-dependent sequences of bits.
 | [Pair information of determinantal processes](pair-information.pdf) ([source](pair-information.tex)) | The dependence among all coordinates is at least the sum over pairs, and at most that sum times a logarithm | Written, with a [numerical check](pairs_check.py) |
 | [Finite range forgets exponentially fast](banded-history.pdf) ([source](banded-history.tex)) | If the kernel has range *b*, the last *w* coordinates predict the next one up to an error exponentially small in *w*, without a spectral gap | Written, with a [numerical check](banded_check.py) |
 | [Predicting one-dependent bits with a short memory](short-memory.pdf) ([source](short-memory.tex)) | The worst extra loss from remembering only the last *w* bits decays like 1/*w* | Written, with one [certified constant](enclose.py) |
+| [The exact price of predicting from a few fresh reads](fresh-reads.pdf) ([source](fresh-reads.tex)) | The largest total loss of a predictor that rereads only a few symbols at each site, for all budgets and weights | Written, with a [check](reads_check.py); for bits with equal budgets also in [Lean](FreshReads.lean) |
 
 ## Common words along determinantal processes
 
@@ -86,6 +87,19 @@ Every stationary one-dependent sequence of bits has loss at most
 0.7923/(2⌊(*w* + 2)/2⌋). `enclose.py` encloses the constant *C* in rational
 arithmetic with the Python standard library.
 
+## Fresh reads
+
+A predictor knows the law of a random word and guesses its symbols one after
+the other. It keeps no memory. Before each guess it may read a few earlier
+symbols, chosen adaptively. How much does it lose in total against a predictor
+that sees the whole past? If the two sides of every single site are independent,
+the largest possible weighted loss is the largest total weight of disjoint
+intervals, times the entropy of one symbol. Site *i* with *w* reads owns the
+*w* + 2 sites that end at *i*. For equal budgets on *n* sites this is
+⌊*n*/(*w* + 2)⌋ symbols. The paper also describes the convex hull of all loss
+profiles, and treats laws in which a bounded amount of information crosses
+every cut.
+
 ## Rényi entropy rates of stationary determinantal processes
 
 The one-sided Rényi dimension exists for every measurable symbol with values
@@ -124,7 +138,10 @@ In `rates.pdf`, Lean checks **Theorem 2** from the Fourier coefficients
 through the strict
 inequality above. The entropy rates, the mutual information argument and
 the sharp two-site threshold rely on written proofs. There was no
-independent kernel replay. The proofs in `common-words.pdf`,
+independent kernel replay. In `fresh-reads.pdf`, Lean checks Theorem 1 for bits
+with unit weights and equal budgets (`Exact.exactFinite`, `upperExpected` and
+`lowerExpected` in `FreshReads.lean`) and Lemma 6 for the rewards of Theorem 1
+(`IntervalPacking.packing`). The rest is a written proof. The proofs in `common-words.pdf`,
 `entropy-extremes.pdf`, `sine-variance.pdf`, `random-sampling.pdf`,
 `pair-information.pdf`, `banded-history.pdf` and `short-memory.pdf` are written proofs only.
 
@@ -139,15 +156,18 @@ cd mathlib4
 git rev-parse HEAD
 lake exe cache get
 lake env lean -j1 ../Pair.lean
+lake env lean -j1 ../FreshReads.lean
+lake env lean -j1 ../IntervalPacking.lean
 ```
 
 The expected commit is `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`.
-`sine_check.py`, `pairs_check.py` and `banded_check.py` need NumPy; `enclose.py` only the standard library.
-The Lean file prints the statement of `FLQ.counterexample` and the axioms of
+`sine_check.py`, `pairs_check.py` and `banded_check.py` need NumPy; `enclose.py` and `reads_check.py` only the standard library.
+`Pair.lean` prints the statement of `FLQ.counterexample` and the axioms of
 that theorem, `FLQ.certificate`, `FLQ.modes` and `FLQ.positive`. Each
-reports only `propext`, `Classical.choice` and `Quot.sound`.
+reports only `propext`, `Classical.choice` and `Quot.sound`. The other two files
+print the axioms of their main theorems, with the same result.
 
 To build a paper from the repository root with TeX Live 2025, run
 `pdflatex -halt-on-error` three times on its `.tex` file.
 The texts of `common-words`, `entropy-extremes`, `sine-variance`,
-`random-sampling`, `pair-information`, `banded-history` and `short-memory` are available under CC BY 4.0.
+`random-sampling`, `pair-information`, `banded-history`, `short-memory` and `fresh-reads` are available under CC BY 4.0.
