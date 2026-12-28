@@ -1,0 +1,424 @@
+% Copyright 2026 Sinity. Licensed under CC BY 4.0.
+% Rebuild with TeX Live 2025 by running pdflatex -halt-on-error bandwidth-scale.tex three times.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{sea}{HTML}{145C70}
+\usepackage[colorlinks,allcolors=sea,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={How bandwidth controls determinantal prediction},pdfauthor={Sinity}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{How bandwidth controls determinantal prediction}
+\author{Sinity}
+\date{28 December 2026\\[3pt]\small Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+A determinantal kernel of half-bandwidth $b$ makes sites more than $b$ steps apart independent. How far back must one look to predict a bit when the intervening bits are known? For a window of length $w$, the worst expected extra log loss at a specified site decays as $\exp(-\Theta(w/b^2))$ up to absolute factors. At $w=b^2$ it can still be bounded away from zero. Yet the largest loss averaged over a finite interval is then only of order $b^{-2}$. We obtain the full transition for this average, including a regime of order $b^2/w^2$ between $b$ and $b^2$. No spectral gap or stationarity is required.
+\end{abstract}
+\section{The bandwidth scale is quadratic}
+
+A determinantal process on a finite interval has bits $X_i$ with inclusion probabilities $\det K_S$ on every subset $S$, for a Hermitian matrix $0\le K\le I$. Half-bandwidth at most $b$ means $K_{ij}=0$ when $|i-j|>b$. Let $L_b(w)$ be the supremum, over intervals, such matrices and sites, of
+\[
+  H(X_i\mid X_{i-w},\ldots,X_{i-1})-H(X_i\mid X_j,\ j<i),
+\]
+with missing indices omitted. This is the expected loss for a specified site, using a consecutive window. The kernel is known. There is no stationarity assumption.
+
+\textbf{Theorem 1.} For integers $b\ge1,\ w\ge0$ put $\rho_m=(1+1/(4m))^{-1/2}$. Then
+\[
+  \frac1{32}e^{-54w/b^2}\ \le\ L_b(w)
+  \le \min\{\log 2,\sqrt 2\,\rho_b^{\lfloor w/b\rfloor}\}
+  \le \sqrt{5/2}\,e^{-w/(10b^2)}.                       \tag{1}
+\]
+More precisely, for $b\ge3$, $k=\lfloor(b+1)/4\rfloor$, real orthogonal projections already give the lower bound
+\[
+  (\log 2)\left(\frac{k}{k+3}\right)^{\lceil w/(2k)\rceil}.       \tag{2}
+\]
+The exponents in (1) are deliberately rounded. Theorem 2 below concerns averages. The lower bound here uses inhomogeneous kernels. The best exponential constant for fixed $b\ge2$ remains open.
+
+Write $\overline L_b(w)$ for the supremum of the arithmetic mean of the losses over all sites of one interval, allowing its length and kernel to vary. All logarithms are natural.
+
+\textbf{Theorem 2.} For absolute constants $c,C>0$ the following bounds hold.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Window & Lower bound on $\overline L_b(w)$ & Upper bound\\
+\midrule
+$0\le w\le b$ & $c$ & $\log 2$\\
+$b\le w\le b^2$ & $c b^2/w^2$ & $C b^2/w^2$\\
+$w\ge b^2$ & $e^{-54w/b^2}/(96w)$ & $C e^{-w/(40b^2)}/w$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The upper bounds apply also to $H(X_0\mid X_{-w},\ldots,X_{-1})-h$ for stationary processes with such a kernel and entropy rate $h$. For $b\ge3$ real projections suffice for the finite lower bounds.
+
+\textbf{Context.} The earlier \href{https://github.com/Sinity/determinantal-entropy/blob/eddc246a2934666a61b223d5cecd679530948eb3/banded-history.pdf}{finite-range paper} obtained $(1-1/(40b^2))^{\lfloor w/(2b)\rfloor}$ and asked about the dependence on $b$. We retain its prediction variance argument and small-bandwidth example. To improve the exponent from order $b^{-3}$ to order $b^{-2}$ we compare two rank-one changes of law separately. Rotating a chain of independent pairs gives the matching scale. For averages we track many columns together and show that their combined cost decreases at least quadratically in that cost.
+
+For stationary determinantal entropy see \href{https://arxiv.org/abs/math/0204324}{Lyons and Steif}, and for conditional determinantal measures see \href{https://arxiv.org/abs/1612.06751}{Bufetov, Qiu and Shamov}. Our block argument uses the one-particle formula for relative entropy of quasi-free states (see \href{https://arxiv.org/abs/0709.1061}{Dierckx, Fannes and Pogorzelska}). We give the finite matrix derivation to keep the constants explicit. We study expected loss for consecutive windows. We do not optimize arbitrary probes or bound the worst change across continuations of a rare word.
+
+\textbf{Layer formulation.} Order the sites starting with the target $o$, then layers $Q_j$ of sizes $m_j$, then a remote set $R$. Allow entries only within one layer or between successive layers, counting $\{o\}$ and $R$ as layers. Write $W$ for all the $Q_j$.
+\[
+ I(X_o;X_R\mid X_W)\le \sqrt2\prod_j\rho_{m_j}.            \tag{3}
+\]
+The empty product is one. An empty separating layer disconnects the problem.
+
+\section{A test between two laws}
+
+For laws $P,Q$ on the same finite set, let $A=\sum_s\sqrt{P_sQ_s}$ be their affinity. Suppose an observable has means differing by $\delta$ and standard deviations $\sigma_P,\sigma_Q$. Then
+\[
+ |\delta|A\le(\sigma_P+\sigma_Q)\sqrt{1-A^2}.              \tag{4}
+\]
+Indeed take unit vectors $a=\sqrt P$, $b=\sqrt Q$ and the diagonal matrix of observations $Y$. Subtract the two expressions for $\langle a,Yb\rangle$ obtained by centering at the two means. The vector centered at the $P$ mean, $(Y-E_PY)a$, is orthogonal to $a$ and has norm $\sigma_P$, so its pairing with $b$ costs at most $\sigma_P\sqrt{1-A^2}$. Use the other centering in reverse.
+
+The number of ones on $m$ sites of a determinantal process has mean $\mathrm{tr}\,M$ and variance $\mathrm{tr}(M-M^2)\le m/4$ for the compression $M$. This follows by summing singletons and the covariances $-|M_{ij}|^2$. Therefore
+\[
+ A\le (1+\delta^2/m)^{-1/2}.                              \tag{5}
+\]
+For a general contraction we construct two rank-one changes of law that shift it in opposite directions and test each separately.
+
+\section{Transporting a vector by changing the law}
+
+At any history let $H$ be the kernel on all remaining sites apart from the target and $x$ the column from the target to them. Reveal a block $Q$ and denote by $D$ the remaining indices after the reveal, still excluding the target. For a pattern $s$ let $Z$ be diagonal on $Q$ with ones at the observed zeros. Put $N=(H_{QQ}-Z)^{-1}$ and define
+\[
+ H_s=H_{DD}-H_{DQ}NH_{QD},\qquad
+ T_s u=u_D-H_{DQ}Nu_Q.                                   \tag{6}
+\]
+For positive patterns the conditional kernel is $H_s$ and the new column is $T_s x$. Indeed the probability is $P_s=(-1)^{\mathrm{tr}Z}\det(H_{QQ}-Z)$ by inclusion-exclusion. Appending required ones and taking a determinant ratio gives (6) by Schur complementation. Successive one-site updates preserve the contraction condition by taking a Schur complement of $H$ for a one or of $I-H$ for a zero. These facts apply also to singular kernels on positive histories.
+
+Define
+\[
+ F_H(x)=\min\{a+c:\ x=u+v,\quad uu^*\le a^2 H,\quad
+ vv^*\le c^2(I-H),\quad a,c\ge0\}.
+\]
+It is the norm with unit ball the convex hull of the two ellipsoids $H^{1/2}B$ and $(I-H)^{1/2}B$, $B$ the Euclidean unit ball. The rank-one inequality is equivalent to membership in the scaled ellipsoid by diagonalizing the matrix, including its kernel. The minimum exists by compactness, and
+\[
+ \|x\|\le F_H(x)\le\sqrt2\|x\|.                           \tag{7}
+\]
+The upper bound uses $u=Hx,v=(I-H)x$, with costs $\|H^{1/2}x\|,\|(I-H)^{1/2}x\|$. The lower bound follows by the triangle inequality.
+
+\textbf{The transport identity.} For a nonzero cost $a$, compare the base law to the one with kernel $G=H+\epsilon uu^*/a^2$, assuming both are contractions, with $\epsilon=\pm1$. Let $P_s^G$ be its pattern probability. At a positive base pattern,
+\[
+ r_s=\frac{P_s^G}{P_s}=1+\epsilon u_Q^*Nu_Q/a^2,\qquad
+ G_s-H_s=\frac{\epsilon (T_su)(T_su)^*}{a^2 r_s}          \tag{8}
+\]
+when $r_s>0$. The determinant lemma gives the ratio. To see the second identity, eliminate the base off-diagonal blocks of the matrix with $-Z$ added on $Q$ by block triangular congruence, leaving diagonal blocks $N^{-1},H_s$. The added vector becomes $(u_Q,T_su)$, so taking the new Schur complement gives (8) by a scalar rank-one inverse. If $r_s=0$, scale the perturbation by $\lambda\uparrow1$. The ratio becomes $1-\lambda$. Both conditional kernels stay in $[0,I]$, forcing $T_su=0$. No inverse at a null pattern of $G$ is required.
+
+Apply (8) with the minus sign to $u$ and the plus sign to $v$ in a minimizing decomposition. The two comparison kernels are legal. Positivity on the minus side and the upper bound by $I$ on the plus side give feasible new costs $a\sqrt{r_s^-},c\sqrt{r_s^+}$ for $T_su,T_sv$. A zero cost contributes zero and needs no comparison. Thus
+\[
+ E_P F_{H_s}(T_s x)\le a A(P,P^-)+c A(P,P^+).             \tag{9}
+\]
+The coefficient is the affinity even if a comparison assigns mass to a base-null word.
+
+\textbf{One layer.} Suppose $x$ is supported on $Q$ of size $m$. Let $t_-=\|u_Q\|/a$, $t_+=\|v_Q\|/c$ for nonzero terms. Both are in $[0,1]$. The count shifts have magnitudes $t_\pm^2$. The function
+\[
+ g(t)=1-(1+t^4/m)^{-1/2}
+\]
+is increasing and convex on this interval since $g''(t)=6t^2(1-t^4/m)/(m(1+t^4/m)^{5/2})$. Moreover $a t_-+c t_+\ge\|x\|\ge(a+c)/\sqrt2$. Applying (5) and Jensen to (9), with the zero vector handled separately, proves
+\[
+ E_P F_{H_s}(T_s x)\le \rho_m F_H(x).                     \tag{10}
+\]
+The two summands of the optimal decomposition need not be supported on the layer. The triangle inequality here concerns their restrictions only. Reoptimizing after a history is valid because (9) gives an upper bound on the new minimum.
+
+\section{Turning the norm into information}
+
+Initially $\|x\|\le1/2$ by the target diagonal of $K^2\le K$. Successive Schur updates in layer order change only the target and the next layer among the unobserved sites. Thus the current $x$ is supported on the layer to be exposed. Iterating (10) bounds the expected final Euclidean norm by $\prod_j\rho_{m_j}/\sqrt2$.
+
+For completeness, at a fixed history let $p$ be the current prediction and $P$ the prediction after seeing the entire remainder. Then $\mathrm{Var}(P)\le\|x\|^2$. Reveal a single remaining site of probability $q$, target edge $z$ and column $h$ to the other sites. For $0<q<1$, the prediction increment has conditional variance $|z|^4/[q(1-q)]$. By (6), the expected drop in squared column norm is
+\[
+ |z|^2\left(1-\frac{\|h\|^2}{q(1-q)}\right)
+ \ \ge\ \frac{|z|^4}{q(1-q)},
+\]
+since $\|h\|^2+|z|^2\le q(1-q)$. A deterministic site has zero incident column. Sum using orthogonality of martingale differences. With $\sigma^2=\mathrm{Var}(P)$ and $p>0$, Jensen under the density $P/p$ gives
+\[
+ E[P\log(P/p)]\le p\log(1+\sigma^2/p^2)\le\sigma
+\]
+by $\log(1+t^2)\le t$ for $t\ge0$. Use the same inequality for the complementary bit, omitting deterministic targets. The information is at most $2\|x\|$. This proves (3).
+
+Use $\lfloor w/b\rfloor$ complete layers of width $b$ from the target backwards, moving extra observed sites into the remote set by the chain rule for the upper bound. A past shorter than the window incurs zero loss. This proves the upper part of (1), using $\log(1+1/(4b))\ge 1/(5b)$. Finite truncation and bounded martingale convergence give the same estimate with an infinite past.
+
+\textbf{Two large blocks.} For consecutive intervals $A,B,C$ with $|B|=w$,
+\[
+ I(X_A;X_C\mid X_B)\le \sqrt2\, b\,\rho_b^{\lfloor w/b\rfloor}.      \tag{11}
+\]
+First expose all but the first $b$ sites of $C$ (or none if shorter). Those exposed sites are jointly independent of $A,B$. Their Schur update on $A,B$ and the first part of $C$ is confined to that first part of $C$. For $w<b$ the entropy of the remaining bits is at most $b\log 2$, which suffices. For $w\ge b$ use the chain rule on these at most $b$ bits. Conditioning on earlier ones of them can only change the submatrix on this part of $C$ and the nearest $b$ sites of $B$ among sites still present. Discard unused sites of $C$ by compression for each target. The remaining layers in $B$ obey the same support rule as in (3). For a partial last layer, enlarging the remote set by the extra conditioned sites can only raise the chain-rule bound. Infinite intervals follow by limits of finite ones.
+
+
+\section{Keeping a bit hidden while preserving the total count}
+
+For this construction take real orthogonal projections. On finite sets the number of selected sites then equals the rank almost surely, by the count variance formula. Conditioning on any positive finite pattern leaves a projection. For one observed coordinate, write the range as a subspace orthogonal to that coordinate plus the span of $\sqrt p\,e+\sqrt{1-p}\,v$, where $v$ is a unit vector on the other sites perpendicular to that subspace and $0<p<1$. Formula (6) leaves the smaller subspace after a one and adds the line $v$ after a zero. Deterministic coordinates just drop out. The conditional projection argument also holds for complex projections on a countable space and finite observations.
+
+\textbf{Construction.} Start at one target site. At layer $j$ use $k_{j-1}$ incoming and $k_j$ outgoing coordinates, $k_0=1$, all $k_j\ge1$. Additional sites may be vacant. Form disjoint pairs, from the target to the first incoming coordinate and from each outgoing coordinate to its partner in the next layer. Finish a finite chain by $k_t$ terminal coordinates after layer $t$. On each pair project onto $(1,1)/\sqrt2$. Conjugate the direct sum of these projections by independent orthogonal changes of basis within the layers. No entries are created beyond adjacent layers. The rotations will be fixed before sampling. The target stays fair. In a finite chain observing all sites except the target determines it from the total count.
+
+\textbf{What a common history leaves.} Work in the unrotated basis of the next layer until it is time to observe it. Later rotations do not affect earlier marginal laws. Given a history of complete layers, the remaining projection splits into a projection on the target and current incoming coordinates and the untouched outgoing pairs and later pairs. This holds initially. To advance it, combine the first projection with the next outgoing pairs and condition on the rotated layer. Only the target and the partners of those pairs are left in this part, with a projection as above. This proves the invariant.
+
+At a history where the target is still uncertain, conditioning also on its two possible values therefore gives incoming projections $P$ and $P+vv^*$, with $v$ unit and orthogonal to the range of $P$. The \textbf{larger} law corresponds to target zero. The $k=k_j$ outgoing coordinates alone have kernel $I_k/2$ independent of that input. Let $p$ be the current probability of the larger branch and let $U$ rotate the layer. The two pattern laws $P_+,P_-$ have midpoint given by the kernel
+\[
+  M=U(P+\tfrac12\Pi_E)U^*,\qquad
+  E=\mathrm{span}(v)\oplus\{\text{outgoing space}\},\quad h=\dim E=k+1.
+\]
+Extend $P$ by zero. Indeed the two kernels differ from $M$ by $\pm (Uv)(Uv)^*/2$, and the pattern determinant is affine on this rank-one line. The midpoint law $q=(P_++P_-)/2$ is a device for calculation even when $p\ne1/2$.
+
+For a word $s$ with $q_s>0$, set $N=(M-Z_s)^{-1}$ and define on $E$
+\[
+ C=\tfrac12\Pi_E U^*NU|_E,\qquad d_s=v^*Cv.
+\]
+Then $P_\pm(s)=q_s(1\pm d_s)$ by the determinant lemma. The crucial fact is
+\[
+ C=C^*,\qquad C^2=I_E,\qquad \mathrm{tr}\,C=2(|s|-r)-h,\quad
+ r=\mathrm{rank}\,P,                                      \tag{12}
+\]
+where $|s|$ counts the ones. Here is a verification without differentiating singular probabilities. Add $h$ partner sites to the midpoint, with kernel $I_h/2$ and cross matrix $\tfrac12 U|_E$ from them into the layer. The enlarged matrix is a projection of rank $r+h$ by inspection on each paired direction. On observing $s$ its partner kernel is $(I_E-C)/2$ by (6). This is a projection of rank $r+h-|s|$, proving (12). Under $q$, $|s|-r$ has law $\mathrm{Bin}(h,1/2)$ for every $U$, since the initial partners are independent fair bits and the total size is fixed.
+
+\textbf{Averaging a known rotation.} Choose $U$ uniformly orthogonal, for example by transposing the orthonormalization of independent standard Gaussian columns. Rotational invariance of the Gaussian and equivariance of orthonormalization give invariance under right multiplication. For fixed history, right multiplication by a rotation on $E$ leaves $M$ and $q$ unchanged and conjugates $C$ by that rotation. Thus in an expectation over $U,s\sim q$ we can replace $v$ in $d_s$ by a uniform unit vector $z$ on $E$, independent of $C$. Its coordinate moments are
+\[
+ E z_i^4=3/[h(h+2)],\qquad E z_i^2z_j^2=1/[h(h+2)]\quad(i\ne j).
+\]
+Indeed rotation by $\pi/4$ on two coordinates and reflection symmetry give the ratio three, and $(\sum_i z_i^2)^2=1$ gives the scale. In an eigenbasis of $C$ this gives
+\[
+ E_{U,q}\,d_s^2
+ =E_{U,q}\frac{(\mathrm{tr}\,C)^2+2\mathrm{tr}(C^2)}{h(h+2)}
+ =\frac{3}{h+2}.                                         \tag{13}
+\]
+The law of $d_s$ in this average is symmetric under sign reversal. Given the number of positive eigenvalues of $C$ the spherical average depends on nothing else, and that number has the symmetric binomial law by (12).
+
+For $0<p<1$ let $p_s$ be the posterior probability of the larger branch. Bayes' formula at a \textbf{known} $U$ gives
+\[
+ \frac{E_{s\mid U}[p_s(1-p_s)]}{p(1-p)}
+ =\sum_{s:q_s>0}q_s\,\frac{1-d_s^2}{1+(2p-1)d_s}.          \tag{14}
+\]
+All denominators are positive, even when one branch forbids the word. Averaging over $U$, pair opposite $d_s$ in distribution. Their average reciprocal denominator is $1/(1-(2p-1)^2d_s^2)\ge1$. By (13) the expected ratio is at least $1-3/(k+3)=k/(k+3)$. At a deterministic history the unnormalized inequality is trivial.
+
+\textbf{One rotation for all histories.} With earlier rotations fixed, sum this last inequality over histories with their actual probabilities. These weights are independent of the next rotation. Some single rotation therefore preserves at least this fraction of the expected posterior variance. Fix it and proceed. Neither a history-dependent choice of basis nor ignorance of the basis by the predictor is used. Starting from variance $1/4$, we obtain
+\[
+ H(X_o\mid X_{Q_1},\ldots,X_{Q_t})
+ \ge 4(\log 2)\,E[p_t(1-p_t)]
+ \ge (\log 2)\prod_{j=1}^t\frac{k_j}{k_j+3}.              \tag{15}
+\]
+For the binary entropy inequality used here, put $u=2p-1$. Integrating the series of $\mathrm{arctanh}$ gives $\log 2-H(p)=\sum_{l\ge1}u^{2l}/[2l(2l-1)]\le u^2\log 2$, also at the endpoints by continuity.
+
+\textbf{Return to the line.} Use $k_j=k$, pad the first layer to $2k$ and take $t=\lceil w/(2k)\rceil$ layers. In chronological order place the terminal coordinates first, then the layers in reverse order, then the target. Bandwidth is at most $4k-1$. Observing only $w$ past bits leaves at least the entropy in (15), and using the whole past costs zero. For $w=0$ a single fair pair suffices. This proves (2). Since $b\le6k$ and $\log(1+3/k)\le3/k$, (2) is at least $(\log2)e^{-54w/b^2}/4$.
+
+For $b=1,2$ use $w+2$ sites with diagonal $1/2$ and nearest-neighbour entries $1/4$. Both kernel and complement are positive by diagonal dominance. The event that the $w$ interior bits all equal one has mass $(w+1)4^{-w}$ by the tridiagonal determinant recurrence. Successive elimination multiplies adjacent edge magnitudes and divides by the probability of the observed one, so the resulting edge has magnitude $(1/4)^{w+1}/[(w+1)4^{-w}]=1/[4(w+1)]$. The absolute covariance is its square. For a binary pair, total variation from the product law is twice that covariance magnitude. The KL divergence in nats is at least twice the squared total variation (group the excess cells and use curvature $\ge4$ of binary relative entropy in its first argument). This event alone gives $4^{-w}/[32(w+1)^3]$, enough for (1) since $\log(1+w)\le w$. This last path estimate is the earlier paper's lower example.
+
+\section{A matrix norm and a bounded optimizer}
+
+Take blocks $A,Q_1,\ldots,Q_t,R$ with entries only within blocks or between successive blocks. Assume $m_i=|Q_i|\ge1$. For now $0<K<I$. All positive observations preserve strictness by Schur complementation, with the opposite inequality following by compression and the sign of the update. At any history before reaching $R$ write the conditional kernel as
+\[
+      \begin{pmatrix}L&X^*\\X&H\end{pmatrix}
+\]
+where $A$ is still unobserved, and $H$ covers everything else unread. Here $X$ denotes the cross matrix. We use $\xi$ for the random bits. The contraction inequality gives $X^*X\le L-L^2\le I/4$. At the start of a layer the only possibly nonzero rows of $X$ are in that layer. The updates through a layer can reach only the next layer.
+
+Write $\|\,\cdot\,\|_*$ for the sum of singular values, $\|\,\cdot\,\|_2$ for the Frobenius norm and $\|\,\cdot\,\|_{\rm op}$ for the operator norm. Set
+\[
+ F_H(X)=\min_{U+V=X}\left(\mathrm{tr}\sqrt G+\mathrm{tr}\sqrt J\right),
+ \qquad G=U^*H^{-1}U,\qquad J=V^*(I-H)^{-1}V.                \tag{16}
+\]
+Each term is a nuclear norm after multiplying on the left by the inverse square root of the respective matrix. This is precisely the scalar norm in (7) for a single column. By the triangle inequality and the trial choice $U=HX$, $V=(I-H)X$,
+\[
+       \|X\|_*\le F_H(X)\le \sqrt2\|X\|_*.                   \tag{17}
+\]
+For the trial pair $G+J=X^*X$. In an eigenbasis of the sum each diagonal entry of a square root is at most the square root of the diagonal entry, by Cauchy--Schwarz. This proves the upper inequality. The minimum exists by coercivity. The same convexity and homogeneity as for the scalar problem make $F$ a norm.
+
+\textbf{A rigidity property at a minimum.} For any minimizing pair,
+\[
+       \sqrt G+\sqrt J=Y^*X,\qquad \|Y\|_{\rm op}\le\sqrt2       \tag{18}
+\]
+for some matrix $Y$. In particular both square roots have operator norm at most $1/\sqrt2$. To see this, take a norming functional $\mathrm{Re}\,\mathrm{tr}(Y^*\,\cdot\,)$ for $X$ in the norm (16), by a supporting hyperplane at the unit ball (take zero at zero). Testing decompositions with just one nonzero piece gives
+\[
+       \|H^{1/2}Y\|_{\rm op}\le1,\qquad
+       \|(I-H)^{1/2}Y\|_{\rm op}\le1.
+\]
+This uses only rank-one tests. Adding the squared forms bounds $\|Y\|_{\rm op}$. At a minimizing pair both individual trace inequalities are equalities. For example, take singular vectors $a_l,b_l$ of $H^{-1/2}U$ with positive singular values $s_l$. Equality requires $\mathrm{Re}\,\langle H^{1/2}Y b_l,a_l\rangle=1$ for every $l$. A contraction with this property takes $b_l$ to $a_l$ and its adjoint takes $a_l$ to $b_l$. Thus $Y^*U=\sum_l s_l b_l b_l^*=\sqrt G$. Likewise $Y^*V=\sqrt J$. This proves (18) without assuming the two matrices commute.
+
+\section{Revealing one layer pays for a square of the norm}
+
+Fix a minimizing pair at the beginning of a layer $Q$ of size $m$. During this layer propagate \textbf{both} pieces by the Schur map and do not minimize again until the layer ends. To read site $i$ let $p=H_{ii}$ and $N=1/(p+s-1)$ for the answer $s\in\{0,1\}$. Thus $E[N]=0$. With $D$ the unread sites of $H$ other than $i$, the update is
+\[
+ H'=H_{DD}-N H_{Di}H_{iD},\quad
+ U'=U_D-N H_{Di}U_i,\quad V'=V_D-N H_{Di}V_i .
+\]
+Here $U_i,V_i$ are rows. Put $z=U_i^*$, $v=V_i^*$. The new Grams satisfy
+\[
+          G'\le G-Nzz^*,\qquad J'\le J+Nvv^*.                 \tag{19}
+\]
+Indeed the matrix with blocks $H,U,U^*,G$ is positive semidefinite. For $s=1$ take the Schur complement at $i$. For $s=0$ compress away $i$ and add the outer product of the removed column restricted to the remaining indices, divided by $1-p$. In either case the resulting positive matrix has blocks $H',U',U'^*,G-Nzz^*$. Take the Schur complement at $H'$. Applying the argument to $I-H$ and the complementary bit gives the other inequality. All unrevealed rows of the two marks are martingales, and $E[G']\le G$, $E[J']\le J$ in the positive semidefinite order.
+
+For $r>0$ use
+\[
+   D_r(G)=\log\det(I+G/r^2),\qquad
+   q_i^-(r)=z^*(G+r^2I)^{-1}z,\qquad
+   q_i^+(r)=v^*(J+r^2I)^{-1}v .
+\]
+The determinant lemma and (19) give $D_r(G')\le D_r(G)+\log(1-Nq_i^-)$, since the determinant is increasing on positive definite matrices in this order. The logarithm has positive argument for both answers by (19) with the strictly positive shift. The negative expected logarithm is the binary relative entropy from $p$ to $p-q_i^-$, at least $2(q_i^-)^2$. For the other sign use $p+q_i^+$. The inequality follows by fixing the second parameter and using the second derivative $1/[p(1-p)]\ge4$ with respect to the first.
+
+For any later row $j$, the quantity $q_j^-(r)$ is a submartingale until it is read. In fact
+\[
+ z^*(G+r^2 I)^{-1}z=
+ \sup_y\{2\,\mathrm{Re}\,y^*z-y^*(G+r^2 I)y\}.
+\]
+Each expression in braces has conditional expectation at least its current value by (19) and the martingale property of the row. This also proves the assertion for the plus sign. Thus the expected square at the time of observation is at least the square of the \textbf{starting} value. Summing the drops in $D_r(G)+D_r(J)$ gives at least
+\[
+ 2\sum_{j\in Q,\,\pm}(q_j^\pm(r))^2
+       \ \ge\ \frac1m\left(\sum_{j\in Q,\,\pm}q_j^\pm(r)\right)^2        \tag{20}
+\]
+in expectation, with all quantities on the right evaluated at the start of the layer.
+
+Now use
+\[
+          \mathrm{tr}\sqrt G
+           =\frac1\pi\int_0^\infty D_r(G)\,dr .
+\]
+Diagonalize and integrate the scalar identity by parts. The term for eigenvalue $\lambda>0$ is the integral of $2\lambda/(r^2+\lambda)$ divided by $\pi$. All histories are finite, so integration and expectation commute. Integrate (20) over $0<r<1$, dropping nonnegative expected decreases outside this range. Put
+\[
+        B_\pm=\int_0^1\sum_{j\in Q}q_j^\pm(r)\,\frac{dr}{\pi},
+        \qquad B=B_-+B_+ .
+\]
+Cauchy--Schwarz gives an expected drop at least $\pi B^2/m$ in the two trace costs.
+
+It remains to show that enough of both marks together is visible in the layer. By (18) the eigenvalues $\lambda$ of $G$ are at most $1/2$. For positive ones
+\[
+       \frac1\pi\int_0^1\frac{dr}{\lambda+r^2}
+       =\frac{\arctan(1/\sqrt\lambda)}{\pi\sqrt\lambda}
+       \ge\frac1{4\sqrt\lambda}.
+\]
+Zero eigenvectors are killed by $U$. Thus $4 B_-\ge\|U_Q G^{-1/4}\|_2^2$, with inverse powers on the support. The corresponding plus estimate holds for $V_Q$. The nuclear norm of a product is at most the product of Frobenius norms, by a singular vector expansion and Cauchy--Schwarz. Using $U_Q=(U_Q G^{-1/4})G^{1/4}$, and the same for $V_Q$, gives
+\[
+    F/\sqrt2\le\|X\|_*=\|X_Q\|_*
+    \le 2\sqrt{B_-\,\mathrm{tr}\sqrt G}
+       +2\sqrt{B_+\,\mathrm{tr}\sqrt J}
+    \le 2\sqrt{B F}.
+\]
+In particular $B\ge F/8$ when $F>0$. This proof permits large cancelling rows outside $Q$. Minimizing at the end can only help. Thus at every starting history,
+\[
+                 E[F_{\rm next}]\le F-\frac{F^2}{22m}.        \tag{21}
+\]
+Here $\pi/64>1/22$. For $F=0$ all the transmitted marks vanish.
+
+Taking expectations and Jensen, then reciprocals, yields
+\[
+       E F_t \le \frac{1}{1/F_0+\sum_{j=1}^t 1/(22m_j)}.      \tag{22}
+\]
+Indeed $1/(a-a^2/d)\ge1/a+1/d$ for $0<a<d$. The zero case stays zero. For $t$ layers of width $b$ and initial matrix of rank at most $b$, $F_0\le b/\sqrt2$ and $E F_t\le 22b/(1+t)$.
+
+\section{Paying for the information between two blocks}
+
+Here is a finite-dimensional proof of the bound needed after the last update. For any two blocks, with cross matrix $X$ and strict kernel $K$ on their union,
+\[
+                   I(\xi_A;\xi_R)\le4(\log 2)\|X\|_* .        \tag{23}
+\]
+This avoids a factor depending on the number of bits in either block. We give the matrix details because using a generic continuity estimate in the dimension of the pattern space would lose this feature.
+
+Let $S$ have diagonal $+1$ on $A$ and $-1$ on $R$, and let $K_0=(K+SKS)/2$. The determinantal law of $K_0$ is the product of the two marginals. On the direct sum of exterior powers of the coordinate space, including degree zero, form the positive matrix
+\[
+      \rho_K=\det(I-K)\bigoplus_{j=0}^n
+                       \bigwedge\nolimits^j(K(I-K)^{-1}).
+\]
+In the eigenbasis of $K$ its eigenvalues are products of independent Bernoulli probabilities, so its trace is one. In the coordinate wedge basis its diagonal gives the exact word probabilities. Indeed the diagonal of an exterior power lists the principal minors of the corresponding order, and the generating polynomial with diagonal variables $Z$ is
+\[
+    \det(I-K)\det(I+ZK(I-K)^{-1})=\det(I-K+ZK).
+\]
+Expansion in $Z-I$ gives the required inclusion probabilities.
+
+For any strictly positive trace-one matrices $\rho,\sigma$ with diagonals $p,q$ in the same basis,
+\[
+          \sum_i p_i\log(p_i/q_i)
+               \le \mathrm{Tr}\,\rho(\log\rho-\log\sigma).     \tag{24}
+\]
+Here is a short proof. On the Hilbert space of matrices with inner product $\mathrm{Tr}(B^*C)$ use the positive operator $\Delta(B)=\sigma B\rho^{-1}$. Map each coordinate $e_i$ to $W e_i=e_i e_i^*\rho^{1/2}/\sqrt{p_i}$. These vectors are orthonormal, $W\sqrt p=\rho^{1/2}$ and $W^*\Delta W$ is diagonal with entries $q_i/p_i$. For a positive definite $T$,
+\[
+          -\log(W^* T W)\le W^*(-\log T)W.
+\]
+The corresponding inequality for $(T+sI)^{-1}$ follows from the quadratic supremum in Section~7 by restricting trial vectors to the range of $W$. Integrate it for $s>0$ after subtracting $(1+s)^{-1}I$ on both sides. Apply the log inequality to $\Delta$ at $\sqrt p$. Left and right multiplication commute, so $(\log\Delta)(B)=(\log\sigma)B-B\log\rho$ by diagonalizing them separately. This proves (24).
+
+For $\rho=\rho_K,\sigma=\rho_{K_0}$ the right side of (24) is
+\[
+  \mathrm{tr}\,K(\log K-\log K_0)
+    +\mathrm{tr}\,(I-K)(\log(I-K)-\log(I-K_0)).
+\]
+To verify this identity, $\log\rho_M$ is $\mathrm{tr}\log(I-M)$ times the identity plus the additive action of $\log M-\log(I-M)$ on exterior powers. The additive action of a matrix $B$ sums the terms obtained by applying $B$ in one slot of a wedge. Its expected value under $\rho_K$ is $\mathrm{tr}(K B)$, since in a $K$ eigenbasis the diagonal on a wedge is the sum of its occupied diagonal entries and each occupation has its own eigenvalue as mean. This calculation needs no commutation of $K$ and $K_0$.
+
+For positive definite $A_1,A_2$ put $M_t=(1-t)A_1+tA_2$. Differentiating the same log integral and cycling the trace gives
+\[
+ \frac{d}{dt}\mathrm{tr}\,A_1(\log A_1-\log M_t)
+  =\mathrm{tr}\,(A_1-A_2)\int_0^\infty
+         (M_t+sI)^{-1}A_1(M_t+sI)^{-1}\,ds .
+\]
+On $0\le t\le1/2$ the integral is positive semidefinite and bounded by $I/(1-t)$ since $A_1\le M_t/(1-t)$. The differentiated integral converges uniformly there by strict positivity and quadratic decay. Integrating gives at most $(\log 2)\mathrm{tr}(A_1-A_2)_+$ at $t=1/2$, where the subscript keeps just the positive eigenvalues. Apply this first to $K,SKS$, then to $I-K,S(I-K)S$. The two differences have nonzero eigenvalues $\pm 2s_j(X)$ for the positive singular values of $X$. Their positive traces each equal $2\|X\|_*$. Equation (24) now proves (23).
+
+\section{Block estimates and window upper bounds}
+
+Conditional on all layer outcomes use (23) with the remaining cross matrix. The conditional kernel is strict, and its classical word law is the conditional law. Thus by (17) and (22),
+\[
+ I(\xi_A;\xi_R\mid \xi_{Q_1},\ldots,\xi_{Q_t})
+   \le \frac{4\log 2}{1/F_0+\sum_{j=1}^t 1/(22m_j)}.        \tag{25}
+\]
+If the blocks lie on a line and $t$ separating layers have width $b$, initially the cross matrix has rank at most $b$ even for $t=0$, so the bound is at most $88(\log 2)b/(1+t)$.
+
+\textbf{Longer intervals.} We can first use (22) for $k$ layers, then the scalar argument (10) for each of the remaining $t-k$ layers. At the intermediate history write $X=\sum_j x_j u_j^*$ by singular value decomposition with orthonormal $u_j$ and $\sum_j\|x_j\|=\|X\|_*$. Each $x_j$ is supported on the next layer when one remains. Hold the $u_j$ fixed. The same linear Schur updates act on all $x_j$ with the common history probabilities given by $H$ alone. No claim that an individual $x_j$ is a target column of a prescribed kernel is required by (10). The triangle inequality, (7) and (10) bound the conditional expectation of the final nuclear norm by $\sqrt2\,\rho_b^{t-k}\|X\|_*$. Hence
+\[
+ I(\xi_A;\xi_R\mid \xi_{Q_1},\ldots,\xi_{Q_t})
+       \le 88\sqrt2\,(\log 2)\,\frac{b}{1+k}\rho_b^{t-k}.     \tag{26}
+\]
+All line estimates pass to arbitrary contractions by replacing $K$ by $(1-\epsilon)K+\epsilon I/2$ and using continuity of the finite word probabilities and entropies. For (25) one can likewise use the uniform starting bound $F_0\le\mathrm{rank}(X)/\sqrt2$, taking the zero matrix separately. No inverse at a null history is needed.
+
+For $u$ consecutive separating sites, use $t=\lfloor u/b\rfloor$ complete layers and add the extra conditioned sites to the remote block for the bound. This works by the chain rule, since $I(A;D,R\mid Q)=I(A;D\mid Q)+I(A;R\mid Q,D)$. To pass to averages, let $0\le u\le w$. The first $w+1$ sites cost zero. Partition the remaining sites into blocks of length $w-u+1$, allowing a shorter last block. For a block $C$ let $B$ be the preceding $u$ sites and $A$ the whole earlier past. The chain rule for $I(X_A;X_C\mid X_B)$ sums the site losses with windows of lengths $u,u+1,\ldots$ up to at most $w$. These dominate the claimed losses by monotonicity of conditional entropy. There are at most $n/(w-u+1)$ blocks since the initial free prefix absorbs the rounding. In this application take $C$ as the target block and $A$ as the remote block, reading the layers backwards. Divide the resulting block estimate by $w-u+1$.
+
+Use this partition with $u=\lfloor w/2\rfloor$, which divides the block bound by $w-u+1$. Then $t=\lfloor w/(2b)\rfloor$. From (25) we obtain for every $w\ge1$
+\[
+           \overline L_b(w)\le 352(\log 2)\, b^2/w^2.         \tag{27}
+\]
+From (26) with $k=\lfloor t/2\rfloor$ we have $1+k>w/(4b)$, $t-k\ge w/(4b)-1/2$, and $\rho_b\le e^{-1/(10b)}$. Consequently
+\[
+       \overline L_b(w)
+          \le 704\sqrt2\,e^{1/20}(\log 2)
+                   \,\frac{b^2}{w^2}\,e^{-w/(40b^2)}.        \tag{28}
+\]
+For $w\ge b^2$ use $b^2/w^2\le1/w$. For $w\le b$ the trivial upper bound suffices. For a stationary process on the integer line, the mean finite-interval loss converges to $H(X_0\mid X_{-w},\ldots,X_{-1})-h$ by stationarity and Cesàro averaging, where $h$ is the entropy rate.
+
+\section{Interleaving attains the intermediate scale}
+
+For $w\ge b^2$ use the example from Theorem 1. Its last site has loss at least $e^{-54w/b^2}/32$ and its length is at most $3w$, including the two small bandwidths. This gives the last row of the table.
+
+Suppose $b\ge3$ and $b\le w\le b^2$. A chain of width comparable to $b$ spends more space than necessary for a shorter window. Use
+\[
+      k=\min\{\lceil w/b\rceil,\lfloor(b+1)/4\rfloor\},\quad
+      \ell=\lfloor b/(4k-1)\rfloor,\quad
+      v=\lceil w/\ell\rceil,\quad t=\lceil v/(2k)\rceil .
+\]
+Take $\ell$ independent copies of the real projection from Section~5 with $t$ layers of size $2k$ and $k$ terminal sites, in chronological order. List one site of every copy in turn, repeating until exhausted. This permutation of a direct sum has half-bandwidth at most $\ell(4k-1)\le b$. Every one of the $\ell$ targets is determined by the full past of its copy. Each window of length $w$ sees at most $v$ predecessors in its own copy. The other copies are independent, so each target contributes at least $(\log2)(k/(k+3))^t$.
+
+For detail, $b/(8k)\le\ell\le b/(3k)$ by rounding, and $w/(bk)\le6$ since the capped choice of $k$ is at least $b/6$ when the cap binds. Consequently
+\[
+       \frac{t}{k}\le\frac{w}{2\ell k^2}+\frac1{2k^2}+\frac1k
+               \le \frac{4w}{bk}+\frac32\le25.5 .
+\]
+The contribution per target is at least $(\log 2)e^{-77}$. There are at least $b^2/(16w)$ targets since $k\le2w/b$, in an interval of length
+\[
+     \ell(1+2kt+k)\le w+\ell(2+3k)\le w+5b/3\le3w .
+\]
+All individual losses are nonnegative. This proves the claimed lower bound in the middle row. For $b=1,2$ use monotonicity from $w=b^2$ and decrease the absolute constant if needed. The same monotonicity from $w=b$ gives the first row for all $b$. This completes Theorem 2.
+
+
+\section{Limits and verification}
+Can a stationary scalar symbol of degree at most $b$ attain loss at least $c/b^2$ at $w=b^2$ along an unbounded sequence of bandwidths? The finite construction singles out particular sites. Mixing its translates need not preserve determinantal structure.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Statement & Verification\\
+\midrule
+Theorems 1 and 2, including constructions & Written proofs only\\
+Squared form of (5) & \texttt{Bridge.affinity\_sq}\\
+Weaker numerical step after (9) & \texttt{Bridge.split\_step}\\
+Disjoint two-point example & \texttt{Bridge.disjoint\_boundary}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The \href{https://github.com/Sinity/determinantal-entropy/tree/master/bandwidth}{Lean supplement} takes real unit vectors as inputs, with squared entries as probabilities. It assumes the variance bounds. For the split, set $d=t_-^2$, $e=t_+^2$. Cauchy--Schwarz gives $2(ad+ce)\ge a+c$ from the weighted inequality preceding (10). Use the base law again for a zero cost. The formal bound on the weighted affinities has factor $1-1/(16m)$. The sharper (10), determinantal updates and all subsequent arguments rely on the written proofs.
+
+AI systems developed the arguments, formal proofs and text under Sinity's direction. There has been no independent human review. A literature search on 28 December 2026 was non-exhaustive. No priority claim is intended. Text CC BY 4.0, code Apache 2.0.
+\end{document}

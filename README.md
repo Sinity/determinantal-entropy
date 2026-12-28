@@ -15,6 +15,7 @@ two states, and two papers about predicting one-dependent sequences.
 | [When is determinantal prediction continuous?](odds.pdf) ([source](odds.tex)) | Exact tests for almost sure and everywhere continuity given all other bits, with a planar counterexample of range two | Written, with an [exact finite check](odds/plane.py) |
 | [Finite-range determinantal processes on the line are quasi-local](quasilocality.pdf) ([source](quasilocality.tex)) | Conditional predictions are continuous everywhere. The worst change from distant observations is exponentially small in expectation | Written, with [an abstract lemma in Lean](SpectralSeparation.lean) and [two](exteriors.py) [checks](masks.py) |
 | [Finite range forgets exponentially fast](banded-history.pdf) ([source](banded-history.tex)) | If the kernel has range *b*, the last *w* coordinates predict the next one up to an error exponentially small in *w*, without a spectral gap | Written, with a [numerical check](banded_check.py) |
+| [How bandwidth controls determinantal prediction](bandwidth-scale.pdf) ([source](bandwidth-scale.tex)) | At window length *b*² one site can still have constant loss, while the largest finite average loss is of order 1/*b*² | Written proofs with [auxiliary inequalities in Lean](bandwidth/Proof.md) |
 | [Predicting one-dependent bits with a short memory](short-memory.pdf) ([source](short-memory.tex)) | The worst extra loss from remembering only the last *w* bits decays like 1/*w* | Written, with one [certified constant](enclose.py) |
 | [The exact price of predicting from a few fresh reads](fresh-reads.pdf) ([source](fresh-reads.tex)) | The largest total loss of a predictor that rereads only a few symbols at each site, for all budgets and weights | Written, with a [check](reads_check.py); for bits with equal budgets also in [Lean](FreshReads.lean) |
 
@@ -126,6 +127,8 @@ coordinate from the last *w* ones instead of the whole past costs at most
 conditional mutual information of two blocks, given *w* coordinates between
 them, decays exponentially in *w* as well, for blocks of any lengths. The
 example cos²(π*x*) shows that the exponential order cannot be improved.
+
+The [bandwidth paper](bandwidth-scale.pdf) improves the exponent to order 1/*b*² per site and gives matching finite examples on that scale. The matrix argument in Section 8 uses the midpoint case of the [quantum skew divergence bound](https://arxiv.org/abs/1304.5935) of Audenaert, applied to matrices of equal trace after normalization.
 
 ## Short memory
 
