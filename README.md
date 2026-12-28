@@ -204,6 +204,11 @@ construct the finite convolution or prove the probabilistic conclusions.
 The theorems in `odds.pdf` have written proofs. The paper is licensed
 under CC BY 4.0 and the code in `odds/` under Apache 2.0.
 
+A [Lean supplement](odds/README.md) checks parts of Lemma 4 and the
+last implications in the sufficiency proof of Theorem 1 under explicit
+hypotheses. It leaves the Fourier, projection and determinantal arguments
+on paper. Run `lake env bash ../odds/check.sh` in the Mathlib checkout below.
+
 ## Reproduce the checks
 
 For `odds.pdf` run `python3 -IB odds/plane.py` from this directory
