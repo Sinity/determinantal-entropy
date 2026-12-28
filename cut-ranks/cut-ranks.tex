@@ -1,0 +1,679 @@
+\documentclass[11pt,a4paper]{article}
+\makeatletter
+% sinity-paper.sty: shared style of the Sinity mathematics papers. 2026-12-22.
+% Plain pdfLaTeX, two runs. Fonts: newpx (Pagella), Source Sans Pro, both in TeX Live.
+% Usage: \documentclass[11pt,a4paper]{article} \usepackage{sinity-paper}
+% --- reproducible PDF
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+% --- page and fonts
+\usepackage[T1]{fontenc}
+\usepackage[top=25.5mm,bottom=25mm,left=30mm,right=27mm,headheight=24pt,headsep=20pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{newpxtext,newpxmath}
+\newcommand*{\SourceSansPro@scale}{0.94}% select T1 directly, no LY1 encoding needed
+\renewcommand*{\sfdefault}{SourceSansPro-TLF}
+\usepackage{microtype}
+\usepackage{tikz,fancyhdr,needspace,booktabs,array}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{colorlinks=true,urlcolor=jade,linkcolor=jade,citecolor=jade,
+  hypertexnames=false,pdfauthor={Sinity},pdfdisplaydoctitle=true}
+\urlstyle{same}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb{N}}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+% --- colours. jade: links, labels, marked objects. clay: second kind, or "not in Lean".
+\definecolor{ink}{HTML}{152B38}
+\definecolor{bodyink}{HTML}{17232B}
+\definecolor{jade}{HTML}{006F68}
+\definecolor{clay}{HTML}{994925}
+\definecolor{plum}{HTML}{6A4C93}
+\definecolor{muted}{HTML}{4B626B}
+\definecolor{thinrule}{HTML}{B9CDCC}
+\definecolor{sea}{HTML}{D9EFEB}
+\definecolor{paper}{HTML}{F0F5F5}
+\definecolor{warm}{HTML}{F9E5D8}
+\definecolor{amber}{HTML}{FFF4DC}
+\colorlet{lacquer}{clay}\colorlet{wash}{paper}
+% --- paragraphs and displays
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\jot}{4pt}
+\renewcommand{\baselinestretch}{1.04}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\belowdisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\abovedisplayshortskip}{4pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{7pt plus 1.5pt minus 1.5pt}%
+  \color{bodyink}}
+\clubpenalty=10000 \@clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=7500
+\raggedbottom
+% --- small building blocks
+\newcommand{\smallcapline}[1]{{\sffamily\bfseries\fontsize{8.4}{10}\selectfont\textls[120]{#1}}}
+\newcommand{\orient}[1]{\textcolor{jade}{\smallcapline{#1}}}
+\newcommand{\hairline}{\par\nointerlineskip{\color{thinrule}\hrule height .45pt}\nointerlineskip}
+\newcommand{\masthead}[1]{{\color{muted}\sffamily\fontsize{9.2}{11}\selectfont #1}}
+\newcommand{\slashsep}{\hspace{1.2em}\textcolor{thinrule}{/}\hspace{1.2em}}
+\newcommand{\bd}[1]{\textbf{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\noindent\bd{#1}\enspace}
+\newcommand{\word}[1]{\textnormal{\texttt{#1}}}
+\newcommand{\lean}[1]{\leavevmode{\ttfamily\small\detokenize{#1}}}% Lean names, _ allowed
+% material at the end of the last line, or on a line of its own if it does not fit
+\newcommand{\flushend}[1]{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil\hbox{#1}%
+  {\parfillskip=0pt\finalhyphendemerits=0\par}}
+\newcommand{\pmark}{\flushend{\textcolor{jade}{$\blacksquare$}}}
+\let\sq\pmark
+% --- opening block. \papertitle[size]{title, \\ allowed}{credit line}
+\newcommand{\@field}{}\newcommand{\field}[1]{\renewcommand{\@field}{#1}}
+\newcommand{\@short}{}\newcommand{\shorttitle}[1]{\renewcommand{\@short}{#1}}
+\newcommand{\@version}{}\newcommand{\version}[1]{\renewcommand{\@version}{#1}}
+\newcommand{\@pdate}{}\newcommand{\paperdate}[1]{\renewcommand{\@pdate}{#1}}
+\newcommand{\@flinks}{}\newcommand{\footlinks}[1]{\renewcommand{\@flinks}{#1}}
+\newcommand{\papertitle}[3][30]{\thispagestyle{opening}\pdfbookmark[0]{\@short}{title}%
+  {\fontsize{#1}{\fpeval{1.14*#1}}\selectfont\bfseries\color{ink}#2\par}\vspace{8pt}%
+  {\sffamily\color{ink}\large\bfseries Sinity\par}%
+  {\sffamily\small\color{muted}#3\par}\vspace{9pt}}
+\AtEndDocument{\label{lastpage}}
+% --- running heads
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{jade}\smallcapline{SINITY}}
+\fancyhead[R]{\masthead{\@short}}
+\fancyfoot[L]{\masthead{\ifx\@flinks\@empty\else\@flinks\slashsep\fi\@pdate}}
+\fancyfoot[R]{\masthead{\textbf{\textcolor{ink}{\thepage}}\hspace{.6em}/\hspace{.6em}\pageref*{lastpage}}}
+\renewcommand{\headrulewidth}{.4pt}\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{thinrule}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{%
+  \fancyhead[L]{\color{jade}\smallcapline{\@field}}%
+  \fancyhead[R]{\masthead{\ifx\@version\@empty\else\@version\slashsep\fi\@pdate}}%
+  \fancyfoot[L]{\masthead{\@flinks}}}
+% --- headings. \parttitle{number}{title} sets the label sec:number
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt plus -3pt minus -2pt}{2.6pt}%
+  {\color{jade}\sffamily\bfseries\fontsize{12.6}{15.5}\selectfont}}
+\newcommand{\parttitle}[2]{\Needspace{7\baselineskip}\par\addvspace{16pt}%
+  \phantomsection\def\@currentlabel{#1}\label{sec:#1}\pdfbookmark[1]{#1\space\space#2}{sec:#1}%
+  {\color{ink}\fontsize{18}{22}\selectfont\bfseries
+  \noindent\llap{\textcolor{jade}{\fontsize{15}{18}\selectfont #1}\hspace{11pt}}#2\par}%
+  \nobreak\vspace{1.5pt}\@afterheading}
+\let\stitle\parttitle
+% --- statements. Headline results in a box; the others run in, with Lean names at the end
+\newcommand{\thmbox}[2]{\par\vspace{10pt}\hairline\vspace{7pt}\orient{#1}\par\nobreak{#2\par}\vspace{7pt}\hairline\vspace{7pt}}
+\newcommand{\@leansmall}[1]{{\ttfamily\detokenize{#1}}}
+\newcommand{\@endtag}{}
+\newcommand{\stmt}[2][jade]{\par\if@nobreak\vspace{2pt}\nobreak\else\Needspace{3\baselineskip}\addvspace{7pt}\fi\gdef\@endtag{}%
+  \noindent\textcolor{#1}{\smallcapline{#2}}\quad\ignorespaces}
+\newcommand{\thm}[2]{\stmt{THEOREM #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\lem}[2]{\stmt{LEMMA #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\cathm}[1]{\stmt[clay]{COMPUTER-ASSISTED THEOREM #1}}
+\newcommand{\wthm}[1]{\stmt[clay]{THEOREM #1}\gdef\@endtag{\textcolor{clay}{\sffamily written proof, not formalized}}}
+\newsavebox{\@tagbox}
+\newcommand{\upr}{\ifx\@endtag\@empty\par\else
+  \sbox{\@tagbox}{\footnotesize\color{muted}[\@endtag]}%
+  \ifdim\wd\@tagbox>\linewidth\par{\raggedleft\footnotesize\color{muted}[\@endtag]\par}%
+  \else\flushend{\usebox{\@tagbox}}\fi\fi\gdef\@endtag{}\addvspace{3pt}}
+\newcommand{\leanend}[1]{\flushend{\footnotesize\color{muted}[\@leansmall{#1}]}}% inside \thmbox
+\newcommand{\pf}{\par\noindent\textit{Proof.}\ \ignorespaces}
+\newcommand{\pfs}{\par\noindent\textit{Proof sketch.}\ \ignorespaces}
+\renewcommand{\tagform@}[1]{\maketag@@@{\color{jade}\sffamily\small(\ignorespaces#1\unskip\@@italiccorr)}}
+% --- captions, notes, lists
+\newcommand{\figcaption}[2]{\par\vspace{2pt}{\small\bd{Figure #1.}\enspace #2\par}\vspace{5pt}}
+% \fig{number}{picture}{caption}: picture and caption never part. Prefer it to \figcaption.
+\newcommand{\fig}[3]{\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering #2\par}\vspace{7pt}%
+  {\small\bd{Figure #1.}\enspace #3\par}\end{minipage}\par\addvspace{9pt}}
+\newcommand{\tabcap}[2]{\par\nobreak\vspace{2pt}{\small\bd{Table #1.}\enspace #2\par}\vspace{5pt}}
+% what Lean checked: rows  \lean{names} & Theorem 1.1 \\   The option replaces the first heading.
+\newenvironment{leantable}[1][Lean name]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
+  \renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.77\linewidth}@{\hspace{4mm}}l@{}}\toprule
+  {\sffamily\bfseries #1}&{\sffamily\bfseries In this paper}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
+% what was checked: rows  statement & where or how \\   Both columns wrap.
+\newenvironment{scopetable}[2]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
+  \renewcommand{\arraystretch}{1.14}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.49\linewidth}@{\hspace{4mm}}>{\raggedright\arraybackslash}p{.46\linewidth}@{}}\toprule
+  {\sffamily\bfseries #1}&{\sffamily\bfseries #2}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
+\newcommand{\notebox}[2]{\par\addvspace{4pt}\begingroup\setlength{\fboxsep}{6pt}\noindent
+  \colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small #2}}\endgroup\par\addvspace{4pt}}
+\newcommand{\entry}[2]{\par\noindent\hangindent=1.7em\hangafter=1%
+  \makebox[1.7em][l]{\textcolor{jade}{\sffamily\bfseries #1}}#2\par}
+% --- references. \bibentry{key}{text}; \cite{key}, \cite{a,b} (no spaces), \cite[Section 3]{key} link to it
+\newlength{\bibwidth}\setlength{\bibwidth}{1.7em}
+\newcommand{\references}{\par\addvspace{14pt}\Needspace{6\baselineskip}\hairline\vspace{7pt}%
+  \phantomsection\pdfbookmark[1]{References}{refs}\orient{REFERENCES}\par\nobreak}
+\newcommand{\bibentry}[2]{{\small\emergencystretch=3em\par\noindent\hangindent=\bibwidth\hangafter=1%
+  \hypertarget{bib:#1}{\makebox[\bibwidth][l]{\textcolor{jade}{\sffamily\bfseries #1}}}#2\par}}
+\renewcommand{\cite}[2][]{\textcolor{jade}{[\def\@sep{}\@for\@k:=#2\do{\@sep\def\@sep{,\,}%
+  \hyperlink{bib:\@k}{\@k}}%
+  \if\relax\detokenize{#1}\relax\else, #1\fi]}}
+\newcommand{\provenance}[1]{\par\addvspace{12pt}\Needspace{4\baselineskip}\hairline\vspace{7pt}{\sffamily\small\color{muted}\bd{Provenance.} #1\par}}
+% --- tiles. \pinwheel{x}{y}{cell side}{centre side}
+\newcommand{\pinwheel}[4]{%
+  \pgfmathsetmacro{\ga}{(#3-#4)/2}\pgfmathsetmacro{\gb}{\ga+#4}
+  \draw[white,line width=.9pt] (#1+\gb,#2)--++(0,\ga) (#1+#3,#2+\gb)--++(-\ga,0) (#1+\ga,#2+#3)--++(0,-\ga) (#1,#2+\ga)--++(\ga,0);
+  \fill[ink] (#1+\ga,#2+\ga) rectangle ++(#4,#4);}
+% --- words. \offer{history}{0/x,1/x,2/o}: letters offered after a word; o continues, x completes a forbidden power
+\newcommand{\offer}[2]{\begin{tikzpicture}[x=9mm,y=1mm,baseline=0]
+  \foreach \l/\k [count=\i] in {#2} {\global\let\offern\i}
+  \coordinate (r) at ({(\offern+1)/2},15);
+  \foreach \l/\k [count=\i] in {#2} {\if x\k
+      \draw[clay,line width=.7pt,densely dashed] (r)--(\i,3.2);\draw[clay,line width=.7pt,fill=white] (\i,0) circle[radius=2.5mm];
+      \node[inner sep=0pt,text=clay] at (\i,0) {\small\word{\l}};
+    \else\draw[jade,line width=.8pt] (r)--(\i,3.2);\fill[jade] (\i,0) circle[radius=2.6mm];
+      \node[inner sep=0pt,text=white] at (\i,0) {\small\word{\l}};\fi}
+  \fill[ink] (r) circle[radius=.8mm];\node[anchor=south,inner sep=5pt] at (r) {\word{#1}};
+\end{tikzpicture}}
+\makeatother
+% auto.tex: automatic numbering on top of sinity-paper.sty. One counter for all statements.
+\makeatletter
+\newcounter{statement}
+\def\st@begin#1#2{\refstepcounter{statement}\stmt{#1 \thestatement\if\relax\detokenize{#2}\relax\else\ (\MakeUppercase{#2})\fi}}
+\newenvironment{theorem}[1][]{\st@begin{THEOREM}{#1}}{\upr}
+\newenvironment{lemma}[1][]{\st@begin{LEMMA}{#1}}{\upr}
+\newenvironment{proposition}[1][]{\st@begin{PROPOSITION}{#1}}{\upr}
+\newenvironment{corollary}[1][]{\st@begin{COROLLARY}{#1}}{\upr}
+% headline results: boxed, same counter
+\newenvironment{headline}[1][]{\refstepcounter{statement}\Needspace{7\baselineskip}\par\vspace{10pt}\hairline\vspace{7pt}%
+  \orient{THEOREM \thestatement\if\relax\detokenize{#1}\relax\else\ (\MakeUppercase{#1})\fi}\par\nobreak}{\par\vspace{7pt}\hairline\vspace{7pt}}
+\newenvironment{proof}[1][Proof]{\par\noindent\textit{#1.}\ \ignorespaces}{\pmark\addvspace{3pt}}
+\newenvironment{remark}[1][Remark]{\lead{#1.}\ignorespaces}{\par}
+\newcounter{part@}
+\renewcommand{\section}[1]{\stepcounter{part@}\parttitle{\arabic{part@}}{#1}}
+\renewcommand{\paragraph}[1]{\lead{#1}}
+\setlength{\bibwidth}{3em}
+\makeatother
+\hypersetup{pdftitle={Cut ranks and determinantal prediction},pdfsubject={Exact bounds on the influence of the exterior of a window},pdfkeywords={determinantal processes, prediction, cut rank, matroids, spanning trees}}
+\field{PROBABILITY}\version{Version 1}\paperdate{28 December 2026}
+\shorttitle{Cut ranks and determinantal prediction}
+\footlinks{\hyperref[sec:9]{Earlier work}\slashsep\hyperref[sec:10]{What is verified}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\up}{\mathsf U}
+\newcommand{\lo}{\mathsf D}
+\newcommand{\cstar}{c^*}
+\begin{document}
+\papertitle[27]{Cut ranks and\\determinantal prediction}{Directed by Sinity. Proofs, programs and text by AI systems. No human mathematical review.}
+
+\lead{Abstract.} Hide one site of a finite window in a determinantal process and predict its bit from all the others. How much of the prediction can depend on
+the exterior of the window? We find the exact supremum of the sum of the mean prediction ranges when the rank of the kernel is given across every cut of
+the window. The ranks determine a matroid on the window, and the answer is the expected maximum weight of an independent set among sites chosen by independent coins. If only the cut rank $r$ of the window is known
+and the kernel is at most $\rho I$ with $\rho<1$, the answer is $\frac{\rho}{1-\rho}\,\E\min\{r,\Bin(n,1-\rho)\}$. A similar bound holds on every single word. Spanning
+trees of weighted cycles approach the bound at rank one. For thinned projections the answer changes, and at cut rank one we compute it from the longest circuit through an extra element of a
+matroid. Random samples of fixed size with negative dependence satisfy the same bound without any kernel. For lattice processes of finite range we get an explicit rate of decay in every dimension
+without a spectral gap.
+
+\section{Results}
+Consider a random spanning tree of a cycle. Keep each tree edge independently with probability $\rho$. A single edge outside an observed path can change the predictions all along the
+path. The largest possible total effect for a path of $n$ edges, averaged over the observations, turns out to be
+\[
+ \rho+\rho^2+\cdots+\rho^n .
+\]
+This is a supremum over conductances. Near the supremum the observations look almost independent, and one of the two decisive exterior events is very rare.
+
+\lead{Setting.} Let $E$ be finite or countable. A determinantal process with Hermitian kernel $0\le K\le I$ on $E$ has bits $X_i$ with $\Prob(X_i=1\ \forall i\in S)=\det K_S$ for every finite $S\subseteq E$, where $K_S$ is
+the principal submatrix. Fix a finite window $F$ of $n$ sites, write $F^c=E\setminus F$, and let $x_i\in(0,1)$ for $i\in F$ and $x_i\in(0,1]$ for $i\in F^c$. We consider kernels with
+\begin{equation}\label{thin}
+ 0\le K\le\diag(x).
+\end{equation}
+Equivalently, the process is thinned: $K_{ij}=\sqrt{x_ix_j}\,L_{ij}$ with $0\le L\le I$, and $X_i=\xi_iY_i$, where $Y$ has kernel $L$ and the coins $\xi_i$ are independent of $Y$ and of each other with means $x_i$. An
+example is $K\le\rho I$ with $\rho<1$. For $j\in F$ let $\Delta_j$ be the essential supremum minus the essential infimum of
+\[
+ \Prob\big(X_j=1\mid X_i,\ i\in E\setminus\{j\}\big)
+\]
+on the event that fixes the \emph{punctured word} $(X_i)_{i\in F\setminus\{j\}}$. So we take the range over the exterior first and average over the interior afterwards. The kernel enters through its cut ranks
+\[
+ \lambda(T)=\rk K_{T,\,E\setminus T}\quad(T\subseteq F),\qquad m(S)=\min_{S\subseteq T\subseteq F}\lambda(T)\quad(S\subseteq F).
+\]
+These are the same for $K$ and $L$. We call $\lambda$ a \emph{profile} and say that it is feasible if it comes from some Hermitian $0\le L\le I$ on some countable set containing $F$. Let $b_j\ge0$ be prices, and define the scores $c_j=b_jx_j/(1-x_j)$ and
+\[
+ \cstar(S)=\max\Big\{\sum_{j\in I}c_j:\ I\subseteq S,\ m(I)=|I|\Big\}\qquad(S\subseteq F).
+\]
+Let $W\subseteq F$ be the random set that contains each $j$ independently with probability $1-x_j$. One may think of the coins that fail.
+
+\begin{headline}[All cuts of the window]\label{main}
+Let $\lambda$ be a feasible profile, and let $E$ have at least $\lambda(F)$ sites outside $F$. The function $m$ is the rank function of a matroid on $F$ that is representable over $\C$, and
+\begin{equation}\label{opt}
+ \sup_K\ \sum_{j\in F}b_j\,\E\Delta_j=\E\,\cstar(W),
+\end{equation}
+where $K$ ranges over the kernels \eqref{thin} on $E$ with profile $\lambda$. The value does not depend on $x_i$ for $i\notin F$, and it stays the same if $K$ and $\diag(x)-K$ are required to be strictly positive.
+\end{headline}
+
+The maximum $\cstar(W)$ is found greedily: scan $W$ in decreasing order of the scores and accept each site that is independent of those accepted before. If only $r=\lambda(F)$ is known, every independent set has at most $r$ elements.
+
+\begin{corollary}[One cut]\label{one}
+Number the sites of $F$ so that $c_1\ge\dots\ge c_n$. Every kernel \eqref{thin} with $\rk K_{F,F^c}=r$ satisfies
+\begin{equation}\label{top}
+ \sum_{j\in F}b_j\,\E\Delta_j\le\sum_{j=1}^nb_jx_j\,\Prob\big(|W\cap\{1,\dots,j-1\}|<r\big).
+\end{equation}
+In particular, if $0\le K\le\rho I$ on $E$ with $0<\rho<1$, then
+\begin{equation}\label{finite}
+ \sum_{j\in F}\E\Delta_j\le\frac{\rho}{1-\rho}\,\E\min\{r,\Bin(n,1-\rho)\}\le\frac{\rho}{1-\rho}\,r .
+\end{equation}
+The right side of \eqref{top} and the middle of \eqref{finite} are the exact suprema for given $r\le n$. For every $r$ the last bound is the supremum over all window sizes. If $K\ge(1-\rho)I$, then \eqref{finite} holds as well.
+\end{corollary}
+
+For example, let two of three sites be parallel in the matroid and the third independent of them, with $b_j=1$ and $x_j=\frac12$. Only one site of the pair can score, so \eqref{opt} is $\frac34+\frac12=\frac54$. The cut of the window alone gives $11/8$.
+
+The second theorem needs no average. It compares the ranges at the sites that are actually zero.
+
+\begin{headline}[Every word]\label{word}
+Let $K$ be a kernel \eqref{thin} with profile $\lambda$ and let $Z=\{j\in F:X_j=0\}$. For $j\in F$ let $t_j$ be the probability of $X_j=1$ given the punctured word at $j$. Almost surely
+\begin{equation}\label{pathwise}
+ \sum_{j\in Z}b_j\,\frac{\Delta_j}{1-t_j}\le\cstar(Z).
+\end{equation}
+In particular $\sum_{j\in Z}\Delta_j\le r\rho/(1-\rho)$ almost surely if $K\le\rho I$ and $r=\rk K_{F,F^c}$. If $K\ge(1-\rho)I$, this holds with the ones in place of the zeros.
+\end{headline}
+
+The mean of the left side is $\sum b_j\E\Delta_j$. So Theorem~\ref{word} gives the bound $\E\cstar(Z)$. A failed coin is always a zero, $W\subseteq Z$, and Theorem~\ref{main} is therefore stronger on average. For the extremal kernels of Section~4 the sets $Z$ and $W$ agree with probability tending to one.
+
+The kernels of spanning trees and other random bases are projections. After thinning they form a small part of \eqref{thin}, and the supremum may drop. Suppose that $L$ is an orthogonal projection, that $x_j=\rho$ and $b_j=1$ in $F$, that $x_i=1$ outside, and that $\lambda(F)=1$. We attach to $L$ a matroid $M(L)$ on $F\cup\{e\}$ with one new element $e$ (Section~\ref{sec:5}). For a matroid $M$ let $c(M)$ be the largest size of $C\setminus\{e\}$ over circuits $C\ni e$, and let $d(M)=c(M^*)$ be the same number for cocircuits. For integers $k\ge1$ put
+\[
+ h(k)=\rho+\rho^2+\dots+\rho^k,\qquad g(k)=\frac{\rho k}{(1-\rho)k+\rho}.
+\]
+Let $\mathcal M_\lambda$ be the set of $\C$-representable matroids on $F\cup\{e\}$ whose rank function satisfies
+\[
+ \operatorname{r}(A)+\operatorname{r}\big((F\cup\{e\})\setminus A\big)-\operatorname{r}(F\cup\{e\})=\lambda(A)\qquad\text{for all }A\subseteq F .
+\]
+
+\begin{headline}[Projections at cut rank one]\label{port}
+Let $\lambda(F)=1$, and let $\lambda$ be the profile of some projection. Then
+\[
+ \sup_{L\text{ with profile }\lambda}\ \sum_{j\in F}\E\Delta_j=h\Big(\max_{M\in\mathcal M_\lambda}c(M)\Big),\qquad
+ \sup_{L:\,M(L)=M}\ \sum_{j\in F}\E\Delta_j=\max\{h(c(M)),\,g(d(M))\}
+\]
+for every $M\in\mathcal M_\lambda$, where $L$ runs over projections. One exterior site suffices to approach both.
+\end{headline}
+
+For three sites with $\lambda=1$ on single sites, $\lambda=2$ on pairs and $\lambda(F)=1$, projections give $\rho+\rho^2$ and general kernels $\rho+\rho^2+\rho^3$. So the restriction to projections costs exactly $\rho^3$.
+
+Section~2 describes how observations change a kernel, and proves Theorem~\ref{word}. Section~3 contains the main tool, a convexity argument that replaces each thinned observation by a full observation or by none. It is used three times: for Theorem~\ref{main}, for one half of Theorem~\ref{port}, and for samples of fixed size without a kernel in Section~7. Section~4 constructs the extremal kernels, Section~5 treats projections and Section~6 spanning trees. Section~8 drops the bound $K\le\rho I$ and applies the method to lattice processes of finite range.
+
+\section{Exterior ones and exterior zeros}
+\lead{Conditioning.} Suppose that $E$ is finite and $0<K<I$. All words then have positive probability. The inclusion formula and its complement give the kernel on the other sites after a bit has been observed:
+\begin{equation}\label{schur}
+ X_i=1:\ K-\frac{kk^*}{K_{ii}},\qquad X_i=0:\ K+\frac{kk^*}{1-K_{ii}},\qquad k=(K_{ji})_{j\ne i}.
+\end{equation}
+Both are again strictly between $0$ and $I$, and the order of several observations does not matter. We use two consequences.
+
+\emph{Order.} Observe the bits of the exterior in addition to any observation inside. Changing one observed exterior bit from one to zero increases the kernel, by \eqref{schur} for the last observed bit. Therefore exterior ones give the smallest and exterior zeros the largest kernel on the remaining sites. This also holds for thinned observations, since thinning multiplies a kernel by a fixed diagonal matrix on both sides.
+
+\emph{Rank.} If $S\subseteq T\subseteq F$ and all sites of a set $O\subseteq F\setminus S$ have been observed, then the block of the new kernel with rows $S$ and columns $F^c$ has rank at most $\lambda(T)$. Indeed an observation at $i\in T$ adds multiples of row $i$ to the other rows of the block $T\times(E\setminus T)$ and deletes row $i$, and an observation at $i\notin T$ does the same with columns. So the rank is at most $m(S)$.
+
+\begin{lemma}[Greedy choice]\label{greedy}
+Let $m$ be the rank function of a matroid on $F$, let $S\subseteq F$ and $\delta_j\in[0,1]$ for $j\in S$ with $\sum_{j\in S'}\delta_j\le m(S')$ for all $S'\subseteq S$. Then $\sum_{j\in S}c_j\delta_j\le\cstar(S)$.
+\end{lemma}
+\begin{proof}
+Order $S$ by decreasing score. The greedy independent set $I$ has exactly $m(S')$ elements in every initial segment $S'$, since it spans $S'$. Write each score as a sum of successive differences and add the inequalities $\sum_{S'}\delta_j\le|I\cap S'|$ with these nonnegative weights.
+\end{proof}
+Section~4 proves that our $m$ is such a rank function.
+
+\lead{Odds as inverse matrices.} Let $0<H<I$ be a kernel on $F$ and put $V(H)=H^{-1}-I$. Expanding the generating function $\det(H+(I-H)\diag(z))$ shows that the zero set is exactly $B$ with probability $\det V(H)_B/\det(I+V(H))$. Let $C_B(H)=(V(H)_B)^{-1}$, a matrix on $B$. By Cramer's rule the odds of a one at $j\in B$ given the other bits of that word are
+\begin{equation}\label{odds}
+ \frac{\det V(H)_{B\setminus\{j\}}}{\det V(H)_B}=C_B(H)_{jj}.
+\end{equation}
+Now let $H=K_F$, and let $H_1$ and $H_0$ be the kernels on $F$ after exterior ones and exterior zeros. So $H_1\le H\le H_0$. Let $\ell_j\le t_j\le u_j$ be the probabilities of $X_j=1$ given the punctured word at $j$ under $H_1$, $H$ and $H_0$. By \emph{Order} the prediction has range $\Delta_j=u_j-\ell_j$.
+
+\begin{lemma}[Charging the range to zeros]\label{charge}
+On a word with zero set $Z$, for all $j\in Z$,
+\begin{align}
+ \frac{u_j-\ell_j}{1-t_j}&\le\big[C_Z(H_0)-C_Z(H_1)\big]_{jj},\label{both}\\
+ \frac{t_j-\ell_j}{1-t_j}&\le\big[C_Z(H)-C_Z(H_1)\big]_{jj}.\label{lower1}
+\end{align}
+The matrices on the right are positive semidefinite. The rows of the first one in $S\subseteq Z$ have rank at most $m(S)$, and the second one has rank at most $\lambda(F)$.
+\end{lemma}
+\begin{proof}
+The map $H\mapsto C_Z(H)$ preserves order, since it consists of two inversions. If $x\le y\le z$ are the diagonal entries for $H_1$, $H$ and $H_0$, then by \eqref{odds}
+\[
+ \frac{u_j-\ell_j}{1-t_j}=\frac{(z-x)(1+y)}{(1+z)(1+x)}\le z-x,
+\]
+and $z=y$ gives \eqref{lower1}. For the ranks put $\Lambda=K(I-K)^{-1}=(I-K)^{-1}-I$ on $E$ and $O=F\setminus Z$. The formulas for exterior ones and zeros are $H_1=((K^{-1})_F)^{-1}$ and $I-H_0=(((I-K)^{-1})_F)^{-1}$. They give $V(H_1)=(\Lambda^{-1})_F$ and $V(H_0)=(\Lambda_F)^{-1}$, so with Schur complements
+\[
+ C_Z(H_0)=\Lambda_Z-\Lambda_{Z,O}\Lambda_O^{-1}\Lambda_{O,Z},\qquad C_Z(H_1)=\Lambda_Z-\Lambda_{Z,O'}\Lambda_{O'}^{-1}\Lambda_{O',Z},\qquad O'=O\cup F^c .
+\]
+Eliminate first $O$ and then $F^c$. If $N$ is the block $Z\times F^c$ after the elimination of $O$ from $\Lambda$, the difference is $NGN^*$ with a positive definite $G$. As in the paragraph on rank, the rows of $N$ in $S$ have rank at most $\rk\Lambda_{T,E\setminus T}$ for every $S\subseteq T\subseteq F$. The off-diagonal blocks of a matrix and of its inverse have the same rank by block inversion, so $\rk\Lambda_{T,E\setminus T}=\lambda(T)$. This proves the claim for \eqref{both}. In \eqref{lower1} the difference $H-H_1=K_{F,F^c}K_{F^c}^{-1}K_{F^c,F}$ has rank at most $\lambda(F)$. Inversion preserves the rank of a difference, by $A^{-1}-B^{-1}=A^{-1}(B-A)B^{-1}$, and passing to a submatrix cannot increase it.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{word}]
+First let $E$ be finite and $0<K<\diag(x)$. The Schur complement of the exterior in $\diag(x)-K>0$ is at most $\diag(x)_F-H_0$, because $(I-K_{F^c})^{-1}\le(\diag(x)_{F^c}-K_{F^c})^{-1}$. So $H_0\le\diag(x)_F$ and $C_Z(H_0)\le R:=\diag(x_j/(1-x_j))_{j\in Z}$. Let $G$ be the matrix in \eqref{both}. Then $0\le R^{-1/2}GR^{-1/2}\le I$, and the diagonal entries $\delta_j$ of this matrix lie in $[0,1]$. For $S\subseteq Z$ its principal submatrix on $S$ has rank at most $m(S)$, so $\sum_S\delta_j\le m(S)$. By \eqref{both} and Lemma~\ref{greedy}
+\[
+ \sum_{j\in Z}b_j\frac{\Delta_j}{1-t_j}\le\sum_{j\in Z}b_jG_{jj}=\sum_{j\in Z}c_j\delta_j\le\cstar(Z).
+\]
+
+\emph{General kernels.} Replace $K$ by $(1-\eps)K+\frac\eps2\diag(x)$ and let $\eps\downarrow0$. The off-diagonal blocks are only multiplied by $1-\eps$, so the profile is unchanged. Words of positive probability keep a positive probability, and conditional probabilities converge on them. Hence each $\Delta_j$ is at most the lower limit of the perturbed ranges, and $t_j\le x_j<1$ converges. If $E$ is infinite, exhaust $F^c$ by finite sets. The predictions given the punctured word and these sets form a bounded martingale. Its ranges increase, by averaging, and are at most $\Delta_j$. Almost sure convergence shows that they converge to $\Delta_j$. No cut rank increases when sites are removed.
+
+If $K\le\rho I$, take $b_j=1$. Then $c_j=\rho/(1-\rho)$ and independent sets have at most $m(F)=\lambda(F)$ elements. The process $1-X$ has kernel $I-K$, with the same cut ranks and ranges. This gives the last statement.
+\end{proof}
+
+The average over words follows from the identity
+\begin{equation}\label{pay}
+ \E Q=\E\Big[\one_{\{X_j=0\}}\frac{Q}{1-t_j}\Big]
+\end{equation}
+for functions $Q\ge0$ of the punctured word at $j$. It gives $\sum b_j\E\Delta_j\le\E\cstar(Z)$.
+
+\section{Erase or reveal}
+Let $P$ and $Q$ be laws of bits $(Y_i)_{i\in F}$. We predict $Y_j$ with the law $Q$, although the observations are drawn from $P$. The observations are $Y_i\xi_i$, $i\ne j$, with independent coins of means $z_i\in[0,1]$ that are independent of $Y$ under both laws. If $z_i=1$, the bit $Y_i$ is seen exactly, and if $z_i=0$, it is erased.
+
+\begin{lemma}[Convexity in one retention]\label{convex}
+Let $P\ll Q$. Suppose that after every observation of positive $P$-probability at other sites $\operatorname{Cov}_Q(Y_i,Y_j)\le0$ and $Q(Y_i=1)\ge P(Y_i=1)$. Then the $P$-mean of the $Q$-prediction of $Y_j$ is a convex function of $z_i\in[0,1]$. If instead $Q(Y_i=1)\le P(Y_i=1)$, it is concave.
+\end{lemma}
+\begin{proof}
+Fix an observation at the sites other than $i,j$. Its probability does not depend on $t=z_i$. Given this observation let $p$ and $q$ be the probabilities of $Y_i=1$ under $P$ and $Q$, let $s=Q(Y_j=1)$, and let $-a\le0$ be the covariance under $Q$. If $q\in\{0,1\}$, then $Y_i$ is constant under both laws, and its observation does not change the prediction. Let $0<q<1$. Under $Q$ the prediction of $Y_j$ is $s-a/q$ after a one at $i$, and $s+ta/(1-tq)$ after a zero. Under $P$ these observations have probabilities $tp$ and $1-tp$. The mean is
+\[
+ tp\Big(s-\frac aq\Big)+(1-tp)\Big(s+\frac{ta}{1-tq}\Big)=s+\frac{a(q-p)}q\cdot\frac t{1-tq}.
+\]
+The last fraction is convex on $[0,1]$. At $t=0$ the first branch has weight zero.
+\end{proof}
+
+Now let $Q^+$ and $Q^-$ be two such laws, with $Q^-(Y_i=1)\le P(Y_i=1)\le Q^+(Y_i=1)$ after every observation of positive $P$-probability and with nonpositive covariances after these observations. Let $\gamma_j(z)$ be the $P$-mean of the difference between the predictions of $Y_j$ under $Q^+$ and $Q^-$.
+
+\begin{lemma}[Erase or reveal]\label{corner}
+Let $S\mapsto\Gamma(S)$ be the $P$-mean of $\sum_{j\in S}c_j\,(Q^+-Q^-)(Y_j=1)$ after the bits in $F\setminus S$ have been observed exactly and those in $S$ not at all. Then
+\[
+ \sum_{j\in F}c_j(1-x_j)\gamma_j(x)\le\E\,\Gamma(W).
+\]
+\end{lemma}
+\begin{proof}
+Put $G(z)=\sum_jc_j(1-z_j)\gamma_j(z)$ with fixed scores $c_j$. The summand $j$ is affine in $z_j$, since $\gamma_j$ does not depend on $z_j$, and convex in every other $z_i$ by Lemma~\ref{convex}. So $G$ is convex in each variable. Apply the chord bound on $[0,1]$ to one variable after the other. This replaces $x_i$ by one with probability $x_i$ and by zero otherwise, and $W$ is the set of zeros. At the corner $z=\one_{F\setminus S}$ the value of $G$ is $\Gamma(S)$.
+\end{proof}
+
+\begin{proof}[Upper bound in Theorem~\ref{main}]
+We may assume that $E$ is finite and $0<L<I$: the approximations in the proof of Theorem~\ref{word} apply, by Fatou's lemma for the finite sum over words. Let $P$ be the law of $Y$ on $F$ given nothing about the exterior, and let $Q^+$ and $Q^-$ be its laws given that $X=0$ and that $X=1$ on all of $F^c$. If the exterior is thinned, use the kernel that is thinned only there. Its cut ranks are the same, and we write $L$ for it. By Section~2 the laws $Q^\pm$ have the kernels of exterior zeros and ones, they are ordered as required, and they give the extreme predictions. Covariances in a determinantal process are $-|L_{ij}|^2\le0$, also after observations. Since $\xi_j$ is independent of everything else, $\E\Delta_j=x_j\gamma_j(x)$. So Lemma~\ref{corner} says
+\[
+ \sum_{j\in F}b_j\,\E\Delta_j=\sum_{j\in F}c_j(1-x_j)\gamma_j(x)\le\E\,\Gamma(W).
+\]
+For given $W=S$ and given bits in $F\setminus S$ the differences $\delta_j=(Q^+-Q^-)(Y_j=1)$ are the diagonal entries of the difference of two kernels on $S$. It is positive semidefinite and at most $I$. If $N$ is the block $S\times F^c$ of the kernel after the observations in $F\setminus S$, the two kernels are $L'+N(I-L'')^{-1}N^*$ and $L'-N(L'')^{-1}N^*$, where $L'$ and $L''$ are its blocks on $S$ and $F^c$. So the difference, restricted to $S'\subseteq S$, has rank at most $m(S')$. By Lemma~\ref{greedy} $\Gamma(S)\le\cstar(S)$.
+\end{proof}
+
+\section{Extremal kernels}
+Let $\lambda$ be the profile of $0\le L\le I$, put $H=L_F$ and $r=\lambda(F)$, and let the columns of $U$ be a basis of the column space of $L_{F,F^c}$ chosen among its columns. There are $r$ of them, also for a countable exterior. Subscripts on rectangular matrices with rows in $F$ select rows.
+
+\begin{lemma}[One matrix for all cuts]\label{represent}
+There is a positive diagonal matrix $\Theta$ on $F$ such that $A=(H+\Theta)^{-1}$ and $B=AU$ satisfy, for all $S,T\subseteq F$ and $J=F\setminus T$,
+\begin{equation}\label{recover}
+ \rk B_S=m(S),\qquad\rk[\,B_T\ \ A_{T,J}\,]=\lambda(T).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The second identity holds for every positive $\Theta$. Block inversion gives $A_{T,J}=-A_TH_{T,J}(H_J+\Theta_J)^{-1}$ and $B_T=A_TU_T+A_{T,J}U_J$. Since $A_T$ is invertible, the rank is $\rk[\,U_T\ \ H_{T,J}\,]=\lambda(T)$.
+
+For the first identity fix $S$ and eliminate the sites of $F\setminus S$ from $[\,H+\Theta\ \ U\,]$ one at a time. Consider any cut of the remaining indices, with the columns of $U$ always on the column side. At a pivot its cross matrix changes to $C-\alpha uv^*$, where $C$ is the cross matrix without the pivot index, $u$ is the pivot column on the row side, $v^*$ is the pivot row on the column side, and $\alpha$ is the reciprocal of the pivot. For all but finitely many values of the diagonal shift at the pivot index the new rank is
+\[
+ \min\{\rk[\,C\ \ u\,],\ \rk[\,C^*\ \ v\,]\}.
+\]
+Both numbers bound the rank. If one of them equals $\rk C$, a minor that is nonzero at $\alpha=0$ suffices. If both exceed $\rk C$, bring $C$ by row and column operations to an identity block and zeros. Append a row and a column where the transformed $u$ and $v^*$ are nonzero outside that block. This minor has a nonzero linear coefficient in $\alpha$.
+
+The two numbers are the ranks for the two placements of the pivot index in the cut. At each step a positive shift avoids the exceptional values for all cuts of the remaining indices. Later shifts affect only diagonal entries that have not been eliminated, and these are not in the cross matrices. By induction the final rank is the minimum over all placements of the eliminated indices. For the cut with rows $S$ this is $m(S)$. Solving $(H+\Theta)B=U$ by the same elimination shows that the remaining right side is an invertible matrix times $B_S$.
+
+So for each $S$ some $\Theta$ makes a minor of order $m(S)$ in $B_S$ nonzero, and the order is never larger, by the two bounds at each pivot. Clear denominators in one such minor for each $S$, with $1$ for empty minors. The product of the minors is a nonzero polynomial in the entries of $\Theta$. It is nonzero at some positive point.
+\end{proof}
+
+Thus $m$ is the rank function of the rows of $B$, a $\C$-representable matroid, as Theorem~\ref{main} claims.
+
+\begin{proof}[Lower bound in Theorem~\ref{main}]
+If $r=0$, both sides vanish, and mixing $L$ with $\frac12I$ makes it strict. Let $r>0$, number the sites of $F$ in decreasing order of the scores, and take $r$ exterior sites. For $0<t<1$ let
+\[
+ \Gamma_t=\diag(t^{j/2})_{1\le j\le n},\qquad V=\Gamma_tB,\qquad N_t=[\,V^*\ \ I_r\,].
+\]
+Let $\Pi$ be the orthogonal projection onto the row space of $N_t$, that is, the range of $N_t^*$. Take first the latent kernel $I-\Pi$. In this process the set of latent zeros is a basis of the columns of $N_t$, chosen with probability proportional to its squared determinant \cite[Section~5]{L}. We say that it is \emph{deleted}. The weight of a possible deletion is a positive constant times $t$ to the sum of its indices in $F$. As $t\downarrow0$, the deletion is the whole exterior with probability tending to one. So the window observations converge in law to independent coins, and the zero set to $W$.
+
+Fix a punctured word at $j$ such that row $j$ of $B$ is not in the span of the \emph{earlier zeros}, the rows at sites $i<j$ observed as zero. Choose a basis of that span, add row $j$, and complete it to a basis by a set $\Sigma$ of exterior coordinate columns. Suppose that the exterior shows zeros exactly on $\Sigma$. Among the deletions that avoid all observed ones consider one with the least sum of indices, where exterior sites count zero. It contains all of $\Sigma$, since $\Sigma$ is independent. Modulo the span of $\Sigma$, the earlier zeros and $j$ have full rank and $j$ is not in the span of the earlier zeros. The indices are distinct, so the greedy choice is unique, and it contains $j$ and otherwise only earlier zeros. The observed word has a positive probability given this deletion, which does not depend on $t$. Hence the probability of $Y_j=1$ tends to zero. If all exterior sites show zeros instead, the deletion of the exterior dominates, and the probability of $Y_j=1$ tends to one. Both exterior words are possible for every $t>0$. So the range for $X_j$ on this punctured word has a lower limit of at least $x_j$.
+
+Whether $j$ is outside the span of the earlier zeros depends in the limit only on $W\cap\{1,\dots,j-1\}$. Therefore
+\[
+ \liminf_{t\downarrow0}\sum_jb_j\E\Delta_j\ge\sum_jb_jx_j\,\Prob\big(j\text{ is not in the span of }W\cap\{1,\dots,j-1\}\big)=\E\,\cstar(W),
+\]
+because $b_jx_j=c_j(1-x_j)$ and the greedy algorithm accepts $j\in W$ in exactly this case. The profile of $I-\Pi$ is $m$, which can differ from $\lambda$.
+
+\emph{Restoring all cuts.} Take $0<\eta<1/(2\|A\|)$ and $0<\delta<1$ and form
+\[
+ L_{t,\delta}=(1-\delta)(I-\Pi)+\delta\Big(\tfrac12I+\eta\big(\Gamma_tA\Gamma_t\oplus0_r\big)\Big).
+\]
+This is strictly between $0$ and $I$, since $\|\Gamma_t\|\le1$. With $G=(I_r+V^*V)^{-1}$ the block of $L_{t,\delta}$ from $T$ to the exterior is $-(1-\delta)V_TG$, and its columns span those of $V_T$. The block from $T$ to $J=F\setminus T$ is
+\[
+ -(1-\delta)V_TGV_J^*+\delta\eta\,(\Gamma_t)_TA_{T,J}(\Gamma_t)_J .
+\]
+Modulo the columns of $V_T$ only the second term remains. After removing invertible diagonal factors the rank across the cut is the second rank in \eqref{recover}, which is $\lambda(T)$. This holds for all $T\subseteq F$ and all $t,\delta$. Let $\delta\downarrow0$ at fixed $t$. Exterior words that are possible at $\delta=0$ stay possible, and the ranges are lower semicontinuous. Then let $t\downarrow0$. Further exterior sites carry independent fair bits. The construction allows any means $x_i\in(0,1]$ outside.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{one}]
+Independent sets have at most $m(F)=r$ elements, so $\cstar(W)$ is at most the sum of the $r$ largest scores in $W$. The site $j$ contributes to this sum exactly if $j\in W$ and fewer than $r$ earlier sites are in $W$. This gives \eqref{top}, and with equal scores \eqref{finite}. Equality holds in the bound for $\cstar$ if $m(S)=\min\{|S|,r\}$ for all $S$. For $r\le n$ this is feasible: use for $B$ a Vandermonde matrix with distinct real nodes in the kernel $I-\Pi$ above. For fixed $r$ the capped count in \eqref{finite} increases to $r$ almost surely as $n\to\infty$. The process $1-X$ gives the statement for $K\ge(1-\rho)I$.
+\end{proof}
+
+\section{Projections}
+We prove Theorem~\ref{port}. Let $\eps=1-\rho$, and let $L$ be an orthogonal projection on $\ell^2(E)$ with $\lambda(F)=1$. Put $H=L_F$ and $N=F\cup\{e\}$. Since $H-H^2=L_{F,F^c}L_{F^c,F}$ has rank one,
+\[
+ H=\Pi+s\,vv^*
+\]
+with a projection $\Pi$ of rank $k-1$, a unit vector $v$ orthogonal to its range, and $0<s<1$. Choose a matrix $V$ with orthonormal rows and $V^*V=\Pi$. Let $M(L)$ be the matroid of the columns of
+\[
+ \begin{pmatrix}V&0\\\sqrt s\,v^*&\sqrt{1-s}\end{pmatrix},
+\]
+with last column $e$. Another choice of $V$ or of the phase of $v$ does not change it. The rows are orthonormal, and the projection onto the row space has compression $H$ on $F$.
+
+\emph{$M(L)$ is in $\mathcal M_\lambda$.} For a principal submatrix $H_A$ of a projection, the number of eigenvalues strictly between zero and one is the rank of the cut at $A$. The kernel of $H_A$ has dimension $|A|-\operatorname{r}(A)$. The eigenvalue one has multiplicity $k-\operatorname{r}(N\setminus A)$, the dimension of the space of row vectors supported on $A$. So $\operatorname{r}(A)+\operatorname{r}(N\setminus A)-k=\lambda(A)$. Conversely let $M\in\mathcal M_\lambda$. Since $\lambda(F)=1$, the element $e$ is neither a loop nor a coloop. Orthonormalize the rows of a representation with full row rank and rotate the last column onto the last coordinate. Its squared norm is strictly between zero and one. This is the displayed form.
+
+\lead{Two laws.} The process of the displayed projection is a random basis of $M$, with probability proportional to its squared determinant. Given that $e$ is absent or present, the laws on $F$ are the determinantal processes $\up$ with kernel $\Pi+vv^*$ and $\lo$ with kernel $\Pi$. Their weights are $s$ and $1-s$. Multiplying the column $e$ by a positive number changes the weights to any others and changes neither law.
+
+Every inclusion determinant is affine in $s$, so $Y$ on $F$ has the law $s\,\up+(1-s)\lo$. After any finite exterior observation it is still a mixture of $\up$ and $\lo$: all columns of $L_{F,F^c}$ are multiples of $v$, this persists in \eqref{schur}, and the new kernel $\Pi+t\,vv^*$ satisfies $0\le t\le1$. So the prediction at $j$ given the punctured word lies between the two predictions under $\up$ and $\lo$, and it is constant if only one of the laws supports the word. A countable exterior is handled by exhaustion. The prediction under $\up$ is at least that under $\lo$, by the order of kernels. Let $T_\up$ and $T_\lo$ be the sums over $j\in F$ of the expected difference of the two predictions of $X_j$, with the punctured word drawn from $\up$ or $\lo$, and with difference zero if one law does not support the word. Then
+\begin{equation}\label{mix}
+ \sum_{j\in F}\E\Delta_j\le s\,T_\up+(1-s)\,T_\lo,
+\end{equation}
+with equality if there is one exterior site, since its bit then tells which law applies.
+
+\lead{The upper law and circuits.} For a basis $B\subseteq F$ drawn from $\up$ let $C_B$ be the unique circuit in $B\cup\{e\}$ without $e$. We show
+\begin{equation}\label{upper}
+ T_\up\le\E_\up\,h(|C_B|)\le h(c(M)).
+\end{equation}
+Use Lemma~\ref{corner} with $P=Q^+=\up$ and $Q^-=(1-\delta)\lo+\delta\,\up$, $0<\delta<1$. This law has the kernel $\Pi+\delta vv^*$ and supports every word that $\up$ supports. On words that $\lo$ does not support, its predictions are those of $\up$. On the other words they converge to those of $\lo$ as $\delta\downarrow0$. All covariances are nonpositive, and the kernels are ordered. With $c_j=\rho/\eps$ and $x_j=\rho$ the left side of Lemma~\ref{corner} converges to $T_\up$.
+
+At a corner the bits in $F\setminus W$ are known. A sample from $\up$ has $k$ points and a sample from $Q^-$ has $k$ or $k-1$. Both have the same revealed ones. So the sum of the differences over $W$ is at most one. If all of $C_B$ is revealed, no basis $B'\cup\{e\}$ can contain the revealed ones, because $C_B\cup\{e\}$ is dependent. Then $\lo$ does not support the observation and the difference is zero. Given $B$, all of $C_B$ is revealed with probability $\rho^{|C_B|}$. Hence $T_\up\le\frac\rho\eps\,\E_\up(1-\rho^{|C_B|})$, which is \eqref{upper}.
+
+\lead{The lower law and cocircuits.} Let $S$ be the set of all retained ones under $\lo$. Condition both latent laws on containing $S$. This is possible under $\up$, since $S$ is independent and $F$ spans. On $F\setminus S$ they are projection processes of nested ranges and of ranks that differ by one, by the Schur formula. For $j\in F\setminus S$ let $x_j\ge y_j$ be the probabilities of $j$ under these two conditional laws, and $a_j=x_j-y_j$. So $\sum_ja_j=1$. Given the retained ones $S$ away from $j$, the predictions of $X_j=1$ are $f(x_j)$ and $f(y_j)$ with
+\[
+ f(x)=\frac{\rho x}{\eps+\rho x},
+\]
+since the sample size is fixed under each law and an occupied $j$ saves one factor $\eps$ in the likelihood. The probability under $\lo$ of the punctured word at $j$ is that of the full word $S$ divided by $1-f(y_j)$. Summation over all pairs of $S$ and $j\notin S$ gives
+\begin{equation}\label{lower}
+ T_\lo=\E_S\sum_{j\notin S}\frac{f(x_j)-f(y_j)}{1-f(y_j)}=\E_S\sum_{j\notin S}\frac{\rho a_j}{\eps+\rho x_j}.
+\end{equation}
+
+Fix $S$. Let $R_0$ be a matrix with $q$ orthonormal rows for the lower conditional law, and add an orthogonal unit row $w$ to get the matrix $R$ for the upper one. Then $a_j=|w_j|^2$. Replace the last row of $R$ by the coordinate row of $j$ to get $R'$. Then $\det(R\,(R')^*)=w_j$, and by the Cauchy--Binet formula
+\[
+ w_j=\sum_{|B|=q,\ j\notin B}\pm\det R_{B\cup\{j\}}\,\overline{\det(R_0)_B},
+\]
+where subscripts select columns in $F\setminus S$. Keep only the terms with a nonzero upper minor. The squared moduli of these minors sum to $x_j$. By the Cauchy--Schwarz inequality, with $0/0=0$,
+\[
+ \frac{a_j}{x_j}\le\lo\big(S\cup B\cup\{j\}\text{ is a basis of }M\,\big|\,S\big),
+\]
+where $S\cup B$ is the latent sample. Here $S\cup B\cup\{e\}$ is a basis of $M$, and the sites $j$ that can replace $e$ in it form a cocircuit together with $e$. There are at most $d(M)$ of them, so $\sum_ja_j/x_j\le d(M)$. The function $g$ is increasing and concave on $[0,\infty)$. Jensen's inequality with the weights $a_j$ gives
+\[
+ \sum_{a_j>0}\frac{\rho a_j}{\eps+\rho x_j}=\sum_{a_j>0}a_j\,g\Big(\frac1{x_j}\Big)\le g\Big(\sum_{a_j>0}\frac{a_j}{x_j}\Big)\le g(d(M)).
+\]
+By \eqref{lower} $T_\lo\le g(d(M))$, and with \eqref{mix} the upper bound for a fixed matroid follows.
+
+\lead{Sharpness.} Start with any representation of $M$. Multiplying columns by positive numbers preserves $M$. With one exterior site either law can be given a weight close to one by scaling $e$, after all other scales have been fixed.
+
+\emph{Circuits.} Choose a circuit $C\cup\{e\}$ with $|C|=c(M)$ and extend $C$ to a basis $B\subseteq F$. Scale the columns outside $B\cup\{e\}$ towards zero. In the limit only those bases remain that omit one element of $C\cup\{e\}$ from $B\cup\{e\}$. Number $C$ as $1,\dots,c(M)$ and let $0<t<1$. Choose the scales on this circuit so that the weights for omitting $e,1,2,\dots$ are proportional to $1,t,t^2,\dots$. This is possible, since up to a common factor each weight is the inverse square of the scale of the omitted column. Under $\up$ all of $B$ is present in the limit, and the prediction at $j\in C$ is $\rho$. If all earlier sites of $C$ are observed as ones, the lower law must omit $j$ or a later site, and as $t\downarrow0$ it omits $j$ with probability tending to one. These words have probability $\rho^{j-1}$ under $\up$. The other differences are nonnegative. Taking first the outside limit and then $t\downarrow0$ we get a lower limit of at least $\sum_j\rho^j=h(c(M))$ for $T_\up$.
+
+\emph{Cocircuits.} Choose a basis $B\cup\{e\}$ with $d(M)$ possible replacements for $e$. It exists: extend a largest dual circuit without $e$ to a dual basis avoiding $e$, and take complements. Scale all columns in $B$ together towards infinity. Then $\lo$ concentrates on $B$, and $\up$ on $B$ with one replacement. Choose the scales of the replacements so that these upper minors have equal modulus. In \eqref{lower} only the replacements contribute in the limit, each with $x_j=a_j=1/d(M)$. Every word that $\lo$ supports in the limit also has a positive probability under $\up$, so the predictions converge. This gives $T_\lo\to g(d(M))$ and completes the proof for a fixed matroid.
+
+\emph{Profiles.} For integers $k\ge1$ we have $g(k)\le h(k)$. This is equivalent to $\rho^{k-1}(1+(k-1)\eps)\le1$, which follows from Bernoulli's inequality for $(1+\eps/\rho)^{k-1}$. The dual $M^*$ is represented by the orthogonal complement, and it is in $\mathcal M_\lambda$ because $\operatorname{r}^*(A)=|A|-\operatorname{r}(N)+\operatorname{r}(N\setminus A)$. So $g(d(M))\le h(c(M^*))$, and the supremum over the profile is $h$ of the largest $c(M)$.\pmark
+
+\begin{corollary}\label{uniform}
+\textup{(a)} With $k=\operatorname{r}(M(L))$ and $s$ as above, $\sum_{j\in F}\E\Delta_j\le s\,h(k)+(1-s)\,h(n-k+1)$.
+
+\textup{(b)} If $\lambda(A)=\min\{|A|,\,n+1-|A|,\,q\}$ with an integer $1\le q\le(n+1)/2$, the supremum over projections is $h(n+1-q)$.
+\end{corollary}
+\begin{proof}
+A circuit has at most $k+1$ elements and a cocircuit at most $n+1-k+1$. So $c(M)\le k$ and $g(d(M))\le h(d(M))\le h(n-k+1)$, and (a) follows from \eqref{mix}. In (b) the largest cut rank $q$ bounds the rank and the corank from below. Hence $c(M)\le\operatorname{r}(N)\le n+1-q$. The uniform matroid of rank $n+1-q$ on $N$ is represented by a Vandermonde matrix. It has these cut ranks and circuits of the required size.
+\end{proof}
+
+For $n=3$ and $q=2$ this is the example after Theorem~\ref{port}. There $m(S)=1$ for all nonempty $S$, so \eqref{opt} equals $\frac{\rho}{1-\rho}(1-\rho^3)=h(3)$. Another example: if $e$ is parallel to $n>1$ nonzero columns of rank one, then $c=1$, $d=n$, and $g(n)>\rho=h(1)$. The dual has the same cut ranks and $c=n$.
+
+The case $\lambda(F)>1$ for projections remains open here. We also know no efficient way to maximize $c(M)$ over $\mathcal M_\lambda$.
+
+\section{Spanning trees and cycles}
+Let $N$ be a matrix of full row rank $k$ with finitely many columns. Choose $k$ columns $S$ with probability proportional to $|\det N_S|^2$ and keep each chosen column independently with probability $0<\rho<1$.
+
+\begin{proposition}[Cut ranks of random bases]\label{graphic}
+For a partition of the columns into $F$ and $F^c$ this process has cut rank $\rk N_F+\rk N_{F^c}-k$. For a weighted spanning tree of a connected loopless graph with both parts nonempty and $s$ vertices incident to both parts it is at most $s-1$, so $\sum_{j\in F}\E\Delta_j\le\frac{\rho}{1-\rho}(s-1)$.
+\end{proposition}
+\begin{proof}
+Put $R=(NN^*)^{-1/2}N$. By the Cauchy--Binet formula the generating polynomial before thinning is $\det(R\diag(z)R^*)$. With $z=1+y$ it becomes $\det(I+\diag(y)R^*R)$, so the inclusion probabilities are principal minors of $R^*R$, and thinning multiplies this kernel by $\rho$. Let $U=R_FR_F^*$. Then $R_{F^c}R_{F^c}^*=I-U$, and $\rk R_F^*R_{F^c}=\rk U^{1/2}(I-U)U^{1/2}$ by taking Gram matrices on either side. This counts the eigenvalues of $U$ strictly between zero and one, and their number is $\rk U+\rk(I-U)-k$.
+
+For a graph take a reduced oriented incidence matrix with each column multiplied by the square root of its conductance. Without weights its maximal minors are $\pm1$ on trees and zero otherwise. The rank of each part is the number of its incident vertices minus the number of its connected components. The two vertex counts sum to the number of vertices plus $s$, and each part has at least one component. Now use Corollary~\ref{one}.
+\end{proof}
+
+A cycle has cut rank one for every partition. There the bound is approached with the cycle and the partition fixed, by the choice of conductances alone.
+
+\begin{theorem}[The optimal order on a cycle]\label{cycle}
+Let $F$ consist of $n\ge1$ edges of a simple cycle that has at least one further edge. Keep each tree edge $i$ independently with probability $0<x_i<1$. Over positive conductances
+\begin{equation}\label{order}
+ \sup\sum_{j\in F}b_j\,\E\Delta_j=\max_\pi\sum_{i=1}^nb_{\pi(i)}\prod_{h=1}^ix_{\pi(h)},
+\end{equation}
+and an optimal permutation $\pi$ of $F$ lists the scores $b_jx_j/(1-x_j)$ in nonincreasing order.
+\end{theorem}
+\begin{proof}
+Since $b_jx_j=c_j(1-x_j)$, the sum in \eqref{order} is the expected score of the first site of $W$ in the order $\pi$, with zero if $W=\varnothing$. It is at most $\E\max_{j\in W}c_j$, with equality for the order of decreasing scores. By Corollary~\ref{one} with $r=1$ this is an upper bound for the left side.
+
+For the lower bound let $a_i$ be the reciprocal of the conductance of $i$. The tree omits one edge, chosen with probability proportional to $a_i$. Toss the coins on all edges, including the omitted one. Factor out the likelihood of the coins as if every edge were in the tree. An edge observed as one cannot be the omitted one, and an omitted edge observed as zero saves a factor $1-x_i$. So
+\begin{equation}\label{pred}
+ \Prob(X_j=1\mid X_i,\,i\ne j)=x_j\,\frac{S+U}{a_j+S+U},
+\end{equation}
+where $S$ and $U$ are the sums of $a_i/(1-x_i)$ over the zeros other than $j$ in $F$ and in $F^c$. Every exterior word is possible, because $j$ may be omitted. The extremes are $U=0$ and all exterior edges absent. Put $a_{\pi(i)}=t^i$ and keep the exterior weights fixed. As $t\downarrow0$ the omitted edge is outside $F$ with probability tending to one, and the observations in $F$ converge in law to independent coins. The maximum of \eqref{pred} tends to $x_j$. The minimum tends to zero if all edges before $j$ are observed as ones, and to $x_j$ otherwise. The sum over the finitely many words converges to the right side of \eqref{order} for $\pi$.
+\end{proof}
+
+\lead{Clocks.} For given conductances the sum on the left of \eqref{order} is bounded by an average over orders. By \eqref{pred} $\Delta_j\le x_ja_j/(a_j+\sum_{i\in W\setminus\{j\}}a_i)$, since every $i\in W\setminus\{j\}$ is a visible zero. Run independent exponential clocks with rates $a_i$, $i\in F$. The fraction is the probability that $j$ rings first among $W\cup\{j\}$ \cite[Section~2.1]{PL}. Given the order of all rings, this happens if all earlier coins succeed. So $\sum_jb_j\E\Delta_j$ is at most the mean of the sum in \eqref{order} over the random order $\pi$ of the clocks.
+
+\lead{Many cycles.} With $b_j=1$, $x_j=\rho$ and one exterior edge the supremum is $\rho+\dots+\rho^n$, and it tends to $\rho/(1-\rho)$. Join $r$ such cycles at one vertex. A spanning tree chooses independently in each cycle, and ranks and ranges add. So the last bound in \eqref{finite} is approached within spanning trees for every $r$. We do not know the exact supremum within graphs for every pair $(n,r)$.
+
+\lead{No thinning.} At retention one no multiple of the cut rank is a bound. In the uniform spanning tree of a cycle with $2n$ edges take $n$ edges as $F$. The prediction at $j$ is deterministic. If the punctured word consists of ones, both values at $j$ are possible. This has probability $(n+1)/(2n)$ for each $j$, so the sum of the ranges is $(n+1)/2$ at cut rank one.
+
+\section{Samples of fixed size without a kernel}
+Lemma~\ref{corner} needs negative correlation and a bound at the corners. A fixed sample size gives the latter without a kernel. A positive product tilt multiplies the probability of a set $S$ by $\prod_{i\in S}w_i$ with $w_i>0$ and normalizes. A law has the \emph{Rayleigh property} if its bits are pairwise negatively correlated under every positive product tilt \cite[Section~2]{BBL}.
+
+\begin{theorem}[Fixed size]\label{sample}
+Let $Y$ be the indicator of a random subset of a finite set $E$ of fixed cardinality with the Rayleigh property. Observe $X_i=\xi_iY_i$ in $F$ with independent coins of means $x_i\in(0,1)$, and $X_i=Y_i$ outside. Then \eqref{top} holds with $r=\min\{|F^c|,|F|\}$. The right side is the supremum even among samples of $n=|F|$ elements whose probabilities are proportional to products of positive weights.
+\end{theorem}
+\begin{proof}
+Flip each latent bit independently with probability $0<\delta<\frac12$ to get bits $Y'$ of full support, and use $Y'$ in place of $Y$ in the experiment. Given any observations at a set of sites, the law of $Y$ is a positive product tilt, since the sites are observed independently of each other and every outcome has a positive likelihood under both values of the bit. The covariance of two unobserved bits $Y'_i$ and $Y'_j$ is $(1-2\delta)^2$ times that of $Y_i$ and $Y_j$, so it is nonpositive. A one observed at a site lowers the means elsewhere compared with a zero. So exterior zeros and ones give the largest and smallest predictions, and Lemma~\ref{corner} applies to the law $P$ of $Y'$ on $F$ and to the laws $Q^+$ and $Q^-$ given exterior zeros and ones.
+
+At a corner the bits $Y'_i$ with $i\in F\setminus W$ are fixed. Change the exterior from zeros to ones, one site $i$ at a time. The mean of $Y_i$ increases by at most one. The means of all other $Y_j$ decrease weakly. The sum of all means is constant. So the total decrease over $W$ is at most one, and the means of the $Y'_j$ decrease by $1-2\delta$ times as much. Altogether the differences sum to at most $|F^c|$, and each is at most one. So their weighted sum is at most the sum of the $r$ largest scores in $W$. Let $\delta\downarrow0$. Observations that are possible at $\delta=0$ stay possible, so the ranges are lower semicontinuous. This proves \eqref{top}.
+
+If probabilities are proportional to products of weights on sets of size $k$, a tilt changes only the weights. For two sites $i,j$ the four patterns have masses proportional to $e_k$, $w_ie_{k-1}$, $w_je_{k-1}$, $w_iw_je_{k-2}$ with the elementary symmetric sums $e_l$ of the other weights. Newton's inequality $e_{k-1}^2\ge e_ke_{k-2}$ gives negative correlation.
+
+For sharpness take $k=n$, weights $t^{-j}$ in $F$ in the order of the scores, and weights one outside. Equivalently delete $|F^c|$ sites with weights $t^j$ inside and one outside. As in Section~4 the whole exterior is deleted with probability tending to one. If $h<r$ earlier zeros occur before $j$, let the exterior show exactly $h+1$ ones. This forces $h+1$ deletions in $F$, and the dominant choice takes the $h$ earlier zeros and $j$. If the exterior shows only zeros, no deletion in $F$ is forced. The sum over words is the right side of \eqref{top}, also for $|F^c|>n$.
+\end{proof}
+
+The class is larger than that of determinantal processes. The uniform sample of two among five sites has no Hermitian kernel. The variance $\tr(L-L^2)$ of the sample size would vanish, so $L$ would be a projection of rank two. Its Gram vectors in $\C^2$, normalized, would have squared inner products $\frac38$ for distinct sites, from $L_{ii}=\frac25$ and the pair probability $\frac1{10}$. The five projections onto these vectors would then have a Gram matrix with diagonal $1$ and other entries $\frac38$. It has rank five, but Hermitian $2\times2$ matrices form a real space of dimension four.
+
+\section{Kernels without a spectral gap}
+If $K\le\rho I$ and $K\ge(1-\rho)I$ both fail for every $\rho<1$, the bounds above say nothing. Lemma~\ref{charge} still helps. The following estimates control one end of the range, and the complementary process gives the other end. The first uses fixed matrices only. The second uses the random positions of the zeros.
+
+\begin{proposition}\label{spectral}
+Let $E$ be finite, $0<K<I$, $r=\rk K_{F,F^c}$, and let $H$, $H_1$, $t_j$, $\ell_j$ be as in Lemma~\ref{charge}. Put $V=V(H)$, $V'=V(H_1)$ and $R=\tr(I-(V')^{-1/2}V(V')^{-1/2})$. Then $R\le r$, and for every $\eta>0$
+\begin{equation}\label{spec}
+ \sum_{j\in F}\E(t_j-\ell_j)\le\frac R\eta+\tr\big(H\,\one_{[0,\eta)}(V)\big).
+\end{equation}
+For $0<\gamma<1$ and the random zero set $Z$ of $F$
+\begin{equation}\label{rand}
+ \sum_{j\in F}\E(t_j-\ell_j)\le\frac r\gamma+\sum_{j\in F}\Prob\big((I-H)_{Z\cup\{j\}}\not\ge\gamma I\big).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Regard $C_B(H)$ as a matrix on $F$ with zeros outside $B$ and put $D_B=C_B(H)-C_B(H_1)\ge0$. By \eqref{lower1} and \eqref{pay} the left side is at most $\tr\E D_Z$. Differentiate $\det(I+V)=\sum_B\det V_B$ in every Hermitian direction and divide by $\det(I+V)$ to get
+\[
+ \E\,C_Z(H)=(I+V)^{-1}=H .
+\]
+This is a known identity for determinantal samples, compare \cite[Eq.~(1.4)]{F}. Hence $0\le\E D_Z\le H$. Let $J$ embed the coordinates of $B$ into $F$. The matrix $Q=(V')^{1/2}J(V'_B)^{-1/2}$ is an isometry, and
+\[
+ \tr(VD_B)=|B|-\tr\big(V_B(V'_B)^{-1}\big)=\tr Q^*\big(I-(V')^{-1/2}V(V')^{-1/2}\big)Q\le R .
+\]
+The matrix in the middle is a positive contraction, since $V\le V'$, and its rank is at most that of $V'-V$, which is at most $r$. So $R\le r$. Compute $\tr\E D_Z$ in an eigenbasis of $V$. The eigenvectors with eigenvalue at least $\eta$ contribute at most $R/\eta$ and the others at most the last term of \eqref{spec}.
+
+For \eqref{rand} apply \eqref{pay} to $t_j-\ell_j$ times the indicator of $(I-H)_{Z\cup\{j\}}\ge\gamma I$, which does not depend on $X_j$. For $j\in Z$ this condition is the same for all $j$. Since $V=H^{-1}-I\ge I-H$, on such words $D_Z$ has norm at most $1/\gamma$ and rank at most $r$. On the other punctured words use $t_j-\ell_j\le1$ before charging. This is why the probabilities appear without weights.
+\end{proof}
+
+\lead{Finite range on a lattice.} Let $f$ be a nonconstant trigonometric polynomial on $\T^d=(\mathbb R/2\pi\Z)^d$ with $0\le f\le1$, and let $K_{ij}=\widehat f(i-j)$ on $\Z^d$, with normalized Haar measure. Suppose that its frequencies lie in $[-a,a]^d$ with a positive integer $a$. Choose $v\in\Z^d$ whose scalar products with these frequencies and with zero are all different, and let $\sigma$ be the difference of the largest and the smallest of these products.
+
+\begin{theorem}[Decay in every dimension]\label{rate}
+Let $F$ be a lattice cube with $n$ sites per side and $Z$ its random zero set. Except on an event of probability $O_f(n^{-3})$
+\begin{equation}\label{erase}
+ (I-K)_{Z\cup\{j\}}\ge c_f\,(\log(2+n))^{-\sigma}I\qquad\text{for all }j\in F,
+\end{equation}
+and the same holds for $K$ on the ones with any one site added. With the window $Q_n=[-n,n]^d\cap\Z^d$ in place of $F$
+\[
+ \E\,\Delta_0\le C_f\,\frac{(\log(2+n))^\sigma}{1+n}.
+\]
+If $f$ or $1-f$ is bounded below by a positive constant, the logarithm can be omitted.
+\end{theorem}
+\begin{proof}
+Put $g=1-f$ and place $F$ in a box of side $\ell=2n+2a+1$. The periodic convolution with multiplier $g$ on the grid of $\ell^d$ points agrees with $I-K$ as a quadratic form on vectors supported in $F$, since no wrapped interaction connects two sites of $F$. Only the operator is periodic. The bits in the box are drawn from the original law.
+
+Let $\Pi$ project onto the grid modes with $g<\tau$. Its diagonal is constant, equal to the fraction $\mu$ of these modes, and
+\begin{equation}\label{grid}
+ \mu\le C_f(\tau^{1/\sigma}+1/\ell).
+\end{equation}
+Indeed, along $x+tv$ the function $g$ is, up to a phase, a polynomial of degree $\sigma$ in $e^{it}$ whose leading coefficient has a fixed positive modulus. The extreme frequencies occur in $f$ and in $g$, by conjugate symmetry and the choice of $v$. A value below $\tau$ puts $e^{it}$ within $O_f(\tau^{1/\sigma})$ of one of the roots. Each such disk contains at most $O_f(1+\ell\tau^{1/\sigma})$ of the $\ell$ equally spaced parameters. Average over the starting points $x$ in the grid, since each shift permutes the grid. This proves \eqref{grid}. The same argument without the grid shows $0<f<1$ almost everywhere, so every finite principal submatrix is strictly between $0$ and $I$.
+
+Write $p=\int f>0$, $A_i=\Pi e_ie_i^*\Pi$ and $\Xi=\diag(X_i)$ on the box. Then $\sum_iA_i=\Pi$ and $A_i^2=\mu A_i$. Divide the lattice coordinates into $q=(a+1)^d$ classes modulo $a+1$. Within a class $\mathcal C$ the bits are independent, since the kernel is diagonal there. The matrix Hoeffding inequality \cite[Theorem~1.3]{T} gives for $\mu>0$
+\[
+ \Prob\Big(\Big\|\sum_{i\in\mathcal C}(X_i-p)A_i\Big\|\ge\beta\Big)\le2\ell^d\exp\big(-\beta^2/(8\mu)\big),
+\]
+because the square of each term is at most $A_i^2$ and these sum to at most $\mu I$. The case $\Pi=0$ is trivial. Take $\beta=p/(4q)$ and $\tau=c(\log\ell)^{-\sigma}$ with a small $c>0$. By \eqref{grid} and a union bound over the classes $\Pi\,\Xi\,\Pi\ge\frac{3p}4\Pi$ except with probability $O_f(\ell^{-3})$. No independence between classes is needed. Erasing one bit costs at most $\|A_i\|=\mu<p/4$ for large $\ell$. So with $\Xi^{(j)}$ obtained by setting the entry at $j$ to zero, $\Pi\,\Xi^{(j)}\Pi\ge\frac p2\Pi$ for all $j$ at once.
+
+A vector $u$ supported on $Z\cup\{j\}$ satisfies $\Xi^{(j)}u=0$. Therefore
+\[
+ \sqrt{p/2}\,\|\Pi u\|\le\|\Xi^{(j)}\Pi u\|=\|\Xi^{(j)}(I-\Pi)u\|\le\|(I-\Pi)u\|,
+\]
+and the quadratic form of $I-K$ at $u$ is at least $\tau\|(I-\Pi)u\|^2\ge\tau p\|u\|^2/(2+p)$. This proves \eqref{erase}. The other colour follows by complementing.
+
+Only the boundary layer of thickness $a$ contributes rows to the cut, so $\rk K_{F,F^c}\le2dan^{d-1}$. Apply \eqref{rand} to $K$ and to $I-K$ with the threshold from \eqref{erase}, first for finite exterior sets and then by exhaustion, and divide by $n^d$. For every $j\in F$ the cube $j+Q_n$ contains $F$, and observing more bits inside can only decrease the mean range. Stationarity gives the claim. If $f$ or $1-f$ has a positive lower bound, use \eqref{finite} instead. Small $n$ change only the constants.
+\end{proof}
+
+We do not know the optimal rate, and the theorem concerns the average over inner words, not the worst word.
+
+\section{Earlier work}
+Lyons \cite[Sections~5--8]{L} develops determinantal measures on bases, their conditioning and their stochastic order. Burton and Pemantle \cite{BP} prove the transfer current theorem for spanning trees. Georgii and Yoo \cite{GY} study the monotonicity and continuity of conditional intensities. Lyons and Steif \cite[Question~9.8]{LS} ask about the continuity of predictions in stationary processes. For finite range on the line another method gives exponential decay of the mean \cite{S}.
+
+Matroid ports, the circuits through a fixed element, come from the switching game \cite{Le}. For the connectivity function of a matroid see van Zwam \cite[Section~2]{Zw} with remarks of Geelen and Gerards. Oum \cite[Section~5]{O} proves a linking theorem for Lagrangian chain groups. We give an elementary elimination proof for complex Hermitian matrices. The question that is specific to prediction is to approach the optimal value while keeping every cut rank and both kernel inequalities.
+
+Literature searches on 28 December 2026 found no matching sharp bound by cut ranks and no optimization on a fixed cycle. They were not exhaustive, and we make no claim of priority.
+
+\section{What is verified}
+\begin{scopetable}{Statement}{Verification}
+Theorems \ref{main}, \ref{word}, \ref{port}, Corollaries \ref{one}, \ref{uniform} & Written proofs, no Lean\\
+Lemmas \ref{greedy} to \ref{represent}, Proposition \ref{graphic}, Theorems \ref{cycle}, \ref{sample} & Written proofs, no Lean\\
+Proposition \ref{spectral}, Theorem \ref{rate} & Written proofs, no Lean\\
+Finite cases of Theorems \ref{main} to \ref{port}, \ref{cycle}, \ref{sample} & Exact rational arithmetic\\
+\end{scopetable}
+The programs in the directory \lean{programs} use only the Python standard library. Run each with \lean{python3 -IB}. \lean{deletions.py} enumerates the construction of Section~4 with Vandermonde matrices for $n\le5$ at every rank, with equal and unequal retentions, and samples with product weights. \lean{matroids.py} does the same with parallel elements, circuits and loops. \lean{profile_check.py} checks all cut ranks and ranges in the example with three sites. \lean{zeros.py} tests \eqref{pathwise} on every word of random rational kernels. \lean{ports.py} compares both bounds of Theorem~\ref{port} with random representations. \lean{cycles.py} and \lean{races.py} test \eqref{pred} and the ordering rule by direct enumeration. None of them proves a general inequality or a limit.
+
+AI systems developed the arguments, programs and text under Sinity's direction, and other AI systems checked the results of the three earlier papers. There has been no independent human review. This paper replaces three preprints of December 2026 on the sharp cut-rank bound, on prescribed cut ranks and on ports. The version of Theorem~\ref{word} for all cuts and prices is new here. Source and programs are at \href{https://github.com/Sinity/determinantal-entropy}{github.com/Sinity/determinantal-entropy}. The text is available under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}, the code under Apache 2.0.
+
+\references
+\bibentry{BBL}{J. Borcea, P. Br\"and\'en and T. M. Liggett. \href{https://arxiv.org/abs/0707.2340}{\emph{Negative dependence and the geometry of polynomials}}.}
+\bibentry{BP}{R. Burton and R. Pemantle. \href{https://math.bme.hu/~balint/oktatas/perkolacio/percolation_papers/burton_pemantle.pdf}{\emph{Local characteristics, entropy and limit theorems for spanning trees and domino tilings via transfer-impedances}}. Annals of Probability 21 (1993), 1329--1371.}
+\bibentry{F}{M. Fanuel, J. Schreurs and J. A. K. Suykens. \href{https://arxiv.org/abs/2011.06964}{\emph{Determinantal point processes implicitly regularize semi-parametric regression problems}}.}
+\bibentry{GY}{H.-O. Georgii and H. J. Yoo. \href{https://arxiv.org/abs/math/0401402}{\emph{Conditional intensity and Gibbsianness of determinantal point processes}}.}
+\bibentry{L}{R. Lyons. \href{https://arxiv.org/abs/math/0204325}{\emph{Determinantal probability measures}}. Publications Math\'ematiques de l'IH\'ES 98 (2003), 167--212.}
+\bibentry{Le}{A. Lehman. \href{https://doi.org/10.1137/0112059}{\emph{A solution of the Shannon switching game}} (1964).}
+\bibentry{LS}{R. Lyons and J. E. Steif. \href{https://arxiv.org/abs/math/0204324}{\emph{Stationary determinantal processes: phase multiplicity, Bernoullicity, entropy, and domination}}. Duke Mathematical Journal 120 (2003), 515--575.}
+\bibentry{O}{S. Oum. \href{https://arxiv.org/abs/1007.3807}{\emph{Rank-width and well-quasi-ordering of skew-symmetric or symmetric matrices}}.}
+\bibentry{PL}{F. Caron and Y. W. Teh. \href{https://papers.nips.cc/paper_files/paper/2012/hash/7f1171a78ce0780a2142a6eb7bc4f3c8-Abstract.html}{\emph{Bayesian nonparametric models for ranked data}}. NeurIPS 25 (2012).}
+\bibentry{S}{Sinity. \href{https://github.com/Sinity/determinantal-entropy/blob/5c2caaa61eb938742e5c65a0f90bc73443fef95f/quasilocality.pdf}{\emph{Finite-range determinantal processes on the line are quasi-local}}. Preprint (2026).}
+\bibentry{T}{J. A. Tropp. \href{https://arxiv.org/abs/1004.4389}{\emph{User-friendly tail bounds for sums of random matrices}}.}
+\bibentry{Zw}{S. H. M. van Zwam. \href{https://matroidunion.org/?p=81}{\emph{Connectivity-related matroids}}. The Matroid Union (2013), with comments by J. Geelen and B. Gerards.}
+\end{document}

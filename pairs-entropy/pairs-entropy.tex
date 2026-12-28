@@ -1,0 +1,1224 @@
+\documentclass[11pt,a4paper]{article}
+\makeatletter
+% sinity-paper.sty: shared style of the Sinity mathematics papers. 2026-12-22.
+% Plain pdfLaTeX, two runs. Fonts: newpx (Pagella), Source Sans Pro, both in TeX Live.
+% Usage: \documentclass[11pt,a4paper]{article} \usepackage{sinity-paper}
+% --- reproducible PDF
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+% --- page and fonts
+\usepackage[T1]{fontenc}
+\usepackage[top=25.5mm,bottom=25mm,left=30mm,right=27mm,headheight=24pt,headsep=20pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{newpxtext,newpxmath}
+\newcommand*{\SourceSansPro@scale}{0.94}% select T1 directly, no LY1 encoding needed
+\renewcommand*{\sfdefault}{SourceSansPro-TLF}
+\usepackage{microtype}
+\usepackage{tikz,fancyhdr,needspace,booktabs,array}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{colorlinks=true,urlcolor=jade,linkcolor=jade,citecolor=jade,
+  hypertexnames=false,pdfauthor={Sinity},pdfdisplaydoctitle=true}
+\urlstyle{same}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb{N}}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+% --- colours. jade: links, labels, marked objects. clay: second kind, or "not in Lean".
+\definecolor{ink}{HTML}{152B38}
+\definecolor{bodyink}{HTML}{17232B}
+\definecolor{jade}{HTML}{006F68}
+\definecolor{clay}{HTML}{994925}
+\definecolor{plum}{HTML}{6A4C93}
+\definecolor{muted}{HTML}{4B626B}
+\definecolor{thinrule}{HTML}{B9CDCC}
+\definecolor{sea}{HTML}{D9EFEB}
+\definecolor{paper}{HTML}{F0F5F5}
+\definecolor{warm}{HTML}{F9E5D8}
+\definecolor{amber}{HTML}{FFF4DC}
+\colorlet{lacquer}{clay}\colorlet{wash}{paper}
+% --- paragraphs and displays
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\jot}{4pt}
+\renewcommand{\baselinestretch}{1.04}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\belowdisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\abovedisplayshortskip}{4pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{7pt plus 1.5pt minus 1.5pt}%
+  \color{bodyink}}
+\clubpenalty=10000 \@clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=7500
+\raggedbottom
+% --- small building blocks
+\newcommand{\smallcapline}[1]{{\sffamily\bfseries\fontsize{8.4}{10}\selectfont\textls[120]{#1}}}
+\newcommand{\orient}[1]{\textcolor{jade}{\smallcapline{#1}}}
+\newcommand{\hairline}{\par\nointerlineskip{\color{thinrule}\hrule height .45pt}\nointerlineskip}
+\newcommand{\masthead}[1]{{\color{muted}\sffamily\fontsize{9.2}{11}\selectfont #1}}
+\newcommand{\slashsep}{\hspace{1.2em}\textcolor{thinrule}{/}\hspace{1.2em}}
+\newcommand{\bd}[1]{\textbf{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\noindent\bd{#1}\enspace}
+\newcommand{\word}[1]{\textnormal{\texttt{#1}}}
+\newcommand{\lean}[1]{\leavevmode{\ttfamily\small\detokenize{#1}}}% Lean names, _ allowed
+% material at the end of the last line, or on a line of its own if it does not fit
+\newcommand{\flushend}[1]{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil\hbox{#1}%
+  {\parfillskip=0pt\finalhyphendemerits=0\par}}
+\newcommand{\pmark}{\flushend{\textcolor{jade}{$\blacksquare$}}}
+\let\sq\pmark
+% --- opening block. \papertitle[size]{title, \\ allowed}{credit line}
+\newcommand{\@field}{}\newcommand{\field}[1]{\renewcommand{\@field}{#1}}
+\newcommand{\@short}{}\newcommand{\shorttitle}[1]{\renewcommand{\@short}{#1}}
+\newcommand{\@version}{}\newcommand{\version}[1]{\renewcommand{\@version}{#1}}
+\newcommand{\@pdate}{}\newcommand{\paperdate}[1]{\renewcommand{\@pdate}{#1}}
+\newcommand{\@flinks}{}\newcommand{\footlinks}[1]{\renewcommand{\@flinks}{#1}}
+\newcommand{\papertitle}[3][30]{\thispagestyle{opening}\pdfbookmark[0]{\@short}{title}%
+  {\fontsize{#1}{\fpeval{1.14*#1}}\selectfont\bfseries\color{ink}#2\par}\vspace{8pt}%
+  {\sffamily\color{ink}\large\bfseries Sinity\par}%
+  {\sffamily\small\color{muted}#3\par}\vspace{9pt}}
+\AtEndDocument{\label{lastpage}}
+% --- running heads
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{jade}\smallcapline{SINITY}}
+\fancyhead[R]{\masthead{\@short}}
+\fancyfoot[L]{\masthead{\ifx\@flinks\@empty\else\@flinks\slashsep\fi\@pdate}}
+\fancyfoot[R]{\masthead{\textbf{\textcolor{ink}{\thepage}}\hspace{.6em}/\hspace{.6em}\pageref*{lastpage}}}
+\renewcommand{\headrulewidth}{.4pt}\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{thinrule}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{%
+  \fancyhead[L]{\color{jade}\smallcapline{\@field}}%
+  \fancyhead[R]{\masthead{\ifx\@version\@empty\else\@version\slashsep\fi\@pdate}}%
+  \fancyfoot[L]{\masthead{\@flinks}}}
+% --- headings. \parttitle{number}{title} sets the label sec:number
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt plus -3pt minus -2pt}{2.6pt}%
+  {\color{jade}\sffamily\bfseries\fontsize{12.6}{15.5}\selectfont}}
+\newcommand{\parttitle}[2]{\Needspace{7\baselineskip}\par\addvspace{16pt}%
+  \phantomsection\def\@currentlabel{#1}\label{sec:#1}\pdfbookmark[1]{#1\space\space#2}{sec:#1}%
+  {\color{ink}\fontsize{18}{22}\selectfont\bfseries
+  \noindent\llap{\textcolor{jade}{\fontsize{15}{18}\selectfont #1}\hspace{11pt}}#2\par}%
+  \nobreak\vspace{1.5pt}\@afterheading}
+\let\stitle\parttitle
+% --- statements. Headline results in a box; the others run in, with Lean names at the end
+\newcommand{\thmbox}[2]{\par\vspace{10pt}\hairline\vspace{7pt}\orient{#1}\par\nobreak{#2\par}\vspace{7pt}\hairline\vspace{7pt}}
+\newcommand{\@leansmall}[1]{{\ttfamily\detokenize{#1}}}
+\newcommand{\@endtag}{}
+\newcommand{\stmt}[2][jade]{\par\if@nobreak\vspace{2pt}\nobreak\else\Needspace{3\baselineskip}\addvspace{7pt}\fi\gdef\@endtag{}%
+  \noindent\textcolor{#1}{\smallcapline{#2}}\quad\ignorespaces}
+\newcommand{\thm}[2]{\stmt{THEOREM #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\lem}[2]{\stmt{LEMMA #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\cathm}[1]{\stmt[clay]{COMPUTER-ASSISTED THEOREM #1}}
+\newcommand{\wthm}[1]{\stmt[clay]{THEOREM #1}\gdef\@endtag{\textcolor{clay}{\sffamily written proof, not formalized}}}
+\newsavebox{\@tagbox}
+\newcommand{\upr}{\ifx\@endtag\@empty\par\else
+  \sbox{\@tagbox}{\footnotesize\color{muted}[\@endtag]}%
+  \ifdim\wd\@tagbox>\linewidth\par{\raggedleft\footnotesize\color{muted}[\@endtag]\par}%
+  \else\flushend{\usebox{\@tagbox}}\fi\fi\gdef\@endtag{}\addvspace{3pt}}
+\newcommand{\leanend}[1]{\flushend{\footnotesize\color{muted}[\@leansmall{#1}]}}% inside \thmbox
+\newcommand{\pf}{\par\noindent\textit{Proof.}\ \ignorespaces}
+\newcommand{\pfs}{\par\noindent\textit{Proof sketch.}\ \ignorespaces}
+\renewcommand{\tagform@}[1]{\maketag@@@{\color{jade}\sffamily\small(\ignorespaces#1\unskip\@@italiccorr)}}
+% --- captions, notes, lists
+\newcommand{\figcaption}[2]{\par\vspace{2pt}{\small\bd{Figure #1.}\enspace #2\par}\vspace{5pt}}
+% \fig{number}{picture}{caption}: picture and caption never part. Prefer it to \figcaption.
+\newcommand{\fig}[3]{\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering #2\par}\vspace{7pt}%
+  {\small\bd{Figure #1.}\enspace #3\par}\end{minipage}\par\addvspace{9pt}}
+\newcommand{\tabcap}[2]{\par\nobreak\vspace{2pt}{\small\bd{Table #1.}\enspace #2\par}\vspace{5pt}}
+% what Lean checked: rows  \lean{names} & Theorem 1.1 \\   The option replaces the first heading.
+\newenvironment{leantable}[1][Lean name]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
+  \renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.77\linewidth}@{\hspace{4mm}}l@{}}\toprule
+  {\sffamily\bfseries #1}&{\sffamily\bfseries In this paper}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
+% what was checked: rows  statement & where or how \\   Both columns wrap.
+\newenvironment{scopetable}[2]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
+  \renewcommand{\arraystretch}{1.14}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.49\linewidth}@{\hspace{4mm}}>{\raggedright\arraybackslash}p{.46\linewidth}@{}}\toprule
+  {\sffamily\bfseries #1}&{\sffamily\bfseries #2}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
+\newcommand{\notebox}[2]{\par\addvspace{4pt}\begingroup\setlength{\fboxsep}{6pt}\noindent
+  \colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small #2}}\endgroup\par\addvspace{4pt}}
+\newcommand{\entry}[2]{\par\noindent\hangindent=1.7em\hangafter=1%
+  \makebox[1.7em][l]{\textcolor{jade}{\sffamily\bfseries #1}}#2\par}
+% --- references. \bibentry{key}{text}; \cite{key}, \cite{a,b} (no spaces), \cite[Section 3]{key} link to it
+\newlength{\bibwidth}\setlength{\bibwidth}{1.7em}
+\newcommand{\references}{\par\addvspace{14pt}\Needspace{6\baselineskip}\hairline\vspace{7pt}%
+  \phantomsection\pdfbookmark[1]{References}{refs}\orient{REFERENCES}\par\nobreak}
+\newcommand{\bibentry}[2]{{\small\emergencystretch=3em\par\noindent\hangindent=\bibwidth\hangafter=1%
+  \hypertarget{bib:#1}{\makebox[\bibwidth][l]{\textcolor{jade}{\sffamily\bfseries #1}}}#2\par}}
+\renewcommand{\cite}[2][]{\textcolor{jade}{[\def\@sep{}\@for\@k:=#2\do{\@sep\def\@sep{,\,}%
+  \hyperlink{bib:\@k}{\@k}}%
+  \if\relax\detokenize{#1}\relax\else, #1\fi]}}
+\newcommand{\provenance}[1]{\par\addvspace{12pt}\Needspace{4\baselineskip}\hairline\vspace{7pt}{\sffamily\small\color{muted}\bd{Provenance.} #1\par}}
+% --- tiles. \pinwheel{x}{y}{cell side}{centre side}
+\newcommand{\pinwheel}[4]{%
+  \pgfmathsetmacro{\ga}{(#3-#4)/2}\pgfmathsetmacro{\gb}{\ga+#4}
+  \draw[white,line width=.9pt] (#1+\gb,#2)--++(0,\ga) (#1+#3,#2+\gb)--++(-\ga,0) (#1+\ga,#2+#3)--++(0,-\ga) (#1,#2+\ga)--++(\ga,0);
+  \fill[ink] (#1+\ga,#2+\ga) rectangle ++(#4,#4);}
+% --- words. \offer{history}{0/x,1/x,2/o}: letters offered after a word; o continues, x completes a forbidden power
+\newcommand{\offer}[2]{\begin{tikzpicture}[x=9mm,y=1mm,baseline=0]
+  \foreach \l/\k [count=\i] in {#2} {\global\let\offern\i}
+  \coordinate (r) at ({(\offern+1)/2},15);
+  \foreach \l/\k [count=\i] in {#2} {\if x\k
+      \draw[clay,line width=.7pt,densely dashed] (r)--(\i,3.2);\draw[clay,line width=.7pt,fill=white] (\i,0) circle[radius=2.5mm];
+      \node[inner sep=0pt,text=clay] at (\i,0) {\small\word{\l}};
+    \else\draw[jade,line width=.8pt] (r)--(\i,3.2);\fill[jade] (\i,0) circle[radius=2.6mm];
+      \node[inner sep=0pt,text=white] at (\i,0) {\small\word{\l}};\fi}
+  \fill[ink] (r) circle[radius=.8mm];\node[anchor=south,inner sep=5pt] at (r) {\word{#1}};
+\end{tikzpicture}}
+\makeatother
+% auto.tex: automatic numbering on top of sinity-paper.sty. One counter for all statements.
+\makeatletter
+\newcounter{statement}
+\def\st@begin#1#2{\refstepcounter{statement}\stmt{#1 \thestatement\if\relax\detokenize{#2}\relax\else\ (\MakeUppercase{#2})\fi}}
+\newenvironment{theorem}[1][]{\st@begin{THEOREM}{#1}}{\upr}
+\newenvironment{lemma}[1][]{\st@begin{LEMMA}{#1}}{\upr}
+\newenvironment{proposition}[1][]{\st@begin{PROPOSITION}{#1}}{\upr}
+\newenvironment{corollary}[1][]{\st@begin{COROLLARY}{#1}}{\upr}
+% headline results: boxed, same counter
+\newenvironment{headline}[1][]{\refstepcounter{statement}\Needspace{7\baselineskip}\par\vspace{10pt}\hairline\vspace{7pt}%
+  \orient{THEOREM \thestatement\if\relax\detokenize{#1}\relax\else\ (\MakeUppercase{#1})\fi}\par\nobreak}{\par\vspace{7pt}\hairline\vspace{7pt}}
+\newenvironment{proof}[1][Proof]{\par\noindent\textit{#1.}\ \ignorespaces}{\pmark\addvspace{3pt}}
+\newenvironment{remark}[1][Remark]{\lead{#1.}\ignorespaces}{\par}
+\newcounter{part@}
+\renewcommand{\section}[1]{\stepcounter{part@}\parttitle{\arabic{part@}}{#1}}
+\renewcommand{\paragraph}[1]{\lead{#1}}
+\setlength{\bibwidth}{3em}
+\makeatother
+\hypersetup{pdftitle={How pairs control the entropy of a determinantal process},pdfsubject={Total correlation, pair information, extremal entropy and count variances},pdfkeywords={determinantal processes, entropy, total correlation, mutual information, sine process}}
+\field{PROBABILITY}\version{Version 1}\paperdate{28 December 2026}
+\shorttitle{How pairs control the entropy of a determinantal process}
+\footlinks{\hyperref[sec:17]{Earlier work}\slashsep\hyperref[sec:18]{What is verified}}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\rate}{\mathfrak h}
+\newcommand{\cE}{\mathcal V}
+\newcommand{\rfour}{\varrho}
+\begin{document}
+\papertitle[25]{How pairs control the entropy\\of a determinantal process}{Directed by Sinity. Proofs and text by AI systems. No human mathematical review.}
+
+\lead{Abstract.} The total correlation $D$ of finitely many random bits is the entropy that they lose by being dependent. Let $I_2$ be the sum of the mutual informations of all pairs. For general bits $D$ can be
+large when $I_2=0$. For determinantal processes we prove $I_2\le D\le CI_2(1+\log_+(s/I_2))$ with an absolute constant $C$, where $s$ is the sum of the variances. The kernel is an arbitrary Hermitian contraction, the constant $1$ on the left is
+optimal, and the logarithm on the right is necessary. For stationary processes on $\Z^d$ the pair information per site is comparable to the sum of the fourth powers of the Fourier coefficients of the symbol. This answers a question of Lyons and Steif on the
+largest entropy for a given distribution of values: the supremum is that of independent bits, and a sequence of symbols approaches it exactly if its largest nonzero Fourier coefficient tends to $0$. For symbols close to a constant the loss equals the pair information to
+leading order, and the smallest entropy belongs to intervals. Finally we bound the entropy of an arbitrary stationary process of bits by its count variances, which depend on pairs only. The discrete sine process attains this bound, and the bound is stable.
+
+\section{Results}
+We use natural logarithms, $0\log0=0$, and $H$ for Shannon entropy. Let $h(x)=-x\log x-(1-x)\log(1-x)$ and let $I(U;V)=H(U)+H(V)-H(U,V)$ be the mutual information.
+
+\lead{Finitely many sites.} Let $K$ be a Hermitian $n\times n$ matrix with $0\le K\le I$. The determinantal process $X$ with kernel $K$ has bits $X_i\in\{0,1\}$ with $\P(X_i=1\ \forall i\in T)=\det K_T$ for every set $T$ of indices, where $K_T$ is the principal submatrix. Put
+\[
+ x_i=K_{ii},\qquad s=\sum_ix_i(1-x_i),\qquad I_2=\sum_{i<j}I(X_i;X_j),\qquad D=\sum_ih(x_i)-H(X).
+\]
+So $D$ is the relative entropy of the law of $X$ with respect to independent bits with the same means. It is called the total correlation. The number $s$ is the variance of the number of ones for these independent bits.
+
+\begin{headline}[Pairs control the total correlation]\label{pairs}
+There is an absolute constant $C$ such that for every determinantal process on a finite set
+\begin{equation}\label{P:1}
+ I_2\ \le\ D\ \le\ C\,I_2\Big(1+\log_+\frac s{I_2}\Big),\qquad\log_+t=\max(0,\log t).
+\end{equation}
+The right side is zero if $I_2=0$. The constant $1$ on the left is best possible. On the right the logarithm cannot be replaced by a function of smaller order at infinity.
+\end{headline}
+
+Nothing is assumed about the rank, the size of the marginals or homogeneity. The left inequality adds the information of all pairs, not only of disjoint ones. For general random bits $D$ can be positive although all pairs are independent, and for three equal fair bits $I_2>D$.
+Along every sequence of processes with $s>0$ we have $D=o(s)$ exactly if $I_2=o(s)$, since $u(1+\log_+(1/u))\to0$ as $u\downarrow0$.
+
+\lead{Stationary processes.} Let $\T^d=(\mathbb R/\Z)^d$, $d\ge1$, carry the normalized Haar measure, and let $g:\T^d\to[0,1]$ be measurable. The process $X^g$ on $\{0,1\}^{\Z^d}$ is given by
+\[
+ \P(X^g_i=1\ \forall i\in S)=\det\big(\widehat g(i-j)\big)_{i,j\in S}\qquad(S\subset\Z^d\text{ finite}).
+\]
+It is stationary, see \cite{LS}. Let $\rate(X)$ be the entropy per site of a stationary process and write $\rate(g)=\rate(X^g)$. Put
+\[
+ q=\int g\in(0,1),\quad v=q(1-q),\quad b=\sup_{k\ne0}|\widehat g(k)|,\quad\rfour=\sum_{k\ne0}|\widehat g(k)|^4,\quad\iota=\frac12\sum_{k\ne0}I(X^g_0;X^g_k).
+\]
+So $\iota$ is the pair information per site, and $h(q)-\rate(g)$ is the total correlation per site.
+
+\begin{headline}[Pairs control the entropy per site]\label{site}
+With the constant $C$ of Theorem~\ref{pairs}
+\begin{equation}\label{siteeq}
+ \frac{\rfour}{v}\ \le\ \iota\ \le\ h(q)-\rate(g)\ \le\ C\,\iota\Big(1+\log_+\frac v\iota\Big),\qquad \iota\le\frac{\rfour}{2v^2},\qquad 2b^4\le\rfour\le vb^2 .
+\end{equation}
+\end{headline}
+
+Hence $h(q)-\rate(g)$ is small for given $q$ exactly if the largest nonzero Fourier coefficient is small. Lyons and Steif \cite[Question~9.3]{LS} asked which functions with a given distribution of values have the largest and the smallest entropy.
+
+\begin{corollary}[The largest entropy]\label{sup}
+Let $f:\T^d\to[0,1]$ be measurable with mean $q$. The supremum of $\rate(g)$ over all $g$ with the same distribution as $f$ is $h(q)$. It is attained only if $f$ is constant almost everywhere. A sequence $g_j$ of such functions satisfies $\rate(g_j)\to h(q)$ if and only if $\sup_{k\ne0}|\widehat{g_j}(k)|\to0$.
+\end{corollary}
+
+For indicators of sets of measure $\frac12$ the supremum is $\log2$, and no set attains it. The constant $C$ is not computed. Proposition~\ref{explicit} gives an explicit upper bound with a worse power of $\rfour$.
+
+For the smallest entropy we treat functions that are close to a constant. Fix $p,q\in(0,1)$ and let $a:\T^d\to[0,1]$ be measurable with $\int a=p$. For small real $t$ let $\rate_t(a)$ be the entropy per site for the symbol $q+t(a-p)$, and let
+\[
+ E(a)=\sum_k|\widehat a(k)|^4 .
+\]
+An \emph{interval function} is $1_I\circ\chi$, where $\chi:\T^d\to\T$ is a nonzero character and $I$ an interval of length $p$. All interval functions $b$ have the same $E(b)$ and the same $\rate_t(b)$.
+
+\begin{headline}[Symbols near a constant]\label{min}
+There are $t_0>0$ and $C,c>0$ that depend only on $p$ and $q$ such that for all $0<|t|<t_0$, all $a$ as above and every interval function $b$, with $v=q(1-q)$,
+\begin{align}
+ h(q)-\rate_t(a)&=\frac{t^4}{4v^2}\big(E(a)-p^4\big)+O_q(|t|^5)=\iota+O_q(|t|^5),\label{leading}\\
+ \rate_t(a)-\rate_t(b)&=\frac{t^4}{4v^2}\big(E(b)-E(a)\big)(1+\theta),\qquad|\theta|\le C|t|,\label{compare}
+\end{align}
+and $\rate_t(a)-\rate_t(b)\ge ct^4\inf_{b'}\|a-b'\|_1^2$, where $b'$ runs over the interval functions. So up to null sets the interval functions are the only minimizers of $\rate_t$.
+\end{headline}
+
+So near a constant the loss is the pair information to leading order, and a small entropy requires large Fourier coefficients. If $a$ is an indicator, $q+t(a-p)$ takes two values. Theorem~\ref{min} therefore answers the question of Lyons and Steif about the minimum for distributions on two points that are close together, where closeness may depend on the weights and the mean. For other distributions near a constant it gives a lower bound for the entropy, but an interval function need not have the required distribution.
+For $p=q=\frac12$ and $0<t<1$ the process of $\frac12+t(a-\frac12)$ arises from that of $a$ by flipping every bit independently with probability $(1-t)/2$. In this case $E(b)=\frac1{12}$, and the minimum is $\log2-t^4/12+O(|t|^5)$. The minimum among indicator functions themselves remains open. The proof breaks down for $t$ of order $1$.
+
+\lead{Arbitrary stationary processes.} The last theorem does not assume a determinantal structure. Let $X=(X_i)_{i\in\Z}$ be a stationary process with values in $\{0,1\}$ and density $p=\P(X_0=1)\in(0,1)$. Put
+\begin{equation}\label{functional}
+ V_j=\Var(X_1+\dots+X_j),\qquad \cE(X)=V_1\log\pi+\sum_{j=2}^\infty V_j\log\frac{j^2}{j^2-1}\in(0,\infty].
+\end{equation}
+These numbers depend only on the pair correlations. The \emph{sine process} $S_p$ is the determinantal process on $\Z$ whose symbol is the indicator of an interval of length $p$, with kernel entries $K(0)=p$ and $K(j)=\frac{\sin\pi pj}{\pi j}$ up to phases. The distance $\bar d(X,Y)$ of two stationary processes is the smallest value of $\P(X_0\ne Y_0)$ in a stationary joint realization.
+
+\begin{headline}[Entropy and count variances]\label{sine}
+For every stationary process $X$ of density $p\in(0,1)$
+\begin{equation}\label{bound}
+ \rate(X)+\tfrac12\bar d(X,S_p)^2\le\cE(X),
+\end{equation}
+and
+\begin{equation}\label{series}
+ \rate(S_p)=\cE(S_p)=2\sum_{j\ge1}\frac{\sin^2(\pi pj)}{\pi^2j^2}\log(2\pi j).
+\end{equation}
+\end{headline}
+
+For $p=\frac12$ the series is $0.54419\dots$, compared with $\log2=0.69314\dots$ for independent bits.
+
+\begin{corollary}\label{same}
+Let $X$ be stationary with density $p$. If $\cE(X)\le\cE(S_p)$, then $\rate(X)\le\rate(S_p)$, with equality only for $X=S_p$. This applies if every count variance $V_j$ of $X$ is at most that of $S_p$, and in particular if $X$ and $S_p$ have the same two-point correlations. If $X^{(n)}$ have density $p$, $\cE(X^{(n)})\le\cE(S_p)$ and $\rate(X^{(n)})\to\rate(S_p)$, then $\bar d(X^{(n)},S_p)\to0$.
+\end{corollary}
+\begin{proof}
+The coefficients in $\cE$ are positive, and the two-point correlations determine all $V_j$. The rest is \eqref{bound}.
+\end{proof}
+
+The bound says nothing if $\sum V_j/j^2=\infty$, for example for independent bits. It is useful for processes whose counts fluctuate little. A second example is the word $\dots0101\dots$ with a random phase. It has $V_j=\frac14$ for odd $j$ and $V_j=0$ for even $j$, and Wallis' product gives $\cE=\frac12\log2$, while the entropy is $0$. By Corollary~\ref{sup} there are sets $A$ of measure $p$ for which the entropy of $X^{1_A}$ is close to $h(p)$. Theorem~\ref{sine} says that a set whose process has larger entropy than $S_p$ must have some larger count variance $V_j$.
+
+\lead{Plan.} Section~2 proves the left inequality in Theorem~\ref{pairs}, and Section~3 proves Theorem~\ref{site} and Corollary~\ref{sup}. Sections 4 to 6 prove Theorem~\ref{min}, and Sections 7 to 9 prove Theorem~\ref{sine}. The upper bound in Theorem~\ref{pairs} is the longest proof. It is in Sections 10 to 15, and Section~16 shows that the logarithm is necessary. The notation of these three groups of sections is separate.
+
+\section{The information in pairs}
+For $g_0(t)=(1+t)\log(1+t)-t$ on $[-1,\infty)$ we have
+\begin{equation}\label{scalar}
+ g_0(t)\asymp|t|\log(1+|t|),
+\end{equation}
+since the ratio has positive finite limits at zero and infinity, and $g_0(-1)=1$. Consider two bits with means $x,y$ and covariance $-\delta$. The four cells of the product law with probabilities $u$ change by $\pm\delta$, and the linear changes sum to zero. So the mutual information is
+\begin{equation}\label{pairinfo}
+ I=\sum_uu\,g_0(\pm\delta/u).
+\end{equation}
+
+\begin{lemma}[One pair]\label{onepair}
+Let two bits have means $x,y$, variances $\alpha=x(1-x)>0$ and $\beta=y(1-y)>0$, and covariance $-\delta$. Then
+\[
+ \frac{2\delta^2}{\min(\alpha,\beta)}\le I\le\frac{\delta^2}{\alpha\beta},\qquad I\asymp|\delta|\log\Big(1+\frac{|\delta|}{\alpha\beta}\Big).
+\]
+\end{lemma}
+\begin{proof}
+Given the first bit, the mean of the second one has variance $\delta^2/\alpha$. The relative entropy of a bit of mean $m$ with respect to one of mean $y$ is at least $2(m-y)^2$. This gives $I\ge2\delta^2/\alpha$, and the same with $\beta$ by symmetry. Relative entropy is at most the $\chi^2$-distance, which is $\delta^2\sum_u1/u=\delta^2/(\alpha\beta)$. For the last claim use \eqref{scalar} and \eqref{pairinfo}. The smallest $u$ lies in $[\alpha\beta,4\alpha\beta]$, since $\min(x,1-x)\in[\alpha,2\alpha]$. Use this cell for the lower bound, and its bound for every cell above.
+\end{proof}
+
+In a determinantal process the covariance of $X_i$ and $X_j$ is $-|K_{ij}|^2$.
+
+\begin{lemma}[Pairs add up]\label{add}
+Let $X$ be determinantal on a finite set, let $i$ be a site and $E$ a set of other sites. Then $I(X_i;(X_j)_{j\in E})\ge\sum_{j\in E}I(X_i;X_j)$.
+\end{lemma}
+\begin{proof}
+For real $\beta_j$ of one sign, expansion in principal minors gives
+\[
+ \E\,e^{\sum_{j\in E}\beta_jX_j}=\det(I\pm WK_EW)\le\prod_{j\in E}(1-x_j+x_je^{\beta_j}),\qquad W=\operatorname{diag}\sqrt{|e^{\beta_j}-1|}.
+\]
+This is Hadamard's inequality. It applies in the case of the minus sign since $W\le I$ there. Given a value of $X_i$, the conditional means $m_j$ of the $X_j$ all decrease for $X_i=1$, and all increase for $X_i=0$, because the covariances are nonpositive. Let $P$ be the conditional and $Q$ the unconditional law on $E$. For every function $f$ we have $\KL(P\|Q)\ge\E_Pf-\log\E_Qe^f$. Take $f=\sum\beta_jX_j$ with $\beta_j=\log\frac{m_j}{1-m_j}-\log\frac{x_j}{1-x_j}$, with limits at the endpoints. These have one sign. So $\KL(P\|Q)$ is at least the sum over $j$ of the relative entropies of the bits with means $m_j$ and $x_j$. Average over $X_i$.
+\end{proof}
+
+By the chain rule $D=\sum_iI(X_i;(X_j)_{j<i})$. This proves $D\ge I_2$ in Theorem~\ref{pairs}. Equality holds for every process on two sites, so the constant $1$ is best possible.
+
+\section{Stationary processes and the largest entropy}
+\begin{proof}[Proof of Theorem~\ref{site}]
+Restrict $X^g$ to the cube $\{0,\dots,m-1\}^d$ with $N=m^d$ sites. Its total correlation divided by $N$ converges to $h(q)-\rate(g)$, and $s/N=v$. There are $\prod_i(m-|k_i|)_+$ ordered pairs with difference $k$, so $I_2/N\to\iota$ by monotone convergence. The function $u(1+\log_+(v/u))$ is continuous for $u\ge0$. Divide \eqref{P:1} by $N$ to get the second and third inequality in \eqref{siteeq}.
+
+For the pair $0,k$ we have $\alpha=\beta=v$ and $\delta=|\widehat g(k)|^2$. Lemma~\ref{onepair} gives $2\delta^2/v\le I(X^g_0;X^g_k)\le\delta^2/v^2$. The sum over $k\ne0$ gives $\rfour/v\le\iota\le\rfour/(2v^2)$. The coefficients at $k$ and $-k$ have the same modulus, so $\rfour\ge2b^4$. By Parseval's identity $\sum_{k\ne0}|\widehat g(k)|^2=\int g^2-q^2\le v$, so $\rfour\le vb^2$.
+\end{proof}
+
+We do not know whether the logarithm is needed for stationary processes. The examples of Section~16 are not stationary.
+
+\begin{proof}[Proof of Corollary~\ref{sup}]
+Theorem~\ref{site} gives the last claim: $\rate(g_j)\to h(q)$ forces $\rfour\to0$ and hence $b\to0$, and $b\to0$ forces $\rfour,\iota\to0$. If the entropy is $h(q)$, all nonzero Fourier coefficients vanish. It remains to find functions with the distribution of $f$ for which $\rfour$ is small.
+
+Let $Q:(0,1)\to[0,1]$ be the quantile function of $f$, let $N\ge2$, and let $\pi$ be a uniformly random permutation of $0,\dots,N-1$. Put $g(x)=Q((\pi(j)+Nx_1-j)/N)$ for $j/N\le x_1<(j+1)/N$. This has the distribution of $f$. Let $a_i$ be the mean of $Q$ on $[i/N,(i+1)/N]$. Replacing $g$ by the step function $\bar g$ with values $a_{\pi(j)}$ costs at most $1/N$ in $L^1$, because $Q$ is monotone. For the difference $e=g-\bar g$ we have $\sum|\widehat e(k)|^4\le\|e\|_1^2\|e\|_2^2\le N^{-3}$. For $k\in\Z\setminus\{0\}$ (other frequencies do not occur) the coefficient of $\bar g$ has modulus $|S_k|\,|\sin(\pi k/N)/(\pi k/N)|$ with $S_k=\frac1N\sum_ja_{\pi(j)}e^{-2\pi ikj/N}$. It vanishes if $N$ divides $k$. Otherwise $\E S_k=0$. Reveal $\pi$ step by step. Exchanging two values changes the real and the imaginary part of $S_k$ by at most $2/N$, so by Azuma's inequality $\P(|S_k|>r)\le4e^{-Nr^2/16}$, and $\E|S_k|^4\le2048/N^2$. The squares of the factors $\sin(\pi k/N)/(\pi k/N)$ over a residue class modulo $N$ sum to $1$ by Parseval. So the fourth powers sum to at most $1$, and the coefficients of $\bar g$ contribute at most $2048/N$ to $\E\rfour$. Hence some $\pi$ gives $\rfour\le8(2048/N+N^{-3})$.
+\end{proof}
+
+The constant in Theorem~\ref{site} is not known. A shorter argument, independent of Sections 10 to 15, gives explicit numbers.
+
+\begin{proposition}[An explicit bound]\label{explicit}
+For every $u\in(0,1]$
+\[
+ h(q)-\rate(g)\le u\log2+\frac{\rfour}{11}\big(u^{-11/v}-1\big).
+\]
+In particular $h(q)-\rate(g)\le\rfour^{\,v/(11+v)}$.
+\end{proposition}
+\begin{proof}
+Consider $n$ sites and a Hermitian matrix $K$ with $0\le K\le I$ and constant diagonal $q$, the kernel of a determinantal law $X$. Reveal the bits in a uniformly random order. After some steps the remaining sites have a determinantal law with a kernel that depends on the past, again called $K$. If site $k$ is revealed next, put
+\[
+ p=K_{kk},\qquad w=p(1-p),\qquad d_i=|K_{ik}|^2,\qquad r_k=\sum_{i\ne k}d_i^2 .
+\]
+From $K^2\le K$ we get $\sum_{i\ne k}d_i\le w$. If $w=0$ the site is independent of the others and is just removed. Otherwise the new kernel on the other sites is
+\begin{equation}\label{update}
+ K'_{ij}=K_{ij}+ZK_{ik}K_{kj},\qquad Z=-\frac1p\ \text{ if }X_k=1,\qquad Z=\frac1{1-p}\ \text{ if }X_k=0 .
+\end{equation}
+So $\E Z=0$, $\E Z^2=1/w$ and $\E Z^4=(1-3w)/w^3$. Let
+\[
+ F=\sum_{i\ne j}|K_{ij}|^4,\qquad G=\sum_i(K_{ii}-q)^2,\qquad W=F+G .
+\]
+
+\emph{Claim.} If $m$ sites remain and the next one is uniform among them, the conditional mean of the next value of $W$ is at most $(1+c/m)W$, where $c=11/v$.
+
+Expand $|K_{ij}+ZK_{ik}K_{kj}|^4$. The term linear in $Z$ has mean $0$, the quadratic coefficient is at most $6|K_{ij}|^2d_id_j$, the cubic one at most $4|K_{ij}|(d_id_j)^{3/2}$, and the quartic one is $d_i^2d_j^2$. Put
+\[
+ A=\frac1w\sum_{i\ne j}|K_{ij}|^2d_id_j\le\frac{r_k}{4w},\qquad B=\E Z^4\sum_{i\ne j}d_i^2d_j^2\le\frac{r_k^2}{w^3}\le\frac{r_k}w .
+\]
+The first bound uses $2d_id_j\le d_i^2+d_j^2$ and $\sum_{j\ne i}|K_{ij}|^2\le\frac14$, the last one $r_k\le w^2$. By the Cauchy--Schwarz inequality the mean increase of the off-diagonal terms is at most $6A+4\sqrt{AB}+B\le\frac92r_k/w$. The diagonal terms increase by $\sum_id_i^2/w=r_k/w$ in the mean. The removed terms are $2r_k+(p-q)^2$. So the mean increase of $W$ is at most $\frac{11}2r_k/w-(p-q)^2$. If $w\ge v/2$, this is at most $11r_k/v$. If $w<v/2$, then $|p-q|\ge v-w>v/2$, and $r_k/w\le w<v/2<2(p-q)^2/v$. In both cases the increase is at most $\frac{11}v(r_k+(p-q)^2)$. The mean over $k$ is $\frac{11}{vm}W$. This proves the claim.
+
+Let $F_n$ be the initial value of $W$, which equals $\sum_{i\ne j}|K_{ij}|^4$. When $m$ sites remain, $\E W\le F_n\prod_{j=m+1}^n(1+c/j)\le F_n(n/m)^c$. The relative entropy of the next bit with respect to a bit of mean $q$ is at most $(p-q)^2/v$, and its mean is at most $\E G/(mv)$. The conditional means of the next bit average to $q$. Therefore the relative entropies of all steps add up to $nh(q)-H(X)$. We use the bound just found while more than $l$ sites remain, and $\log2$ for each of the last $l\ge1$ steps, since there the mean relative entropy is at most $h(q)$. Comparing the sum with an integral,
+\[
+ h(q)-\frac{H(X)}n\le\frac ln\log2+\frac{F_n}{nvc}\Big(\Big(\frac nl\Big)^c-1\Big).
+\]
+For the restriction of $X^g$ to a cube with $n$ sites, $F_n/n\le\rfour$. Take $l=\lceil un\rceil$ and let the cube grow. For the last claim take $u=\rfour^{\,v/(11+v)}$ if $\rfour>0$. Then $\rfour u^{-11/v}=u$, and $\log2+\frac1{11}<1$.
+\end{proof}
+
+\section{Near a constant: a second derivative estimate}
+We prove Theorem~\ref{min}. In this section consider a finite abelian group with $N$ elements, the sites, and a translation invariant Hermitian matrix $U$ on them with zero diagonal and norm at most $1$. Fix $q$, and let $t$ be real with $|t|$ small in terms of $q$. Constants $C$ depend only on $q$ and may change. Let $P$ be the determinantal law with kernel $qI+tU$, and $P_0$ the law of independent bits of mean $q$. The following $F$ is the total correlation of $P$. Put
+\[
+ F=\sum_XP(X)\log\frac{P(X)}{P_0(X)},\qquad G=\frac{t^4}{2v^2}\sum_{i<j}|U_{ij}|^4 .
+\]
+A \emph{direction} is a difference $V=uu^*-u'u'^*$, where $u,u'$ are normalized characters of the group. So all entries of $u$ have modulus $N^{-1/2}$, and $V$ has zero diagonal. We differentiate functions of $U$, with $t$ fixed.
+\begin{lemma}[Second derivative]\label{hess}
+For any two directions $V,W$, $\quad|\partial_V\partial_W(F-G)|\le C|t|^5/N.$
+\end{lemma}
+Let $d_i=(X_i-q)/v$. This is $1/q$ or $-1/(1-q)$. Let $\Theta=\operatorname{diag}(d_i)$. Expanding the determinant for a pattern row by row gives
+\[
+ P(X)=P_0(X)\det(I+t\Theta U)=(-1)^{\#\{i:X_i=0\}}\det(\Theta^{-1}+tU).
+\]
+Let $\ell=\log(P/P_0)=\log\det(I+t\Theta U)$, and for complex $z$ in a fixed small disc
+\[
+ L_z=U(I+z\Theta U)^{-1},\qquad R_z=(\Theta^{-1}+zU)^{-1}=(I+z\Theta U)^{-1}\Theta .
+\]
+These have norm at most $C$. This remains true if the $d_i$ are replaced by any numbers between their two values. Changing $d_j$ by $s$ replaces $L=L_z$ by $L-zs\,L_{\cdot j}L_{j\cdot}/(1+zsL_{jj})$.
+
+\lead{A variance inequality.} Let $X^j$ be $X$ with bit $j$ flipped and $\delta_jY=Y(X^j)-Y(X)$. We claim
+\begin{equation}\label{var}
+ \Var_PY\le C\sum_j\E|\delta_jY|^2 .
+\end{equation}
+For real $z=t$ the matrix $L_t$ is Hermitian and $\partial_{d_i}\partial_{d_j}\ell=-t^2|(L_t)_{ij}|^2$ for $i\ne j$. If only $d_i$ and $d_j$ vary, the entry $(L_t)_{ij}$ changes by bounded factors. So the mixed difference of $\ell$ in the bits $i,j$ is at most $Ct^2|(L_t(X))_{ij}|^2$, where $X$ may be any of the four corners. The same is then true for the change of the conditional probability of $X_i=1$ given the other bits when bit $j$ is flipped. Summed over $i$ with $X$ fixed this is at most $Ct^2\le\frac12$. Consider the chain that resamples a uniformly chosen bit given the others. Couple two copies started at $X$ and $X^j$ by choosing the same site and resampling optimally. The mean Hamming distance after one step is at most $1-\frac1N+\frac1{2N}$. So the chain contracts the Lipschitz seminorm by $1-\frac1{2N}$, and all its nontrivial eigenvalues are at most $1-\frac1{2N}$. This is a spectral gap, and its Dirichlet form is the mean over sites of the conditional variances, which gives \eqref{var}.
+
+\lead{Delocalization.} Let $u$ be a normalized character and $y=(I+zU\Theta)^{-1}u$. We claim that for $z$ in a smaller disc
+\begin{equation}\label{deloc}
+ \E\sum_i|y_i|^4\le C/N,\qquad\Var(u^*R_zu)\le C/N .
+\end{equation}
+The law $P$ is invariant under translations, which multiply $u$ by phases. So $\E|y_i|^2$ does not depend on $i$ and is at most $C/N$. Flipping bit $j$ changes $y_i$ by at most $C|z||L_{ij}||y_j|$. Apply \eqref{var} to $|y_i|^2$ and sum over $i$. As the squares in each row and column of $L$ sum to at most $C$, and $2|y_i|^2|y_j|^2\le|y_i|^4+|y_j|^4$,
+\[
+ \sum_i\Var|y_i|^2\le C|z|^2\,\E\sum_i|y_i|^4 .
+\]
+The left side is at least $\E\sum|y_i|^4-C/N$. For small $|z|$ this proves the first claim. Flipping bit $j$ changes $u^*R_zu$ by at most $C|y_j(z)||y_j(\bar z)|$. So the second claim follows from the first and \eqref{var}.
+
+\begin{proof}[Proof of Lemma~\ref{hess}] Let $b_{ij}=|U_{ij}|^2$, and denote derivatives in directions $V$, $W$ by subscripts. Since $\sum_XP_V=0$ and $\sum_XP\,\ell_V=0$,
+\begin{equation}\label{two}
+ F_{VW}=\E\,\ell_V\ell_W+\sum_XP_{VW}\,\ell .
+\end{equation}
+
+\emph{First term.} We have $\ell_V=t\tr(R_tV)$. The function $\varphi(z)=\tr(R_zV)-\E\tr(R_zV)$, with $\E$ for the fixed law $P$, is analytic with values in $L^2(P)$ and has norm at most $C/\sqrt N$ by \eqref{deloc}. It vanishes at $z=0$, since $V$ has zero diagonal. Its linear coefficient is the centred version of $-\sum_{i<j}b_{ij,V}\,d_id_j$. As $\E\ell_V=0$, Cauchy's estimate gives in $L^2(P)$
+\[
+ \ell_V=-t^2\Big(\sum_{i<j}b_{ij,V}\,d_id_j-\E(\cdots)\Big)+O(|t|^3/\sqrt N),\qquad\|\ell_V\|_2=O(t^2/\sqrt N).
+\]
+From $\E d_id_j=-t^2b_{ij}/v^2$ we get $\E\,\ell_Vd_id_j=\partial_V\E d_id_j=-t^2b_{ij,V}/v^2$. Hence
+\[
+ \E\,\ell_V\ell_W=\frac{t^4}{v^2}\sum_{i<j}b_{ij,V}b_{ij,W}+O(|t|^5/N).
+\]
+
+\emph{Second term.} Let $Q=-t^2\sum_{i<j}b_{ij}d_id_j$, with coefficients that are not differentiated below. We show that replacing $\ell$ by $Q$ in the last sum of \eqref{two} costs $O(|t|^5/N)$. By bilinearity consider the directions $uu^*$ and $ww^*$. Expand the second derivative of $\det(\Theta^{-1}+tU)$ in pairs of replaced columns $i\ne j$. The summand is
+\[
+ \pm\,t^2\bar u_i\bar w_j\det(\cdots)=P(X)\,t^2\bar u_i\bar w_j\big((R_tu)_i(R_tw)_j-(R_tw)_i(R_tu)_j\big),
+\]
+where the matrix on the left no longer contains $d_i$ and $d_j$. So its modulus does not depend on the bits $i,j$, and its sign alternates in each of them. Its sum with $\ell-Q$ over these two bits only sees the mixed difference of $\ell-Q$. This is at most $Ct^2B_{ij}$ with
+\[
+ B_{ij}=\big||(L_t)_{ij}|^2-|U_{ij}|^2\big|+|t|\,|(L_t)_{ij}|^2
+\]
+at any corner. Since $\|L_t-U\|\le C|t|$, all row and column sums of $B$ are at most $C|t|$. Also $|u_iw_j|=1/N$, and $x=R_tu$, $x'=R_tw$ have norm at most $C$. So $\sum_{ij}B_{ij}|x_i||x'_j|\le C|t|$, and the total cost is $O(|t|^5/N)$. Finally
+\[
+ \sum_XP_{VW}\,Q=-t^2\sum_{i<j}b_{ij}\,\partial_V\partial_W\E d_id_j=\frac{t^4}{v^2}\sum_{i<j}b_{ij}b_{ij,VW}.
+\]
+The two main terms add up to $G_{VW}$.
+\end{proof}
+
+\section{Near a constant: from finite groups to the torus}
+Let $J(a)=h(q)-\rate_t(a)-\frac{t^4}{4v^2}(E(a)-p^4)$. We show that for every $a$ and every interval function $b=1_I\circ\chi$
+\begin{equation}\label{J}
+ |J(a)-J(b)|\le C|t|^5\Big(\|a-b\|_1^2+\int|a(x)-b(x)|\dist(\chi(x),\partial I)\,dx\Big).
+\end{equation}
+
+\emph{Discretization.} Take the group $(\Z/n)^d$, $N=n^d$. Its dual is the grid of points of $\T^d$ with coordinates in $\frac1n\Z$. Let $U$ have as eigenvalue at a grid point the mean of $a-p$ over the cube of side $1/n$ centred there. Then $U$ is translation invariant, has norm at most $1$, and its diagonal is the mean of the eigenvalues, $0$. Let $J_n(a)=(F-G)/N$, a function of the eigenvalues. Moving mass between two eigenvalues is a multiple of a direction. A function $\varphi$ on the grid with mean $0$ is a combination of such moves with total weight $\frac N2\|\varphi\|_1$, for the normalized $L^1$ norm. So by Lemma~\ref{hess}, along segments between admissible functions,
+\begin{equation}\label{Jn}
+ |J_n''(\varphi,\psi)|\le C|t|^5\|\varphi\|_1\|\psi\|_1 .
+\end{equation}
+
+\emph{Limit.} We claim $J_n(a)\to J(a)$ for fixed $a$ and $t$. Let $U_n$ be the matrix just defined and $T_n$ the restriction of $(\widehat{a-p}(i-j))$ to the cube $\{0,\dots,n-1\}^d$. The maps $a-p\mapsto U_n/\sqrt N$ and $a-p\mapsto T_n/\sqrt N$ are bounded by $1$ from $L^2$ to the Hilbert--Schmidt norm. For a fixed trigonometric polynomial the difference tends to $0$, since only finitely many offsets occur and only $o(N)$ rows wrap around. So $\|U_n-T_n\|_{HS}=o(\sqrt N)$ for every $a$. This gives the limit of $G/N$. For $F$, let $V=uu^*$ for an arbitrary unit vector $u$. As in the proof of Lemma~\ref{hess}, but with one replaced column $i$, the derivative of $F$ in direction $V$ is a sum of terms bounded by $\E|t||u_i||(R_tu)_i|\cdot C|t|$. So it is at most $C$, and the values of $F$ at $U_n$ and $T_n$ differ by at most $C\|U_n-T_n\|_1\le C\sqrt N\,\|U_n-T_n\|_{HS}=o(N)$. At $T_n$ we have $F=Nh(q)-H$, where $H$ is the entropy of the process of $q+t(a-p)$ on the cube.
+
+\emph{Gradient at $b$.} Translating $a$ and $b$ multiplies the kernels by characters and changes nothing in \eqref{J}. So let $I=[-\frac p2,\frac p2]$. Let $\gamma$ be the gradient of $J_n$ at the discretization of $b$, with mean $0$, for the normalized inner product on the grid. Reflection $x\mapsto-x$ replaces $U$ by its transpose and preserves $J_n$, so $\gamma$ is even. Translation of the grid by $s$ also preserves $J_n$. So by \eqref{Jn} $\gamma(\cdot+s)-\gamma$ oscillates by at most
+\[
+ C|t|^5\|b(\cdot+s)-b\|_1\le2C|t|^5\|\chi(s)\|_\T ,
+\]
+and since it has mean $0$ this also bounds its maximum. Choose a grid point $x_0$ with $\chi(x_0)$ as close as possible to $\frac p2$. Then $\gamma(-x_0)=\gamma(x_0)$, and so
+\[
+ |\gamma(x)-\gamma(x_0)|\le2C|t|^5\big(\dist(\chi(x),\partial I)+o(1)\big)\qquad(n\to\infty).
+\]
+As $a-b$ has mean $0$ we may subtract the constant $\gamma(x_0)$ in the linear term of Taylor's formula at $b$. The quadratic remainder is bounded by \eqref{Jn}. Letting $n\to\infty$ proves \eqref{J}.
+
+\emph{Leading term.} The function $J_n$ and its first derivative vanish at $U=0$, since the total correlation has a minimum there and $G$ is of fourth order. So \eqref{Jn} gives $|J_n(a)|\le C|t|^5$, and in the limit $|J(a)|\le C|t|^5$. This is the first equation in \eqref{leading}. For the second one let $\delta=t^2|\widehat a(k)|^2$. By \eqref{pairinfo} the pair $0,k$ has the information $\delta^2/(2v^2)+O_q(\delta^3)$, because $\sum_u1/u=1/v^2$. The sum over $k$ is $\iota=\frac{t^4}{4v^2}(E(a)-p^4)+O_q(t^6)$.
+
+We also need that $\rate_t(b)$ is the same for all interval functions. The Fourier coefficients of $b$ are supported on the multiples of some $k_0\ne0$ in $\Z^d$. So the process is independent on different cosets of $\Z k_0$, and on each of them it is the process on $\Z$ for an interval of length $p$. The entropy per site is that of the latter, and the same argument applies to $E$.
+
+\section{Near a constant: comparison with the energy}
+Replacing $(a,p,t)$ by $(1-a,1-p,-t)$ changes neither the functions $q+t(a-p)$ nor $E(a)-p^4$. So let $p\le\frac12$. Put $\Delta=E(b)-E(a)$. By \eqref{J} it suffices to find an interval function $b$ with
+\begin{equation}\label{goal}
+ \|a-b\|_1^2\le C_p\Delta,\qquad\int|a-b|\dist(\chi(x),\partial I)\,dx\le C_p\Delta .
+\end{equation}
+Indeed, by the definition of $J$, $\rate_t(a)-\rate_t(b)=\frac{t^4}{4v^2}\Delta-(J(a)-J(b))$, and \eqref{goal} bounds the last term by $C|t|^5\Delta$.
+
+\emph{Distance.} Let $c(x)=\int a(x+y)a(y)\,dy$, so $E(a)=\int c^2$. Let $c^\downarrow$ be its decreasing rearrangement on $[0,1]$, and $c_*^\downarrow(s)=\max(p-\frac s2,0)$ the one for $b$. By the Riesz--Sobolev inequality on $\T^d$ \cite[Theorem~1.5]{CI}, applied to $a$, its reflection and a set of measure $s$ on which $c$ is largest,
+\[
+ \mathcal D(s)=\int_0^s(c_*^\downarrow-c^\downarrow)\ge0,\qquad\mathcal D(0)=\mathcal D(1)=0 .
+\]
+The last equation holds since both functions have integral $p^2$. Integrating by parts,
+\[
+ \Delta=\int_0^1(c_*^\downarrow-c^\downarrow)(c_*^\downarrow+c^\downarrow)=\int\mathcal D\,d(-c_*^\downarrow-c^\downarrow)\ge\frac12\int_0^{2p}\mathcal D(s)\,ds .
+\]
+So $\Delta\ge0$, and there is $s\in[\frac p2,p]$ with $\mathcal D(s)\le4\Delta/p$. For intervals of lengths $p,p,s$ the conditions of the stability theorem \cite[Theorem~1.6]{CI} hold with a parameter depending only on $p$. It provides, if $\Delta$ is small in terms of $p$, an interval function $b'$, of some length, with $\|a-b'\|_1\le C_p\Delta^{1/2}$. (A trivial character is excluded for small $\Delta$, since $a$ has mean $p$ and hence distance at least $p$ from the constants $0$ and $1$.) Changing the length to $p$ with the same centre at most doubles the distance. If $\Delta$ is not small, any $b$ will do. This proves the first part of \eqref{goal}, and with it the last claim of Theorem~\ref{min} once the first one is known. In particular $\Delta=0$ only for interval functions.
+
+\emph{Weighted distance.} Let $r=a-b$ for this $b$, and centre $I$ at $0$. Since $E(a)=\int a(x_1)a(x_2)a(x_3)a(x_4)$ over $x_1+x_2=x_3+x_4$, and any two of the four variables are independent and uniform, the terms with at least two factors $r$ contribute at most $11\|r\|_1^2$. Hence
+\[
+ \Delta=-4\int r(x)\,\mathsf T(\chi(x))\,dx+O(\|r\|_1^2),\qquad\mathsf T=1_I*1_I*1_I .
+\]
+As $\int r=0$, we may replace $\mathsf T$ by $\mathsf T-\mathsf T(\frac p2)$. The function $\mathsf T$ is even, and $\mathsf T'(x)=\kappa(x+\frac p2)-\kappa(x-\frac p2)$ with $\kappa(x)=\max(p-\|x\|_\T,0)$. So $\mathsf T'\le0$ on $[0,\frac12]$, and $\mathsf T'(x)=-2x$ on $[0,\frac p2]$. For $x=\frac p2+y\le\frac12$ we have $-\mathsf T'(x)=\max(p-y,0)-\max(2p+y-1,0)$. This is at least $p-2y$ for $y\le\frac p2$, because $p\le\frac12$. Hence $|\mathsf T(x)-\mathsf T(\frac p2)|\ge c_p\dist(x,\partial I)$ for all $x$. Now $r\le0$ where $\chi(x)\in I$, there $\mathsf T-\mathsf T(\frac p2)\ge0$, and outside $I$ both signs are reversed. So the integrand $-r(\mathsf T-\mathsf T(\frac p2))$ is nonnegative and at least $c_p|r|\dist(\chi,\partial I)$. With the bound for $\|r\|_1^2$ this gives the second part of \eqref{goal} and completes the proof of Theorem~\ref{min}.
+
+For $p=q=\frac12$ we have $E(b)=\int_0^1c_*^\downarrow(s)^2ds=\frac23p^3=\frac1{12}$ and $E(b)-p^4=\frac1{48}$, $v=\frac14$. So \eqref{leading} gives $\rate_t(b)=\log2-t^4/12+O(|t|^5)$.\pmark
+
+
+\section{Count variances: comparison with cyclic processes}
+For $0\le r\le N$ let $Q_r$ be the determinantal process on $\{0,\dots,N-1\}$ given by the projection to the span of the vectors $N^{-1/2}(e^{2\pi iaj/N})_{0\le j<N}$ with $0\le a<r$. It is supported on sets with $r$ elements. By Vandermonde's determinant, for every $A$ with $r$ elements
+\begin{equation}\label{vandermonde}
+ Q_r(A)=N^{-r}\prod_{\substack{a,b\in A\\a<b}}\Big(2\sin\frac{\pi(b-a)}N\Big)^2>0 .
+\end{equation}
+Let $P$ be the law of $(X_0,\dots,X_{N-1})$, let $R$ be its number of ones, and let $Q$ be the mixture of $Q_0,\dots,Q_N$ in which $Q_r$ has weight $\P(R=r)$. With $C_N=-\frac1N\E\log Q_R(X_0,\dots,X_{N-1})$ we have, for the relative entropy $\KL$,
+\begin{equation}\label{identity}
+ \frac1N\KL(P\|Q)=C_N-\frac{H(P)}N+\frac{H(R)}N,\qquad 0\le H(R)\le\log(N+1).
+\end{equation}
+\begin{lemma}[Energy per site]\label{energy}
+If $\cE(X)<\infty$, then $C_N\to\cE(X)$ and $V_N\frac{\log N}N\to0$ along some sequence $N\to\infty$. For $X=S_p$ this holds for the sequence of all $N$, and $\cE(S_p)$ is the series in \eqref{series}.
+\end{lemma}
+\begin{proof}
+Put $\ell_j=\log(2\sin(\pi j/N))$ for $1\le j<N$ and $\Delta^2V_j=V_{j+1}-2V_j+V_{j-1}$ with $V_0=0$. Then $\E X_0X_j=p^2+\frac12\Delta^2V_j$ for $j\ge1$. There are $N-j$ pairs at distance $j$. From $\sum_{j=1}^{N-1}\ell_j=\log N$ and the symmetry $\ell_j=\ell_{N-j}$ we get $2\sum_j(1-\frac jN)\ell_j=\log N$. So \eqref{vandermonde} gives
+\[
+ C_N=(p-p^2)\log N-\sum_{j=1}^{N-1}\Big(1-\frac jN\Big)\ell_j\,\Delta^2V_j .
+\]
+Here $p-p^2=V_1$. Let $A_j=(1-\frac jN)(\ell_j+\log N)$ and $A_0=A_N=0$. Since $V_1+\sum_{j=1}^{N-1}(1-\frac jN)\Delta^2V_j=\frac{V_N}N$,
+\begin{equation}\label{parts}
+ C_N=V_N\frac{\log N}N-\sum_{j=1}^{N-1}A_j\,\Delta^2V_j
+ =\sum_{j=1}^{N-1}V_j\,(-\Delta^2A_j)+V_N\Big(\frac{\log N}N-A_{N-1}\Big).
+\end{equation}
+For fixed $j\ge1$ and $N\to\infty$ we have $A_j\to\log(2\pi j)$, while $A_0=0$. So $-\Delta^2A_j$ tends to the coefficient of $V_j$ in $\cE(X)$. For $j=1$ this is $2\log(2\pi)-\log(4\pi)=\log\pi$.
+
+Now let $\cE(X)<\infty$, that is, $\sum_jV_j/j^2<\infty$. As $\sum1/(N\log N)=\infty$, there is a sequence of $N$ with $V_N\log N/N\to0$, and we only consider these $N$. The function $\log(2N\sin(\pi x/N))$ has a first derivative $O(1/m)$ and a second derivative $O(1/m^2)$, where $m=\min(x,N-x)$. Hence $|\Delta^2A_j|=O(j^{-2})$ for $2\le j\le N/2$, and $|\Delta^2A_{N-k}|=O(\frac1{Nk})$ for $1\le k<N/2$. For $k=1$ one uses $A_{N-1},A_{N-2}=O(1/N)$ instead. By the triangle inequality for standard deviations $V_{N-k}\le2V_N+2V_k$. So the terms of \eqref{parts} with $j>N/2$ contribute at most
+\[
+ O\Big(V_N\frac{\log N}N\Big)+O\Big(\sum_{k<N/2}\frac kN\cdot\frac{V_k}{k^2}\Big)\longrightarrow0
+\]
+by dominated convergence. The last term of \eqref{parts} vanishes in the limit since $A_{N-1}=O(1/N)$. The terms with $j\le N/2$ converge to $\cE(X)$ by dominated convergence.
+
+For $S_p$ let $s_j=K(j)^2$. Then $\Delta^2V_j=-2s_j$, and $V_1=2\sum_{j\ge1}s_j$ by Parseval. So $V_N=2\sum_{j\ge1}\min(j,N)s_j=O(\log(2N))$ and $V_N\log N/N\to0$ for all $N$. The first form of \eqref{parts} is $C_N=V_N\frac{\log N}N+2\sum_{j<N}s_jA_j$ with $0\le A_j\le\log(2\pi j)$, and dominated convergence gives the series.
+\end{proof}
+
+\section{Count variances: proof of the inequality}
+\begin{lemma}[Transport]\label{transport}
+Let $P'$ be a law on the sets $A\subset\{0,\dots,N-1\}$ with $r$ elements. Then $P'$ and $Q_r$ have a coupling in which the mean number of sites where the two differ is at most $\sqrt{2N\KL(P'\|Q_r)}$.
+\end{lemma}
+\begin{proof}
+More generally let $\mu_W$ be the determinantal process of the orthogonal projection to a subspace $W$ of $\mathbb C^n$. If $w$ is a unit vector in $\wedge^{\dim W}W$, then $\mu_W(A)=|w_A|^2$ for the coordinates $w_A$ of $w$.
+
+\emph{Nested subspaces.} Let $W\subset W'$ with $\dim W'=\dim W+1$, and let $u\in W'$ be a unit vector orthogonal to $W$. We claim that $\mu_W$ and $\mu_{W'}$ have a coupling in which the first set is contained in the second. Contraction with $u$ maps $u\wedge w$ to $w$ and has norm at most $1$. The coordinate $w_A$ of the image depends only on the coordinates of $u\wedge w$ at sets that contain $A$. So for each family $\mathcal A$ of sets, $\mu_W(\mathcal A)$ is at most the measure under $\mu_{W'}$ of the family of all sets of size $\dim W'$ that contain a member of $\mathcal A$. By Hall's theorem with weights this is sufficient for the coupling.
+
+\emph{One revealed bit.} Let $e$ be the first unit vector of $\mathbb C^n$. If both values of the first bit have positive probability under $\mu_W$, then the conditional law of the other bits is $\mu_{W\cap e^\perp}$ if the bit is $1$, and that of the projection of $W$ to $e^\perp$ if it is $0$. The first of these spaces is contained in the second one with codimension $1$. So these two laws have a coupling with one difference. If the bit is determined, the remaining bits again form a process of this kind.
+
+\emph{Concentration.} Let $f$ be a function of sets that changes by at most $1$ when one site is changed. Reveal the bits of $Q_r$ one after another. At each step the two possible values of the conditional mean of $f$ differ by at most $2$. By Hoeffding's lemma, $\log\E_{Q_r}e^{t(f-\E_{Q_r}f)}\le Nt^2/2$ for real $t$. By the variational formula for relative entropy, $\E_{P'}f-\E_{Q_r}f\le\frac1t\big(\KL(P'\|Q_r)+\frac{Nt^2}2\big)$ for $t>0$, and the best $t$ gives $\sqrt{2N\KL(P'\|Q_r)}$. The claim follows from the duality theorem for optimal transport.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{bound}]
+We may assume $\cE(X)<\infty$. Take $N$ from the sequence in Lemma~\ref{energy}. By \eqref{identity} and since $H(P)/N\to\rate(X)$,
+\[
+ \frac1N\KL(P\|Q)\longrightarrow\cE(X)-\rate(X).
+\]
+Apply Lemma~\ref{transport} to the conditional laws of $P$ given $R=r$. As $R$ has the same law under $P$ and $Q$, the relative entropy $\KL(P\|Q)$ is the mean of the conditional ones. So by the Cauchy--Schwarz inequality $P$ and $Q$ have a coupling in which the mean proportion of different sites is at most $\sqrt{2\KL(P\|Q)/N}$.
+
+Continue the two coupled words periodically with period $N$ and shift both by the same uniformly random element of $\{0,\dots,N-1\}$. This gives a stationary pair $(X',Y')$, and $\P(X'_0\ne Y'_0)$ is the mean proportion above. Pass to a weakly convergent subsequence. A window of fixed length $m$ meets the seam of $X'$ with probability at most $m/N$ and otherwise has the law of a window of $X$. So $X'$ converges to $X$. The process $Y'$ is a mixture of the cyclic processes $Q_r$, which are invariant under cyclic shifts, with the random parameter $r=R$. Since $V_N/N^2\to0$, $R/N\to p$ in probability. The entries of the kernel of $Q_r$ are the sums $\frac1N\sum_{a<r}e^{2\pi iaj/N}$, which converge for $r/N\to p$ to $\int_0^pe^{2\pi ixj}\,dx=e^{\pi ipj}K(j)$. The phases cancel in the determinants. So $Y'$ converges to $S_p$. The limit is a stationary joint realization of $X$ and $S_p$, and
+\[
+ \bar d(X,S_p)^2\le\lim\frac2N\KL(P\|Q)=2(\cE(X)-\rate(X)).
+\]
+\end{proof}
+
+\section{Count variances: entropy of the sine process}
+By \eqref{bound}, $\rate(S_p)\le\cE(S_p)$, and by Lemma~\ref{energy} it remains to show that $\rate(S_p)$ is at least the series in \eqref{series}. Let $r=\lfloor pN\rfloor$, let $c_j$ be the entry of the kernel of $Q_r$ at two sites with difference $j$, and let $\ell_j$ be as above. Two sites with difference $j$ are both occupied with probability $(r/N)^2-|c_j|^2$ under $Q_r$, and $\sum_{j=1}^{N-1}|c_j|^2=\frac rN-(\frac rN)^2$ since the kernel is a projection. So \eqref{vandermonde} and $\sum\ell_j=\log N$ give
+\[
+ \frac{H(Q_r)}N=\frac rN\log N-\sum_{j=1}^{N-1}\Big(\frac{r^2}{N^2}-|c_j|^2\Big)\ell_j=\sum_{j=1}^{N-1}|c_j|^2\log\Big(2N\sin\frac{\pi j}N\Big).
+\]
+The terms for $j$ and $N-j$ are equal, and for $j\le N/2$ we have $|c_j|=\frac{|\sin(\pi rj/N)|}{N\sin(\pi j/N)}\le\frac1{2j}$. By dominated convergence the sum tends to the series in \eqref{series}. On the other hand, divide the cycle into blocks of length $m$ and a rest. By subadditivity and since $Q_r$ is invariant under cyclic shifts, $H(Q_r)/N$ is at most $\frac1m$ times the entropy of a block, up to an error $O(m/N)$. The law of a block converges to that of $S_p$. So the series is at most $\frac1mH(S_p|_{\{1,\dots,m\}})$ for every $m$, and hence at most $\rate(S_p)$.\pmark
+
+
+\section{The upper bound: revelation and nested sets}
+Sections 10 to 15 prove the right inequality in Theorem~\ref{pairs}. All double sums are ordered unless otherwise specified. The symbols $\lesssim$ and $\asymp$ allow absolute multiplicative constants, with subscripts for dependence on fixed parameters. We use $\|\cdot\|$ for the operator norm and $\|\cdot\|_F$ for the Frobenius norm.
+
+Drop deterministic coordinates. They contribute nothing, and their off-diagonal entries vanish by $K^2\le K$. Put $a_i=x_i(1-x_i)$, $d_{ij}=|K_{ij}|^2$ for $i\ne j$ and $d_{ii}=0$. By Lemma~\ref{onepair}
+\begin{equation}\label{P:2}
+ \Phi:=\sum_{i,j}d_{ij}\log(1+d_{ij}/(a_i a_j))\asymp I_2 .
+\end{equation}
+If $\Phi=0$, then $K$ is diagonal and the bits are independent. Henceforth $\Phi>0$.
+
+\lead{Outline.} We expose coordinates adaptively. A reveal can increase the dependence of the survivors. We control the sum of the incident weights at the times of exposure, always measured in the largest active set. The expectation of this sum is denoted by $R$.
+
+Section 11 gives the bounds for one step. The energy pays for the pivot except for triangles through it. We weight the labels between adjacent levels by one half. This creates a definite loss in a fourth trace exactly where a triangle can disappear on passing to the smaller set. Section~12 combines these bounds to give $\Phi+R=O(L\Phi)$ for $L=1+\log_+(s/\Phi)$. The strictest set runs for time $L$. Successively relaxing the tolerance keeps the mass left over small without multiplying the cost by $L$ again. Sections 13 to 15 bound the entropy by $O(\Phi+R)$. A label removed from the largest set is frozen, but it still receives updates. Keeping its \emph{current} probability in the denominators of the edges makes the estimate uniform even after a large posterior jump.
+
+\lead{Revelation.} We reuse $K,d$ for the current conditional kernel and edges on
+\emph{all} unrevealed labels. Designate an initially rarer outcome per
+bit, fixing ties. Its current probability is $p_i$, its initial
+probability $y_i$, and $v_i=p_i(1-p_i)$. The weights $a_i$ stay
+fixed. Revealing an interior bit $k$ changes surviving entries by \[
+ h_{ij}=Z K_{ik}K_{kj},\qquad
+ Z=-1/K_{kk}\ \text{on inclusion},\qquad Z=1/(1-K_{kk})\ \text{on exclusion}.
+\] Inclusion follows by Schur complementation in each inclusion minor.
+Subtracting that joint probability from the unrestricted one gives
+exclusion by affinity of a determinant along a rank-one perturbation.
+Schur complementation in $K$ or $I-K$ preserves the respective lower
+bound, and monotonicity gives the opposite bound. Thus, conditionally on
+the past and the pivot identity, \begin{equation}\label{P:3}
+ \mathbb E_k Z=0,\quad\mathbb E_k Z^2=1/v_k,\quad
+ p_i'=p_i\pm Z d_{ik},\qquad \sum_j d_{ij}\le v_i\le p_i.
+\end{equation} The row inequality is the diagonal of $K^2\le K$. Each branch
+probability times $|Z|$ is one.
+
+Write \[
+ z_{ij}=d_{ij}/(a_i a_j),\quad w_{ij}=d_{ij}\log(1+z_{ij}),\quad
+ r_i(S)=\sum_{j\in S} w_{ij},\quad W(S)=\sum_{i\in S}r_i(S).
+\] Call $ij$ low for $z_{ij}\le1/16$, high otherwise. A set $S$ is
+good at tolerance $\eta$ if for each member \begin{equation}\label{P:4}
+ |p_i-y_i|\le\eta a_i,\qquad r_i(S)\le\eta^2a_i.
+\end{equation} For small $\eta$, $|v_i-a_i|\le\eta a_i$, $a_i/2\le p_i\le3a_i$
+and $1-p_i\ge1/3$. Thus a pivot in $S$ has $|Z|\le2/a_k$,
+$\mathbb E_k|Z|^l\lesssim_l a_k^{1-l}$ for $l\ge2$, and $|Z|\le3$
+on the designated common branch.
+
+Set $L=1+\log_+(s/\Phi)$, $m=\lceil\log_2 L\rceil$,
+$\eta_j=c2^{-j}$ for $0\le j\le m$, with $c$ a sufficiently small
+absolute constant. Maintain $S_0\supseteq\cdots\supseteq S_h$ in
+phases $h=m,m-1,\ldots,0$ of lengths \[
+ T_m=L,\qquad T_h=4(h+1)\quad(h<m).
+\] Start all sets full. Sweep from level zero inward, intersecting each
+set with its parent when present and deleting individual violators of
+\eqref{P:4} at tolerance $\eta_j$ until good, using fixed ties. In phase $h$
+only $P=S_h$ is eligible. Each member rings independently at rate one.
+At a ring reveal the pivot, remove it everywhere and update every
+survivor. On its designated rare branch immediately delete from each
+maintained set every old high neighbor of the pivot in that set. Repeat
+the sweep, never readmitting a deleted label to that level. At phase end
+forget just the innermost set and restart clocks. Empty phases may run
+to their end. Only a nonpivot exit from $S_0$ freezes a label.
+
+Use $[Y]=\mathbb E\int Y\,dt$ with phase restrictions indicated by
+subscripts. A predictable charge at a ring has expected sum equal to the
+bracket of its sum over $k\in P$. With $n$ eligible labels the next
+ring at a particular label has density $e^{-nt}$ up to the phase
+boundary, equal to the probability of still waiting at $t$. Iteration
+gives the identity, also for conditional mean charges. There are
+finitely many reveals and possible conditional states. Define \[
+ R=[\sum_{k\in P}r_k(S_0)],\qquad Q=\Phi+R.
+\]
+
+\section{The upper bound: a single pivot}
+
+Work in any good $S$ containing $k$ and suppress $S$ in row sums.
+Write $s_{ij}=\sqrt{a_i a_j}$ and define real symmetric matrices \[
+ M_{ij}=s_{ij}z_{ij},\qquad B_{ij}=s_{ij}(1-e^{-z_{ij}}),\qquad
+ V=\operatorname{tr}B^4,\qquad g_k=(\rho B^4-B^5)_{kk},\quad \rho=1+\eta .
+\] Both norms are at most $\rho$ by \eqref{P:3}, since multiplying by the
+positive vector $(\sqrt{a_i})$ gives at most $\rho$ times that
+vector componentwise (conjugate to a row sum bound). Hence $g_k\ge0$.
+Also \begin{equation}\label{P:5}
+ (B^2)_{ii}\lesssim r_i,\qquad |(G^l)_{ij}|\lesssim\eta^2s_{ij}
+ \quad(l=2,3)
+\end{equation} for every principal compression $G$ of $B$, by
+$(1-e^{-t})^2\lesssim t\log(1+t)$ and Cauchy on the endpoint rows.
+
+Let $\Delta W$ include pivot removal and update, and $\Delta_*W$
+also include immediate deletions. For traces zero the pivot row and
+column of $B$ to get $U$. Form $U+E$ from the updated entries
+except that entries touching immediate deletions keep their values in
+$U$. This padding lets us estimate trace losses separately. Take any
+diagonal $\Lambda$ of weights in $[0,1]$ chosen before the branch,
+with $\Lambda_{kk}=1$. Put $B^\lambda=\Lambda B\Lambda$,
+$U^\lambda=\Lambda U\Lambda$, $E^\lambda=\Lambda E\Lambda$ and
+$g_k^\lambda=((B^\lambda)^4(\rho I-B^\lambda))_{kk}\ge0$. We claim \begin{equation}\label{P:6}
+ \mathbb E_k\Delta W\le C r_k,\qquad
+ \mathbb E_k\Delta_*W\le-r_k+C(B^3)_{kk},
+\end{equation} \begin{equation}\label{P:7}
+ \mathbb E_k\bigl(\operatorname{tr}(U^\lambda+E^\lambda)^4-
+ \operatorname{tr}(B^\lambda)^4\bigr)\le-4g_k^\lambda+C\eta r_k.
+\end{equation} The triangle in \eqref{P:6} must be retained for the comparison below. For
+any column $k$ the crucial consequence of $B\le\rho I$ is \begin{equation}\label{P:8}
+ g_k^\lambda\ge\rho\|(I-\Lambda^2)^{1/2}(B^\lambda)^2 e_k\|_2^2,
+\end{equation} where $e_k$ is the coordinate vector. Indeed sandwich
+$\rho I-B^\lambda\ge\rho(I-\Lambda^2)$ between copies of
+$(B^\lambda)^2$.
+
+\lead{Energy.} Abbreviate $a=a_k$, $r=r_k$, $d_i=d_{ik}$ and let $N,H$ be low
+and high neighbors, excluding $k$. The function $t\log(1+t)$
+controls $t^2$ on low inputs, $1+t$ on high inputs, and
+$\log^2(1+t)$ everywhere up to absolute factors. Hence \[
+ A_N=\sum_N d_i^2/a_i\lesssim ar,\qquad
+ \sum_H d_i\lesssim r,\qquad \sum_H a_i\lesssim r/a.
+\] For symmetric nonnegative $T$ with $\sum_j a_j T_{ij}\le b$,
+averaging the squares of $d_i/a_i,d_j/a_j$ gives \begin{equation}\label{P:9}
+ \sum_{i,j\in N} T_{ij}d_i d_j\le b A_N.
+\end{equation}
+
+For $f_b(w)=|w|^2\log(1+|w|^2/b)$, $b>0$, the real differential on
+$\mathbb C$ satisfies, with $c_0=2e^5$, \begin{equation}\label{P:10}
+ f_b(w+h)-f_b(w)-Df_b(w)[h]\le
+ |h|^2\{\log(1+c_0|w|^2/b)+\log(1+c_0|h|^2/b)\}.
+\end{equation} Indeed for $t=|w|^2/b$ the largest eigenvalue of half the Hessian
+is $\log(1+t)+t/(1+t)+2t(2+t)/(1+t)^2\le\log(1+e^5t)$, since
+$\log(1+(e^5-1)u)\ge5u$ for $u=t/(1+t)$. Integrate on the segment
+and use $|w+\lambda h|^2\le2(|w|^2+|h|^2)$. If the new entry is
+discarded, replacing $f_b(w+h)$ by zero only improves this upper
+bound. Thus the same differential cancels across outcomes.
+
+Apply \eqref{P:10} with $b=a_i a_j$. Pivot removal loses $2r$. The first
+logarithm costs at most a constant times
+$\sum d_i d_j\log(1+z_{ij})/a$ over surviving indices before
+deletions.
+
+\begin{itemize}
+\item
+  For two low legs and low $ij$, comparison of $1-e^{-t}$ with $t$
+  gives at most $C(B^3)_{kk}$. For high $ij$ use \eqref{P:9} with $T=z$
+  restricted to high edges, of weighted row sums $O(\eta^2)$ by \eqref{P:4}.
+\item
+  For $i\in H,j\in N$,
+  $\sum_N a_j z_{jk}\log(1+z_{ij})\lesssim\eta^2$ by weighted Cauchy
+  and \eqref{P:4}. Sum against $d_i$ and include the reverse orientation.
+\item
+  For two high legs and low $ij$ the cost is $O(r^2/a)$. For high
+  $ij$ bound the log by
+  $\log(1+z_{ik})+\log(1+z_{jk})+z_{ij}/(z_{ik}z_{jk})$ by multiplying
+  out the first two factors. The logs cost $O(r^2/a)$, and the last
+  summand after weighting is $a d_{ij}$. Its sum is
+  $O(a\eta^2\sum_H a_i)$.
+\end{itemize}
+
+On two low legs the second logarithm costs $O(A_N^2/a^3)$ by
+$\log(1+t)\le t$ and the fourth moment of $Z$. With a high leg
+$i$, for the immediate-deletion bound we can drop the second log on
+the rare branch by using $-f_b(w)-Df_b(w)[h]\le4|h|^2\log(1+|w|^2/b)$
+there, from $-|w|^2+4|w||h|\le4|h|^2$. On the common branch
+$|h_{ij}|^2\lesssim d_i d_j$ and
+$|h_{ij}|^2/(a_i a_j)\lesssim a z_{jk}$ since $d_i\le v_i$. This
+costs $O(r\sum_H d_i)$. Without deletions use
+$|h_{ij}|^2/(a_i a_j)\le4z_{ik}z_{jk}$, splitting the log into a
+constant times the two input logs, for $O(r\sum_j d_j/a)=O(r)$. Before
+deletion use $(B^3)_{kk}\le\rho(B^2)_{kk}\lesssim r$ by the norm
+bound. Through immediate deletion retain the triangle and use
+$r\le\eta^2 a$ to absorb $O(\eta^2r)$ into the loss of $2r$. This
+gives both parts of \eqref{P:6}.
+
+\lead{Trace fluctuations.} Write $G=U^\lambda$ and in this step alone abbreviate
+$E^\lambda$ by $E$. We show \begin{equation}\label{P:11}
+ \|E\|_F^2\lesssim\eta^2\ \text{on each branch},\qquad
+ \mathbb E_k\|E\|_F^2\lesssim r,\qquad
+ \mathbb E_k\|GE\|_F^2\lesssim\eta r.
+\end{equation} Write $H_0$ for the off-diagonal part of $K_S$,
+$D_u=\operatorname{diag}(u_i)$ with
+$u_i=\Lambda_{ii}K_{ik}/\sqrt{a_i}$ on low neighbors and zero
+elsewhere. The raw first variation of $\Lambda M\Lambda$ on two low
+legs is $J=2Z\operatorname{Re}(D_u^*H_0D_u)$, since the real part is unchanged by
+conjugating the product. By \eqref{P:9} with $T=z$,
+$\|J\|_F^2\lesssim Z^2 A_N$.
+
+The map $f(w)=1-e^{-|w|^2}$ has gradient $2we^{-|w|^2}$ and Hessian
+$e^{-|w|^2}(2I-4ww^\top)$ in real coordinates. For distinct low
+neighbors apply Taylor at $K_{ij}/s_{ij}$ and multiply back by
+$\Lambda_{ii}\Lambda_{jj}s_{ij}$. Dropping weights at most one from
+the error bound gives \[
+ |(E-J)_{ij}|^2\lesssim z_{ij}\min(1,z_{ij})^2 |h_{ij}|^2+
+ |h_{ij}|^4/s_{ij}^2.
+\] This sums to $O(Z^2\eta^2 A_N+Z^4 A_N^2)$ by \eqref{P:9}, since
+$t\min(1,t)^2\lesssim t\log(1+t)$. Rare high-leg entries have zero
+change. On common high-low pairs use the same bound for $E$ with first
+coefficient $\min(1,z_{ij})$ from the gradient. Here
+$\sum_N d_j\min(1,z_{ij})\lesssim a\eta^2$ by weighted Cauchy and \eqref{P:4},
+so the first part costs $O(a\eta^2 r)$ and the quartics $O(r A_N)$
+by $d_i/a_i\lesssim1$. Common high-high pairs cost $O(r^2)$ by
+bounded gradient. Using the branch bounds and moments of $Z$ gives the
+first two parts of \eqref{P:11} and $\mathbb E_k\|E-J\|_F^2\lesssim\eta^2 r$.
+
+For the last part retain the complex phases. Trace Cauchy applied to
+$(GD_u^*)(H_0D_u)$ gives \[
+ \|GD_u^*H_0D_u\|_F^2\le
+ \|D_u G^2D_u^*\|_F\,\|D_u^*H_0^2D_u\|_F
+\] since the two Gram matrices of $H_0D_u$ have equal Frobenius norms.
+For $T=G,H_0$ the corresponding squared factor is at most
+$\sum_i |u_i|^4(T^4)_{ii}$ by averaging $|u_i|^4$ and $|u_j|^4$
+against $|(T^2)_{ij}|^2$. Now $-I\le H_0\le I$ by subtracting the
+diagonal, so $(H_0^4)_{ii}\le(H_0^2)_{ii}\le v_i$, while
+$(G^4)_{ii}\lesssim\eta^2 a_i$ by \eqref{P:5}. The product is $O(\eta A_N)$.
+Real $G$ commutes with taking real parts. Averaging $Z^2$ and using
+the error estimate proves \eqref{P:11}.
+
+\lead{Mean of the clipped entries.} Return to the unweighted $E$. Take $T=\Lambda (U^\lambda)^3\Lambda$,
+which satisfies the entry bound \eqref{P:5} by nonnegativity and has bounded
+norm. We need the estimate \begin{equation}\label{P:12}
+ |\operatorname{tr}(T\mathbb E_k E)-(BTB)_{kk}|\lesssim\eta r.
+\end{equation} On distinct low neighbors the raw mean increment of $M$ is
+$d_i d_j/(v_k s_{ij})$. The Hessian of $f(w)-|w|^2$ is
+$O(\min(1,|w|^2))$ by the formula above. The first derivative cancels
+in expectation. Along the normalized segment the Hessian is
+$O(\min(1,z_{ij})+|h_{ij}|^2/s_{ij}^2)$. Contracting with
+$|T_{ij}|\lesssim\eta^2 s_{ij}$ leaves total error at most \[
+ C\eta^2\left(\sum_{i,j\in N}\min(1,z_{ij})d_i d_j/v_k+A_N^2/a^3\right)
+ \lesssim\eta^2r
+\] by \eqref{P:9}. Adding the fictitious raw diagonal costs
+$O(\eta^2 A_N/v_k)$ since $a_i\le1$.
+
+For $i\in H$ only the common branch changes. Taylor with bounded
+Hessian and gradient bounded by $2|w|$ gives absolute contracted cost
+over $j$ at most \[
+ C\eta^2\left(\sqrt{a_i d_i}\sum_j\sqrt{a_j z_{ij}d_j}+d_i\sum_j d_j\right)
+ \lesssim\eta^2(\sqrt{a_i d_i a}+a d_i)\lesssim\eta^2d_i
+\] by \eqref{P:3} and $d_i>a_i a/16$. Inserting raw means on high legs
+including diagonals costs
+$O(\eta^2\sum_H d_i\sum_j d_j/v_k)=O(\eta^2r)$. The full raw
+contraction is $(a/v_k)(MTM)_{kk}$. The weighted column sums
+$\sum_i\sqrt{a_i} M_{ik}$ and $\sum_i\sqrt{a_i}(M-B)_{ik}$ are
+$O(\sqrt a)$ and $O(r/\sqrt a)$ respectively by \eqref{P:3} and
+$t-1+e^{-t}\lesssim t\log(1+t)$. Thus \eqref{P:5} permits both replacements by
+$B$ at cost $O(\eta^2 r)$. Removing $a/v_k$ costs $O(\eta r)$ by
+bounded $\|T\|$ and \eqref{P:5}. This proves \eqref{P:12}.
+
+\lead{Closing the trace estimate.} For $G=U^\lambda$, $X=\|GE^\lambda\|_F$, $Y=\|E^\lambda\|_F$,
+cyclicity and Frobenius Cauchy bound the six quadratic, four cubic and
+one quartic terms of the fourth trace expansion by $6X^2+4XY^2+Y^4$ in
+absolute sum. For example
+$|\operatorname{tr}(GE^\lambda GE^\lambda)|\le X^2$ and
+$|\operatorname{tr}(G(E^\lambda)^3)|\le XY^2$. By \eqref{P:11} their expected
+cost is $O(\eta r)$ since $\mathbb E_k Y^4\lesssim\eta^2 r$.
+Removing $k$ loses exactly
+$4((B^\lambda)^4)_{kk}-2((B^\lambda)^2)_{kk}^2$ by counting closed
+walks through $k$ and subtracting the two possible opposite repeats
+(adjacent repeats have zero weight). The linear term is
+$4\operatorname{tr}(G^3 E^\lambda)=4\operatorname{tr}(TE)$ by
+cyclicity, with $T$ from the previous step. By \eqref{P:12} its expectation is \[
+ 4(BTB)_{kk}+O(\eta r)
+ =4(B^\lambda G^3 B^\lambda)_{kk}+O(\eta r)
+ \le4((B^\lambda)^5)_{kk}+O(\eta r).
+\] Here the equality uses unit weight at $k$, and the inequality uses
+entrywise nonnegativity. Both $((B^\lambda)^2)_{kk}^2$ and
+$(\rho-1)((B^\lambda)^4)_{kk}$ are $O(\eta r)$ by \eqref{P:5} and the norm
+bound. This proves \eqref{P:7}. The weights were held fixed throughout the
+update.
+
+\section{The upper bound: integration over the nested sets}
+
+Use $B_j,V_j$ for $B,\operatorname{tr}B^4$ at level $j$ and let
+$P$ also denote the matrix including eligible columns into the set in
+question. Write \[
+ D_j=\Phi+\eta_j R,\qquad Z_0=[\sum_{k\in P}(B_0^3)_{kk}].
+\] The level exists through phases $h\ge j$. All bounds include the
+initial sweep.
+
+For actual updated entries every sequential nonpivot deletion loses
+$2r_i$ at that instant. The first bound in \eqref{P:6} thus gives, separately
+for each level, \begin{equation}\label{P:13}
+ \sup_t\mathbb E W(S_j)+\mathbb E\sum_{\rm deletions}r_i(S_j)\lesssim Q.
+\end{equation} Indeed $r_k(S_j)\le r_k(S_0)$ and the initial energy is $\Phi$.
+Separately, the second bound in \eqref{P:6} on the outer level gives \begin{equation}\label{P:14}
+ R\le\Phi+C Z_0.
+\end{equation}
+
+First apply \eqref{P:7} with all weights one. Initially $\|B\|\le1$ by \eqref{P:3} and
+$\operatorname{tr}B^2\lesssim\Phi$ by \eqref{P:5}. For traces start each
+update with the padded matrix, delete immediate rows first, then use
+actual entries. Deletions decrease the trace by nonnegativity of closed
+walk weights. Hence $\sup_t\mathbb E V_j\lesssim D_j$ over the
+lifetime of level $j$.
+
+\lead{Weighted comparison of adjacent levels.} For $h>j$ let
+$F=S_j\setminus S_{j+1}$ and give $F$ weight $1/2$ and $S_{j+1}$
+weight one in $B_j$. Every eligible pivot has weight one. After the
+padded update, deletions from the parent remove vertices, and exits from
+the child that remain in the parent decrease weights. Both operations
+only decrease the weighted fourth trace. Across phase boundaries this
+weighting persists until just before forgetting $S_{j+1}$, when we
+stop this estimate. In particular no increase to unit weight is charged.
+Telescoping \eqref{P:7} with \eqref{P:8} gives \begin{equation}\label{P:15}
+ [\|\Pi_F(B_j^\lambda)^2 P\|_F^2]_{h>j}\lesssim D_j,
+\end{equation} where $\Pi_F$ projects onto the difference rows. There is one
+initial trace for this entire interval, bounded by the initial
+unweighted trace. Explicitly, \eqref{P:7} gives
+$4[\sum_{k\in P}g_k^\lambda]_{h>j}\le C\Phi+C\eta_j R$ at this level,
+while \eqref{P:8} bounds each $g_k^\lambda$ below by $3\rho/4$ times the
+squared projected column norm. This is separate from the all-unit
+estimate.
+
+For $k\in P$ the difference of triangle sums counts walks with at
+least one of the two intermediate vertices in $F$. By symmetry and
+nonnegativity, \[
+ 0\le (B_j^3)_{kk}-(B_{j+1}^3)_{kk}
+ \le2\sum_{i\in F}(B_j)_{ik}(B_j^2)_{ik}
+ \le16\sum_{i\in F}(B_j)_{ik}((B_j^\lambda)^2)_{ik}.
+\] Each two-step path has endpoint factor $1/2$ and intermediate
+factor at least $1/4$. Thus \eqref{P:5}, \eqref{P:15} and Cauchy on rows, pivots, time
+and probability give \begin{equation}\label{P:16}
+ [\sum_{k\in P}((B_j^3)_{kk}-(B_{j+1}^3)_{kk})]_{h>j}
+ \lesssim\sqrt{R D_j}.
+\end{equation} This holds even when only a small fraction of the child can ring.
+
+In phase $h$ the innermost triangle sum is the full trace
+$\operatorname{tr}B_h^3\le\sqrt{\operatorname{tr}B_h^2\,V_h}$. Its
+first factor under the root is at most $C\sum_{k\in P}r_k(S_0)$.
+Telescoping triangles down to this level in each phase and applying
+Cauchy again yields \[
+ Z_0\lesssim\sqrt{R\sum_h T_hD_h}+\sum_{j<m}\sqrt{R D_j}
+ \lesssim \sqrt{RL\Phi}+\sqrt c\, R+m\sqrt{R\Phi}.
+\] Indeed $\sum T_h\lesssim L$, $\sum T_h\eta_h\lesssim c$,
+$\sum_j\sqrt{\eta_j}\lesssim\sqrt c$ by geometric summation and
+$m^2\lesssim L$, including $m=0$. Choose $c$ small in \eqref{P:14} and use
+Young's inequality on $\sqrt{RL\Phi}$. We have proved \begin{equation}\label{P:17}
+ Q=\Phi+R\lesssim L\Phi.
+\end{equation} All constants here are uniform for sufficiently small $c$, so it
+may be further decreased below.
+
+\section{The upper bound: the remaining mass}
+
+Write $b_i(p)=p\log(p/y_i)-p+y_i$. At a pivot $k\ne i$, for
+$p_i>0$ the conditional mean increment equals
+$\mathbb E_k[p_i g_0((p_i'-p_i)/p_i)]$ by centering. By \eqref{P:3} and the
+scalar bound \eqref{scalar} this is at most \begin{equation}\label{P:18}
+ C d_{ik}\log(1+2d_{ik}/(p_i a_k)),
+\end{equation} since each branch probability cancels $|Z|$. Zero rows stay zero.
+At each level separately, stop each member's scalar value just before
+its own exposure, just after the update on nonpivot deletion, or at the
+end of the level, whichever comes first. Initial deletions have value
+zero. While live, $p_i\ge a_i/2$ before the step, so the sum of \eqref{P:18}
+over other members is $O(r_k(S_j))$. Telescoping live plus stopped
+values proves that the expected sum of stopped values is $O(R)$ per
+level, including any overshoot.
+
+At a diagonal violation $a_i\lesssim\eta_j^{-2} b_i(p_i)$ since
+$b_i(p)\ge(p-y_i)^2/(2\max(p,y_i))$ by integrating $b_i''(p)=1/p$,
+and $b_i$ increases away from $y_i$ on either side. Evaluate at the
+threshold. At a row violation $a_i\le\eta_j^{-2}r_i$. Immediate
+deletions have conditional expected weight at most
+$p_k\sum_{i:\,ik\ {\rm high},\,i\in S_j}a_i\lesssim r_k(S_j)$ by the first bounds of the energy step.
+Thus \eqref{P:13} and the scalar bound pay $O(\eta_j^{-2}Q)$ in expectation
+for direct nonpivot removals. Each inherited removal traces to one at
+some level $l\le j$, and
+$\sum_{l\le j}\eta_l^{-2}\lesssim\eta_j^{-2}$. The same bound holds
+including inherited removals.
+
+Within phase $h$ each initial member surviving in $S_h$ must avoid
+its clock, of probability $e^{-T_h}$. At transition to $h-1$, newly
+eligible weight comes only from nonpivot removals at level $h$ and is
+attenuated by at least the next phase of length $4h$. Iterating
+conditional expectations gives final expected active weight at most \[
+ s e^{-L}+C Q\sum_{h=1}^m\eta_h^{-2}e^{-4h}\lesssim_c Q .
+\] Here $s e^{-L}\le\Phi$. Frozen original weight costs $O_c(Q)$ by
+level zero. Thus $\mathbb E\sum_{\rm unrevealed}a_i\lesssim_c Q$ at
+the end. To control the remaining $p_i$ it suffices to continue the
+scalar estimates after freezing, since $p_i\lesssim a_i+b_i(p_i)$
+(split at $p_i=e^2y_i$).
+
+\section{The upper bound: edges with frozen endpoints}
+
+Let $A=S_0$ and let $F$ now denote all frozen labels. For a fixed
+small $\beta\in(0,1)$ put \[
+ C_A=\sum_{i\in F,j\in A}d_{ij}\log(1+d_{ij}/(\beta p_i a_j)),\qquad
+ C_F=\sum_{i,j\in F}d_{ij}\log(1+d_{ij}/(\beta^2p_i p_j)).
+\] Zero probability rows have zero edges and contribute zero throughout.
+At a particular eligible pivot $k$ write $a=a_k$, $d_i=d_{ik}$,
+$r=r_k(A)$, $e_k=r/a$ and for frozen $i$ put \[
+ q_i=d_i/(p_i a),\qquad S_k^*=\sum_{i\in F}d_i\log(1+q_i/\beta).
+\] Here $S_k^*$ is the column lost from $C_A$ on revealing $k$. We
+prove, before any freezes, \begin{equation}\label{P:19}
+ \mathbb E_k\Delta C_A\le-\gamma S_k^*+C_\beta r,\qquad
+ \mathbb E_k\Delta C_F\lesssim_\beta S_k^*
+\end{equation} for some absolute $\gamma>0$. These are bounds at a single pivot,
+even if other active columns cannot ring.
+
+\lead{Moving a denominator.} Fix frozen $i$, abbreviate $p=p_i$, $d=d_i$, $q=q_i$. Use either
+surviving active endpoints $j$ with $b_j=\beta p a_j$, or other
+frozen endpoints with $b_j=\beta^2 p p_j$. Omit zero rows. Write \[
+ R_i=\sum_j (d_j/v_k)\log(1+c_0d_{ij}/b_j).
+\] After the entries update, the expected increase from replacing
+$b_j$ by $b_j(p_i'/p)^l$, $l=1,2$, is at most $l d$, and for
+$q\le1/4$ at most \begin{equation}\label{P:20}
+ C d\bigl(q+\sqrt{qR_i}\bigr)
+\end{equation} with $C$ independent of $\beta$. Indeed only a decrease of $p$
+can cost anything. The new row sum bounds its cost by
+$l p_i'\log(p/p_i')\le l(p-p_i')$, taken as zero at $p_i'=0$ for the
+log product. Averaging the decreasing branch gives the coarse bound.
+
+For the finer bound $u=(p_i'-p)/p$ is centered and $|u|\le2q\le1/2$.
+Taylor in $u$ at zero for $d'_{ij}\log(1+d'_{ij}/(b_j(1+u)^l))$
+gives linear term $-lu G_{b_j}(K_{ij}+h_{ij})$ with
+$G_b(w)=|w|^4/(b+|w|^2)$, and summed remainder $O(u^2p_i')$. Indeed
+the first derivative is $-l (d'_{ij})^2/((1+u)(b_j(1+u)^l+d'_{ij}))$,
+whose derivative is $O(d'_{ij})$ on this interval. Subtract the old
+$G$ in expectation. Writing $G_b(w)=b\,\psi(|w|^2/b)$ gives
+$\psi'(t)=1-(1+t)^{-2}$, $\psi''(t)=2(1+t)^{-3}$. Thus the Hessian
+is bounded and the gradient is $O(|w|\min(1,|w|^2/b))$. The sum of
+absolute changes in $G$ is at most \[
+ C\left(|Z|\sqrt{d p v_k R_i}+|Z|^2 d v_k\right)
+\] by Cauchy, \eqref{P:3} and $\min(1,t)^2\lesssim\log(1+c_0t)$. Multiply by
+$|Z|d/p$, use $\mathbb E_k|Z|^3\le2/(a v_k)$ and
+$\mathbb E_k u^2 p_i'\lesssim d^2/(p v_k)$. This proves \eqref{P:20}.
+
+When both endpoints change, for positive posterior ratios $x,y$ use
+$1+t/(xy)\le\sqrt{(1+t/x^2)(1+t/y^2)}$ with $t$ the updated edge
+divided by its old denominator. Taking logs and using symmetry in the
+ordered sum reduces the correction to the $l=2$ estimate. A vanishing
+ratio forces a zero new edge and the term is zero directly.
+
+\lead{Recovering the full mixed column.} Use active endpoints in $R_i$. First keep $p$ fixed. In \eqref{P:10} the
+differential cancels, the first log costs $d R_i$, and the second uses
+$|h_{ij}|^2/b_j\le4(q/\beta)z_{jk}$. Put $\theta=\exp(-4)$. Bound
+its log by $\log(1+\theta q/\beta)+\log(1+4c_0z_{jk}/\theta)$. The
+coefficient of the first term is at most $d\sum_j d_j/v_k\le d$ by the
+\emph{unit coefficient} in \eqref{P:10}. The second costs $O(d e_k)$.
+Including removal of the pivot, this gives at most \begin{equation}\label{P:21}
+ -d\ell(q)+C d(R_i+e_k),\qquad
+ \ell(q)=\log\frac{1+q/\beta}{1+\theta q/\beta}.
+\end{equation} Choose $q_0\in(0,1/4)$ sufficiently small, then $\beta$ small
+enough that $\ell(q_0)\ge2$, possible since the limit is four. The
+derivative of $\ell$ is positive decreasing. For $q\ge q_0$ the
+coarse denominator correction leaves at least $d$ loss. For
+$q\le q_0$ use $\ell(q)\ge2q/q_0$ and $2\sqrt{qR_i}\le q+R_i$ in
+\eqref{P:20}, leaving at least $dq/q_0$ loss up to $C d R_i$. On any fixed
+bounded interval these losses dominate a positive multiple of
+$d\log(1+q/\beta)$.
+
+For unbounded $q$ we need more. When $q>3$ the designated rare
+branch must increase $p$ because $d/p_k>p$. There $p'=p+d/p_k$.
+Use \eqref{P:10} with \emph{new} denominator $\beta p'a_j$ on this branch,
+dropping the nonpositive change of the base value at $K_{ij}$. On the
+common branch use the old denominator and then pay at most $d$ in
+expectation for the decrease. The squared increment divided by the
+denominator in use is now $O_\beta(z_{jk})$ on both branches. Indeed
+on rare use $d/p'\le p_k$ and $|Z|=1/p_k$, while on common
+$d/p\le1$ and $|Z|\le3$. Hence the two logs cost at most
+$dR_i+C_\beta d e_k$.
+
+The old differential cancels across branches. Its mismatch on rare costs
+at most \[
+ C\log(1+2q)\sqrt d\sum_j |K_{ij}||K_{kj}|
+ \lesssim d\,\log(1+2q)/\sqrt q.
+\] In fact the gradient of $f_b(w)$ is $2w(\log(1+t)+t/(1+t))$ for
+$t=|w|^2/b$, with scalar coefficient Lipschitz in $\log t$. Use
+$p'/p\le1+2q$, rare probability times $|Z|$ equal to one, and \eqref{P:3}
+for the row product. For sufficiently large fixed $q$ this error and
+$d$ together cost at most half the removed $d\log(1+q/\beta)$. Use
+\eqref{P:21} up to this cutoff. Summing yields for some $\gamma_0>0$ \begin{equation}\label{P:22}
+ \mathbb E_k\Delta C_A\le-\gamma_0 S_k^*+
+ C_\beta\sum_{i\in F}d_i(R_i+e_k).
+\end{equation}
+
+\lead{Summing the mixed errors.} The $e_k$ part costs $O(r)$ by \eqref{P:3}. Write
+$t_{ij}=d_{ij}/(\beta p_i a_j)$. Uniformly $R_i\lesssim_\beta c$.
+Indeed $R_i\lesssim\sum_j a_j z_{jk}\log(1+c_0t_{ij})$. On low legs
+use Cauchy with $\sum_{\rm low}a_j z_{jk}^2\lesssim e_k\le c^2$ and
+$\log^2(1+c_0t)\lesssim t$, $\sum_j a_j t_{ij}\le1/\beta$. On high
+legs split the log into at most
+$\log(1+z_{jk})+\log(1+c_0 t_{ij}/z_{jk})$. The first costs $O(e_k)$
+and the second $O_\beta(\sqrt{e_k})$ by $\log(1+w)\lesssim\sqrt w$
+and $\sum_{\rm high}a_j z_{jk}\lesssim e_k$. Hence the part of
+$\sum_i d_i R_i$ with $q_i>1$ costs $O_\beta(c S_k^*)$.
+
+For $q_i\le1$ linearize the log from above. The measure
+$\mu_{ij}=p_i a_j t_{ij}$ has row sums at most $p_i/\beta$ and
+column sums at most $v_j/\beta\lesssim_\beta a_j$. On low legs the
+cost is at most \[
+ C a\sum_{q_i\le1,\,jk\ {\rm low}}\mu_{ij}q_i z_{jk}
+ \lesssim_\beta a\left(\sum_{q_i\le1}p_i q_i^2\right)^{1/2}
+ \left(\sum_{jk\ {\rm low}}a_j z_{jk}^2\right)^{1/2}
+ \lesssim_\beta\sqrt{S_k^* r}.
+\] For high legs use $q_i\le1$ and the column bound, for
+$O_\beta(a\sum_{\rm high}a_j z_{jk})=O_\beta(r)$. Young's inequality
+and sufficiently small $c$ after fixing $\beta,\gamma_0$ give the
+first part of \eqref{P:19} with $\gamma=\gamma_0/2$.
+
+\lead{Two frozen endpoints.} Use frozen endpoints in $R_i$. The first log of \eqref{P:10} summed at fixed
+denominators costs \begin{equation}\label{P:23}
+ \sum_i d_i R_i\lesssim a\sum_{i,j\in F} p_i p_j q_i q_j
+ \log(1+C_\beta d_{ij}/(p_i p_j))\lesssim_\beta S_k^*.
+\end{equation} To see the last step, if both $q$'s are at most one, bound the log
+linearly and average their squares. The row bound pays
+$O_\beta(a\sum_{q_i\le1}p_iq_i^2)$. Otherwise by symmetry take
+$q_i>1$ and bound the log by
+$\log(1+q_i)+C_\beta d_{ij}/(p_i p_j q_i)$. The first term uses
+$\sum_j p_j q_j\le v_k/a$. The remainder costs at most \[
+ C_\beta a\sum_{i:q_i>1,j} d_{ij}q_j
+ \le C_\beta a\left(\sum_{q_i>1}p_i+\sum_{q_j>1}p_jq_j\right)
+ \lesssim_\beta S_k^*
+\] by summing over $j$ when $q_j\le1$ and over $i$ otherwise.
+
+The second log uses $|h_{ij}|^2/(\beta^2 p_i p_j)\le4q_iq_j/\beta^2$.
+Split it into a constant times $\log(1+q_i/\beta)+\log(1+q_j/\beta)$,
+then sum the factors $d_i d_j/v_k$ by \eqref{P:3}. For denominator changes
+use the step on moving a denominator with $l=2$, using the coarse bound above $1/4$, and \eqref{P:20}
+with $2\sqrt{q_iR_i}\le q_i+R_i$ below. Equation \eqref{P:23} pays the $R_i$
+terms, and $d_i\min(q_i,1)\lesssim d_i\log(1+q_i/\beta)$ pays the
+rest. This proves \eqref{P:19}.
+
+\lead{Freezes.} At each sequential transfer of $i$ from $A$ to $F$ write $c_i$
+for the column removed from $C_A$. Using actual post-update edges,
+including at immediate freezes, gives \[
+ \Delta C_A\le-c_i+C_\beta(r_i(A)+b_i(p_i)),\qquad
+ \Delta C_F\le C_\beta(c_i+b_i(p_i)).
+\] Indeed the new mixed row comes from active edges, and the two new
+frozen orientations come from the old mixed column. If $p_i\ge a_i/2$,
+changing $a_i$ to $\beta p_i$ multiplies the old log by at most
+$2/\beta$. Otherwise the extra cost per orientation is at most
+$p_i\log(a_i/(\beta p_i))\lesssim_\beta a_i\lesssim b_i(p_i)$ by \eqref{P:3}
+and $p_i<y_i/2$.
+
+Both potentials start at zero before the initial sweep. Telescope first
+$C_A$, using \eqref{P:13}, the stopped scalar estimate of Section~13 and \eqref{P:19}. This
+bounds its expected terminal value, $\mathbb E\sum c_i$ and
+$[\sum_{k\in P}S_k^*]$ by $O(Q)$. Now telescope $C_F$ using those
+bounds. Finally \eqref{P:18} summed over frozen labels costs $O(S_k^*)$ per
+pivot. Thus \begin{equation}\label{P:24}
+ \mathbb E\left[(C_A+C_F)_{\rm end}+\sum_i b_i(p_i^{\rm last})\right]
+ \lesssim Q,
+\end{equation} where the last probability is taken just before exposure or at the
+terminal state if unrevealed. All parameters are now fixed absolute
+constants.
+
+\section{The upper bound: from the transcript to entropy}
+
+Fix the independent clock seeds. At every node, all completions of the
+revealed values induce the same history so far. Hence each leaf is a
+cylinder and under the reference product the remaining coordinates
+retain their original independent marginals. One may define the schedule
+arbitrarily off the support of the true law. Factoring likelihoods along
+the tree, the divergence is the expected sum of binary divergences at
+revelations plus the expected divergence of the terminal conditional law
+against the remaining product. Average this identity over seeds. A
+revealed bit costs at most $C b_i(p_i)$ since its complementary
+centered term is at most $(p_i-y_i)^2/(1-y_i)$ by $\log u\le u-1$,
+and $b_i(p_i)\ge(p_i-y_i)^2/2$.
+
+At a leaf use the designated events, complementing individual bits as
+necessary. For an occurring set $T$ of these events its exact
+probability is bounded above by the probability of inclusion of $T$.
+The latter is a determinant on $T$ with rows of $K$ on inclusion
+labels and rows of $I-K$ on exclusion labels. Indeed multilinearity in
+the exclusion rows, expanding each as identity minus kernel, gives
+inclusion-exclusion. Its diagonal is $p_i$ and off-diagonal squared
+magnitudes are $d_{ij}$. Divide row and column $i$ by $\sqrt{p_i}$
+(zero rows never occur). Hadamard's row norm bound, valid also for this
+possibly non-Hermitian matrix, and $1+\sum u_j\le\prod(1+u_j)$ for
+$u_j\ge0$ give \[
+ \log\P(\text{exactly }T\mid\text{leaf})
+ \le\sum_{i\in T}\log p_i+
+ \tfrac12\sum_{i,j\in T}\log(1+d_{ij}/(p_i p_j)).
+\] The pair inclusion probability is at most $p_i p_j+d_{ij}$ by the
+same determinant. Subtract the product log likelihood and take
+conditional expectation. Using $-\log(1-y_i)\le2y_i$, the result is at
+most \[
+ \sum_i [p_i\log(p_i/y_i)+2y_i]+
+ \tfrac12\sum_{i,j}\left[d_{ij}+d_{ij}\log(1+d_{ij}/(p_i p_j))\right]
+\] over the remainder, with zero rows omitted in the logs. The first sum
+is at most $\sum_i(b_i(p_i)+p_i+2a_i)$, and
+$\sum d_{ij}\le\sum p_i$. The weighted logarithms cost
+$O(W(A)+C_A+C_F)$ by $p_i\ge a_i/2$ on $A$. Applying \eqref{P:13}, Section~13 and
+\eqref{P:24} yields \[
+ D\lesssim Q\lesssim \Phi(1+\log_+(s/\Phi)).
+\] By \eqref{P:2} the log changes by at most an absolute additive constant on
+replacing $\Phi$ by $I_2$. This completes the proof of \eqref{P:1}.\pmark
+
+\section{The logarithm is necessary}
+
+For $n\ge4$ put $u=n^{-1/2}$ and let $U$ be the flat unitary with
+entries $n^{-1/2}\exp(2\pi i j k/n)$, unitary by the geometric sum.
+For each of $n$ directions choose any finite positive weights
+$w_{ib}$ summing to one in that direction. Let $V$ send the $i$th
+basis vector to amplitudes $\sqrt{w_{ib}}$ on its own disjoint group.
+The vertical stack \[
+ T=\begin{pmatrix}\sqrt u\,VU\\ \sqrt{1-u}\,I_n\end{pmatrix}
+\] has orthonormal columns. Take $K=TT^*$. For completeness, the law
+putting mass $|\det T_J|^2$ on each $n$-row set $J$ exists by
+Cauchy--Binet. Its generating polynomial at variables $1+t_i$ is
+$\det(T^*\operatorname{diag}(1+t_i)T)=\det(I+\operatorname{diag}(t_i)K)$
+by the rectangular determinant identity, so its inclusion minors are the
+required ones. Its count is exactly $n$.
+
+The lower block has diagonal $1-u$ and zero off-diagonal entries. The
+upper block has diagonal $uw$ for each weight $w$ and edges only
+within groups, with $d=u^2ww'$ and $z=1/((1-uw)(1-uw'))\le4$. Hence
+its total cost in \eqref{P:2} is $O(nu^2)$. Across blocks each edge has \[
+ d=u(1-u)w/n,\qquad z=1/(nu(1-uw)).
+\] Summing $d$ in one orientation gives $nu(1-u)$, and
+$\log(1+z)\asymp1/(nu)$. Thus $I_2\asymp1$, while
+$s=2nu-nu^2-u^2\sum w^2\sim2\sqrt n$ uniformly in all profiles.
+Singletons suffice, or the groups may include arbitrarily disparate
+positive weights.
+
+Under the reference product, the characteristic function of the count
+has modulus \[
+ \prod_i(1-4a_i\sin^2(t/2))^{1/2}\le\exp(-2s\sin^2(t/2)).
+\] Integrating against $e^{-int}$ over $[-\pi,\pi]$ with factor
+$1/(2\pi)$ selects its mass at $n$, at most $C/\sqrt s$ by
+$\sin(|t|/2)\ge |t|/\pi$. Conditioning the reference on count $n$
+subtracts the negative log of that mass from the divergence, leaving a
+nonnegative divergence. Consequently $D\ge\tfrac12\log s-O(1)$. This
+proves the last claim of Theorem~\ref{pairs}. The marginals may be spread over arbitrarily different scales. The optimal universal upper coefficient is
+not determined here.\pmark
+
+\section{Earlier work}
+\lead{Pairs.} Lyons \cite{L} describes the general theory of determinantal measures. Anzai and Hino \cite{AH} study how well determinantal processes approximate a given law. They use the mutual information of disjoint pairs to bound the improvement over independent coordinates. That a determinantal process has negative correlations, and stronger forms of negative dependence, is well known. We do not know an earlier bound of the total correlation by the pairs.
+
+\enlargethispage{\baselineskip}
+\lead{Largest and smallest entropy.} The question is \cite[Question~9.3]{LS}. It first asks about indicators of sets of measure $\frac12$. Lyons \cite{Lt} conjectures in slides of a talk that for given density some indicator function has the smallest entropy, and asks which sets are extremal. By Corollary~\ref{sup} no set of given measure in $(0,1)$ gives the largest entropy. Theorem~\ref{min} suggests intervals for the smallest one, but we have no result for the minimum among indicators. Theorem~\ref{min} rests on the stability theorem for the Riesz--Sobolev inequality of Christ and Iliopoulou \cite{CI}.
+
+\lead{The sine process.} Lyons and Steif \cite{LS} study the entropy of stationary determinantal processes. The probabilities of the cyclic processes in Section~7 are those of a lattice log-gas and of the ground state of the XX spin chain. Their Shannon entropy in finite volume can be read off from this form, which St\'ephan, Furukawa, Misguich and Pasquier \cite{SFMP} use, and we do not claim this calculation as new. M\'esz\'aros \cite{M} shows that the entropy per site of determinantal processes given by projections converges when the kernels converge locally to a projection, which also gives the passage from the cycle to $\Z$ in \eqref{series}. For point processes on the line Erbar, Huesmann and Lebl\'e \cite{EHL} prove that the free energy of the one-dimensional log-gas has only one minimizer. Pemantle and Peres \cite{PP} prove concentration for determinantal processes by a similar martingale argument.
+
+Literature searches in December 2026 found no earlier version of the four theorems. They were not exhaustive, and we make no claim of priority.
+
+\section{What is verified}
+\begin{scopetable}{Statement}{Verification}
+Theorems \ref{pairs}, \ref{site}, \ref{min}, \ref{sine}, Corollaries \ref{sup}, \ref{same} & Written proofs, no Lean\\
+Lemmas \ref{onepair} to \ref{transport}, Proposition \ref{explicit} & Written proofs, no Lean\\
+Theorem \ref{min} & Uses two theorems of \cite{CI}\\
+\end{scopetable}
+The programs \lean{pairs_check.py} and \lean{sine_check.py} compare both sides of \eqref{P:1} on random kernels and on the examples of Section~16, and \eqref{series} with block entropies. The program \lean{site_check.py} compares the first terms of \eqref{siteeq} and the leading term in \eqref{leading} with block entropies. All three use floating point numbers and are not part of the proofs.
+
+AI systems developed the arguments and the text under Sinity's direction, and other AI systems checked the three earlier papers. There has been no independent human review. This paper replaces three preprints of December 2026 on the information in pairs, on entropy extremes and on the sine process. Theorem~\ref{site} combines them and is new in this form. Source and programs are at \href{https://github.com/Sinity/determinantal-entropy}{github.com/Sinity/determinantal-entropy}. The text is available under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+
+\references
+\bibentry{AH}{S. Anzai and H. Hino. \href{https://arxiv.org/abs/2607.18849}{\emph{Determinantal point process approximation under positive and negative dependence}}. arXiv:2607.18849.}
+\bibentry{CI}{M. Christ and M. Iliopoulou. \href{https://arxiv.org/abs/1808.08368}{\emph{Inequalities of Riesz--Sobolev type for compact connected Abelian groups}}. arXiv:1808.08368.}
+\bibentry{EHL}{M. Erbar, M. Huesmann and T. Lebl\'e. \href{https://arxiv.org/abs/1812.06929}{\emph{The one-dimensional log-gas free energy has a unique minimiser}}. arXiv:1812.06929.}
+\bibentry{L}{R. Lyons. \href{https://arxiv.org/abs/math/0204325}{\emph{Determinantal probability measures}}. Publications Math\'ematiques de l'IH\'ES 98 (2003), 167--212.}
+\bibentry{Lt}{R. Lyons. \href{https://rdlyons.pages.iu.edu/pdf/PTtalkhrz.pdf}{\emph{Stationary determinantal processes (fermionic lattice gases)}}. Slides.}
+\bibentry{LS}{R. Lyons and J. E. Steif. \href{https://arxiv.org/abs/math/0204324}{\emph{Stationary determinantal processes: phase multiplicity, Bernoullicity, entropy, and domination}}. Duke Mathematical Journal 120 (2003), 515--575.}
+\bibentry{M}{A. M\'esz\'aros. \href{https://arxiv.org/abs/1905.11459}{\emph{Limiting entropy of determinantal processes}}. Annals of Probability 48 (2020).}
+\bibentry{PP}{R. Pemantle and Y. Peres. \href{https://arxiv.org/abs/1108.0687}{\emph{Concentration of Lipschitz functionals of determinantal and other strong Rayleigh measures}}. Combinatorics, Probability and Computing 23 (2014), 140--160.}
+\bibentry{SFMP}{J.-M. St\'ephan, S. Furukawa, G. Misguich and V. Pasquier. \href{https://arxiv.org/abs/0906.1153}{\emph{Shannon and entanglement entropies of one- and two-dimensional critical wave functions}}. arXiv:0906.1153.}
+\end{document}

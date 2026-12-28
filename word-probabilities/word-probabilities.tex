@@ -1,0 +1,773 @@
+\documentclass[11pt,a4paper]{article}
+\makeatletter
+% sinity-paper.sty: shared style of the Sinity mathematics papers. 2026-12-22.
+% Plain pdfLaTeX, two runs. Fonts: newpx (Pagella), Source Sans Pro, both in TeX Live.
+% Usage: \documentclass[11pt,a4paper]{article} \usepackage{sinity-paper}
+% --- reproducible PDF
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+% --- page and fonts
+\usepackage[T1]{fontenc}
+\usepackage[top=25.5mm,bottom=25mm,left=30mm,right=27mm,headheight=24pt,headsep=20pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{newpxtext,newpxmath}
+\newcommand*{\SourceSansPro@scale}{0.94}% select T1 directly, no LY1 encoding needed
+\renewcommand*{\sfdefault}{SourceSansPro-TLF}
+\usepackage{microtype}
+\usepackage{tikz,fancyhdr,needspace,booktabs,array}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{colorlinks=true,urlcolor=jade,linkcolor=jade,citecolor=jade,
+  hypertexnames=false,pdfauthor={Sinity},pdfdisplaydoctitle=true}
+\urlstyle{same}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb{N}}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+% --- colours. jade: links, labels, marked objects. clay: second kind, or "not in Lean".
+\definecolor{ink}{HTML}{152B38}
+\definecolor{bodyink}{HTML}{17232B}
+\definecolor{jade}{HTML}{006F68}
+\definecolor{clay}{HTML}{994925}
+\definecolor{plum}{HTML}{6A4C93}
+\definecolor{muted}{HTML}{4B626B}
+\definecolor{thinrule}{HTML}{B9CDCC}
+\definecolor{sea}{HTML}{D9EFEB}
+\definecolor{paper}{HTML}{F0F5F5}
+\definecolor{warm}{HTML}{F9E5D8}
+\definecolor{amber}{HTML}{FFF4DC}
+\colorlet{lacquer}{clay}\colorlet{wash}{paper}
+% --- paragraphs and displays
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\jot}{4pt}
+\renewcommand{\baselinestretch}{1.04}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\belowdisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\abovedisplayshortskip}{4pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{7pt plus 1.5pt minus 1.5pt}%
+  \color{bodyink}}
+\clubpenalty=10000 \@clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=7500
+\raggedbottom
+% --- small building blocks
+\newcommand{\smallcapline}[1]{{\sffamily\bfseries\fontsize{8.4}{10}\selectfont\textls[120]{#1}}}
+\newcommand{\orient}[1]{\textcolor{jade}{\smallcapline{#1}}}
+\newcommand{\hairline}{\par\nointerlineskip{\color{thinrule}\hrule height .45pt}\nointerlineskip}
+\newcommand{\masthead}[1]{{\color{muted}\sffamily\fontsize{9.2}{11}\selectfont #1}}
+\newcommand{\slashsep}{\hspace{1.2em}\textcolor{thinrule}{/}\hspace{1.2em}}
+\newcommand{\bd}[1]{\textbf{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\noindent\bd{#1}\enspace}
+\newcommand{\word}[1]{\textnormal{\texttt{#1}}}
+\newcommand{\lean}[1]{\leavevmode{\ttfamily\small\detokenize{#1}}}% Lean names, _ allowed
+% material at the end of the last line, or on a line of its own if it does not fit
+\newcommand{\flushend}[1]{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil\hbox{#1}%
+  {\parfillskip=0pt\finalhyphendemerits=0\par}}
+\newcommand{\pmark}{\flushend{\textcolor{jade}{$\blacksquare$}}}
+\let\sq\pmark
+% --- opening block. \papertitle[size]{title, \\ allowed}{credit line}
+\newcommand{\@field}{}\newcommand{\field}[1]{\renewcommand{\@field}{#1}}
+\newcommand{\@short}{}\newcommand{\shorttitle}[1]{\renewcommand{\@short}{#1}}
+\newcommand{\@version}{}\newcommand{\version}[1]{\renewcommand{\@version}{#1}}
+\newcommand{\@pdate}{}\newcommand{\paperdate}[1]{\renewcommand{\@pdate}{#1}}
+\newcommand{\@flinks}{}\newcommand{\footlinks}[1]{\renewcommand{\@flinks}{#1}}
+\newcommand{\papertitle}[3][30]{\thispagestyle{opening}\pdfbookmark[0]{\@short}{title}%
+  {\fontsize{#1}{\fpeval{1.14*#1}}\selectfont\bfseries\color{ink}#2\par}\vspace{8pt}%
+  {\sffamily\color{ink}\large\bfseries Sinity\par}%
+  {\sffamily\small\color{muted}#3\par}\vspace{9pt}}
+\AtEndDocument{\label{lastpage}}
+% --- running heads
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{jade}\smallcapline{SINITY}}
+\fancyhead[R]{\masthead{\@short}}
+\fancyfoot[L]{\masthead{\ifx\@flinks\@empty\else\@flinks\slashsep\fi\@pdate}}
+\fancyfoot[R]{\masthead{\textbf{\textcolor{ink}{\thepage}}\hspace{.6em}/\hspace{.6em}\pageref*{lastpage}}}
+\renewcommand{\headrulewidth}{.4pt}\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{thinrule}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{%
+  \fancyhead[L]{\color{jade}\smallcapline{\@field}}%
+  \fancyhead[R]{\masthead{\ifx\@version\@empty\else\@version\slashsep\fi\@pdate}}%
+  \fancyfoot[L]{\masthead{\@flinks}}}
+% --- headings. \parttitle{number}{title} sets the label sec:number
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt plus -3pt minus -2pt}{2.6pt}%
+  {\color{jade}\sffamily\bfseries\fontsize{12.6}{15.5}\selectfont}}
+\newcommand{\parttitle}[2]{\Needspace{7\baselineskip}\par\addvspace{16pt}%
+  \phantomsection\def\@currentlabel{#1}\label{sec:#1}\pdfbookmark[1]{#1\space\space#2}{sec:#1}%
+  {\color{ink}\fontsize{18}{22}\selectfont\bfseries
+  \noindent\llap{\textcolor{jade}{\fontsize{15}{18}\selectfont #1}\hspace{11pt}}#2\par}%
+  \nobreak\vspace{1.5pt}\@afterheading}
+\let\stitle\parttitle
+% --- statements. Headline results in a box; the others run in, with Lean names at the end
+\newcommand{\thmbox}[2]{\par\vspace{10pt}\hairline\vspace{7pt}\orient{#1}\par\nobreak{#2\par}\vspace{7pt}\hairline\vspace{7pt}}
+\newcommand{\@leansmall}[1]{{\ttfamily\detokenize{#1}}}
+\newcommand{\@endtag}{}
+\newcommand{\stmt}[2][jade]{\par\if@nobreak\vspace{2pt}\nobreak\else\Needspace{3\baselineskip}\addvspace{7pt}\fi\gdef\@endtag{}%
+  \noindent\textcolor{#1}{\smallcapline{#2}}\quad\ignorespaces}
+\newcommand{\thm}[2]{\stmt{THEOREM #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\lem}[2]{\stmt{LEMMA #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\cathm}[1]{\stmt[clay]{COMPUTER-ASSISTED THEOREM #1}}
+\newcommand{\wthm}[1]{\stmt[clay]{THEOREM #1}\gdef\@endtag{\textcolor{clay}{\sffamily written proof, not formalized}}}
+\newsavebox{\@tagbox}
+\newcommand{\upr}{\ifx\@endtag\@empty\par\else
+  \sbox{\@tagbox}{\footnotesize\color{muted}[\@endtag]}%
+  \ifdim\wd\@tagbox>\linewidth\par{\raggedleft\footnotesize\color{muted}[\@endtag]\par}%
+  \else\flushend{\usebox{\@tagbox}}\fi\fi\gdef\@endtag{}\addvspace{3pt}}
+\newcommand{\leanend}[1]{\flushend{\footnotesize\color{muted}[\@leansmall{#1}]}}% inside \thmbox
+\newcommand{\pf}{\par\noindent\textit{Proof.}\ \ignorespaces}
+\newcommand{\pfs}{\par\noindent\textit{Proof sketch.}\ \ignorespaces}
+\renewcommand{\tagform@}[1]{\maketag@@@{\color{jade}\sffamily\small(\ignorespaces#1\unskip\@@italiccorr)}}
+% --- captions, notes, lists
+\newcommand{\figcaption}[2]{\par\vspace{2pt}{\small\bd{Figure #1.}\enspace #2\par}\vspace{5pt}}
+% \fig{number}{picture}{caption}: picture and caption never part. Prefer it to \figcaption.
+\newcommand{\fig}[3]{\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering #2\par}\vspace{7pt}%
+  {\small\bd{Figure #1.}\enspace #3\par}\end{minipage}\par\addvspace{9pt}}
+\newcommand{\tabcap}[2]{\par\nobreak\vspace{2pt}{\small\bd{Table #1.}\enspace #2\par}\vspace{5pt}}
+% what Lean checked: rows  \lean{names} & Theorem 1.1 \\   The option replaces the first heading.
+\newenvironment{leantable}[1][Lean name]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
+  \renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.77\linewidth}@{\hspace{4mm}}l@{}}\toprule
+  {\sffamily\bfseries #1}&{\sffamily\bfseries In this paper}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
+% what was checked: rows  statement & where or how \\   Both columns wrap.
+\newenvironment{scopetable}[2]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
+  \renewcommand{\arraystretch}{1.14}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.49\linewidth}@{\hspace{4mm}}>{\raggedright\arraybackslash}p{.46\linewidth}@{}}\toprule
+  {\sffamily\bfseries #1}&{\sffamily\bfseries #2}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
+\newcommand{\notebox}[2]{\par\addvspace{4pt}\begingroup\setlength{\fboxsep}{6pt}\noindent
+  \colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small #2}}\endgroup\par\addvspace{4pt}}
+\newcommand{\entry}[2]{\par\noindent\hangindent=1.7em\hangafter=1%
+  \makebox[1.7em][l]{\textcolor{jade}{\sffamily\bfseries #1}}#2\par}
+% --- references. \bibentry{key}{text}; \cite{key}, \cite{a,b} (no spaces), \cite[Section 3]{key} link to it
+\newlength{\bibwidth}\setlength{\bibwidth}{1.7em}
+\newcommand{\references}{\par\addvspace{14pt}\Needspace{6\baselineskip}\hairline\vspace{7pt}%
+  \phantomsection\pdfbookmark[1]{References}{refs}\orient{REFERENCES}\par\nobreak}
+\newcommand{\bibentry}[2]{{\small\emergencystretch=3em\par\noindent\hangindent=\bibwidth\hangafter=1%
+  \hypertarget{bib:#1}{\makebox[\bibwidth][l]{\textcolor{jade}{\sffamily\bfseries #1}}}#2\par}}
+\renewcommand{\cite}[2][]{\textcolor{jade}{[\def\@sep{}\@for\@k:=#2\do{\@sep\def\@sep{,\,}%
+  \hyperlink{bib:\@k}{\@k}}%
+  \if\relax\detokenize{#1}\relax\else, #1\fi]}}
+\newcommand{\provenance}[1]{\par\addvspace{12pt}\Needspace{4\baselineskip}\hairline\vspace{7pt}{\sffamily\small\color{muted}\bd{Provenance.} #1\par}}
+% --- tiles. \pinwheel{x}{y}{cell side}{centre side}
+\newcommand{\pinwheel}[4]{%
+  \pgfmathsetmacro{\ga}{(#3-#4)/2}\pgfmathsetmacro{\gb}{\ga+#4}
+  \draw[white,line width=.9pt] (#1+\gb,#2)--++(0,\ga) (#1+#3,#2+\gb)--++(-\ga,0) (#1+\ga,#2+#3)--++(0,-\ga) (#1,#2+\ga)--++(\ga,0);
+  \fill[ink] (#1+\ga,#2+\ga) rectangle ++(#4,#4);}
+% --- words. \offer{history}{0/x,1/x,2/o}: letters offered after a word; o continues, x completes a forbidden power
+\newcommand{\offer}[2]{\begin{tikzpicture}[x=9mm,y=1mm,baseline=0]
+  \foreach \l/\k [count=\i] in {#2} {\global\let\offern\i}
+  \coordinate (r) at ({(\offern+1)/2},15);
+  \foreach \l/\k [count=\i] in {#2} {\if x\k
+      \draw[clay,line width=.7pt,densely dashed] (r)--(\i,3.2);\draw[clay,line width=.7pt,fill=white] (\i,0) circle[radius=2.5mm];
+      \node[inner sep=0pt,text=clay] at (\i,0) {\small\word{\l}};
+    \else\draw[jade,line width=.8pt] (r)--(\i,3.2);\fill[jade] (\i,0) circle[radius=2.6mm];
+      \node[inner sep=0pt,text=white] at (\i,0) {\small\word{\l}};\fi}
+  \fill[ink] (r) circle[radius=.8mm];\node[anchor=south,inner sep=5pt] at (r) {\word{#1}};
+\end{tikzpicture}}
+\makeatother
+% auto.tex: automatic numbering on top of sinity-paper.sty. One counter for all statements.
+\makeatletter
+\newcounter{statement}
+\def\st@begin#1#2{\refstepcounter{statement}\stmt{#1 \thestatement\if\relax\detokenize{#2}\relax\else\ (\MakeUppercase{#2})\fi}}
+\newenvironment{theorem}[1][]{\st@begin{THEOREM}{#1}}{\upr}
+\newenvironment{lemma}[1][]{\st@begin{LEMMA}{#1}}{\upr}
+\newenvironment{proposition}[1][]{\st@begin{PROPOSITION}{#1}}{\upr}
+\newenvironment{corollary}[1][]{\st@begin{COROLLARY}{#1}}{\upr}
+% headline results: boxed, same counter
+\newenvironment{headline}[1][]{\refstepcounter{statement}\Needspace{7\baselineskip}\par\vspace{10pt}\hairline\vspace{7pt}%
+  \orient{THEOREM \thestatement\if\relax\detokenize{#1}\relax\else\ (\MakeUppercase{#1})\fi}\par\nobreak}{\par\vspace{7pt}\hairline\vspace{7pt}}
+\newenvironment{proof}[1][Proof]{\par\noindent\textit{#1.}\ \ignorespaces}{\pmark\addvspace{3pt}}
+\newenvironment{remark}[1][Remark]{\lead{#1.}\ignorespaces}{\par}
+\newcounter{part@}
+\renewcommand{\section}[1]{\stepcounter{part@}\parttitle{\arabic{part@}}{#1}}
+\renewcommand{\paragraph}[1]{\lead{#1}}
+\setlength{\bibwidth}{3em}
+\makeatother
+\hypersetup{pdftitle={Word probabilities of determinantal processes},pdfsubject={Entropy rates of every order, likely words, random frequencies and common words},pdfkeywords={determinantal processes, Renyi entropy, random exponentials, sequence matching}}
+\field{PROBABILITY}\version{Version 1}\paperdate{28 December 2026}
+\shorttitle{Word probabilities of determinantal processes}
+\footlinks{\hyperref[sec:9]{Earlier work}\slashsep\hyperref[sec:10]{What is verified}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\bil}[2]{\langle #1,#2\rangle}
+\begin{document}
+\papertitle[27]{Word probabilities of\\determinantal processes}{Directed by Sinity. Proofs, Lean code and text by AI systems. No human mathematical review.}
+
+\lead{Abstract.} A measurable function $f:\T^d\to[0,1]$ defines a stationary determinantal process of bits on~$\Z^d$. How are the
+probabilities of its long words distributed? We prove that the R\'enyi entropy per site converges at every order $0<q\le\infty$, along every F\o lner
+sequence and uniformly away from order zero. Nothing is assumed about $f$. As the order decreases to zero, the rates converge to
+an explicit maximum of the binary entropy. It can be smaller than $\log2$ although every word has positive probability. The proof uses
+a fact about random frequencies: exponentials whose frequencies are chosen independently with density $t$ are almost surely complete in $L^2(E)$ if and only
+if $t\ge|E|$, also at the critical density. On the line the rates between the orders $1$ and $k$ determine the length of the longest word that can be read at
+$k$ starting points taken from lists of different sizes. Finally, a submultiplicative inequality that was proposed as a shortcut to such rates fails on just two sites. We
+find the exact threshold for its validity there.
+
+\section{Results}
+Let $\T^d=(\mathbb R/\Z)^d$, $d\ge1$, carry the normalized Haar measure $|\cdot|$, and let $f:\T^d\to[0,1]$ be measurable. The \emph{symbol} $f$ defines a
+process $X$ on $\{0,1\}^{\Z^d}$ by
+\begin{equation}\label{process}
+ \Pr(X_i=1\ \forall i\in S)=\det(K_{ij})_{i,j\in S},\qquad K_{ij}=\widehat f(i-j)=\int f(x)e^{-2\pi i(i-j)\cdot x}\,dx,
+\end{equation}
+for finite $S\subset\Z^d$. Section~2 recalls why this is a stationary process. For a finite nonempty $F\subset\Z^d$ let $p_F$ be the law of the word
+$(X_i)_{i\in F}$. All logarithms are natural unless a base is shown. For a probability law $p$ on a finite set put
+\[
+ Z_q(p)=\sum_{p(x)>0}p(x)^q,\qquad H_q(p)=\frac{\log Z_q(p)}{1-q}\quad(0<q<\infty,\ q\ne1),
+\]
+$H_1(p)=-\sum p\log p$ and $H_\infty(p)=-\log\max p$. These are the continuous extensions, and $H_q$ is nonincreasing in $q$ since $\log Z_q$ is convex. Let
+$R_F(q)=H_q(p_F)/|F|$. So $0\le R_F\le\log2$. A sequence of nonempty finite sets $F_n\subset\Z^d$ is a \emph{F\o lner sequence} if
+$|(F_n+u)\triangle F_n|/|F_n|\to0$ for every $u\in\Z^d$.
+
+\begin{headline}[Entropy rates of every order]\label{rates}
+For every measurable $f:\T^d\to[0,1]$ there is a function $h_q=h_q(f)$ of $0<q\le\infty$ such that
+\[
+ R_{F_n}(q)\longrightarrow h_q\qquad\text{uniformly on }[a,\infty]\text{ for every }a>0
+\]
+along every F\o lner sequence. It is continuous, and $|h_q-h_1|\le2s(1+\log^2\frac1s)$ for $s=|q-1|\in(0,\frac12)$. For $d=1$ the law $\mu$ of
+$(X_1,X_2,\dots)$ in the metric $2^{-(\text{length of the common prefix})}$ has $L^q$-dimension $h_q/\log2$ for every real $q>1$.
+\end{headline}
+
+The last sentence restates the first for intervals. A ball of radius $r$ fixes $m=-\log_2r+O(1)$ bits, so
+$\int\mu(B(x,r))^{q-1}\,d\mu(x)=Z_q(p_{[1,m]})$. Divide the logarithm by $(q-1)\log r$. This answers Remark 1.3 of Fan, Liao and Qiu~\cite{FLQ}, who proved
+existence for integers $q\ge2$ when $f$ stays on one side of~$\frac12$.
+
+The orders near $0$ see how many words are not extremely unlikely. Let $b(x)=-x\log x-(1-x)\log(1-x)$ and
+\[
+ \alpha=|\{f=1\}|,\qquad\beta=|\{f>0\}|,\qquad h_{0+}=\max_{\alpha\le x\le\beta}b(x).
+\]
+\begin{headline}[Likely words]\label{words}
+\textnormal{(a)} For every $\eta>0$ there are $s$ and $N_0$ such that for every $F\subset\Z^d$ with $|F|=N\ge N_0$ at least $e^{N(h_{0+}-\eta)}$ words
+on $F$ have probability at least $e^{-sN}$.
+
+\textnormal{(b)} For all $\eta,s>0$ and every F\o lner sequence, for large $n$ at most $e^{|F_n|(h_{0+}+\eta)}$ words on $F_n$ have probability at least
+$e^{-s|F_n|}$.
+
+\textnormal{(c)} $h_q\to h_{0+}$ as $q\downarrow0$, and $h_q\le h_{0+}$ for all $q\in(0,1)$.
+\end{headline}
+If $f$ is not almost everywhere $0$ and not almost everywhere $1$, every word has positive probability (Lemma~\ref{pattern}). At order zero, where one counts all
+words, the rate is therefore $\log2$. So the entropy rate jumps at order $0$ exactly if $\frac12\notin[\alpha,\beta]$. For an indicator
+$f=\one_E$ we have $h_{0+}=b(|E|)$. The limit in (c) is not uniform in~$f$: for the constant symbol $e^{-1/q^2}$ the bits are independent and $h_q\to0$ as
+$q\downarrow0$, but $h_{0+}=\log2$ for each of these symbols.
+
+The lower bound in Theorem~\ref{words} needs words whose ones sit at positions that are nearly independent of each other. That they exist follows from a statement about random frequencies.
+\begin{headline}[Random exponentials]\label{sampling}
+Let $S$ be a random subset of $\Z^d$ that contains each point independently with probability $t\in[0,1]$, and let $E\subset\T^d$ be measurable. If
+$t\ge|E|$, then almost surely the functions $e^{2\pi ij\cdot x}$, $j\in S$, span a dense subspace of $L^2(E)$. If $t<|E|$, then almost surely they do not. If
+$t\le|E|$, then almost surely the restrictions to $S$ of the Fourier coefficients of functions in $L^2(E)$ are dense in $\ell^2(S)$.
+\end{headline}
+The exceptional set of probability zero depends on $E$. The theorem includes the critical density $t=|E|$ for every measurable~$E$.
+
+\lead{Common words.} Now let $d=1$ and $0<\rho<1$ for $\rho=\int f$. Fix $k\ge2$ and assign each label $i\in\{1,\dots,k\}$ to one of finitely many independent copies
+of the process. For integers $n\ge2$ give label $i$ a deterministic finite set $E_i(n)\subset\Z_{\ge0}$ of allowed starts with
+\begin{equation}\label{sizes}
+ N_i=|E_i(n)|=n^{a_i+o(1)},\qquad0<a_1\le\dots\le a_k<\infty .
+\end{equation}
+Choose one start for each label, with distinct positions. A position includes the copy to which it belongs. Let $M_n$ be the greatest length of a word that can be read forward at all $k$ starts, over all such
+choices. For $M_n^*$ the $k$ intervals must also be disjoint within each copy. Let $B$ interpolate linearly between the values $B(j)=a_1+\dots+a_j$, $0\le j\le k$, and put
+\begin{equation}\label{constant}
+ C=\min_{1<q\le k}\frac{B(q)}{(q-1)h_q}.
+\end{equation}
+\begin{headline}[Common words]\label{common}
+Let $m=c\log n+O(1)$ be integers, $c>0$. There is a $\kappa>0$ such that for large $n$
+\begin{equation}\label{tails}
+ c>C\ \Longrightarrow\ \Pr(M_n\ge m)\le n^{-\kappa},\qquad c<C\ \Longrightarrow\ \Pr(M^*_n<m)\le\exp(-n^{\kappa}).
+\end{equation}
+For $V_n=M_n$ and for $V_n=M_n^*$, $V_n/\log n\to C$ in probability and $\liminf_nV_n/\log n=C$ almost surely. Almost sure convergence holds if for
+every label
+\begin{equation}\label{stable}
+ \Big|\bigcup_{2^j\le n<2^{j+1}}E_i(n)\Big|\le2^{j(a_i+o(1))}.
+\end{equation}
+\end{headline}
+The bounds \eqref{tails} are uniform over the placement of lists of given sizes. The exponent $\kappa$ depends on $f$, $k$, $c$ and $a_1,\dots,a_k$, and the onset also on
+the size errors and the rounding. The lists may lie in the same realization, and no mixing is assumed. Without \eqref{stable} almost sure convergence can fail. For two lists in independent fair bits
+Theorem~\ref{replace} determines the upper limit exactly.
+
+\begin{corollary}\label{equal}
+If all lists have size $n^{a+o(1)}$, then $C=ka/((k-1)h_k)$. In particular the longest repeated word within one realization, with $n$ starts, has
+length $(2/h_2+o(1))\log n$ in probability. Condition \eqref{stable} holds if each label takes the first $N_i(n)$ elements of a fixed injective list. Ordinary strings of lengths $N_i(n)$, in which occurrences must fit, have the same
+almost sure limit.
+\end{corollary}
+
+\lead{A shortcut that fails.} For $g:\T\to[0,1]$ let $T_n(g)=(\widehat g(i-j))_{i,j=1}^n$, $D_\theta=\operatorname{diag}(\theta_i)$ and
+\[
+ \Sigma_n^{(q)}(g)=2^{-n}\sum_{\theta\in\{\pm1\}^n}\det\big(I+D_\theta T_n(g)\big)^q .
+\]
+Fan, Liao and Qiu \cite[Proposition 1.5]{FLQ} prove $\Sigma^{(q)}_{M+N}\le\Sigma^{(q)}_M\Sigma^{(q)}_N$ for integers $q\ge2$, even for nonnegative integrable $g$. Their Remark~1.4
+proposes this for all real $q\ge1$ and $0\le g\le1$. It would give rates at real orders at once.
+
+\begin{theorem}[Two sites]\label{two}
+For $g(t)=\frac14+\frac15\cos(2\pi t)$ and $q=\frac{101}{100}$ we have $\Sigma_2^{(q)}(g)>\big(\Sigma_1^{(q)}(g)\big)^2+1/4000000$.
+\end{theorem}
+\begin{theorem}[The threshold on two sites]\label{threshold}
+For $M=N=1$ the inequality holds for all measurable $g:\T\to[0,1]$ at every $q\ge\frac32$. If $\widehat g(1)\ne0$, there is exactly one order $q_*>1$ with equality. It lies below $\frac32$. The
+inequality is strictly reversed for $1<q<q_*$ and strict for $q>q_*$. For each $1<q<\frac32$ and all $M,N\ge1$ some real analytic $g$ with $0<g<1$ reverses the inequality.
+\end{theorem}
+With $f=(1+g)/2$ the determinant is $2^n$ times a word probability, so $\Sigma_n^{(q)}=2^{n(q-1)}Z_q(p_{[1,n]})$, and Theorem~\ref{rates} still gives a limit of
+$n^{-1}\log\Sigma_n^{(q)}$. What replaces submultiplicativity is a comparison with large blocks whose error per site can be made small. The sign of the error plays no role.
+
+\lead{Plan.} Section~2 proves the three finite estimates that everything uses: determinants for patterns, the effect of noise, and the cost of a cut. Section~3 proves Theorem~\ref{rates}, Section~4
+Theorem~\ref{sampling} and Section~5 Theorem~\ref{words}. Common words follow in Sections 6 and~7. Section~8 treats two sites.
+
+\section{Patterns, noise and cuts}
+Let $K$ be a Hermitian matrix on $N$ sites with $0\le K\le I$. Every finite compression of the kernel in \eqref{process} is of this kind: integrate squared trigonometric polynomials against $f$ and
+$1-f$. For a word $x\in\{0,1\}^N$ let $D_x=\operatorname{diag}(2x_i-1)$ and
+\begin{equation}\label{pat}
+ A_x(K)=\tfrac12\big(I+D_x(2K-I)\big),\qquad p_K(x)=\det A_x(K).
+\end{equation}
+The row of a site is the row of $K$ at a one and the row of $I-K$ at a zero.
+
+\begin{lemma}[Patterns]\label{pattern}
+The numbers $p_K(x)$ form a probability law on $\{0,1\}^N$ with $\Pr(X=1\text{ on }S)=\det K_S$. If $\delta I\le K\le(1-\delta)I$ with $0<\delta<\frac12$, then
+$\|A_x(K)^{-1}\|\le1/\delta$ and $p_K(x)>0$. For disjoint sets $J,G$ of sites
+\[
+ \Pr(X=1\text{ on }J,\ X=0\text{ on }G)\ge\det K_J\,\det(I-K)_G .
+\]
+In \eqref{process} the right side is positive if $f$ is not almost everywhere $0$ and not almost everywhere~$1$.
+\end{lemma}
+\begin{proof}
+Expanding the rows of zeros gives a real alternating sum of principal minors of~$K$. Summing over the value at a site replaces its row by a row of the identity. This gives the inclusion probabilities and total mass one. If $\delta I\le K\le(1-\delta)I$, then
+$\|2K-I\|\le1-2\delta$, so $\|A_x(K)v\|\ge\delta\|v\|$. The determinant is then positive by continuity along the segment to $K=\frac12I$. Approximation gives $p_K\ge0$ in general. For the last inequality, the probability is the determinant of
+$\begin{pmatrix}K_J&K_{JG}\\-K_{GJ}&(I-K)_G\end{pmatrix}$. Let $\det K_J\ne0$. The Schur complement of $K_J$ is $(I-K)_G+K_{GJ}K_J^{-1}K_{JG}\ge(I-K)_G$. In \eqref{process} the form
+$\bil v{K_Jv}$, $v\ne0$, is the integral of $f$ against the squared modulus of a nonzero trigonometric polynomial, whose zeros have measure~$0$. So $\det K_J>0$ unless $f=0$ almost everywhere, and the same holds for $1-f$.
+\end{proof}
+The laws on finite sets are consistent, since summing over unspecified sites leaves the principal minors of the rest. The extension theorem gives the process, and it is stationary since $K_{ij}$ depends on $i-j$.
+
+\begin{lemma}[Noise]\label{noise}
+Flip each bit of a word with law $p_K$ independently with probability $\delta\in(0,\frac12)$. The new law is $p_{K^\delta}$ with $K^\delta=\delta I+(1-2\delta)K$. For $0<q\le\infty$ and $b_q(\delta)=H_q((\delta,1-\delta))$,
+\[
+ 0\le H_q(p_{K^\delta})-H_q(p_K)\le N\,b_q(\delta),\qquad p_{K^\delta}\ge(1-\delta)^Np_K .
+\]
+\end{lemma}
+\begin{proof}
+Averaging over the choices of the rows by multilinearity gives the kernel. The new law is an average of permutations of $p_K$, so Jensen's inequality gives the lower bound, with the maximum at $q=\infty$. It also results from the product of $p_K$ and the law
+of the flips by merging atoms. Entropies add on products and do not increase under merging. The last bound keeps the outcome without flips.
+\end{proof}
+
+A partition of the sites into blocks is called a \emph{cut}. Let $L$ be the matrix that keeps the entries of $K$ within the blocks and has zeros elsewhere. Then $0\le L\le I$, and under $p_L$ the blocks are independent.
+\begin{lemma}[Cost of a cut]\label{cut}
+For $0<\delta<\frac12$ and every word $x$
+\begin{equation}\label{cutword}
+ \big|\log p_{K^\delta}(x)-\log p_{L^\delta}(x)\big|\le\frac{(1-2\delta)^2}{2\delta^2}\,\|K-L\|_{\HS}^2 .
+\end{equation}
+Hence for $q\ne1$, with $c_q=q/|1-q|$ and $c_\infty=1$,
+\begin{equation}\label{cutentropy}
+ \frac{|H_q(p_K)-H_q(p_L)|}N\le b_q(\delta)+c_q\,\frac{(1-2\delta)^2}{2\delta^2}\,\frac{\|K-L\|_{\HS}^2}N .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $\Delta=(1-2\delta)(K-L)$ and $A(t)=A_x(L^\delta+t\Delta)$, $0\le t\le1$. By Lemma~\ref{pattern} $\|A(t)^{-1}\|\le1/\delta$ on the whole segment. Jacobi's formula gives
+\[
+ (\log\det A)'=\tr M,\qquad(\log\det A)''=-\tr M^2,\qquad M=A^{-1}D_x\Delta .
+\]
+At $t=0$ the matrix $A$ respects the blocks and $D_x\Delta$ vanishes on them, so $\tr M=0$. Moreover $|\tr M^2|\le\|M\|_\HS^2\le\delta^{-2}\|\Delta\|_\HS^2$. Integrate twice to get \eqref{cutword}. Let $U$ be its right side. It changes $\log Z_q$ by at most $qU$, and
+$\log\max p$ by at most $U$. By Lemma~\ref{noise} the two noise increments lie in the same interval of length $Nb_q(\delta)$.
+\end{proof}
+In \eqref{cutword} the first derivative vanishes and only a square remains. This is what allows a cut into blocks of fixed large size. Its cost is measured by
+\begin{equation}\label{tail}
+ e_m=\sum_{u\in\Z^d}|\widehat f(u)|^2\Big[1-\prod_{j=1}^d\Big(1-\frac{|u_j|}m\Big)_+\Big]\longrightarrow0\qquad(m\to\infty),
+\end{equation}
+by Parseval's identity and dominated convergence. The product is the fraction of a cube of side $m$ that stays in the cube after the shift by~$u$. For $d=1$ we have $e_m=\sum_u|\widehat f(u)|^2\min(1,|u|/m)$.
+
+\section{Entropy rates at every order}
+\lead{Existence for $q\ne1$.} Let $F_n$ be a F\o lner sequence and $C_m=\{0,\dots,m-1\}^d$. Partition $F_n$ into full cubes of a grid of side $m$ and leftover single sites. For fixed $m$ the leftover fraction $r_n$ tends to zero, since each such site
+leaves $F_n$ under some shift in the finite set $C_m-C_m$. Cut $K=K_{F_n}$ along this partition. Count ordered pairs from each cube to its whole exterior, and bound the rows of leftover sites by Parseval's identity:
+\[
+ \|K-L\|_\HS^2/|F_n|\le e_m+r_n .
+\]
+Under $p_L$ the blocks are independent, so the normalized entropy of $p_L$ differs from $R_{C_m}(q)$ by at most $r_n\log2$. By \eqref{cutentropy}
+\begin{equation}\label{blocks}
+ \limsup_n|R_{F_n}(q)-R_{C_m}(q)|\le b_q(\delta)+c_q\,\frac{(1-2\delta)^2}{2\delta^2}\,e_m .
+\end{equation}
+Any two limit points, also of different sequences, differ by at most twice this bound. Let first $m\to\infty$ and then $\delta\to0$. So the limit exists and is common to all F\o lner sequences, for every $q\ne1$ including infinity.
+
+\lead{Order one.} Here the constant $c_q$ is infinite. We use concentration. The argument follows the exterior algebra of Lyons \cite[Sections 4 and 6]{LyI} and the method of stochastic covering of Pemantle and Peres~\cite{PP}.
+\begin{lemma}[Concentration]\label{concentration}
+Let $G$ be a function on $\{0,1\}^N$ that changes by at most $\ell$ if one bit changes. Under the law $p_K$, for all real $t$, $\ \log\E e^{t(G-\E G)}\le Nt^2\ell^2/2$.
+\end{lemma}
+\begin{proof}
+\emph{Projections.} Adjoin $N$ auxiliary sites and use the kernel $\begin{pmatrix}K&\sqrt{K(I-K)}\\\sqrt{K(I-K)}&I-K\end{pmatrix}$. It squares to itself, and the original law is its restriction. Let $G$ ignore the auxiliary sites. A projection of rank $k$ has exactly $k$
+occupied sites, since larger minors vanish and the mean count is the trace. For an orthonormal frame $U$ of its range the mass of a $k$-set $S$ is $|\det U_S|^2$, the squared modulus of a coordinate of the unit vector $u_1\wedge\dots\wedge u_k$.
+
+\emph{Conditioning.} Expose a coordinate $i$ for which both outcomes are possible. Let $W$ be the intersection of the current range with $e_i^\perp$. Complete an orthonormal basis of $W$ by a unit vector $ce_i+sv$, where $v$ is a unit vector perpendicular to
+$e_i$ and $W$. Let $w$ be the wedge of the basis of $W$. The expansion of $w\wedge(ce_i+sv)$ separates the two outcomes. After deletion of $i$ the conditional laws belong to the projections onto $W$ for a one and onto $W\oplus\C v$ for a zero. A deterministic coordinate lies in the range or
+in its orthogonal complement and is simply deleted. So the argument can be iterated.
+
+\emph{Domination.} For an increasing family of subsets of the remaining sites let $P$ project onto its coordinate wedges in the exterior algebra. The adjoint $Q$ of the right wedge by $v$ is a contraction with $Q(w\wedge v)=w$. In the basis of coordinate wedges $Q$ only removes an
+index, so $PQ=PQP$. Hence $\|Pw\|=\|PQP(w\wedge v)\|\le\|P(w\wedge v)\|$. So the zero outcome dominates the one outcome on increasing events, and on increasing functions by level sets. Apply this to $\ell|S|\pm g(S)$ for a statistic $g$ of the remaining sites that is $\ell$-Lipschitz in each bit. The counts under the two
+outcomes, including auxiliary sites, differ by exactly one. So the means of $g$ differ by at most $\ell$. Changing the exposed bit itself costs at most another $\ell$.
+
+\emph{Martingale.} The conditional means of $G$ thus have $N$ increments, each of conditional range at most $2\ell$. The conditional log moment generating function of an increment vanishes at zero with its derivative. Its second derivative is the variance of a tilted law, at most $\ell^2$. Integrate twice and iterate.
+\end{proof}
+Apply this to the noisy law $r=p_{K^\delta}$ and $G=-\log r$. Probabilities of neighbouring words have ratio at most $(1-\delta)/\delta$, for each input word and hence on average. For $t=1-q$ the uncentred log moment generating function is $\log Z_q(r)$, and the centred one is nonnegative. Together with Lemma~\ref{noise}
+\[
+ |R_F(q)-R_F(1)|\le\max(b_q(\delta),b_1(\delta))+\tfrac12|q-1|\log^2\frac{1-\delta}\delta .
+\]
+For $0<s=|q-1|<\frac12$ take $\delta=s^2$. Both binary entropies are at most $b_{1/2}(s^2)=2\log(\sqrt{1-s^2}+s)\le2s$. Therefore
+\begin{equation}\label{atone}
+ |R_F(q)-R_F(1)|\le2s\Big(1+\log^2\frac1s\Big)=:\omega(s)\qquad(0<s=|q-1|<\tfrac12).
+\end{equation}
+Compare two limit points of $R_{F_n}(1)$ through the order $1+s$ and let $s\to0$. This proves existence at $q=1$ and the bound for $h_q-h_1$. In particular the limit of $\log Z_q(p_{F_n})/|F_n|$, which is $(1-q)h_q$, has derivative $-h_1$ at $q=1$.
+
+\lead{One modulus for all orders.} Write $R=R_F$ and $p_q=p_F^q/Z_q(p_F)$. Differentiation gives $q(1-q)R'(q)=R(q)-H_1(p_q)/|F|$. So in the variable $u=1/q$ the derivative of $R$ is at most $\log2/|u-1|$ in absolute value. Near one put, for a sign $\sigma$,
+$B(s)=|F|^{-1}\log Z_{1+\sigma s}(p_F)+\sigma sR(1)$. This convex function vanishes with its derivative at zero, and $B(s)/s=|R(1+\sigma s)-R(1)|$. By convexity and \eqref{atone}, for $0<s<\frac14$,
+\[
+ 0\le\Big(\frac{B(s)}s\Big)'\le\frac{B'(s)}s\le\frac{B(2s)}{s^2}\le8\Big(1+\log^2\frac1s\Big).
+\]
+If $|u-1|<\frac16$, then $s=|u-1|/u<\frac14$ and $|dq/du|$ is bounded. Integrating the two estimates over an interval of length $t<\frac12$ costs at most a constant times $\int_0^t(1+\log^2\frac1v)\,dv=O(t(1+\log^2\frac1t))$. So
+\begin{equation}\label{modulus}
+ |R_F(1/u)-R_F(1/u')|\le c_0\,t\Big(1+\log^2\frac1t\Big),\qquad t=|u-u'|<\tfrac12,
+\end{equation}
+with an absolute constant $c_0$, for all $F$, all $f$ and all $u,u'\ge0$, also through $u=1$ and at $u=0$. The modulus passes to the limit. A finite net on $[0,1/a]$ proves uniform convergence on $[a,\infty]$ and Theorem~\ref{rates}.\pmark
+
+\lead{Stability in the symbol.} The rates depend continuously on $f$. The trace norm of $K_F(f)-K_F(g)$ is at most $|F|\,\|f-g\|_1$, by integration of rank one matrices against $f-g$. Use the first derivative in the proof of Lemma~\ref{cut} along the segment between the noisy kernels, and trace duality. After Lemma~\ref{noise}
+\[
+ |R_F(q;f)-R_F(q;g)|\le b_q(\delta)+c_q(1-2\delta)\|f-g\|_1/\delta\qquad(q\ne1),
+\]
+where the extra argument names the symbol. Take a finite net of orders that avoids $q=1$, then small $\delta$, then small $\|f-g\|_1$. With \eqref{modulus} the curves $q\mapsto R_F(q;f)$ and $q\mapsto h_q(f)$ are uniformly continuous functions of $f\in L^1$ into the uniform norm on $[a,\infty]$, for each $a>0$.
+
+\section{Random frequencies}
+We identify $L^2(\T^d)$ with $\ell^2(\Z^d)$ by Fourier coefficients. For measurable $E\subset\T^d$ let $P_E$ be multiplication by $\one_E$, regarded as a projection of $\ell^2(\Z^d)$. For $S\subset\Z^d$ let $D_S$ be the projection to $\ell^2(S)$. For projections let $Q\wedge Q'$ be the projection to the intersection of the ranges. If a
+random projection $Q$ has a law invariant under shifts, put $\tau(Q)=\E\bil{e_0}{Qe_0}$. A random set $S$ has \emph{trivial tail} if events that do not depend on any finite part of $S$ have probability $0$ or $1$.
+\begin{theorem}\label{trace}
+Let $S$ be a stationary random subset of $\Z^d$ with trivial tail and density $t=\Pr(0\in S)$, and let $p=|E|$. Then
+\[
+ \tau\big(D_S\wedge(I-P_E)\big)=\max(t-p,0),\qquad\tau\big((I-D_S)\wedge P_E\big)=\max(p-t,0).
+\]
+\end{theorem}
+\begin{proof}
+Write $D=D_S$, $D'=I-D$ and $P=P_E$. We consider bounded random operators that depend measurably on $S$ and are covariant: shifting $S$ by $j$ conjugates the operator with the shift by $j$. For a covariant operator $T$ of bounded norm
+\begin{equation}\label{covariant}
+ \E\|Te_0\|^2=\sum_j\E|\bil{e_j}{Te_0}|^2=\sum_j\E|\bil{e_0}{Te_{-j}}|^2=\E\|T^*e_0\|^2 .
+\end{equation}
+Apply this to the partial isometry in the polar decomposition of $T$, the strong limit of $T(T^*T+u)^{-1/2}$ for $u\downarrow0$. We get
+\begin{equation}\label{polar}
+ \tau(\text{projection to }(\ker T)^\perp)=\tau(\text{projection to the closure of the range of }T).
+\end{equation}
+Spectral projections and products of covariant operators are covariant, and $Q\wedge Q'$ is the strong limit of $(QQ'Q)^n$. If $\tau(Q)=0$, then $Q=0$ almost surely. For $T=PD$ the two projections in \eqref{polar} are $D-D\wedge(I-P)$ and $P-P\wedge D'$. Hence
+\begin{equation}\label{difference}
+ \tau(D\wedge(I-P))-\tau(D'\wedge P)=t-p .
+\end{equation}
+For a covariant projection $Q$ and measurable $H\subset\T^d$ apply \eqref{polar} to $P_HQ$, whose range is contained in that of $P_H$:
+\begin{equation}\label{constraint}
+ \tau(Q\wedge(I-P_H))\ge\tau(Q)-|H| .
+\end{equation}
+
+By \eqref{difference} it remains to show that the two traces in the theorem are not both positive. Suppose they are. Choose compact sets $A\subset E^c$ and $L\subset E$ such that $|E^c\setminus A|$ is less than the first trace and $|E\setminus L|$ less than the second. By \eqref{constraint} the projections $D\wedge P_A$ and
+$D'\wedge P_L$ have positive trace. The sets $A$ and $L$ have a positive distance~$g$.
+
+So with positive probability there is a $v\in\ell^2(S)$ with spectrum in $A$, that is, $v=P_Av$, and with $v(0)\ne0$. Let $\mathcal V$ be the set of all configurations that agree with one of this kind outside a finite set. It is measurable, being a countable union, and does not depend on any finite part of $S$. So $\Pr(\mathcal V)=1$. In the same way, almost every configuration
+agrees outside a finite set with one for which there is a $w\in\ell^2(S^c)$ with spectrum in $L$ and $w(0)\ne0$. Take a configuration in both sets of probability $1$. We get $v$ and $w$ as above whose supports have only finitely many common points, one of them~$0$.
+
+For each other common point $j$ choose $\xi_j\in\mathbb R^d$ with $\xi_j\cdot j\notin\Z$ and so small that $\sum_j|\xi_j|<g$. Let $v'$ be the product of $v$ with the functions
+\[
+ n\longmapsto\frac{e^{2\pi i\xi_j\cdot n}-e^{2\pi i\xi_j\cdot j}}{1-e^{2\pi i\xi_j\cdot j}} .
+\]
+Then $v'(0)=v(0)$, and $v'$ vanishes at the other common points. So $\bil{v'}w$ has exactly one nonzero term and is not zero. On the other hand, multiplication by $e^{2\pi i\xi\cdot n}$ shifts the spectrum by $\xi$. So the spectrum of $v'$ lies in the set of points at distance less than $g$ from $A$, which is disjoint from $L$. Thus $\bil{v'}w=0$, a contradiction.
+\end{proof}
+\begin{proof}[Proof of Theorem \ref{sampling}]
+The tail of independent bits is trivial by Kolmogorov's law. A function in $L^2(E)$ is orthogonal to all exponentials with frequencies in $S$ exactly if it lies in the range of $D'\wedge P$. An element of $\ell^2(S)$ is orthogonal to all restrictions exactly if it lies in the range of $D\wedge(I-P)$. Theorem~\ref{trace} gives the statements for $t\ge|E|$ and for $t\le|E|$. If
+$t<|E|$, then $D'\wedge P\ne0$ with positive probability. This event is invariant under shifts, so it has probability $1$ by ergodicity.
+\end{proof}
+\lead{Two remarks.} Some mixing is needed in Theorem~\ref{trace}. Let $S$ be the set of even or the set of odd integers, each with probability $\frac12$, and $E=[0,\frac14)\cup[\frac12,\frac34)$. This $S$ is ergodic and $t=p=\frac12$. The odd Fourier coefficients of $\one_E$ vanish, so $D_S$ and $P_E$ commute, and the first trace is $t(1-p)=\frac14$, not~$0$.
+
+Completeness in Theorem~\ref{sampling} is not stable. If $0<t<1$ and $|E|>0$, there is almost surely no $c>0$ with $\sum_{j\in S}|\widehat g(j)|^2\ge c\|g\|^2$ for all $g\in L^2(E)$. Indeed $S$ misses arbitrarily large cubes, and one can shift most of the mass of $\widehat g$ into such a cube.
+
+\section{How many words are likely?}
+\lead{Many words.} Fix $x\in[\alpha,\beta]$. Let $S$ contain each point independently with probability $x$, and let $D,D'$ be as before. Let $K$ be multiplication by $f$ on $\ell^2(\Z^d)$. Consider $T=DKD$ on the range of $D$ and $T'=D'(I-K)D'$ on the range of $D'$. For $y>0$ let $c(y)$ be the sum of the traces $\tau$ of the spectral projections of $T$ and of $T'$
+for $[0,y)$, extended by $0$ to the complements.
+\begin{lemma}\label{low}
+$c(y)\to0$ as $y\downarrow0$.
+\end{lemma}
+\begin{proof}
+By dominated convergence $c(y)$ converges to the sum of the traces for the kernels of $T$ and $T'$. The kernel of $T$ consists of the elements of $\ell^2(S)$ with spectrum in $\{f=0\}$. It is $0$ almost surely by Theorem~\ref{trace} with $E=\{f>0\}$, since $x\le\beta$. The kernel of $T'$ consists of the elements of $\ell^2(S^c)$ with spectrum in $\{f=1\}$. It is $0$ almost surely since
+$x\ge\alpha$.
+\end{proof}
+\begin{lemma}\label{many}
+Let $0<\epsilon<\frac12$, and let $0<z<\frac12$ be such that $4c(2z)\le\epsilon$. For every $\kappa>0$ there is an $N_0$ such that for every $F$ with $|F|=N\ge N_0$ at least $\frac14\exp(N(b(x)-b(\epsilon)-\kappa))$ words have probability at least $(z/4)^N$. For every finite nonempty $F$ and $0<q<1$
+\begin{equation}\label{lower}
+ R_F(q)\ge\frac{b(x)-b(\epsilon)-q\log(4/z)}{1-q}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{Few small eigenvalues.} Let $m$ be the number of eigenvalues less than $z$ of $K_{S\cap F}$ and $(I-K)_{F\setminus S}$ together. An orthonormal system of eigenvectors for them, extended by $0$, consists of unit vectors $\psi$ with $\bil\psi{T\psi}<z$ or $\bil\psi{T'\psi}<z$. So more than half of $\|\psi\|^2$ belongs to the spectral projection for $[0,2z)$. By Bessel's
+inequality the sum over $\psi$ is at most the sum over $j\in F$ of the diagonal entries of these projections. Taking means, $\E m\le2Nc(2z)\le N\epsilon/2$. So $m\le\epsilon N$ with probability at least $\frac12$.
+
+\emph{A word near $S$.} Suppose $m\le\epsilon N$. If an $l\times l$ matrix $A\ge0$ has $k$ eigenvalues that are at least $z$, then the sum of its principal $k$-minors, the elementary symmetric function of the eigenvalues, is at least $z^k$. So one of them is at least $z^k/\binom lk$. Apply this to both matrices. We get sets $J\subset S\cap F$ and $G\subset F\setminus S$ that contain all but at most
+$\epsilon N$ points of $F$ together. By Lemma~\ref{pattern}, $X=1$ on $J$ and $X=0$ on $G$ with probability at least $z^N/2^N$. One of the at most $2^N$ words that extend this pattern has probability at least $(z/4)^N$. It differs from the word $\one_S$ on $F$ in at most $\epsilon N$ places.
+
+\emph{Counting.} By the law of large numbers, for large $N$ the words $\one_S$ on $F$ whose own probability, for independent bits of density $x$, is larger than $e^{-N(b(x)-\kappa)}$ have total probability at most $\frac14$. So at least $\frac14e^{N(b(x)-\kappa)}$ words $\one_S$ lead to a word of probability at least $(z/4)^N$. At most $e^{Nb(\epsilon)}$ words differ from a given one in at most $\epsilon N$ places. This proves the first claim.
+
+\emph{Every $F$.} Take $l$ independent copies of $X$ and of $S$ on $F$. The proof above applies to words of length $lN$: the mean number of small eigenvalues is $l$ times as large, and Lemma~\ref{pattern} holds for the product, since the matrices are direct sums. So for large $l$ at least $\frac14\exp(lN(b(x)-b(\epsilon)-\kappa))$ words have probability at least $(z/4)^{lN}$ for the product law. The sum of the
+$q$-th powers for the product law is the $l$-th power of the sum for $p_F$. Take logarithms, divide by $(1-q)lN$, and let $l\to\infty$ and $\kappa\downarrow0$.
+\end{proof}
+Choose $x\in[\alpha,\beta]$ with $b(x)=h_{0+}$, then $\epsilon$ and $\kappa$ small, and then $z$ by Lemma~\ref{low}. Lemma~\ref{many} gives Theorem~\ref{words}(a) with $s=\log(4/z)$. In \eqref{lower} let first $q\downarrow0$ and then $\epsilon\downarrow0$. This gives $\liminf_{q\downarrow0}h_q\ge h_{0+}$.
+
+\lead{Not more words.} Let $F_n$ be a F\o lner sequence and $N=|F_n|$. The number of ones $Y=\sum_{i\in F_n}X_i$ has the generating function $\E s^Y=\det(I+(s-1)K_{F_n})$. So $Y$ is distributed like a sum of independent bits whose means are the eigenvalues of $K_{F_n}$. Let $E_1=\{f=1\}$ and $E_2=\{f>0\}$. From $P_{E_1}\le K\le P_{E_2}$ and the monotonicity of eigenvalues we see that $Y$ lies
+stochastically between the corresponding variables for the indicators of $E_1$ and $E_2$.
+
+Let $E$ be one of these two sets and $\lambda_1,\dots,\lambda_N$ the eigenvalues of the compression of $P_E$ to $\ell^2(F_n)$. Then $\sum\lambda_i=N|E|$ and
+\[
+ \frac1N\sum_i\lambda_i(1-\lambda_i)=|E|-\sum_{j\in\Z^d}|\widehat{\one_E}(j)|^2\,\frac{|F_n\cap(F_n+j)|}N\longrightarrow0
+\]
+by Parseval's identity and dominated convergence. Round each $\lambda_i$ to the nearest integer. Since $\min(\lambda,1-\lambda)\le2\lambda(1-\lambda)$, the sum of the rounded values is $N|E|+o(N)$, and the number of independent bits that differ from their rounded means is a sum of independent bits with total mean $o(N)$. For every $\theta>0$ its exponential moment of order $\theta$ is
+at most $\exp((e^\theta-1)o(N))$. As $\theta$ is arbitrary, for all $\gamma,A>0$ and large $n$ the corresponding variable differs from $N|E|$ by more than $\gamma N$ with probability at most $e^{-AN}$. We conclude
+\begin{equation}\label{count}
+ \Pr\big(Y/N\notin[\alpha-\gamma,\beta+\gamma]\big)\le2e^{-AN}\qquad(n\ge n_0(\gamma,A)).
+\end{equation}
+Let $m_\gamma$ be the maximum of $b$ on $[\alpha-\gamma,\beta+\gamma]\cap[0,1]$. At most $(N+1)e^{Nm_\gamma}$ words have a proportion of ones in this interval, because $\binom Nk\le e^{Nb(k/N)}$. Take $A>s$ in \eqref{count}. For large $n$ no other word has probability $e^{-sN}$ or more. This proves Theorem~\ref{words}(b), since $m_\gamma\to h_{0+}$ as $\gamma\downarrow0$.
+
+A set of $k$ words with total probability $\omega$ contributes at most $k^{1-q}\omega^q$ to $Z_q$, by concavity. So
+\[
+ Z_q(p_{F_n})\le\big((N+1)e^{Nm_\gamma}\big)^{1-q}+2^{N(1-q)}\big(2e^{-AN}\big)^q .
+\]
+For fixed $q\in(0,1)$ choose $A>\log2/q$. Then the second term tends to $0$, and $h_q\le m_\gamma$ for every $\gamma>0$. This proves (c).\pmark
+
+\section{Common words}
+Let $d=1$ and $0<\rho<1$. Write $p_m=p_{[0,m)}$ and $A(q)=(q-1)h_q$. By Theorem~\ref{rates}, $m^{-1}\log Z_q(p_m)\to-A(q)$ uniformly for $1\le q\le k$, and $A$ is continuous. Hadamard's inequality on the at least $m/2$ sites that carry a majority symbol, with the kernel $I-K$ for zeros, gives
+\begin{equation}\label{maxword}
+ \max_wp_m(w)\le e^{-\chi m},\qquad\chi=-\tfrac12\log\max(\rho,1-\rho)>0 .
+\end{equation}
+With the bound for the support this gives $\chi(q-1)\le A(q)\le(q-1)\log2$. So the quotient in \eqref{constant} tends to infinity as $q\downarrow1$, and the minimum exists and is positive. Since $A(q)/q$ is nondecreasing by comparison of $\ell^q$ norms, the minimum for equal exponents is attained at $q=k$. This is the first claim of Corollary~\ref{equal}.
+
+For at most $k$ disjoint intervals of lengths at most $m$ the squared norm removed by a cut between them is at most $km\,e_m$, by \eqref{tail}. Independent copies have zero cross entries. If an interval of $m$ sites is cut into consecutive blocks of $L$ sites and a shorter remainder, the squared norm removed is at most $m\,e_L+L$.
+
+\lead{From the tails to the limits.} We deduce the rest of Theorem~\ref{common} from \eqref{tails}. Both events of attaining length at least $m$ can be tested at length $m$ by shortening. The failures below $C$ are summable over all $n$, those above $C$ over $n=2^j$. This gives the limit in probability and the lower limit. Under \eqref{stable} apply the upper bound once to the union sets at scale $2^j$ and length $\lfloor cj\log2\rfloor$. They have
+the prescribed exponents since they include the first sets in the range, and every witness in the range is covered. Apply the Borel--Cantelli lemma for countably many $c$ approaching $C$. For the first $N_i(n)$ elements of an injective list the size of the union is the maximum count. For strings use consecutive starts in the first half for the lower bound, since $m=o(\min_iN_i)$, and all starts for the upper bound. Each single $M_n$ is almost surely finite:
+any fixed tuple can be included in increasing lists, and an infinite match would contradict the upper bound there.
+
+\lead{How many words can contribute?} Fix $m\sim c\log n$, write $p=p_m$, $b_i=a_i/c$ and
+\[
+ g(z)=\prod_i\min(1,N_iz),\qquad\Phi(r)=\sum_wg(r_w)
+\]
+for a law $r$ on words of length $m$. A long list can already be likely to contain a word. If one then counts all its possible occurrences at full weight, one overstates the chance of a match. This is why unequal sizes need more than the collision order $k$.
+\begin{lemma}\label{weights}
+Above $C$ there is an $\eta>0$ with $\Phi(r)\le e^{-\eta m}$ for large $m$, for $r=p$ and for all noisy laws $r=p_{K^\delta}$. Below $C$ there is an $\eta>0$ with $\Phi(p)\ge e^{\eta m}$ for large $m$.
+\end{lemma}
+\begin{proof}
+For $0\le\lambda_i\le1$ with sum $q>1$ bound each factor by $(N_iz)^{\lambda_i}$ on positive atoms. Filling the smallest $a_i$ first gives $\Phi(r)\le\exp\{m[B(q)/c-A(q)+o(1)]\}$, since noise does not increase $Z_q$ for $q>1$. Above $C$ choose $q$ with a negative exponent.
+
+Let $c<C$. \emph{Independent blocks.} Consider first a product of copies of the law $u=p_L$. For a distribution $\nu$ on the support of $u$ put $s(\nu)=L^{-1}\sum_x\nu_x\log u_x$. We claim
+\begin{equation}\label{minmax}
+ \max_\nu\Big\{\frac{H_1(\nu)}L+\sum_i\min(0,b_i+s(\nu))\Big\}
+ =\min_{0\le q\le k}\Big\{\frac{B(q)}c+\frac1L\log Z_q(u)\Big\}=:D_L .
+\end{equation}
+The sum of minima equals $\min_{0\le q\le k}(B(q)/c+qs(\nu))$ by the same filling rule. For fixed $q$ the maximum of $H_1(\nu)/L+qs(\nu)$ is $L^{-1}\log Z_q(u)$, attained at $\nu_q\propto u^q$ by nonnegativity of relative entropy. This gives $\le$. Let $q_0$ be a minimizer on the right. The smooth function $L^{-1}\log Z_q(u)$ has derivative $s(\nu_{q_0})$ there. If we
+replace it by its tangent, $q_0$ remains a minimizer, by the conditions on the left and right slopes of a convex function, one-sided at the endpoints. So $\nu_{q_0}$ attains equality. At order zero $Z_0$ counts the support.
+
+On $[0,1]$ the expression on the right of \eqref{minmax} is at least $qb_1+(1-q)\chi$ by \eqref{maxword}. On $[1,k]$ its uniform limit for $L\to\infty$ is positive, by \eqref{constant} and $B(1)>0$. Fix $D>0$ below both bounds, so $D_L>D$ for large $L$. Let $Q$ be the product of $\lfloor m/L\rfloor$ laws $p_L$ and the law of the remainder. Take words whose blocks have empirical
+frequencies tending to a maximizer in \eqref{minmax}. There are $\exp(mH_1(\nu)/L+o(m))$ of them by Stirling's formula. Append a most probable remainder, which costs at most $L\log2$. Each word has log probability $ms(\nu)+o(m)$. Hence $\liminf m^{-1}\log\Phi(Q)\ge D_L$.
+
+\emph{Noisy words.} For the noisy law $r=p_{K^\delta}$, Lemma~\ref{cut} and the last bound of Lemma~\ref{noise} for the cut law give
+\[
+ r_w\ge Q_w\exp\Big\{-m\Big[\log\frac1{1-\delta}+\frac{e_L+L/m}{2\delta^2}\Big]\Big\}.
+\]
+Since $g(tz)\ge t^kg(z)$ for $0\le t\le1$, the loss in the exponent of $\Phi$ is at most $k$ times the bracket.
+
+\emph{Back to the original law.} Fix $R>3+\sum_ib_i$, then $0<\theta<\frac12$ with $b(\theta)<D/4$. Choose $\delta$ so small that $2^m\delta^{\theta m}\le e^{-Rm}$ and $k\log\frac1{1-\delta}<D/8$. Then choose $L$ so large that $k\,e_L/(2\delta^2)<D/8$ and $D_L>D$. So $\liminf m^{-1}\log\Phi(r)\ge3D/4$. Let $h_w$ be the greatest probability $p_{w'}$ of a word $w'$ within Hamming distance
+$\theta m$ of $w$. Outcomes with more flips have total probability at most $e^{-Rm}$, so $r_w\le h_w+e^{-Rm}$. The words with $h_w<e^{-Rm}$ contribute at most $2^m2^k(\prod_iN_i)e^{-kRm}=o(1)$. For the others $g(r_w)\le2^kg(h_w)$. Each word attains the maximum for at most $e^{mb(\theta)}$ words $w$. Consequently
+$\Phi(r)\le2^ke^{mb(\theta)}\Phi(p)+o(1)$, which proves the lemma.
+\end{proof}
+
+\lead{The upper tail.} Let $c>C$. For at most $k$ disjoint intervals of lengths at most $m$, the probability of prescribed words is at most the product of their noisy marginal probabilities times
+\[
+ U_m=\exp\Big\{km\log\frac1{1-\delta}+\frac{km\,e_m}{2\delta^2}\Big\}.
+\]
+Indeed add noise to the full law with Lemma~\ref{noise} and then cut with Lemma~\ref{cut}. Fix $0<\gamma<\eta/(2k)$ with $\eta$ from Lemma~\ref{weights}, and fix $\delta$ so small that $\log U_m<\gamma m/2$ for large $m$.
+
+In a witnessing tuple keep intervals greedily in order of increasing size $N_i$, with ties broken by label. Skip an interval only if it meets a kept interval in its copy. For a fixed kept set $I$ and word $w$ one may ignore any subset of the kept labels. A union bound over the remaining disjoint choices, minimized over the retained labels, gives $U_m\prod_{i\in I}\min(1,N_ir_w)$. If all skipped labels satisfy
+$N_jr_w\ge e^{-\gamma m}$, summing over words and kept sets costs at most $2^kU_me^{k\gamma m}\Phi(r)$.
+
+Otherwise a skipped $j$ meets a kept $i$ with $N_ir_w\le N_jr_w<e^{-\gamma m}$. Fix these labels and the signed offset $\pm t$, $1\le t<m$. For each start of $i$ there is at most one corresponding start of $j$. Equality of the words forces $w_l=w_{l+t}$ whenever both indices are in the word. Retain the entire interval of $i$ and only the $t$ outside bits of $j$. These disjoint pieces carry $w$ and its suffix or prefix of length $t$. Either fragment
+determines a $t$-periodic word uniquely, since it meets every residue class modulo $t$. With the noisy law $r^{(t)}$ of length $t$, summing over eligible words costs at most
+\[
+ U_m\sum_wN_ir_w\,r^{(t)}(\mathrm{fragment}(w))\le U_me^{-\gamma m}.
+\]
+Only $O_k(m)$ choices of labels and shifts remain. Both bounds decay exponentially in $m$. This proves the first half of \eqref{tails}. Distinct positions exclude the shift zero, which would let identical lists match themselves forever.
+
+\lead{The lower tail: words with controlled inverses.} Fix $0<c<C$. We select many disjoint trials. Under an auxiliary law with independent blocks each admits a weighted second moment estimate. To multiply the failure bounds under the actual law we use the principal minors of one determinant.
+
+For $p_x>0$ put $H=A_x(K)$ on the block and $T=H^{-1}-I$. Replacing the rows $J$ of $H$ by identity rows minus the original rows flips those bits. Right multiplication by $H^{-1}$ leaves identity rows elsewhere, so
+\[
+ r_J:=p_{x\oplus J}/p_x=\det T_{J,J}.
+\]
+Since $H^*=D_xHD_x$, also $T^*=D_xTD_x$. For distinct $i,j$ this gives $r_{\{i,j\}}=r_{\{i\}}r_{\{j\}}-(D_x)_{ii}(D_x)_{jj}|T_{ij}|^2$. In either sign case $|T_{ij}|^2\le r_{\{i\}}r_{\{j\}}+r_{\{i,j\}}$.
+
+Discard atoms below $e^{-Rm}$ with $R$ as in Lemma~\ref{weights}, at total cost $o(1)$ in $\Phi$ by the same product bound. From each remaining word repeatedly flip one or two bits whenever this increases its probability by a factor greater than $m^4$, choosing one such move deterministically. There are at most $Rm/(4\log m)$ moves. At the endpoints all these ratios are at most $m^4$, so $\|H^{-1}\|_\HS=O(m^5)$ including the
+diagonal. Each endpoint receives only $e^{o(m)}$ starting words, by the bound for a Hamming ball of radius $o(m)$. Since $g$ is increasing, the set $\mathcal G$ of endpoints satisfies for some $\kappa>0$
+\begin{equation}\label{good}
+ \sum_{w\in\mathcal G}g(p_w)\ge e^{\kappa m}.
+\end{equation}
+
+\lead{Selecting positions.} Choose $s>0$ with $5s<\min_ib_i$ and $5ks<\kappa$. Within each copy forbid shifts $|v|<m$ and shifts for which the cross matrix $K_{[0,m),[v,v+m)}$ has Frobenius norm greater than $e^{-sm}$. The sum of the squared norms over all shifts is at most $m^2\sum_v|\widehat f(v)|^2\le m^2$. So the symmetric set of forbidden shifts has size at most $D_m=\lceil e^{3sm}\rceil$ for large $m$. Set
+\[
+ t=\lfloor e^{sm/4}\rfloor,\qquad L_i=\lfloor N_i/(2ktD_m)\rfloor .
+\]
+In increasing order of sizes choose $tL_i$ positions per label that avoid every forbidden shift from every position selected before in the same copy, including the current label. Before any choice at most $ktL_iD_m\le N_i/2$ entries are excluded. Partition each selection into $t$ trials of $L_i$ positions each. No position is reused, and all selected intervals within each copy are disjoint.
+
+\lead{A normalized count.} Put $z_i(w)=L_ip_w$, $v_w=\prod_i\min(1,z_i(w))$ and $W=\sum_{w\in\mathcal G}v_w$. For large $m$ we have $L_i/N_i\ge e^{-4sm}$, so \eqref{good} gives $W\ge e^{(\kappa-4ks)m}$. In trial $h$ let $X_h$ count the matching tuples, with weight $v_w/\prod_iz_i(w)$ for a tuple of the word $w\in\mathcal G$. Under the auxiliary law, in which all selected blocks are independent with law $p$, $\E_0X_h=W$. Pairs of tuples with no common position contribute at most $W^2$
+to $\E_0X_h^2$. For a nonempty exact set $J$ of shared labels the two words must coincide. There are at most $\prod_iL_i^2/\prod_{i\in J}L_i$ pairs, each with probability $p_w^{2k-|J|}$. So their contribution is at most
+\[
+ \sum_{w\in\mathcal G}\frac{v_w^2}{\prod_{i\in J}z_i(w)}\le W,
+\]
+since $v_w\le\prod_{i\in J}z_i(w)$. Different labels never share a position. It follows that
+\begin{equation}\label{failure}
+ Y_h=(1-X_h/W)^2,\qquad\E_0Y_h\le(2^k-1)/W=:\zeta .
+\end{equation}
+
+\lead{Cancellation across trials.} Expand $Y_h$ into signed coefficients times indicators of assignments to at most $2k$ blocks, including the empty assignment. Drop inconsistent assignments and merge repeated blocks within each term. Multiply each coefficient by the auxiliary probability of its assignment to form a signed mass $\mu_h(\tau_h)$ for the term $\tau_h$. Then
+\[
+ \sum_{\tau_h}\mu_h(\tau_h)=\E_0Y_h,\qquad\sum_{\tau_h}|\mu_h(\tau_h)|\le1+2+\E_0X_h^2/W^2\le5
+\]
+for large $m$. For one chosen term in each trial form the pattern matrix $H$ on just the specified blocks, ordered by trial and then by a fixed order of positions. Let $H_0$ be its block diagonal part with one block per position. The true joint probability of the assignment divided by its auxiliary probability is
+\[
+ \det(I+E),\qquad E=H_0^{-1}(H-H_0).
+\]
+The diagonal blocks of $E$ vanish. Each other block has Frobenius norm at most $O(m^5)e^{-sm}$, by the two previous steps. Every row thus has Euclidean norm at most $r=O_k(m^5\sqrt t)e^{-sm}$, since there are at most $2kt$ blocks.
+
+Expand $\det(I+E)=\sum_J\det E_{J,J}$, with empty minor one. Group the minors by the set $\mathcal S$ of trials touched by $J$. For given $\mathcal S$ the grouped sum depends only on the terms in $\mathcal S$. Indeed the entry between two retained indices uses only their blocks and the inverse of the block of the row. Deleting all other trials preserves every such entry, and the indexing of the retained subsets up to simultaneous permutation. So in
+\[
+ \E\prod_hY_h=\sum_{\tau_1,\dots,\tau_t}\Big(\prod_h\mu_h(\tau_h)\Big)\det(I+E)
+\]
+the masses of untouched trials can be summed \emph{with their signs} before taking absolute values. They give a factor at most $\zeta^{t-|\mathcal S|}$. For fixed touched terms Hadamard's inequality bounds each minor by $r^{|J|}$. Each touched trial contributes a nonempty subset of at most $2km$ rows, so the sum of these bounds for given $\mathcal S$ is at most $\xi^{|\mathcal S|}$, where $(1+r)^{2km}-1\le e^{-sm/2}=:\xi$ for large $m$ by the choice of $t$. Taking absolute masses only on $\mathcal S$ gives
+\[
+ \Pr(M_n^*<m)\le\E\prod_hY_h\le\sum_{\mathcal S\subseteq\{1,\dots,t\}}\zeta^{t-|\mathcal S|}(5\xi)^{|\mathcal S|}=(\zeta+5\xi)^t .
+\]
+The first inequality holds because the product is nonnegative and equals one on failure. Both $\zeta$ and $\xi$ decrease exponentially in $m$, and $t$ grows exponentially in $m$. This proves \eqref{tails}, and with it Theorem~\ref{common} and Corollary~\ref{equal}.\pmark
+
+A bound for the relative error of the determinant before the expansion would face a total absolute mass as large as $5^t$. The signs are needed.
+
+\section{When almost sure convergence fails}
+\begin{theorem}[Two searches in fair bits]\label{replace}
+Let $f\equiv\frac12$ and $k=2$, with one or two copies. For $2^j\le n<2^{j+1}$ form a graph $\Gamma_j$ on the positions used in that range. Two distinct positions are joined if they are eligible together at some \emph{same} $n$ in the range, in either order of labels. Let $|\Gamma_j|$ be the number of edges and
+$\omega=\limsup_{j\to\infty}\frac1j\log_2|\Gamma_j|$. For $V_n=M_n$ and for $V_n=M_n^*$, almost surely
+\begin{equation}\label{limits}
+ \liminf_n\frac{V_n}{\log_2n}=a_1+a_2,\qquad\limsup_n\frac{V_n}{\log_2n}=\omega .
+\end{equation}
+Thus \eqref{stable} is necessary and sufficient for almost sure convergence in this case.
+\end{theorem}
+\begin{proof}
+The first equality follows from Theorem~\ref{common}, since $h_q=\log2$. One value of $n$ contributes at least $(N_1N_2-\min(N_1,N_2))/2$ edges and at most $N_1N_2$. Hence $a_1+a_2\le\omega\le1+a_1+a_2$. A fixed edge matches at length $m$ with probability $2^{-m}$, even for a shift $0<v<m$ on one copy: there are exactly $2^v$ periodic assignments of the $m+v$ bits. For $m=\lceil(\omega+\xi)j\rceil$, $\xi>0$, the union bound $|\Gamma_j|2^{-m}$ is
+summable. This proves the upper inequality.
+
+For $0<\xi<\omega$ use the infinitely many $j$ with $|\Gamma_j|\ge2^{j(\omega-\xi/2)}$ and set $m=\lfloor(\omega-\xi)j\rfloor$. Every vertex has degree at least $\min_{n,i}N_i(n)-1=2^{j(a_1+o(1))}$, the minimum being over this range, since at one appearance it can be paired with all but at most one opposite start. At most $2m$ neighbours of a vertex have overlapping intervals. Deleting these edges therefore leaves at least $|\Gamma_j|/2$ edges for large $j$.
+
+We extract a vertex subset with disjoint intervals that retains many edges. Give each vertex an independent uniform mark and retain it if its mark is least among all vertices whose intervals meet its own. For a surviving candidate edge the union of the two neighbourhoods contains at most $4m$ vertices. If its endpoints have the two smallest marks there, both are retained. This has probability at least $1/(8m^2)$. So some deterministic choice retains at least $|\Gamma_j|/(16m^2)$ edges. Fix it independently of the bits.
+
+The retained words are independent and uniform. Distinct edge equalities are pairwise independent, also for edges that share a vertex, by conditioning on that word. The match count has mean at least $|\Gamma_j|2^{-m}/(16m^2)$ and variance at most its mean. Chebyshev's inequality bounds the probability of no match by $16m^22^{-j\xi/2}$, summable along these ranges. Each success gives some $n$ in the range with $M_n^*\ge m$. Divide by at most $j+1$ and let
+$\xi\downarrow0$ through a countable sequence. No independence across ranges is needed.
+
+Finally let $U_i(j)$ be the union in \eqref{stable}. We have $|\Gamma_j|\le|U_1(j)||U_2(j)|$ and $2|\Gamma_j|\ge|U_i(j)|(\min_nN_{3-i}(n)-1)$ by summing degrees. So $\omega=a_1+a_2$ is equivalent to \eqref{stable}.
+\end{proof}
+\lead{Example.} On one fair trajectory take the same $n$ consecutive starts for both labels, with disjoint ranges of starts for different $n$, for example starting at $n^2$. Then $|\Gamma_j|=\sum_{2^j\le n<2^{j+1}}\binom n2=2^{3j+O(1)}$. The limits in \eqref{limits} are $2$ and $3$, although candidate intervals overlap densely.
+
+\lead{Lists that look at the bits.} Almost surely every finite run of zeros occurs arbitrarily far out in fair bits. On such a realization one can choose an increasing list whose $j$-th start begins at least $j$ zeros, with disjoint runs. Using the list twice gives $M_n^*\ge n-1$ from the last two starts. So the set of probability one for fixed lists cannot be made common to all lists, and Theorem~\ref{common} does not cover lists chosen after seeing the bits.
+
+\section{Why the finite inequality fails}
+Fix adjacent blocks of lengths $M,N$ with words $X,Y$ for $f=(1+g)/2$. The powers of two cancel in
+\[
+ G(q)=\log\frac{\Sigma^{(q)}_{M+N}}{\Sigma^{(q)}_M\Sigma^{(q)}_N}=\log Z_q(p_{XY})-\log Z_q(p_X)-\log Z_q(p_Y).
+\]
+So $G(1)=0$ and $G'(1)=\sum p_{XY}\log\frac{p_{XY}}{p_Xp_Y}=I(X;Y)$, the mutual information. It is positive unless the blocks are independent. Two sites have covariance $-|\widehat f(i-j)|^2=-\frac14|\widehat g(i-j)|^2$, and a zero cross matrix gives independence by factorization. Thus every split with interaction reverses the inequality just above order one, on a neighbourhood that may depend on the split. The distances across the split exhaust $1,\dots,M+N-1$. So only almost everywhere
+constant $g$ satisfy the inequality for every split and every $q\ge1$.
+
+\begin{proof}[Proof of Theorem \ref{two}]
+Put $a=\widehat g(0)$, $c=|\widehat g(1)|^2$, $A=(1+a)^2$, $B=1-a^2$ and $D=(1-a)^2$. The four determinants for two sites are $A-c,\ B+c,\ B+c,\ D-c$, and the four products are $A,B,B,D$. Four times the difference of the moments is $F_q(c)$, where
+\[
+ F_q(u)=(A-u)^q+2(B+u)^q+(D-u)^q-A^q-2B^q-D^q .
+\]
+If $c>0$, then $0<a<1$ and $c<\min(a^2,(1-a)^2)$ by the strict triangle inequality for the first Fourier coefficients of $g$ and $1-g$. For $s=q-1\in(0,1)$ the mean value theorem gives
+\[
+ F_q'(0)=-q[(1+a)^s-(1-a)^s]^2\ge-4qs^2a^2/(1-a)^2 .
+\]
+For $0\le u\le c$ the four positive bases have mean one, so convexity of $x^{s-1}$ gives $F_q''(u)\ge4qs$. Integrating yields
+\begin{equation}\label{defect}
+ \frac{F_q(c)}4\ge\frac{qsc}4\Big(2c-\frac{4sa^2}{(1-a)^2}\Big).
+\end{equation}
+The symbol $\frac14+\frac15\cos(2\pi t)$ lies in $[\frac1{20},\frac9{20}]$ and has $a=\frac14$, $c=\frac1{100}$. With $s=\frac1{100}$ the parenthesis is $\frac1{50}-\frac1{225}>\frac1{100}$, so \eqref{defect} exceeds $1/4000000$.
+\end{proof}
+\begin{proof}[Proof of Theorem \ref{threshold}]
+\emph{Reversal below $\frac32$.} Let $s=q-1\in(0,\frac12)$ and
+\[
+ \varphi(t)=\epsilon+\frac{1-\epsilon}n\Big|\sum_{j=0}^{n-1}e^{2\pi ijt}\Big|^2
+\]
+with $n$ large and $\epsilon>0$ so small that $r=(1-\epsilon)(1-\frac1n)>\sqrt{2s}$. Its mean is one and its first coefficient is $r$. For $g=a\varphi$ with small $a>0$ we have $c=r^2a^2$, and the parenthesis in \eqref{defect} is positive. Replacing $g(t)$ by $g((M+N-1)t)$ leaves only the two endpoints of the whole interval interacting. Both sides of the comparison then acquire the same positive factor $(\Sigma_1^{(q)})^{M+N-2}$.
+
+\emph{The order $\frac32$.} If $c=0$, the two sites are independent. Let $c>0$. We need the restriction $c\le\sin^2(\pi a)/\pi^2$. Translate $g$ so that the first coefficient is positive. The indicator of the centred arc of length $a$ maximizes the cosine integral, since its difference from $g$ times $\cos(2\pi t)-\cos(\pi a)$ is nonnegative pointwise and the two masses agree.
+
+Subtract the constant and linear terms from $(1-z)^{3/2}$ and divide by $z^2$. On $[0,1]$ the quotient is at most $\frac38+\frac z8$, because its integral form $\frac34\int_0^1(1-t)(1-tz)^{-1/2}\,dt$ is convex with endpoint values $\frac38$ and $\frac12$. For $(1+z)^{3/2}$ the quotient is at most $\frac38$ for $z\ge0$. Scaling by $A,B,D$ gives
+\[
+ F_{3/2}(c)\le-3(1-\sqrt B)c+Rc^2,\qquad R=\frac34\Big(\frac1B+\frac1{\sqrt B}\Big)+\frac{c(1+3a^2)}{4B^3}.
+\]
+Since $1-\sqrt B\ge a^2/2$, it suffices to bound the quadratic term with a coefficient $R$ that satisfies $Rc<\frac32a^2$.
+
+For $0<a\le\frac12$ use $B\ge\frac34$ and $c\le a^2$ to obtain
+\[
+ R\le\frac3{2B}+\frac{28}{27}a^2\le\frac32+\Big(2+\frac{28}{27}\Big)a^2<\frac32\Big(1+\frac94a^2\Big).
+\]
+For $x=\pi a\le\pi/2$ the alternating Taylor series gives $\sin x/x\le1-x^2/6+x^4/120\le1-x^2/8$, and $(1-x^2/8)^2(1+x^2/4)\le1$ in this range. So $c\le a^2/(1+\frac94a^2)$, as needed. For $a\ge\frac12$ use $\frac12$ for both quotients of $(1-z)^{3/2}$ instead. The coefficient becomes $1/B+3/(4\sqrt B)\le7/(4B)$. On $[\frac12,\frac23]$ we have $a^2B\ge\frac3{16}$ and
+$c\le1/\pi^2<\frac19$, so $c/(a^2B)<\frac{16}{27}<\frac67$. On $[\frac23,1)$ the ratio is at most $(1-a)/(a^2(1+a))\le\frac9{20}<\frac67$. So $F_{3/2}(c)<0$.
+
+\emph{One crossing.} For $s=q-1>0$
+\[
+ \frac{F_q(c)}q=2\int_B^{B+c}x^s\,dx-\int_{D-c}^Dx^s\,dx-\int_{A-c}^Ax^s\,dx .
+\]
+The first interval lies strictly between the other two, since $D<B$ and $2c<2a^2<A-B$. At some $s_0\in(0,\frac12)$ this expression vanishes, by \eqref{defect} for small $s$ and by the endpoint estimate. The two sides then have equal mass and equal first moment in $z=x^{s_0}$. Subtract the secant line of $z^{s/s_0}$ through the endpoints of the middle interval in $z$. Its integrals cancel. For $s>s_0$ strict convexity leaves a negative
+integrand inside and a positive one outside, so $F_q(c)<0$. For $0<s<s_0$ strict concavity gives the reverse.
+\end{proof}
+The proof of the upper threshold uses the three ordered intervals. It gives no universal threshold for larger blocks.
+
+\section{Earlier work}
+\lead{Entropy rates.} Fan, Liao and Qiu \cite[Theorem 1.4]{FLQ} proved existence of the $L^q$-dimension for integers $q\ge2$ when $f$ stays on one side of $\frac12$. Their Remark~1.3, which is Remark~1.6 in the first version~\cite{FLQa}, asks for the general result and announces the real analytic case bounded away from zero and one. Haydn and Vaienti \cite[Theorem~1]{HV} obtain real orders above one under weak $\psi$-mixing and subexponential bounds for a nonatomic law. We need neither mixing nor
+a spectral gap. For the Shannon entropy of these processes see Lyons and Steif~\cite{LS}.
+
+\lead{Random frequencies.} Lyons~\cite{LyI} shows that the exponentials with frequencies in a sample of the determinantal process with symbol $\one_E$ itself span $L^2(E)$. Ghosh~\cite{Gh} proves completeness at the critical density for the sine process on the line and for other rigid processes given by projections. Bufetov, Qiu and Shamov~\cite{BQS} prove this for all processes given by projections, a conjecture of Lyons and Peres. There the random set is adapted to $E$. Here $S$ has independent points,
+and only its density is related to~$E$. Bertolini, Florit-Simon, Liehr and Taylor~\cite{BFLT} construct sets of integers of density $t$ whose exponentials are complete in $L^2(E)$ for all $E$ with $|E|<t$ at once. They quote a result of Olevskii and Ulanovskii that random sets almost surely do not have this universal property. This does not contradict Theorem~\ref{sampling}, where $E$ is fixed first.
+
+\lead{Unequal sizes.} Arratia and Waterman \cite[Section~6, Theorems 4 and~5]{AW} already give laws for sequences of unequal lengths with independent letters, for several sequences and different letter laws. Their optimization over types and their truncation anticipate \eqref{minmax}. For a common Bernoulli law of parameter $p$ our block optimization reduces to $L=1$, and for two labels
+$A(q)=-\log(p^q+(1-p)^q)$, $B(q)=a_1+(q-1)a_2$ on $[1,2]$. For biased bits $A''<0$. The derivative of $B/A$ has numerator $a_2A-BA'$, strictly increasing from a negative value at one. Since $A(2)>A'(2)>0$, this numerator is positive at two if $a_2/a_1$ is large. The unique optimum is then an interior order between $1$ and $2$. So even for independent bits the raw collision threshold $(a_1+a_2)/A(2)$ can be too large.
+
+\lead{Equal sizes.} Barros, Liao and Rousseau \cite[Theorem~7]{BLR} and Barros and Rousseau \cite[Theorem 4.1]{BR} give the laws for two and for $k$ independent trajectories if the R\'enyi rate exists and is positive, with exponential $\alpha$-mixing or polynomial $\psi$-mixing for the lower bound. Liu and Shi~\cite{LSh} describe two points sampled along a common subsequence under mixing, with the logarithmic density entering the limit. Of that paper we have only seen the abstract. For self-repetition see
+Zhao \cite[Theorem 1.1 and Section~2]{Zh} in the Gibbs setting and Shaabanian \cite[Corollary 2.11]{Sh} for a version with exponential $\phi$-mixing. Corollary~2.7 there treats two sequences of lengths $n$ and $\kappa(n)\lesssim n$ for an increasing map $\kappa$ of the integers. The two sizes then have the same growth exponent, and the limit agrees with \eqref{constant} for $a_1=a_2$.
+
+\lead{Determinantal symbols without mixing.} Fan, Liao and Qiu \cite[Corollary 1.8]{FLQ} give the law for two independent copies if $f\in H^{1/2+\epsilon}$ and $\tau\le f\le\frac12$ or $\frac12\le f\le1-\tau$. For the indicator of a half circle $|\widehat f(u)|=1/(\pi|u|)$ at odd lags. This violates the condition $H^{1/2}$ that is necessary for $\psi$-mixing by their Theorem~1.3. The covariance at lag $u\ne0$ is $-|\widehat f(u)|^2$, which excludes exponential $\alpha$- and $\phi$-mixing as well. Even a
+polynomial bound for single sites can fail: $f(x)=\frac12+\frac18\sum_{l\ge1}l^{-2}\cos(2\pi2^{l^2}x)$ lies strictly between zero and one and has absolute covariance $1/(256l^4)$ at lag $2^{l^2}$.
+
+\lead{Open.} We have no criterion for almost sure convergence in Theorem~\ref{common} beyond \eqref{stable} and Theorem~\ref{replace}, and no results for the critical length, for different source laws, or for lists of size $n^{o(1)}$. A literature search on 27 December 2026 found no earlier version of Theorems \ref{words} to~\ref{common}. It was not exhaustive, and we make no claim of priority.
+
+\section{What is verified}
+\begin{scopetable}{Statement}{Verification}
+Theorem \ref{rates}: existence, one limit for all F\o lner sequences, uniform convergence, bound at order one, dimensions & Complete Lean proof, \lean{Entropy.Symbol.entropy_rate_uniform} and \lean{rates_and_dimension}\\
+Lemmas \ref{pattern}, \ref{noise}, \ref{cut} and \ref{concentration}, without the last inequalities of the first two & Lean, as steps of that proof\\
+The absolute modulus \eqref{modulus} and stability in the symbol & Written proof\\
+Theorems \ref{words}, \ref{sampling}, \ref{common}, \ref{trace}, \ref{replace}, Corollary \ref{equal} & Written proof\\
+Theorem \ref{two} & Lean, \lean{FLQ.counterexample}, by a rational comparison independent of \eqref{defect}\\
+Theorem \ref{threshold} & Written proof\\
+\end{scopetable}
+The Lean project \lean{lean/rates} states Theorem~\ref{rates} for a measurable function with $0\le f\le1$ at every point of a torus of any dimension, for the process with the inclusion probabilities \eqref{process}, for every F\o lner sequence and with real orders and infinity. It also constructs the process and proves its uniqueness and stationarity. For dimensions it treats
+open and closed balls and all real radii. The file \lean{lean/rates/Align.lean} restates the theorem with Mathlib's definitions alone, including the kernel as an integral and the one-sided law as a restriction of the process, and derives it from the project. It was written by a second AI session that also rebuilt the project. The Lean proof of the limit at order one uses strong subadditivity instead of \eqref{atone}, and obtains uniform convergence from equicontinuity at each order. The file \lean{lean/Pair.lean} computes the Fourier coefficients in Theorem~\ref{two}, takes the complex determinants and compares rational bounds for the powers. All files use Lean 4.37.1 with Mathlib and report only the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
+
+AI systems developed the arguments, the Lean code and the text under Sinity's direction, and other AI systems checked them. There has been no independent human review. This paper replaces three preprints of December 2026 on entropy rates, on random exponentials and on common words. Its source and programs are at \href{https://github.com/Sinity/determinantal-entropy}{github.com/Sinity/determinantal-entropy}. The text is available under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}, the code under Apache 2.0.
+
+\references
+\bibentry{AW}{R. Arratia and M. S. Waterman. \href{https://dornsife.usc.edu/msw/wp-content/uploads/sites/236/2023/09/msw-063.pdf}{\emph{Critical phenomena in sequence matching}}. Annals of Probability 13 (1985), 1236--1249.}
+\bibentry{BFLT}{S. Bertolini, E. Florit-Simon, L. Liehr and M. A. Taylor. \href{https://arxiv.org/abs/2609.20805}{\emph{Universal completeness of exponentials}}. arXiv:2609.20805.}
+\bibentry{BLR}{V. Barros, L. Liao and J. Rousseau. \href{https://arxiv.org/abs/1808.00078}{\emph{On the shortest distance between orbits and the longest common substring problem}}. arXiv:1808.00078v2.}
+\bibentry{BQS}{A. I. Bufetov, Y. Qiu and A. Shamov. \href{https://arxiv.org/abs/1612.06751}{\emph{Kernels of conditional determinantal measures and the Lyons--Peres completeness conjecture}}. Journal of the European Mathematical Society 23 (2021), 1477--1519.}
+\bibentry{BR}{V. Barros and J. Rousseau. \href{https://arxiv.org/abs/1912.07516}{arXiv:1912.07516v1}.}
+\bibentry{FLQ}{S. Fan, L. Liao and Y. Qiu. \href{https://doi.org/10.1016/j.spa.2022.05.009}{\emph{Stationary determinantal processes: $\psi$-mixing property and correlation dimensions}}. Stochastic Processes and their Applications 151 (2022), 1--22.}
+\bibentry{FLQa}{S. Fan, L. Liao and Y. Qiu. \href{https://arxiv.org/abs/1911.04718v1}{\emph{Stationary determinantal processes: $\psi$-mixing property and $L^q$-dimensions}}. arXiv:1911.04718v1 (2019).}
+\bibentry{Gh}{S. Ghosh. \href{https://arxiv.org/abs/1211.2435}{\emph{Determinantal processes and completeness of random exponentials: the critical case}}. Probability Theory and Related Fields (2015).}
+\bibentry{HV}{N. Haydn and S. Vaienti. \href{https://www.cpt.univ-mrs.fr/~vaienti/RENIY_HAYDN.pdf}{\emph{The R\'enyi entropy function and the large deviation of short return times}}. Ergodic Theory and Dynamical Systems 30 (2010), 159--179.}
+\bibentry{LS}{R. Lyons and J. E. Steif. \href{https://arxiv.org/abs/math/0204324}{\emph{Stationary determinantal processes: phase multiplicity, Bernoullicity, entropy, and domination}}. Duke Mathematical Journal 120 (2003), 515--575.}
+\bibentry{LSh}{Liu and Shi. \href{https://www.aimsciences.org/article/doi/10.3934/dcdss.2026064}{\emph{Shortest distance between partial orbits}}. DCDS-S 30 (2026), 487--494.}
+\bibentry{LyI}{R. Lyons. \href{https://arxiv.org/abs/math/0204325}{\emph{Determinantal probability measures}}. Publications Math\'ematiques de l'IH\'ES 98 (2003), 167--212.}
+\bibentry{PP}{R. Pemantle and Y. Peres. \href{https://arxiv.org/abs/1108.0687}{\emph{Concentration of Lipschitz functionals of determinantal and other strong Rayleigh measures}}. Combinatorics, Probability and Computing 23 (2014), 140--160.}
+\bibentry{Sh}{Shaabanian. \href{https://arxiv.org/abs/2612.01436}{arXiv:2612.01436v1}.}
+\bibentry{Zh}{Zhao. \href{https://arxiv.org/abs/2306.01628}{arXiv:2306.01628v3}.}
+\end{document}

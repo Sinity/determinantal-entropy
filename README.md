@@ -1,16 +1,13 @@
 # Entropy of determinantal processes
 
-Papers about stationary determinantal processes on the integer lattice with
-two states, and two papers about predicting one-dependent sequences.
+Papers about determinantal processes, mostly stationary ones on the integer lattice
+with two states, and about dependent sequences.
 
 | Paper | Result | Proof |
 | --- | --- | --- |
-| [Rényi entropy rates](rates.pdf) ([source](rates.tex)) | The rates exist for every measurable symbol; a proposed determinant inequality fails on two sites | Written; Theorem 2 also in [Lean](Pair.lean) |
-| [Common words with unequal sampling](common-words.pdf) ([source](common-words.tex)) | The growth constant of the longest word shared by *k* sampled positions, for every measurable symbol | Written |
-| [Entropy extremes for a prescribed value distribution](entropy-extremes.pdf) ([source](entropy-extremes.tex)) | The maximum in a question of Lyons and Steif, and the minimum close to a constant | Written |
-| [The sine process maximizes entropy](sine-variance.pdf) ([source](sine-variance.tex)) | Among stationary processes whose counts vary no more, the discrete sine process has the largest entropy; a formula for it | Written, with a [numerical check](sine_check.py) |
-| [Random exponentials at critical density](random-sampling.pdf) ([source](random-sampling.tex)) | Exponentials with independently chosen random frequencies of density *t* are complete in *L*²(*E*) exactly if *t* ≥ \|*E*\|; the Rényi entropy rates at orders near 0 | Written |
-| [Pair information of determinantal processes](pair-information.pdf) ([source](pair-information.tex)) | The dependence among all coordinates is at least the sum over pairs, and at most that sum times a logarithm | Written, with a [numerical check](pairs_check.py) |
+| [Word probabilities of determinantal processes](word-probabilities/) ([PDF](word-probabilities/word-probabilities.pdf)) | The Rényi entropy rates exist for every measurable symbol and every positive order. They count the likely words and give the length of the longest common word of several sampled positions. | [Lean](word-probabilities/lean/) for the rates (Theorem 1) and a counterexample on two sites (Theorem 6); the rest written |
+| [How pairs control the entropy of a determinantal process](pairs-entropy/) ([PDF](pairs-entropy/pairs-entropy.pdf)) | The total dependence is at least the sum over pairs, and at most a constant times that sum and a logarithm. The largest entropy for a given distribution of values, and the entropy bound attained by the sine process. | Written, with [numerical checks](pairs-entropy/programs/) |
+| [Cut ranks and determinantal prediction](cut-ranks/) ([PDF](cut-ranks/cut-ranks.pdf)) | The exact largest influence of the exterior of a window on predictions inside, when the ranks of the kernel across all cuts are given | Written, with [exact finite checks](cut-ranks/programs/) |
 | [The remote past of a stationary determinantal process](remote-past.pdf) ([source](remote-past.tex)) | Almost sure continuity from the past on the line, entropy bounds and the effect of the order in the plane | [Lean proof of the conditional width bound](lean-remote-past/) · [finite check](past_check.py) |
 | [When is determinantal prediction continuous?](odds.pdf) ([source](odds.tex)) | Exact tests for almost sure and everywhere continuity given all other bits, with a planar counterexample of range two | Written, with an [exact finite check](odds/plane.py) |
 | [Finite-range determinantal processes on the line are quasi-local](quasilocality.pdf) ([source](quasilocality.tex)) | Conditional predictions are continuous everywhere. The worst change from distant observations is exponentially small in expectation | Written, with [an abstract lemma in Lean](SpectralSeparation.lean) and [two](exteriors.py) [checks](masks.py) |
@@ -19,57 +16,11 @@ two states, and two papers about predicting one-dependent sequences.
 | [Predicting one-dependent bits with a short memory](short-memory.pdf) ([source](short-memory.tex)) | The worst extra loss from remembering only the last *w* bits decays like 1/*w* | Written, with one [certified constant](enclose.py) |
 | [The exact price of predicting from a few fresh reads](fresh-reads.pdf) ([source](fresh-reads.tex)) | The largest total loss of a predictor that rereads only a few symbols at each site, for all budgets and weights | Written, with a [check](reads_check.py); for bits with equal budgets also in [Lean](FreshReads.lean) |
 
-## Common words along determinantal processes
-
-Choose *k* starting points, each from its own list, and look for the longest
-word that can be read at all of them. If the lists have sizes about
-*n*^*a*₁, …, *n*^*a*ₖ, the longest word has length about *C* log *n*. The
-constant is an explicit minimum over real Rényi orders between 1 and *k*. The
-lists may lie in the same realization, and no mixing is assumed.
-Convergence holds in probability. The paper gives a condition for almost sure
-convergence and shows by example that it can fail without one. It compares the
-result with earlier work on sequence matching in Section 7.
-
-## Entropy extremes
-
-A function *f* on the torus with values in [0, 1] defines a determinantal
-process. [Lyons and Steif](https://arxiv.org/abs/math/0204324) (Question 9.3)
-asked which rearrangements of *f* have the largest and the smallest entropy.
-The supremum is the entropy of independent bits, attained only by constants.
-A sequence of rearrangements approaches it exactly if its largest nonzero
-Fourier coefficient tends to 0. Near a constant, the smallest entropy belongs
-to indicators of intervals pulled back by a character. The minimum among
-indicator functions themselves remains open.
-
-## The sine process
-
-Let *V*ⱼ be the variance of the number of ones among *j* consecutive bits of
-a stationary process. The entropy per bit is at most
-*V*₁ log π + Σ *V*ⱼ log(*j*²/(*j*² − 1)), where the sum starts at *j* = 2.
-Equality holds for the discrete sine process of the same density, and
-processes close to equality are close to it. This gives its entropy as an
-explicit series, 0.54419… nats per bit at density 1/2.
-
-## Random frequencies and likely words
-
-Choose each point of the lattice independently with probability *t*, and let
-*E* be a fixed measurable subset of the torus. Almost surely the exponentials
-with the chosen frequencies are complete in *L*²(*E*) if and only if *t* is at
-least the measure of *E*. Equality is allowed. It follows that a determinantal
-process with symbol *f* has about exp(*MN*) words of length *N* whose
-probability is not smaller than exponential. Here *M* is the maximum of the
-binary entropy between the measures of {*f* = 1} and {*f* > 0}. It is also the
-limit of the Rényi entropy rates as the order decreases to 0.
-
-## Pair information
-
-Let *D* measure how far a finite determinantal process is from independent
-bits with the same means (relative entropy), and let *I*₂ be the sum of the
-mutual informations of all pairs. Then
-*I*₂ ≤ *D* ≤ *C* *I*₂ (1 + log₊(*s*/*I*₂)), where *s* is the sum of the
-variances of the bits and *C* is an absolute constant. The kernel is any
-Hermitian matrix between 0 and *I*, of any size. The constant 1 on the left
-is best possible, and the logarithm on the right cannot be omitted.
+There are also papers on [the densest two-dependent hard-core renewal process](renewal/),
+[density bounds for finitely dependent hard-core processes](density/),
+[one discrete draw for a continuous determinantal process](pool/) and
+[order statistics that preserve a determinantal law](extraction/).
+Nine earlier papers are now part of the first three. They are listed [below](#earlier-papers), and their files stay in place.
 
 ## The remote past
 
@@ -156,41 +107,17 @@ intervals, times the entropy of one symbol. Site *i* with *w* reads owns the
 profiles, and treats laws in which a bounded amount of information crosses
 every cut.
 
-## Rényi entropy rates of stationary determinantal processes
-
-The one-sided Rényi dimension exists for every measurable symbol with values
-in [0, 1] and every real order *q* > 1. Yet the proposed inequality for
-finite determinant moments can fail on just two sites. These answer
-Remarks 1.3 and 1.4 of [Fan, Liao and Qiu](https://doi.org/10.1016/j.spa.2022.05.009).
-
-[Read the paper (PDF, 7 pages)](rates.pdf) · [LaTeX source](rates.tex) · [Lean proof of Theorem 2](Pair.lean)
-
-### Two sites suffice
-
-Take *h(t)* = 1/4 + cos(2π*t*)/5 and *q* = 101/100. Raise each entry in a
-row to the power *q*, then average the four results.
-
-| Determinants | ++ | +− | −+ | −− |
-| --- | ---: | ---: | ---: | ---: |
-| Two sites together | 621/400 | 379/400 | 379/400 | 221/400 |
-| Product of single sites | 25/16 | 15/16 | 15/16 | 9/16 |
-
-The first average exceeds the second by more than 1/4,000,000.
-The known inequality for integer orders remains intact.
-
-The limit survives because a block comparison can tolerate a small error
-per site. Independent bit flips control the cost of cutting the kernel
-into cubes. For each fixed symbol, the resulting entropy rates exist in
-every lattice dimension, uniformly in order on each interval [*a*, ∞]
-with *a* > 0.
-
 ## Proof status
 
 Sinity directed the research. AI systems developed and reviewed the
 arguments and wrote the papers and the Lean proof. No human mathematical
 review is claimed.
 
-In `rates.pdf`, Lean checks **Theorem 2** from the Fourier coefficients
+In `word-probabilities.pdf`, Lean proves **Theorem 1**, the existence of the entropy rates
+with all its parts, and **Theorem 6**, the counterexample on two sites. The other theorems
+there, and all theorems in `cut-ranks.pdf` and `pairs-entropy.pdf`, have written proofs only.
+
+In the earlier paper `rates.pdf`, Lean checks **Theorem 2** from the Fourier coefficients
 through the strict
 inequality above. The entropy rates, the mutual information argument and
 the sharp two-site threshold rely on written proofs. There was no
@@ -252,3 +179,97 @@ To build a paper from the repository root with TeX Live 2025, run
 `pdflatex -halt-on-error` three times on its `.tex` file.
 The texts of `common-words`, `entropy-extremes`, `sine-variance`,
 `random-sampling`, `pair-information`, `banded-history`, `short-memory`, `fresh-reads` and `quasilocality` are available under CC BY 4.0.
+
+## Earlier papers
+
+| Paper | Now part of |
+| --- | --- |
+| [Rényi entropy rates](rates.pdf) ([source](rates.tex), [Lean](Pair.lean)) | [Word probabilities](word-probabilities/) |
+| [Common words with unequal sampling](common-words.pdf) ([source](common-words.tex)) | [Word probabilities](word-probabilities/) |
+| [Random exponentials at critical density](random-sampling.pdf) ([source](random-sampling.tex)) | [Word probabilities](word-probabilities/) |
+| [Pair information of determinantal processes](pair-information.pdf) ([source](pair-information.tex), [check](pairs_check.py)) | [Pairs and entropy](pairs-entropy/) |
+| [Entropy extremes for a prescribed value distribution](entropy-extremes.pdf) ([source](entropy-extremes.tex)) | [Pairs and entropy](pairs-entropy/) |
+| [The sine process maximizes entropy](sine-variance.pdf) ([source](sine-variance.tex), [check](sine_check.py)) | [Pairs and entropy](pairs-entropy/) |
+| [A sharp cut-rank bound for determinantal prediction](separators.pdf) ([source](separators.tex)) | [Cut ranks](cut-ranks/) |
+| [Determinantal prediction with prescribed cut ranks](cut-profile.pdf) ([source](cut-profile.tex), [check](profile_check.py)) | [Cut ranks](cut-ranks/) |
+| [Circuits and prediction for determinantal projections](port-circuits.pdf) ([source](port-circuits.tex)) | [Cut ranks](cut-ranks/) |
+
+### Rényi entropy rates of stationary determinantal processes
+
+The one-sided Rényi dimension exists for every measurable symbol with values
+in [0, 1] and every real order *q* > 1. Yet the proposed inequality for
+finite determinant moments can fail on just two sites. These answer
+Remarks 1.3 and 1.4 of [Fan, Liao and Qiu](https://doi.org/10.1016/j.spa.2022.05.009).
+
+[Read the paper (PDF, 7 pages)](rates.pdf) · [LaTeX source](rates.tex) · [Lean proof of Theorem 2](Pair.lean)
+
+#### Two sites suffice
+
+Take *h(t)* = 1/4 + cos(2π*t*)/5 and *q* = 101/100. Raise each entry in a
+row to the power *q*, then average the four results.
+
+| Determinants | ++ | +− | −+ | −− |
+| --- | ---: | ---: | ---: | ---: |
+| Two sites together | 621/400 | 379/400 | 379/400 | 221/400 |
+| Product of single sites | 25/16 | 15/16 | 15/16 | 9/16 |
+
+The first average exceeds the second by more than 1/4,000,000.
+The known inequality for integer orders remains intact.
+
+The limit survives because a block comparison can tolerate a small error
+per site. Independent bit flips control the cost of cutting the kernel
+into cubes. For each fixed symbol, the resulting entropy rates exist in
+every lattice dimension, uniformly in order on each interval [*a*, ∞]
+with *a* > 0.
+
+### Random frequencies and likely words
+
+Choose each point of the lattice independently with probability *t*, and let
+*E* be a fixed measurable subset of the torus. Almost surely the exponentials
+with the chosen frequencies are complete in *L*²(*E*) if and only if *t* is at
+least the measure of *E*. Equality is allowed. It follows that a determinantal
+process with symbol *f* has about exp(*MN*) words of length *N* whose
+probability is not smaller than exponential. Here *M* is the maximum of the
+binary entropy between the measures of {*f* = 1} and {*f* > 0}. It is also the
+limit of the Rényi entropy rates as the order decreases to 0.
+
+### Common words along determinantal processes
+
+Choose *k* starting points, each from its own list, and look for the longest
+word that can be read at all of them. If the lists have sizes about
+*n*^*a*₁, …, *n*^*a*ₖ, the longest word has length about *C* log *n*. The
+constant is an explicit minimum over real Rényi orders between 1 and *k*. The
+lists may lie in the same realization, and no mixing is assumed.
+Convergence holds in probability. The paper gives a condition for almost sure
+convergence and shows by example that it can fail without one. It compares the
+result with earlier work on sequence matching in Section 7.
+
+### Pair information
+
+Let *D* measure how far a finite determinantal process is from independent
+bits with the same means (relative entropy), and let *I*₂ be the sum of the
+mutual informations of all pairs. Then
+*I*₂ ≤ *D* ≤ *C* *I*₂ (1 + log₊(*s*/*I*₂)), where *s* is the sum of the
+variances of the bits and *C* is an absolute constant. The kernel is any
+Hermitian matrix between 0 and *I*, of any size. The constant 1 on the left
+is best possible, and the logarithm on the right cannot be omitted.
+
+### Entropy extremes
+
+A function *f* on the torus with values in [0, 1] defines a determinantal
+process. [Lyons and Steif](https://arxiv.org/abs/math/0204324) (Question 9.3)
+asked which rearrangements of *f* have the largest and the smallest entropy.
+The supremum is the entropy of independent bits, attained only by constants.
+A sequence of rearrangements approaches it exactly if its largest nonzero
+Fourier coefficient tends to 0. Near a constant, the smallest entropy belongs
+to indicators of intervals pulled back by a character. The minimum among
+indicator functions themselves remains open.
+
+### The sine process
+
+Let *V*ⱼ be the variance of the number of ones among *j* consecutive bits of
+a stationary process. The entropy per bit is at most
+*V*₁ log π + Σ *V*ⱼ log(*j*²/(*j*² − 1)), where the sum starts at *j* = 2.
+Equality holds for the discrete sine process of the same density, and
+processes close to equality are close to it. This gives its entropy as an
+explicit series, 0.54419… nats per bit at density 1/2.
