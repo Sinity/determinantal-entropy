@@ -1,0 +1,372 @@
+% Copyright 2026 Sinity. Licensed under CC BY 4.0.
+% Rebuild with TeX Live 2025 by running pdflatex -halt-on-error separators.tex three times.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{sea}{HTML}{145C70}
+\usepackage[colorlinks,allcolors=sea,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={A sharp cut-rank bound for determinantal prediction},pdfauthor={Sinity}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\cut}{r_F}
+\newcommand{\D}{\Delta}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{A sharp cut-rank bound\\for determinantal prediction}
+\author{Sinity}
+\date{28 December 2026\\[3pt]\small Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+How much can the exterior of a window change the prediction at each hidden site? For a determinantal kernel $0\le K\le\rho I$, $0<\rho<1$, the sharp sum of mean prediction ranges at window size $n$ and cut rank $r$ is
+$\rho\,\E\min\{r,\operatorname{Bin}(n,1-\rho)\}/(1-\rho)$.
+Weighted cycles suffice at rank one. We solve the problem with unequal retention probabilities and prices, extend it to fixed-size Rayleigh samples, and give spectral estimates for finite-range lattice processes without a gap.
+\end{abstract}
+
+\section{How far can the prediction move?}
+Consider a random spanning tree of a cycle. Keep each tree edge independently with probability $\rho$. A single exterior edge can change the predictions throughout a long observed path. We will see that the largest possible total effect for a path of length $n$, averaged over its observations, is
+\[
+                    \rho+\rho^2+\cdots+\rho^n .
+\]
+This is a supremum over conductances. Near the supremum the observations can look almost independent. One of the two decisive exterior events becomes very rare.
+
+Let $V$ be finite or countable. A determinantal process with Hermitian kernel $0\le K\le I$ has bits $X_i$ satisfying $\Prob(X_i=1,\ i\in S)=\det K_S$ for every finite $S\subseteq V$, where $K_S$ is the principal compression. Write
+\[
+ p_j=\Prob(X_j=1\mid X_{V\setminus\{j\}}),\qquad
+ \cut=\rk K_{F,V\setminus F}
+\]
+for a finite window $F\subseteq V$ and $j\in F$. On each positive cylinder of $X_{F\setminus\{j\}}$, let $\D_j(F)$ be the essential supremum of $p_j$ minus its essential infimum. Thus we average over the punctured word only \emph{after} taking the range over the exterior. Null continuations play no role.
+
+\begin{theorem}[Sharp separator bound]\label{sharp}
+If $0\le K\le\rho I$ with $0\le\rho<1$, then
+\begin{equation}\label{main}
+             \sum_{j\in F}\E\D_j(F)\le \frac{\rho}{1-\rho}\,\cut .
+\end{equation}
+More precisely, for $0<\rho<1$ and $n=|F|$,
+\begin{equation}\label{finite}
+ \sum_{j\in F}\E\D_j(F)\le
+ \frac{\rho}{1-\rho}\E\min\{\cut,\operatorname{Bin}(n,1-\rho)\}.
+\end{equation}
+This is a supremum over all kernels and windows with the given $n$ and $0\le\cut\le n$.
+On almost every full word in $F$, the sum of the widths over its zero sites alone satisfies \eqref{main} without expectation. For $K\ge(1-\rho)I$ the assertions hold with ones in place of zeros. For each $0<\rho<1$ and each positive integer cut rank, the right side of \eqref{main} is the supremum when window size is unrestricted.
+\end{theorem}
+
+The rank counts directions in which the exterior can change the kernel. A proof that counts the two endpoints separately might pay twice. Instead we compare two inverse matrices on the \emph{same} set of zeros. Their difference has rank at most $\cut$. The probability of seeing a zero is exactly the factor needed to sum the estimates for different holes.
+
+\paragraph{Context.}
+Lyons \cite[\S\S5--8]{L} develops determinantal measures on bases, conditioning and stochastic order. Burton and Pemantle \cite{BP} give the spanning-tree transfer-impedance theorem. Georgii and Yoo \cite{GY} study monotonicity and continuity of conditional intensities. Lyons and Steif \cite[Question 9.8]{LS} ask about continuity of stationary predictions. For finite range on the line a different method gives exponential decay in the mean \cite{line}. Here the sharp estimate concerns arbitrary cuts, including nonstationary processes. Our lattice application gives an explicit bound in every dimension and does not address the worst inner word. We found no matching sharp cut estimate or fixed-cycle optimization in a nonexhaustive search on 28 December 2026. We make no priority claim.
+
+\section{One matrix for all the holes}
+First suppose $V$ finite and $0<K<I$. For any such kernel $M$ on $F$, put
+\[
+ W(M)=M^{-1}-I,\qquad
+ C_B(M)=J_B\big(J_B^* W(M)J_B\big)^{-1}J_B^* ,
+\]
+where $J_B$ embeds the coordinates of $B\subseteq F$ into $F$ and $C_\varnothing=0$. The probability that the zero set is exactly $B$ is
+$\det W(M)_B/\det(I+W(M))$. Indeed the zeros have kernel $I-M$ by inclusion-exclusion. Expanding the generating function $\det(M+(I-M)Z)$ for diagonal $Z$ gives this formula. In particular every word has positive probability.
+
+For $j\in B$, the odds of a one at $j$, given the rest of that word, are
+\begin{equation}\label{odds}
+ \frac{\det W(M)_{B\setminus\{j\}}}{\det W(M)_B}
+       = C_B(M)_{jj}.
+\end{equation}
+This is the cofactor formula. The set $B$ in this calculation always fills the hole with a zero.
+
+Put $E=V\setminus F$, $M=K_F$, and $T=K_{F,E}$. Forcing ones and zeros respectively on $E$ gives kernels
+\[
+ M_1=M-TK_E^{-1}T^*,\qquad
+ M_0=M+T(I-K_E)^{-1}T^* .
+\]
+These follow by taking the determinant Schur complement for inclusion probabilities, then complementing for zeros. They are strict contractions with positive minimum eigenvalue. The formulas also work for a subset of the exterior by first taking a marginal. Conditional on any fixed bits, revealing a further one decreases the remaining kernel and a zero increases it. This follows by the same formulas successively, in any order. Thus the smallest and largest predictions on a punctured cylinder are obtained by forcing the whole exterior to ones and zeros, respectively.
+
+\begin{lemma}[Charging the range]\label{charge}
+Write $\ell_j,t_j,u_j$ for the probabilities of a one given the punctured word under $M_1,M,M_0$, respectively. For a realized zero set $B$ and $j\in B$,
+\begin{align}
+ 0\le\frac{u_j-\ell_j}{1-t_j}
+   &\le [C_B(M_0)-C_B(M_1)]_{jj},\label{both}\\
+ 0\le\frac{t_j-\ell_j}{1-t_j}
+   &\le [C_B(M)-C_B(M_1)]_{jj}.\label{one}
+\end{align}
+Both differences on the right are positive semidefinite of rank at most $\cut$.
+\end{lemma}
+\begin{proof}
+The mapping $M\mapsto C_B(M)$ preserves order, by two inversions. If $x\le y\le z$ are the three diagonals in order of increasing kernel, then \eqref{odds} gives
+\[
+ \frac{u_j-\ell_j}{1-t_j}
+ =\frac{(z-x)(1+y)}{(1+z)(1+x)}\le z-x .
+\]
+Setting $z=y$ gives \eqref{one}. Differences of the kernels have image in the range of $T$. Inverting two invertible matrices preserves the rank of their difference by $A^{-1}-B^{-1}=A^{-1}(B-A)B^{-1}$. Compression cannot increase rank. Apply these facts in succession in the formula for $C_B$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{main} and the assertion for actual zeros]
+Suppose first $0<K\le\rho I$. Since $I-M_0$ is the Schur complement in $I-K\ge(1-\rho)I$, it is at least $(1-\rho)I$ by minimizing the quadratic form over exterior coordinates. Hence $W(M_0)\ge(1-\rho)I/\rho$, and the positive difference in \eqref{both} has norm at most $\rho/(1-\rho)$. Its trace is at most $\cut\rho/(1-\rho)$. This bounds the sum of widths at actual zeros, even after division by their respective $1-t_j$.
+
+To pass to all sites use the identity
+\begin{equation}\label{pay}
+ \E Y_j=\E\left[\mathbf1_{\{j\in B\}}\frac{Y_j}{1-t_j}\right]
+\end{equation}
+for any function $Y_j$ of the punctured word. Conditional on that word the indicator has mean $1-t_j$. Apply \eqref{pay} to $Y_j=u_j-\ell_j$ and sum. Each full word now uses just one trace.
+
+If $\rho=0$ the process is deterministic. Otherwise replace a singular $K$ by $(1-\epsilon)K+\epsilon\rho I$, $0<\epsilon<1$. The cut rank cannot increase. Every original positive completion remains positive for small $\epsilon$, and its conditional value converges by the quotient formula for probabilities. The original width is therefore at most the lower limit of the perturbed widths on each positive punctured word. Finite summation gives both bounds, including the one on each positive full word.
+
+Finally exhaust a countable exterior by finite sets, compressing $K$ accordingly. The conditional predictions given the punctured word and these sets form a bounded martingale converging to $p_j$. Their ranges on each positive cylinder increase by conditional averaging and are bounded by the essential range width. Almost sure convergence gives the reverse limiting inequality. All the cut ranks are at most $\cut$. Complementing the process preserves widths and cut rank and gives the lower-gap version.
+\end{proof}
+
+\section{An exact bound by revealing or erasing}
+Now let $Y$ have kernel $L$ with $0\le L\le I$. Observe $X_j=Y_j\xi_j$ on $F$, where the $\xi_j$ are independent coins of success probabilities $0<x_j<1$, independent of $Y$. Observe $Y$ itself outside $F$. One may first thin the exterior at fixed positive probabilities, since multiplying each row and corresponding column of a kernel by the square root of the retention gives the thinned kernel by the inclusion formula. This operation preserves the cut rank. For a countable exterior the range of the diagonal scaling is dense and the cross block has finite-dimensional image.
+
+\begin{theorem}[Unequal retentions and prices]\label{convex}
+Fix $n=|F|$, $r=\rk L_{F,F^c}$ and prices $b_j\ge0$. Put
+\[
+              c_j=\frac{b_jx_j}{1-x_j},\qquad B=\{j\in F:\xi_j=0\}.
+\]
+Order the sites so $c_1\ge\cdots\ge c_n$. If $T_r(B)$ sums the largest $r$ scores in $B$, taking all of them if $|B|<r$, then
+\begin{equation}\label{top}
+ \sum_{j\in F} b_j\E\D_j(F)\le \E T_r(B)
+ =\sum_{j=1}^n b_jx_j\Prob\{|B\cap\{1,\ldots,j-1\}|<r\}.
+\end{equation}
+This is the exact supremum over the latent kernels of cut rank $r$.
+\end{theorem}
+
+The failed coins include failures at empty sites. The equality in \eqref{top} counts a score when its coin fails and fewer than $r$ earlier coins have failed. In particular, with all prices one and all retentions $\rho$, the right side is the bound in \eqref{finite}. For any $K\le\rho I$ use latent kernel $K/\rho$ and thin the exterior as well. More generally, if $K$ is dominated by the diagonal with entries $x_j$ inside and one outside, conjugation by the inverse square root of this diagonal gives an admissible latent kernel.
+
+\begin{proof}[Proof of the upper bound]
+Start with a finite system and $0<L<I$. Temporarily vary the retention vector $z\in[0,1]^F$, keeping the scores $c_j$ fixed. Let $W_j(z)$ denote the mean width for predicting the \emph{unthinned} bit $Y_j$ from the other observations. It is independent of $z_j$, and at the desired vector $x$ the mean width for $X_j$ is $x_jW_j(x)$ by independence. Thus we want to bound
+\[
+                   G(z)=\sum_{j\in F}c_j(1-z_j)W_j(z)
+\]
+at $z=x$. We claim that $G$ is convex in each coordinate separately.
+
+The summand for $j$ is affine in $z_j$. For $i\ne j$ put $t=z_i$ and condition on an observed word in $F\setminus\{i,j\}$. Its distribution is independent of $t$. Ignore deterministically erased coordinates. The other partially thinned sites together with the original bits at $i,j$ and the exterior still have a strict determinantal kernel. Given the word, write $p$ for the probability of $Y_i=1$. At either extreme exterior write $h,m$ for the respective means at $i,j$ and $-a$ for their covariance. Here $a\ge0$ is the squared modulus of a conditional kernel entry by the two-site determinant. The upper exterior (all zeros) has $h\ge p$ and the lower (all ones) has $h\le p$ by the conditioning formulas of Section~2. These exteriors still maximize and minimize the prediction of $Y_j$ after observing the retained bit at $i$.
+
+At this fixed exterior the predictions after seeing a one and a zero at $i$ are, respectively,
+\[
+                     m-a/h,\qquad m+\frac{ta}{1-th}.
+\]
+Indeed $\E(Y_iY_j)=hm-a$ under that conditioning. To average the endpoint predictions we must use the \emph{actual} probabilities $tp$ and $1-tp$ before the exterior was fixed. This yields
+\[
+ tp(m-a/h)+(1-tp)\left(m+\frac{ta}{1-th}\right)
+       = m+\frac{a(h-p)}{h}\frac{t}{1-th}.
+\]
+At $t=0$ the impossible branch has weight zero. Since $0<h<1$, the upper average is convex and the lower average concave on $[0,1]$. Subtract and average over the word to obtain the claim.
+
+Apply the chord bound in each variable in turn. Independence gives
+\[
+                          G(x)\le\E G(\mathbf1_{F\setminus B}).
+\]
+At this corner we observe $F\setminus B$ perfectly, and only sites of $B$ incur a charge. Fix the revealed bits. The widths for predicting the latent bits of $B$ are now the diagonal entries of a single difference of two kernels on $B$, for exterior zeros versus ones. Its rank is at most $r$. Indeed, each one-site conditioning inside $F$ adds multiples of the revealed row of the cross block to surviving rows and removes that row. The subsequent two exterior updates factor through the resulting cross block. The difference is positive semidefinite and bounded by $I$, so its diagonal lies in $[0,1]$ and sums to at most $r$. Its scalar product with the scores is at most $T_r(B)$, by filling the largest scores first. This proves \eqref{top}.
+
+Replace a general finite $L$ by $(1-\delta)L+\delta I/2$ and let $\delta\downarrow0$. As in Section~2, positive completions persist, the widths are lower semicontinuous and the rank cannot increase. Exhausting the exterior proves the countable case by the same martingale argument, since $T_r$ increases with $r$.
+\end{proof}
+
+\section{Trees, cuts and the best cycle}
+Let $D$ have full row rank $m$ and finitely many columns. Choose $m$ columns $S$ with probability proportional to $|\det D_S|^2$. Keep each chosen column independently with probability $0<\rho<1$.
+
+\begin{proposition}\label{graphic}
+For a partition into $F$ and $E$, the sum of mean widths in $F$ is at most
+\[
+  \frac{\rho}{1-\rho}
+  \big(\rk D_F+\rk D_E-m\big),
+\]
+where subscripts on rectangular matrices select columns. For a weighted spanning tree of a connected loopless graph with both parts nonempty and $s$ vertices incident to both parts, the factor in parentheses is at most $s-1$.
+\end{proposition}
+\begin{proof}
+Put $Q=(DD^*)^{-1/2}D$. By Cauchy--Binet the generating polynomial before thinning is $\det(QZQ^*)$ for diagonal $Z$. Substituting $Z=I+Y$ gives $\det(I+YQ^*Q)$, so inclusion probabilities are the principal minors of $Q^*Q$. Thinning multiplies the kernel by $\rho$, since an inclusion of size $k$ acquires a factor $\rho^k$.
+
+Put $U=Q_F Q_F^*$. Then $Q_EQ_E^*=I-U$. The rank of $Q_F^*Q_E$ equals that of $U^{1/2}(I-U)U^{1/2}$, by taking the Gram matrix first of $Q_F^*Q_E$ and then of $U^{1/2}Q_E$ on the other side. Thus the cut rank counts the eigenvalues of $U$ strictly between zero and one. Their number is $\rk U+\rk(I-U)-m$, as claimed.
+
+For connected loopless graphs take a reduced oriented incidence matrix with each column multiplied by the square root of its conductance. The unweighted maximal minors are $\pm1$ on trees by leaf removal and vanish otherwise by cycle dependence. Thus the tree weights are products of conductances. Each part has rank the number of its incident vertices minus the number of its connected components on these vertices. Deleting a redundant row preserves these ranks. The two vertex counts sum to the total number of vertices plus $s$, and each component count is at least one.
+\end{proof}
+
+\subsection*{Extremizers for every cut rank}
+\begin{proof}[Sharpness in Theorems~\ref{sharp} and~\ref{convex}]
+Fix $1\le r\le n$. Use $n$ interior sites numbered from 1 to $n$ in score order and $r$ exterior sites. Take an $r$ by $n+r$ Vandermonde matrix at distinct real nodes, so every maximal minor is nonzero. Multiply interior column $j$ by $t^{j/2}$, $0<t<1$, leaving exterior columns unchanged. Let $P$ project onto the row space. Delete the $r$ sites of the process with kernel $P$. The complementary latent kernel $I-P$ has cut rank $r$ by the calculation in Proposition~\ref{graphic}, since both blocks have row rank $r$. Use the given retentions inside. Keep the exterior unthinned, or thin it independently with any fixed probabilities in $(0,1)$.
+
+A deletion set has probability proportional to a fixed positive squared minor times $t$ raised to the sum of its interior indices. As $t\downarrow0$ the entire exterior is deleted with probability tending to one. The inner word therefore converges in law to independent retentions.
+
+Fix a punctured inner word at $j$ with $h<r$ earlier zeros. If all exterior bits are absent, deleting the entire exterior dominates, so the prediction tends to $x_j$. Instead require exactly $h+1$ specified exterior bits present and all other exterior bits absent. Among compatible deletion sets the unique one of least exponent takes the $r-h-1$ available exterior sites, the $h$ earlier zeros and $j$. Indeed at least $h+1$ deletions must be interior, and these are the first $h+1$ available positions. For each compatible deletion set the likelihood of the observations is a fixed positive number. Thus both conditions are possible for every $t>0$, and the second prediction tends to zero. No prediction exceeds $x_j$ since its coin is independent of the observations.
+
+These words alone give a limiting lower bound equal to the last sum in \eqref{top}. For Theorem~\ref{sharp} take common retention $\rho$ everywhere, giving kernel $\rho(I-P)$. Rank zero is immediate. As $n$ increases with $r$ fixed, the capped count tends to $r$ almost surely under a common sequence of trials.
+\end{proof}
+
+\subsection*{A cycle and a common order of clocks}
+A cycle with any nontrivial partition has cut rank one. The next formula agrees with Theorem~\ref{convex} at rank one. We give a direct proof to exhibit the two posterior probabilities. The cycle and the partition stay fixed.
+\begin{theorem}[The optimal order]\label{cycle}
+Let $F$ consist of $n\ge1$ edges of a simple cycle with at least one exterior edge. Keep each tree edge $i$ independently with probability $0<\rho_i<1$. Give each $j\in F$ a price $b_j\ge0$. Over positive conductances,
+\begin{equation}\label{opt}
+ \sup\sum_{j\in F} b_j\E\D_j(F)
+   = \max_\pi \sum_{k=1}^n b_{\pi(k)}\prod_{h=1}^k \rho_{\pi(h)} .
+\end{equation}
+An optimal permutation of $F$ lists the scores $b_j\rho_j/(1-\rho_j)$ in nonincreasing order.
+\end{theorem}
+\begin{proof}
+Write $a_i$ for the reciprocal conductance. The tree misses one edge, chosen with probability proportional to $a_i$. Toss independent retention coins on \emph{all} edges, including the missing one. For each revealed zero put $c_i=a_i/(1-\rho_i)$. Given every bit except $j$, let $S$ sum $c_i$ over interior zeros other than $j$ and let $U$ sum it over exterior zeros. Then
+\begin{equation}\label{pred}
+       p_j=\rho_j\frac{S+U}{a_j+S+U}.
+\end{equation}
+Indeed, factor out the likelihood of the revealed coin results as if every edge belonged to the tree. A missing edge at a revealed one is impossible. At a revealed zero it saves the failure factor $1-\rho_i$, while at $j$ its weight remains $a_j$. The coin at $j$ is independent of this information. Every exterior word is possible because $j$ may be missing.
+
+The minimum in \eqref{pred} takes $U=0$ and the maximum takes every exterior edge absent. In particular the maximum is at most $\rho_j$. If $B$ denotes the failed coins in $F$, every member of $B\setminus\{j\}$ contributes a visible zero. Consequently
+\[
+ \D_j(F)\le\rho_j\frac{a_j}{a_j+S}
+ \le\rho_j\frac{a_j}{a_j+\sum_{i\in B\setminus\{j\}}a_i}.
+\]
+Independently of all coins, run one family of exponential clocks with rates $a_i$, $i\in F$. The last fraction is the chance that $j$ rings first among $B\cup\{j\}$, by integrating its density against the other survival probabilities. The same clocks serve every $j$ and every set $B$ \cite[\S2.1]{PL}. Given their order, $j$ wins precisely when all earlier coins succeed. Averaging over the coins gives the product in \eqref{opt}, including the prefactor $\rho_j$. Averaging over orders costs at most their maximum. Swapping adjacent $j,k$ changes the value, in favour of $j$ first, by the preceding product times
+\[
+ (1-\rho_j)(1-\rho_k)
+ \left(\frac{b_j\rho_j}{1-\rho_j}-\frac{b_k\rho_k}{1-\rho_k}\right).
+\]
+
+For the reverse inequality fix any order and put $a_{\pi(k)}=t^k$ for $0<t<1$. Keep the exterior weights positive and fixed. As $t\downarrow0$ the missing edge lies outside with probability tending to one. The inner observations converge in law to independent retentions. On each punctured word the maximum in \eqref{pred} tends to $\rho_j$. If an earlier edge is zero then $S/a_j\to\infty$ and the minimum also tends to $\rho_j$. Otherwise $S/a_j\to0$ and the minimum tends to zero. Summing over the finitely many words gives exactly the value of the chosen order in the limit.
+\end{proof}
+
+\begin{proof}[Graphic sharpness of \eqref{main}]
+Take unit prices, common retention $\rho$ and one exterior edge of weight $a_0=1$, with $n\ge2$. The limiting sum for fixed $n$ is $\sum_{j=1}^n\rho^j=\rho(1-\rho^n)/(1-\rho)$. Now let $n$ tend to infinity. Taking $t=0$ before computing the widths would lose the rare event that the exterior edge is present. For rank $r$ join $r$ such cycles at a single common vertex. Spanning trees factor into independent choices on the cycles, and both ranks and widths add.
+\end{proof}
+
+At retention one no universal multiple of the cut rank suffices. In the uniform tree of a $2n$-cycle take $n$ interior edges. The full prediction is deterministic. If the punctured interior consists entirely of ones, either value at the hole is possible. This event has probability $(n+1)/(2n)$ for each hole.
+
+\section{Fixed-size samples without a kernel}
+The interpolation argument needs negative correlation and a bound at the corners. A fixed sample size supplies the latter even in the absence of a kernel. Recall that a positive product tilt multiplies the probability of a set $S$ by $\prod_{i\in S}w_i$ and renormalizes, with all $w_i>0$. Pairwise negative correlation under all such tilts is the Rayleigh property, see \cite[\S2]{BBL}.
+
+\begin{theorem}\label{sample}
+Suppose $Y$ is the indicator of a random set of fixed cardinality on a finite ground set, with the Rayleigh property. Observe the $n$ interior bits through the independent retention coins of Theorem~\ref{convex} and the $m$ exterior bits exactly. Then \eqref{top} holds with $r=\min(m,n)$. Its right side is the supremum even among samples of size $n$ with probabilities proportional to products of positive weights.
+\end{theorem}
+\begin{proof}
+First flip each latent bit independently with probability $0<\delta<1/2$, obtaining $Z$, then perform the experiment on $Z$. This gives full support before retention. Conditional on any possible observations at a subset of sites, the posterior law of $Y$ is a positive product tilt. Indeed the observation channels act independently, and both inputs give positive likelihood for every possible output. For two remaining sites the conditional covariance of the $Z$ bits equals that of the corresponding $Y$ bits times $(1-2\delta)^2$. Thus revealing one bit lowers the mean at another when the revealed value changes from zero to one. The same holds for retained bits by independent scaling. This gives both the sign of the covariance and the common exterior extrema needed in the convexity proof.
+
+At a corner fix the revealed interior $Z$ bits. Change the exterior from all zeros to all ones, one bit $i$ at a time. With the other evidence fixed, the change in $\E Y_i$ is in $[0,1]$ since the likelihood ratio increases with $Y_i$. Every other $\E Y_j$ decreases weakly, since the covariance of $Y_j$ with $Z_i$ under that evidence equals $(1-2\delta)$ times the covariance of $Y_j$ with $Y_i$. The sum of all the $Y$ means is fixed. The total decrease on the erased sites is therefore at most one, and their $Z$ means decrease by $1-2\delta$ times as much. Summing over the exterior gives the required bound $m$ on the sum of gaps. Each gap is also at most one. Apply the same corner argument and let $\delta\downarrow0$, retaining every originally positive completion as in Section~2.
+
+For product-weighted samples of size $k$, tilting simply changes the weights. For two sites $i,j$ the four pattern masses are proportional to
+\[
+ e_k,\quad w_i e_{k-1},\quad w_j e_{k-1},\quad w_iw_j e_{k-2},
+\]
+where $e_l$ is the elementary symmetric sum on the other sites, zero outside its natural range. Newton's inequality $e_{k-1}^2\ge e_k e_{k-2}$ gives negative correlation.
+
+For sharpness take $k=n$ with weights $t^{-j}$ in score order inside and one outside. Equivalently delete $m$ sites with weights $t^j$ inside and one outside. As in the Vandermonde construction the exterior is typically deleted. If $h<\min(m,n)$ earlier zeros occur, prescribing $h+1$ exterior ones forces $h+1$ interior deletions. The dominant choice uses the earlier zeros and the hole. Prescribing all exterior zeros instead forces no interior deletion. This works also for $m>n$, and proves sharpness by the same finite sum.
+\end{proof}
+
+For example, the uniform sample of two among five is outside the Hermitian determinantal class. Fixed size would imply a rank-two projection $L$ since the count variance $\tr(L-L^2)$ vanishes. Writing $L$ as a Gram matrix and normalizing the five vectors in $\mathbb C^2$ gives squared inner products $3/8$ between distinct vectors, from $L_{ii}=2/5$ and pair inclusion probability $1/10$. The associated five rank-one projectors then have a Gram matrix for the trace inner product with diagonal one and off-diagonal $3/8$. Its rank is five, impossible in the four-dimensional real space of Hermitian two-by-two matrices.
+
+\section{Two estimates without a spectral gap}
+For a finite marginal with $0<K<I$, retain the notation of Lemma~\ref{charge}. The following bounds control one end of the range. Applying them to the complement controls the other. The first uses only deterministic matrices. The second can exploit the random locations of the zeros.
+
+\begin{proposition}\label{spectral}
+Let $W=W(M)$, $W'=W(M_1)$ and
+$R=\tr(I-(W')^{-1/2}W(W')^{-1/2})\le\cut$.
+For any $\eta>0$,
+\begin{equation}\label{spec}
+ \sum_{j\in F}\E(t_j-\ell_j)
+ \le R/\eta + \tr\big(M\,\mathbf1_{[0,\eta)}(W)\big).
+\end{equation}
+For $0<\gamma<1$ and the random zero set $B$ of $F$,
+\begin{equation}\label{rand}
+ \sum_{j\in F}\E(t_j-\ell_j)
+ \le \cut/\gamma+\sum_{j\in F}
+ \Prob\big((I-M)_{B\cup\{j\}}\not\ge\gamma I\big).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Put $L_B=C_B(M)-C_B(M_1)$. By \eqref{one} and \eqref{pay} the left side is at most $\tr\E L_B$. The principal-minor expansion of $\det(I+W)$, differentiated in every Hermitian direction and divided by $\det(I+W)$, gives
+\[
+  \E C_B(M)=(I+W)^{-1}=M .
+\]
+This inverse expectation is a standard determinantal sampling identity, cf.\ \cite[Eq.~(1.4)]{F}. Hence $0\le\E L_B\le M$. With $J=J_B$, the matrix $U=(W')^{1/2}J(J^*W'J)^{-1/2}$ is an isometry and
+\[
+ \tr(W L_B)=\tr U^*\big(I-(W')^{-1/2}W(W')^{-1/2}\big)U\le R.
+\]
+The middle matrix is a positive contraction of rank at most $\cut$ by the inversion identity. Split the trace of $\E L_B$ in an eigenbasis of $W$ at $\eta$ to get \eqref{spec}.
+
+For \eqref{rand} apply \eqref{pay} to $t_j-\ell_j$ times the indicator of the good event $(I-M)_{B\cup\{j\}}\ge\gamma I$. This event ignores $X_j$. On actual zeros the test becomes the same for every $j\in B$. Since $W\ge I-M$ by scalar functional calculus, on such good words $L_B$ has norm at most $1/\gamma$ and rank at most $\cut$. On discarded punctures use $t_j-\ell_j\le1$ before charging. This explains the unweighted error probabilities.
+\end{proof}
+
+\section{Random restrictions of a finite-range kernel}
+Let $f$ be a nonconstant trigonometric polynomial on $\T^d=(\mathbb R/2\pi\Z)^d$ with $0\le f\le1$. Write $K_{ij}=\widehat f(i-j)$ for the stationary kernel on $\Z^d$, using Haar probability. Suppose its frequencies lie in $[-a,a]^d$ with $a$ a positive integer. Choose $v\in\Z^d$ separating these frequencies and zero by their dot products with $v$ (avoid finitely many hyperplanes). Let $D$ be the difference of the largest and smallest such dot products.
+
+\begin{theorem}\label{rate}
+For $F$ a lattice cube of $n$ sites per side and $B$ its random zeros, except on an event of probability $O_f(n^{-3})$,
+\begin{equation}\label{erase}
+ (I-K)_{B\cup\{j\}}\ge c_f (\log(2+n))^{-D} I
+ \quad\text{for all }j\in F .
+\end{equation}
+The corresponding statement holds for $K$ on the ones with any one site adjoined. For $Q_n=[-n,n]^d\cap\Z^d$,
+\[
+   \E\D_0(Q_n)\le C_f\,\frac{(\log(2+n))^D}{1+n}.
+\]
+If $f$ or $1-f$ is bounded below by a positive constant, the logarithm in the last bound can be omitted.
+\end{theorem}
+\begin{proof}
+Put $g=1-f$ and embed $F$ in a box of side $L=2n+2a+1$. The periodic convolution with multiplier $g$ on the $L$-grid agrees with $I-K$ as a quadratic form on vectors supported in $F$, since no wrapped interaction can connect two sites there. Only the operator is made periodic. Sample bits on the padded box from the original law.
+
+Let $P$ project onto the grid modes where $g<\tau$. Its diagonal is constant, equal to the fraction $\mu$ of these modes. We have
+\begin{equation}\label{grid}
+                    \mu\le C_f(\tau^{1/D}+1/L).
+\end{equation}
+Indeed, along $x+tv$ multiplication by a phase turns $g$ into a polynomial of degree $D$ in $e^{it}$ with leading coefficient of fixed positive modulus. The extreme frequencies survive for both symbols by conjugate symmetry and separation. By factorization, a value below $\tau$ places $e^{it}$ within $O_f(\tau^{1/D})$ of some root. Each disk cuts out an arc of this order for small $\tau$, so contains at most $O_f(1+L\tau^{1/D})$ of the $L$ equally spaced parameters. Average over grid starting points $x$. Each fixed grid shift permutes the grid, proving \eqref{grid}. The continuous version also shows that $0<f<1$ almost everywhere, so every finite compression is strict.
+
+Write $p=\int f>0$, $A_i=Pe_ie_i^*P$ and $Z=\operatorname{diag}(X_i)$ on the padded box. Then $\sum_i A_i=P$ and $A_i^2=\mu A_i$. Divide the original lattice coordinates into $q=(a+1)^d$ classes modulo $a+1$. Within any class $\mathcal C$ the bits are independent Bernoulli variables since the corresponding kernel is diagonal. By the matrix Hoeffding inequality \cite[Theorem~1.3]{T} for $\mu>0$,
+\[
+ \Prob\left(\left\|\sum_{i\in\mathcal C}(X_i-p)A_i\right\|\ge b\right)
+ \le 2L^d\exp(-b^2/(8\mu)).
+\]
+Indeed each centered summand has square at most $A_i^2$, their bounds sum to at most $\mu I$, and we apply the one-sided estimate with both signs. The case $P=0$ is immediate. Take $b=p/(4q)$ and $\tau=c(\log L)^{-D}$ with $c>0$ sufficiently small. By \eqref{grid} and a union bound, $PZP\ge(3p/4)P$ except with probability $O_f(L^{-3})$. No independence between classes is required. Erasing any single one costs at most $\|A_i\|=\mu<p/4$ for large $L$. Thus with $Z^{(j)}$ obtained by zeroing site $j$, we have $PZ^{(j)}P\ge(p/2)P$ simultaneously for all $j$.
+
+A vector $u$ supported on $B\cup\{j\}$ in $F$ satisfies $Z^{(j)}u=0$, so
+\[
+ \sqrt{p/2}\|Pu\|\le\|Z^{(j)}Pu\|
+ =\|Z^{(j)}(I-P)u\|\le\|(I-P)u\|.
+\]
+Its energy is at least $\tau\|(I-P)u\|^2\ge\tau p\|u\|^2/(2+p)$. This proves \eqref{erase}. Complement for the other colour.
+
+Only the inner boundary of thickness $a$ contributes rows to the cut, so $\cut\le 2da n^{d-1}$. Apply \eqref{rand} for each colour with the corresponding threshold in \eqref{erase}, first for finite exterior sets and then by exhaustion. Divide by $n^d$. For every $j\in F$, $j+Q_n$ contains $F$, and fixing more bits can only decrease the essential width. Stationarity gives the claimed mean estimate. The one-gap statement follows directly from \eqref{main}. Adjust constants for small $n$.
+\end{proof}
+
+\section{Verification and scope}
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Verification\\
+\midrule
+Theorem~\ref{sharp}, Lemma~\ref{charge}, Theorem~\ref{convex} & Written proofs only\\
+Proposition~\ref{graphic}, Theorems~\ref{cycle} and~\ref{sample} & Written proofs only\\
+Proposition~\ref{spectral}, Theorem~\ref{rate} & Written proofs only\\
+\bottomrule
+\end{tabular}
+\end{center}
+The accompanying programs check finite examples in rational arithmetic.
+Run each with Python 3.10 or later using \texttt{python3 -IB} followed by its filename.
+\texttt{deletions.py} enumerates the Vandermonde construction for $1\le n\le5$ at every rank, with both common and unequal retentions, including unthinned exteriors. It also checks product-weighted samples with up to one more exterior site than interior sites. \texttt{cycles.py} checks the posterior formula and homogeneous examples. \texttt{races.py} compares the ordering rule with exhaustive orders, subset optimization and direct enumeration of thinned trees. None proves an infinite limit or a general inequality.
+
+The fixed-size extremizers for general rank use representable bases. We do not determine the sharp value within graphs for every pair $(n,r)$, or the optimal rate of decay in the lattice application. AI systems developed the arguments, programs and text under Sinity's direction. Other AI sessions checked the proofs. There has been no independent human review or formal verification. Text licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}, code under \href{https://www.apache.org/licenses/LICENSE-2.0}{Apache 2.0}.
+
+\begin{thebibliography}{99}
+\bibitem{BBL} J. Borcea, P. Br\"and\'en and T. M. Liggett.
+\href{https://arxiv.org/abs/0707.2340}{Negative dependence and the geometry of polynomials}.
+\bibitem{BP} R. Burton and R. Pemantle.
+\href{https://math.bme.hu/~balint/oktatas/perkolacio/percolation_papers/burton_pemantle.pdf}{Local characteristics, entropy and limit theorems for spanning trees and domino tilings via transfer-impedances}. Ann.\ Probab.\ 21 (1993), 1329--1371.
+\bibitem{PL} F. Caron and Y. W. Teh.
+\href{https://papers.nips.cc/paper_files/paper/2012/hash/7f1171a78ce0780a2142a6eb7bc4f3c8-Abstract.html}{Bayesian nonparametric models for ranked data}. NeurIPS 25 (2012).
+\bibitem{F} M. Fanuel, J. Schreurs and J. A. K. Suykens.
+\href{https://arxiv.org/abs/2011.06964}{Determinantal point processes implicitly regularize semi-parametric regression problems}.
+\bibitem{GY} H.-O. Georgii and H. J. Yoo.
+\href{https://arxiv.org/abs/math/0401402}{Conditional intensity and Gibbsianness of determinantal point processes}.
+\bibitem{L} R. Lyons. \href{https://arxiv.org/abs/math/0204325}{Determinantal probability measures}.
+\bibitem{LS} R. Lyons and J. E. Steif.
+\href{https://rdlyons.pages.iu.edu/pdf/dyn.pdf}{Stationary determinantal processes: phase multiplicity, Bernoullicity, entropy, and domination}.
+\bibitem{line} Sinity.
+\href{https://github.com/Sinity/determinantal-entropy/blob/5c2caaa61eb938742e5c65a0f90bc73443fef95f/quasilocality.pdf}{Finite-range determinantal processes on the line are quasi-local}. Research preprint (2026).
+\bibitem{T} J. A. Tropp.
+\href{https://arxiv.org/abs/1004.4389}{User-friendly tail bounds for sums of random matrices}.
+\end{thebibliography}
+\end{document}
