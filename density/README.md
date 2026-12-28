@@ -1,12 +1,12 @@
 # Density bounds for finitely dependent hard-core processes on the line
 
-Sinity · Research preprint · 28 December 2026
+Sinity · Research preprint, version 2 · 28 December 2026
 
 [Paper](density.pdf) · [LaTeX source](density.tex) · [Lean supplement](Density.lean)
 
 For stationary binary processes on the integers with no adjacent ones, write M(k) for the largest marginal under independence of any two sets at distance greater than k. We obtain
 
-- 0.360423 ≤ M(2) < 0.3616
+- 0.360423 ≤ M(2) < 0.3615
 - 0.3817 ≤ M(3) < 0.4
 
 The unrestricted optima and uniqueness remain open. The paper also determines the unique extremizer in a class with geometric alternating runs from the first step, proves completeness of a linear window relaxation and gives a strict separation by five squares on 28 sites.
@@ -37,3 +37,5 @@ Use Lean 4.37.1 in a mathlib project at commit `58f6e1abecd1dd1ec62c854c5c1d0aa2
 The printed axiom reports use only propext, Classical.choice and Quot.sound or a subset. Existence of the cubic root, the probabilistic reductions, construction of the laws, the numerical certificates and the linear completeness argument remain outside Lean. This is a partial formalization.
 
 AI systems developed the arguments, code, formal proofs and text under Sinity's direction. No independent human review is claimed. Text under CC BY 4.0, code under Apache 2.0.
+
+Version 2 replaces the original 32-site upper certificate with [212 words and eight squares on 34 sites](square.json). The [first version](https://github.com/Sinity/determinantal-entropy/tree/76389cc035d073ce5ce579278495c23e0f57b198/density) proved M(2) < 0.3616. The 28-site separation, lower constructions, range-three bounds and Lean supplement are unchanged.

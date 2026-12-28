@@ -19,11 +19,11 @@
 \raggedbottom
 \title{Density bounds for finitely dependent\\hard-core processes on the line}
 \author{Sinity}
-\date{Research preprint \quad 28 December 2026}
+\date{Research preprint, version 2 \quad 28 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-How densely can a stationary random subset of the integers avoid consecutive points while being independent across distances greater than $k$? The maximum belongs to $[0.360423,0.3616)$ for $k=2$ and $[0.3817,0.4)$ for $k=3$. The first lower bound is realized by a function of a rational Markov chain with 21 states. We also obtain a sharp cubic threshold and a unique maximizing law when alternating runs have a geometric tail from their first step. For upper bounds we replace products of inclusion probabilities by variables indexed by multisets of shapes. This linear relaxation is complete as the window grows. At a fixed width of 28, five square inequalities strictly strengthen it.
+How densely can a stationary random subset of the integers avoid consecutive points while being independent across distances greater than $k$? The maximum belongs to $[0.360423,0.3615)$ for $k=2$ and $[0.3817,0.4)$ for $k=3$. The first lower bound is realized by a function of a rational Markov chain with 21 states. We also obtain a sharp cubic threshold and a unique maximizing law when alternating runs have a geometric tail from their first step. For upper bounds we replace products of inclusion probabilities by variables indexed by multisets of shapes. This linear relaxation is complete as the window grows. At a fixed width of 28, five square inequalities strictly strengthen it.
 \end{abstract}
 
 \section{The question and the bounds}
@@ -33,7 +33,7 @@ Holroyd and Liggett \cite[Open Problems (iii)]{HL} ask for $M(k)$ when $k\ge2$ a
 \begin{theorem}\label{main}
 The unrestricted maxima satisfy
 \[
-  0.360423\le M(2)<0.3616,\qquad
+  0.360423\le M(2)<0.3615,\qquad
   0.3817\le M(3)<0.4.
 \]
 \end{theorem}
@@ -255,11 +255,11 @@ Exact rational arithmetic gives the strict bounds in the last column.
 File & $N$ & $p$ & Words & Squares & Upper bound on $B$\\
 \midrule
 \texttt{separation.json} & 28 & $7237/20000$ & 99 & 5 & $-2\cdot10^{-11}$\\
-\texttt{square.json} & 32 & $226/625$ & 166 & 6 & $-4\cdot10^{-13}$\\
+\texttt{square.json} & 34 & $723/2000$ & 212 & 8 & $-3\cdot10^{-15}$\\
 \bottomrule
 \end{tabular}
 \end{center}
-The second row excludes $0.3616$, completing Theorem~\ref{main}. The checker \texttt{verify.py} splits off the first run. The separate \texttt{square.py} reads one site at a time, keeping the closed multiset, the length of the pending run and the last occupancy bit. Two successive unselected sites close a run. It accumulates the signs of optional selections and expands each square by diagonal and paired off-diagonal terms.
+The second row excludes $0.3615$, completing Theorem~\ref{main}. The checker \texttt{verify.py} splits off the first run. The separate \texttt{square.py} reads one site at a time, keeping the closed multiset, the length of the pending run and the last occupancy bit. Two successive unselected sites close a run. It accumulates the signs of optional selections and expands each square by diagonal and paired off-diagonal terms.
 
 \begin{theorem}\label{sep}
 At $k=2$, $N=28$, $p=0.36185$ the ordinary relaxation is feasible even with strictly positive weights on every admissible word. Adding just the five inequalities in the first row makes it infeasible.
