@@ -10,7 +10,7 @@ with two states, and about dependent sequences.
 | [Cut ranks and determinantal prediction](cut-ranks/) ([PDF](cut-ranks/cut-ranks.pdf)) | The exact largest influence of the exterior of a window on predictions inside, when the ranks of the kernel across all cuts are given | Written, with [exact finite checks](cut-ranks/programs/) |
 | [When is determinantal prediction continuous?](continuity/) ([PDF](continuity/continuity.pdf)) | Exact conditions for almost sure continuity, given all other bits in every dimension or the past on the line. Two tests for continuity at every observation. Rates for finite range, and a counterexample in the plane. | [Lean](continuity/lean/) for the past on the line (Theorem 2); the rest written, with [exact finite checks](continuity/programs/) |
 | [How far back must one look? Determinantal processes of finite range](bandwidth/) ([PDF](bandwidth/bandwidth.pdf)) | If the kernel has range *b*, the loss from seeing only the last *w* bits is at worst exp(−Θ(*w*/*b*²)), and much smaller on average. Exact orders for range one. | Written, with [two inequalities in Lean](bandwidth/Proof.md) |
-| [How dense can a finitely dependent hard-core process be?](hard-core/) ([PDF](hard-core/hard-core.pdf)) | The maximal density lies between 0.361275 and 0.3615 at range two, and between 0.3817 and 0.4 at range three. The exact maximum in three classes at range two. | [Lean](hard-core/lean/) for renewal processes (Theorem 2); the rest written, with [exact computation](hard-core/programs/) |
+| [How dense can a finitely dependent hard-core process be?](hard-core/) ([PDF](hard-core/hard-core.pdf)) | The maximal density lies between 0.36127578 and 0.3615 at range two, and between 0.3817 and 0.4 at range three. The exact maximum in three classes at range two. | [Lean](hard-core/lean/) for the [two bounds at range two](hard-core/lean/bounds/) (Theorem 1) and renewal processes (Theorem 2). Other bounds use [exact computation](hard-core/programs/) |
 | [How much memory does a one-dependent sequence need?](one-dependent/) ([PDF](one-dependent/one-dependent.pdf)) | The exact largest loss of a predictor that rereads only a few letters, for all numbers of reads and weights. Bounds of order 1/*w* for stationary bits, and when nothing is lost. | [Lean](one-dependent/lean/) for the first result (Theorem 1); the rest written, with [checks](one-dependent/programs/) |
 
 There are also papers on
@@ -43,7 +43,7 @@ there, and all theorems in `cut-ranks.pdf`, `pairs-entropy.pdf` and `bandwidth.p
 
 Lean also proves one main theorem in each of three other papers: **Theorem 2** of `continuity.pdf`, the criterion for the
 past on the line, **Theorem 2** of `hard-core.pdf`, the maximum for renewal processes, and **Theorem 1** of
-`one-dependent.pdf`, the exact price of a few reads. The other theorems of these papers have written proofs. The page of each paper says
+`one-dependent.pdf`, the exact price of a few reads. Lean also proves both bounds for the supremum at range two in Theorem 1 of `hard-core.pdf`. The page of each paper says
 which Lean files and programs belong to it.
 
 ### In the earlier papers

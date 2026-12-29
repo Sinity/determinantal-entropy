@@ -4,6 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 (cd lower && python3 -B replay.py)
+python3 -I -B lower/pair/check.py
 cd density
 python3 -B chain.py --rebuild
 python3 -B three.py

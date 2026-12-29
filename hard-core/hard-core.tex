@@ -186,7 +186,7 @@
 \setlength{\bibwidth}{3em}
 \makeatother
 \hypersetup{pdftitle={How dense can a finitely dependent hard-core process be?},pdfsubject={Extremal densities, first returns, invariant cones and exact certificates},pdfkeywords={finitely dependent processes, hard-core model, renewal processes, positivity certificates, linear programming}}
-\field{PROBABILITY}\version{Version 1}\paperdate{28 December 2026}
+\field{PROBABILITY}\version{Version 2}\paperdate{29 December 2026}
 \shorttitle{How dense can a finitely dependent hard-core process be?}
 \footlinks{\hyperref[sec:17]{Earlier work}\slashsep\hyperref[sec:18]{What is verified}}
 \newcommand{\E}{\mathbb E}
@@ -202,7 +202,7 @@
 \begin{document}
 \papertitle[25]{How dense can a finitely dependent\\hard-core process be?}{Directed by Sinity. Proofs, programs and text by AI systems. No human mathematical review.}
 
-\lead{Abstract.} A stationary random subset of the integers has no two consecutive points, and it is independent across distances greater than $k$. How dense can it be? Let $M(k)$ be the maximum. We prove $0.361275069935<M(2)<0.3615$ and $0.3817\le M(3)<0.4$. Holroyd and Liggett had asked whether $\frac13$ is the maximum for $k=2$. We also find the exact maximum and the only maximizing law in three classes of processes at range two: renewal processes, processes whose alternating runs have a constant ratio, and processes whose long runs survive after scaling by $2^n$. The value for the first class is proved in Lean from the definition of the process. Linear tests on finite windows exclude every density above $M(k)$, and finite rational certificates prove densities arbitrarily close to $M(2)$. So $M(2)$ is a computable number. For renewal processes with a given interaction at distance two we describe the largest density completely. Near a triple root the first return length that vanishes escapes to infinity, and its rounding to an integer affects the leading correction.
+\lead{Abstract.} A stationary random subset of the integers has no two consecutive points, and it is independent across distances greater than $k$. How dense can it be? Let $M(k)$ be the maximum. We prove $0.36127578<M(2)<0.3615$ and $0.3817\le M(3)<0.4$. Holroyd and Liggett had asked whether $\frac13$ is the maximum for $k=2$. We also find the exact maximum and the only maximizing law in three classes of processes at range two: renewal processes, processes whose alternating runs have a constant ratio, and processes whose long runs survive after scaling by $2^n$. Lean proves both bounds on the supremum at range two and the value for the first class from the definition of the process. Linear tests on finite windows exclude every density above $M(k)$, and finite rational certificates prove densities arbitrarily close to $M(2)$. So $M(2)$ is a computable number. For renewal processes with a given interaction at distance two we describe the largest density completely. Near a triple root the first return length that vanishes escapes to infinity, and its rounding to an integer affects the leading correction.
 
 \section{Results}
 Write $X_i\in\{0,1\}$ for the indicator of a point at $i\in\Z$. We assume that $(X_i)$ is stationary and \emph{hard-core}, which means $X_iX_{i+1}=0$ almost surely. The process is \emph{$k$-dependent} if the families of variables on any two sets of sites at mutual distance greater than $k$ are independent. Let $M(k)$ be the largest density $p=\P(X_0=1)$ under these conditions. The maximum exists. The set of laws is nonempty and compact, since stationarity, exclusion and the independence equalities for finite cylinders are closed conditions, and independence for arbitrary sets follows by the monotone class theorem. Independent thinning preserves all conditions, so every smaller density occurs too.
@@ -212,7 +212,7 @@ Holroyd and Liggett \cite[Open Problems (iii)]{HL} ask for $M(k)$ when $k\ge2$ a
 \begin{headline}[Bounds]\label{main}
 The greatest densities at ranges two and three satisfy
 \[
- 0.361275069935<M(2)<0.3615,\qquad 0.3817\le M(3)<0.4 .
+ 0.36127578<M(2)<0.3615,\qquad 0.3817\le M(3)<0.4 .
 \]
 \end{headline}
 
@@ -256,7 +256,7 @@ where $a$ is the unique zero in $[0,0.07]$ of
 The maximizing law is unique, with $q_n=c\,2^{-n}+(1-c)a^n$ and $c=1/(8\pin^2)$.
 \end{headline}
 
-By Theorem~\ref{main} the density $M(2)$ is attained only by laws with $2^nq_n\to0$. The bounds in Theorem~\ref{main} come from finite certificates, which are checked with exact integers and fractions. The next theorem says that nothing is lost by this method. The \emph{rank} of a law at range two is the rank of the infinite matrix $(q_{i+j})_{i,j\ge0}$. Renewals have rank one, the laws of Theorems \ref{runs} and \ref{long} rank two, and the law for the lower bound in Theorem~\ref{main} rank four.
+By Theorem~\ref{main} the density $M(2)$ is attained only by laws with $2^nq_n\to0$. The bounds in Theorem~\ref{main} come from finite certificates, which are checked with exact integers and fractions. The next theorem says that nothing is lost by this method. The \emph{rank} of a law at range two is the rank of the infinite matrix $(q_{i+j})_{i,j\ge0}$. Renewals have rank one, the laws of Theorems \ref{runs} and \ref{long} rank two, and the law giving the lower bound for $M(2)$ in Theorem~\ref{main} rank five.
 
 \begin{headline}[Certificates suffice]\label{certs}
 The finite tests of Sections 9 and 12 lose nothing.
@@ -547,12 +547,74 @@ that $F_nK\subset K$ for $1\le n\le N$, and that $(F_{n+1}-cF_n)K\subset K$ for 
 \begin{proof}
 Put $Y_n=F_{n+1}-cF_n$. Apply \eqref{shift} at the index $N-l\ge1$. It expresses $Y_N$ by $F_{N-l},\dots,F_N$ and $Y_{N-l},\dots,Y_{N-1}$ with nonnegative coefficients. So $Y_N$ and $F_{N+1}=Y_N+cF_N$ preserve $K$. Repeat with $N+1$.
 \end{proof}
-A direct relation $x^l\equiv\sum\lambda_ix^i$ with $\lambda_i\ge0$ would also do. It is impossible if $\mathcal Q$ has two positive roots, since dividing it by $x^l$ gives one equal to a strictly decreasing function. This is the case for the best laws below. The differences $Y_n$ avoid this obstruction. The same test works for a cone of rows that contains $w$.
+A direct relation $x^l\equiv\sum_{0\le i<l}\lambda_ix^i$ with $\lambda_i\ge0$ would also do. It is impossible if $\mathcal Q$ has at least two distinct positive roots, since dividing it by $x^l$ gives one equal to a strictly decreasing function. The differences $Y_n$ avoid this obstruction in the rank-four example. For our rank-five law a direct relation suffices. The same test works for a cone of rows that contains $w$.
 
 \begin{proof}[Proof of the lower bound for $M(2)$ in Theorem~\ref{main}]
+We construct a law with density exactly $10^{-12}$ above the stated
+lower bound. Set $e=\one$ in dimension five and take
+\[
+ S=10^{12},\qquad p=\frac{361275780001}{S}=0.361275780001 .
+\]
+Our transfer data are
+\[
+ A=\begin{pmatrix}
+ -.019&0&.038&0&0\\
+ 0&a&0&0&0\\
+ -.038&0&-.019&0&0\\
+ 0&0&0&b&0\\
+ 0&0&0&0&.49338
+ \end{pmatrix},\qquad
+ \begin{aligned}
+ Sa&=37386321943,\\
+ Sb&=139684668931,
+ \end{aligned}
+\]
+\[
+ Sw=(136681073,15160412085,1771136149,27844425573,955087345120).
+\]
+The first and third coordinates give a conjugate pair
+$-.019\pm .038\,\mathrm i$. In particular $F_2=A$ has negative entries,
+so Proposition~\ref{block} does not apply.
+
+Put $T_n=S^n F_n$. The program \lean{lower/pair/check.py} starts with
+$T_1=0$, $T_2=S^2 A$, $T_3=S^3 J$ and uses \eqref{matrec} in the form
+\[
+ T_n=S T_{n-1}-S^2(T_{n-2}-S T_{n-3})A-S^3 T_{n-3}J\qquad(n\ge4).
+\]
+It solves for eleven rational coefficients in the direct relation
+\[
+ T_{n+30}=\sum_{i\in H} c_i T_{n+i},\qquad
+ H=\{0,2,3,4,5,12,13,14,20,21,25\}.
+\]
+A single solution with every $c_i>0$ satisfies all 75 scalar equations
+for $n=1,2,3$. The difference of the two sides satisfies the same
+homogeneous recurrence of order three as $T_n$. Thus the relation holds
+for every $n\ge1$.
+
+Let $K$ be the nonnegative span of the 285 integer columns in
+\lean{lower/pair/witness.json} and $e$. The program checks $w>0$ on
+all 286 generators. For each of their $29\cdot286=8294$ images under
+$T_2,\dots,T_{30}$, the file specifies a basis consisting of $e$ and
+four listed columns. At gap three each image is a positive multiple
+of $e$. In all other cases all five coordinates in the indicated basis
+are strictly positive. Taking $n=1$ in the direct relation now gives
+$T_{31}K\subseteq K$. Induction gives $F_nK\subseteq K$ for all $n\ge1$.
+Hence every product in Lemma~\ref{buffer} passes the gap test. The
+resulting stationary two-dependent hard-core law gives
+$M(2)\ge p>0.36127578$.
+
+Finally $q_{i+j}=(wA^i)(A^je)$ gives rank at most five. The program
+checks that the determinant of $(S^{1+i+j}q_{i+j})_{0\le i,j<5}$ is
+negative. This scaling multiplies the determinant by $S^{25}$.
+Thus the rank is five, and the run numbers cannot be moments of a
+positive measure on the real line, since such a measure would give a
+positive semidefinite matrix.
+\end{proof}
+
+\begin{proof}[A rank-four example]
 The file \lean{lower/four.json} contains $p=72255013987/200000000000=0.361275069935$, a diagonal $4\times4$ matrix $A$ with distinct positive entries, a positive row $w$ of sum one and 212 rational vectors that generate $K$ together with $e$. For these data $\deg\mathcal Q=9$. The program \lean{lower/four.py} proves in integers that $w$ is positive on the generators, that the images of all generators under $F_2,\dots,F_{70}$ and $F_{n+1}-\frac14F_n$, $46\le n<70$, are nonnegative combinations of generators ($19{,}809$ in all), and that \eqref{shift} holds with $c=\frac14$, $l=24$ and strictly positive coefficients for $i=2$ and $j\in\{0,1,2,5,7,8,19,20\}$ and zero for all others. Lemma~\ref{cone} and Lemma~\ref{buffer} give a process of density $0.361275069935$.
 
-The program \lean{lower/hankel.py} checks the same law again in other coordinates. It learns the shift from the first eight numbers $q_n$. It also finds all $420$ facets of the cone by Euler's formula and shows that every image is \emph{strictly} inside, except that $F_1=0$. All these conditions are continuous in $p,A,w$, and so are the coefficients in \eqref{shift}, which solve a nonsingular linear system. So the density can be increased a little with the same cone. This gives the strict inequality, without an explicit increment.
+The program \lean{lower/hankel.py} checks the same law again in other coordinates. It learns the shift from the first eight numbers $q_n$. It also finds all $420$ facets of the cone by Euler's formula and shows that every image is \emph{strictly} inside, except that $F_1=0$. All these conditions are continuous in $p,A,w$, and so are the coefficients in \eqref{shift}, which solve a nonsingular linear system. So the density can be increased a little with the same cone. Thus rank four alone gives $M(2)>0.361275069935$.
 \end{proof}
 
 The rank of this law is four, since its run matrix is a Vandermonde matrix times $\operatorname{diag}(w)$ times a transposed Vandermonde matrix. The files \lean{lower/certificates.json}, \lean{lower/verify.py} and \lean{lower/independent.py} contain six laws of rank three with two independent checks. Their densities are
@@ -951,7 +1013,7 @@ At $\theta=1$ the rule \eqref{mom} is the one-dependent hard-core law of the pat
 
 Positivity certificates for linear recurrences by contracting cones are studied by Ibrahim and Salvy \cite{IS}. Matrices with an invariant cone go back to Birkhoff and Vandergraft \cite{V}. Theorem~\ref{certs}(a) is related to the completeness of inflation for causal structures, proved by Navascu\'es and Wolfe \cite{NW}.
 
-Literature searches in December 2026 found no earlier value above $\frac13$ for $M(2)$ and no earlier version of the theorems. They were not exhaustive, and we make no claim of priority.
+Literature searches for the first edition in December 2026 found no earlier value above $\frac13$ for $M(2)$ and no earlier version of the theorems. They were not exhaustive, and we make no claim of priority.
 
 \section{What is verified}
 \begin{scopetable}{Statement}{Verification}
@@ -959,17 +1021,23 @@ Theorem~\ref{best}, both parts & Lean, complete, from the definition of the proc
 Criterion of Section~3, moments \eqref{mom} of renewals & Lean, \lean{Renewal.renewal_iff}, \lean{Renewal.IsRenewal.moments}, \lean{Renewal.moment_eq_pow}\\
 Theorem~\ref{runs}, upper bound from the gap tests & Lean for the algebra, \lean{Density.sharp}, \lean{Density.sharpOfRecurrence}, \lean{Density.rootSigns}\\
 Theorem~\ref{runs}, attainment & Written, exact program. The abstract block induction is in Lean, \lean{Density.block}\\
-Theorem~\ref{main} & Written, exact programs, two for each bound at range two and for $M(3)<0.4$, one for $M(3)\ge0.3817$\\
+Theorem~\ref{main}, both bounds at range two & Lean for the supremum, \lean{Renewal.range_two}\\
+Section~7, rank of the new law & Written, with the determinant checked by \lean{lower/pair/check.py}\\
+Theorem~\ref{main}, range three & Written, one exact program for the lower bound and two for the upper bound\\
 Theorem~\ref{long}, Proposition~\ref{block} & Written, exact programs\\
 Theorem~\ref{certs} & Written\\
 Proposition~\ref{products}, Theorem~\ref{sep} & Written, exact programs\\
 Theorems \ref{curve}, \ref{phase}, \ref{switch} & Written, numerical checks\\
 \end{scopetable}
+For the lower bound, \lean{lean/bounds} uses the same data as Section~7. Lean checks the cone inclusions and a power identity of order 30. It extends the resulting window probabilities to a law on $\{0,1\}^{\Z}$ of density $361275780001/10^{12}$ and proves stationarity, exclusion and independence on arbitrary sets at mutual distance at least three.
+
+For the range-two upper bound, \lean{lean/process34} uses the 212 words and eight square bases of Section~10 with different weights. At $p'=305026/843779$ the normalized upper bound is below $-7\cdot10^{-20}$. Lean derives the word identities from stationarity, exclusion and two-dependence. Thinning the word probabilities to density $p'$ would contradict the certificate for any starting density at least $p'$. Hence the supremum is at most $p'<723/2000$, without using attainment. The existence of a maximizing process remains a written result.
+
 The Lean development for Theorem~\ref{best} defines a stationary two-dependent hard-core process by its law on $\{0,1\}^{\Z}$, with exclusion almost surely and independence of the families on any two sets at distance at least three. It defines a renewal by the conditional law given a point at the origin, and the gaps as the differences of successive points. The theorem \lean{Renewal.densest_renewal} states the bracket for $\alpha$, twelve decimals of $p_*$, the existence of the law, the support of its gaps, the bound for every renewal and uniqueness of the law. The theorem \lean{Renewal.densest_of_runs} replaces the renewal hypothesis by one of the two inequalities for $q_2$ and $q_3$, multiplied by powers of $p$, and \lean{Renewal.densest_of_gaps} states them for the gaps. The theorem \lean{Renewal.unique_maximizer} states that there is exactly one maximizing renewal law. For a comparison with the text \lean{theorem_one} repeats the first part for laws on $\{0,1\}^{\Z}$ with a single definition, \lean{RenewalLaw}. All use Lean 4.37.1 and Mathlib, and only the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
 
 The exact arithmetic of the programs is part of the proofs of Theorems \ref{main}, \ref{runs}, \ref{long} and \ref{sep} and Propositions \ref{block} and \ref{products}. They use integers and fractions from the Python standard library, with outward rounding in the algebraic examples. The searches that found the certificates play no role. The numerical checks for Theorems \ref{phase} and \ref{switch} are in \lean{renewal/phase.py} and are not part of the proofs.
 
-AI systems developed the arguments, software, formal proofs and text under Sinity's direction. There has been no independent human review. This paper replaces two preprints of December 2026, on the densest renewal process and on the density of finitely dependent hard-core processes. Theorems \ref{long} and \ref{certs}(b), (c), Propositions \ref{block} and \ref{products}, the lower bound for $M(2)$ and the second part of Theorem~\ref{best} are new here. Source and programs are at \href{https://github.com/Sinity/determinantal-entropy}{github.com/Sinity/determinantal-entropy}. The text is available under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}, the code under Apache 2.0.
+AI systems developed the arguments, software, formal proofs and text under Sinity's direction. There has been no independent human review. This paper replaces two preprints of December 2026, on the densest renewal process and on the density of finitely dependent hard-core processes. Theorems \ref{long} and \ref{certs}(b), (c), Propositions \ref{block} and \ref{products}, the rank-four lower bound for $M(2)$ and the second part of Theorem~\ref{best} were added in the \href{https://github.com/Sinity/determinantal-entropy/blob/a3cc05594a41777d23addc871d5d94143cee4c78/hard-core/hard-core.pdf}{first edition}. In this revision the rank-five construction strengthens the lower bound. A separate AI session checked the new proof and recomputed the certificate using the gap expansion of Section~2 and the polynomial in \eqref{denom}. Source and programs are at \href{https://github.com/Sinity/determinantal-entropy}{github.com/Sinity/determinantal-entropy}. The text is available under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}, the code under Apache 2.0.
 
 \references
 \bibentry{C}{O. Costin and J. L. Lebowitz. \href{https://sites.math.rutgers.edu/~lebowitz/PUBLIST/jll.pub_504.pdf}{\emph{On the construction of particle distributions with specified single and pair densities}}.}

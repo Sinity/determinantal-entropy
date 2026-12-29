@@ -7,7 +7,7 @@ These files belong to Section 10 of [*How dense can a finitely dependent hard-co
 | `Finite28.exclude34` in [`Certificate34.lean`](Certificate34.lean) | In an ordered commutative ring no numbers satisfy the word identities on 34 sites together with the bounds for runs at density 723/2000. The hypotheses are the two bounds `lo` and `hi` and the structure `Cylinders` in [`Kernel.lean`](Kernel.lean) |
 | `Finite28.margin34` | The quotient in the table is less than −3·10⁻¹⁵ |
 
-**This is a finite statement and not a proof of *M*(2) < 0.3615 in Lean.** The step from a process to these identities and bounds, the thinning to smaller densities and the existence of a process with the largest density have written proofs in the paper.
+This directory proves the finite statement at 723/2000. The separate [process proof](../process34/) uses the same words and square bases with new weights at 305026/843779. It proves the strict upper bound 0.3615 for the supremum without assuming attainment.
 
 [`Data34.lean`](Data34.lean) contains the numbers of [`square.json`](../../programs/density/square.json). Lean does not read that file. A separate AI session compared the two and expanded all 220 coefficients again with a program of its own. It also rebuilt the files with Lean 4.37.1 and checked the axioms, which are `propext`, `Classical.choice` and `Quot.sound`. There was no human review.
 
