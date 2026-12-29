@@ -1,0 +1,1167 @@
+\documentclass[11pt,a4paper]{article}
+\makeatletter
+% Adapted from the shared Sinity paper style. Fonts here are Pazo and Helvetica.
+% --- reproducible PDF
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+% --- page and fonts
+\usepackage[T1]{fontenc}
+\usepackage[top=25.5mm,bottom=25mm,left=30mm,right=27mm,headheight=24pt,headsep=20pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{mathpazo}\usepackage[scaled=.90]{helvet}\renewcommand*{\ttdefault}{lmtt}
+\usepackage{microtype}
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage{tikz,fancyhdr,needspace,booktabs,array}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{colorlinks=true,urlcolor=jade,linkcolor=jade,citecolor=jade,
+  hypertexnames=false,pdfauthor={Sinity},pdfdisplaydoctitle=true}
+\urlstyle{same}
+\definecolor{ink}{HTML}{152B38}
+\definecolor{bodyink}{HTML}{17232B}
+\definecolor{jade}{HTML}{006F68}
+\definecolor{clay}{HTML}{994925}
+\definecolor{muted}{HTML}{4B626B}
+\definecolor{thinrule}{HTML}{B9CDCC}
+\definecolor{sea}{HTML}{D9EFEB}
+% --- paragraphs and displays
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\jot}{4pt}
+\renewcommand{\baselinestretch}{1.04}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\belowdisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\abovedisplayshortskip}{4pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{7pt plus 1.5pt minus 1.5pt}%
+  \color{bodyink}}
+\clubpenalty=10000 \@clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=7500
+\raggedbottom
+% --- small building blocks
+\newcommand{\smallcapline}[1]{{\sffamily\bfseries\fontsize{8.4}{10}\selectfont\textls[120]{#1}}}
+\newcommand{\orient}[1]{\textcolor{jade}{\smallcapline{#1}}}
+\newcommand{\hairline}{\par\nointerlineskip{\color{thinrule}\hrule height .45pt}\nointerlineskip}
+\newcommand{\masthead}[1]{{\color{muted}\sffamily\fontsize{9.2}{11}\selectfont #1}}
+\newcommand{\slashsep}{\hspace{1.2em}\textcolor{thinrule}{/}\hspace{1.2em}}
+\newcommand{\bd}[1]{\textbf{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\noindent\bd{#1}\enspace}
+\newcommand{\lean}[1]{\leavevmode{\ttfamily\small\detokenize{#1}}}% Lean names, _ allowed
+% material at the end of the last line, or on a line of its own if it does not fit
+\newcommand{\flushend}[1]{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil\hbox{#1}%
+  {\parfillskip=0pt\finalhyphendemerits=0\par}}
+\newcommand{\pmark}{\flushend{\textcolor{jade}{$\blacksquare$}}}
+% --- opening block. \papertitle[size]{title, \\ allowed}{credit line}
+\newcommand{\@field}{}\newcommand{\field}[1]{\renewcommand{\@field}{#1}}
+\newcommand{\@short}{}\newcommand{\shorttitle}[1]{\renewcommand{\@short}{#1}}
+\newcommand{\@version}{}\newcommand{\version}[1]{\renewcommand{\@version}{#1}}
+\newcommand{\@pdate}{}\newcommand{\paperdate}[1]{\renewcommand{\@pdate}{#1}}
+\newcommand{\@flinks}{}\newcommand{\footlinks}[1]{\renewcommand{\@flinks}{#1}}
+\newcommand{\papertitle}[3][30]{\thispagestyle{opening}\pdfbookmark[0]{\@short}{title}%
+  {\fontsize{#1}{\fpeval{1.14*#1}}\selectfont\bfseries\color{ink}#2\par}\vspace{8pt}%
+  {\sffamily\color{ink}\large\bfseries Sinity\par}%
+  {\sffamily\small\color{muted}#3\par}\vspace{9pt}}
+\AtEndDocument{\label{lastpage}}
+% --- running heads
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{jade}\smallcapline{SINITY}}
+\fancyhead[R]{\masthead{\@short}}
+\fancyfoot[L]{\masthead{\ifx\@flinks\@empty\else\@flinks\slashsep\fi\@pdate}}
+\fancyfoot[R]{\masthead{\textbf{\textcolor{ink}{\thepage}}\hspace{.6em}/\hspace{.6em}\pageref*{lastpage}}}
+\renewcommand{\headrulewidth}{.4pt}\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{thinrule}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{%
+  \fancyhead[L]{\color{jade}\smallcapline{\@field}}%
+  \fancyhead[R]{\masthead{\ifx\@version\@empty\else\@version\slashsep\fi\@pdate}}%
+  \fancyfoot[L]{\masthead{\@flinks}}}
+% --- headings. \parttitle{number}{title} sets the label sec:number
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt plus -3pt minus -2pt}{2.6pt}%
+  {\color{jade}\sffamily\bfseries\fontsize{12.6}{15.5}\selectfont}}
+\newcommand{\parttitle}[2]{\Needspace{7\baselineskip}\par\addvspace{16pt}%
+  \phantomsection\def\@currentlabel{#1}\label{sec:#1}\pdfbookmark[1]{#1\space\space#2}{sec:#1}%
+  {\color{ink}\fontsize{18}{22}\selectfont\bfseries
+  \noindent\llap{\textcolor{jade}{\fontsize{15}{18}\selectfont #1}\hspace{11pt}}#2\par}%
+  \nobreak\vspace{1.5pt}\@afterheading}
+\newcommand{\stmt}[2][jade]{\par\if@nobreak\vspace{2pt}\nobreak\else\Needspace{3\baselineskip}\addvspace{7pt}\fi%
+  \noindent\textcolor{#1}{\smallcapline{#2}}\quad\ignorespaces}
+\newcommand{\upr}{\par\addvspace{3pt}}
+\renewcommand{\tagform@}[1]{\maketag@@@{\color{jade}\sffamily\small(\ignorespaces#1\unskip\@@italiccorr)}}
+\newcommand{\fig}[3]{\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering #2\par}\vspace{7pt}%
+  {\small\bd{Figure #1.}\enspace #3\par}\end{minipage}\par\addvspace{9pt}}
+\newenvironment{scopetable}[2]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
+  \renewcommand{\arraystretch}{1.14}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.49\linewidth}@{\hspace{4mm}}>{\raggedright\arraybackslash}p{.46\linewidth}@{}}\toprule
+  {\sffamily\bfseries #1}&{\sffamily\bfseries #2}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
+\newcommand{\entry}[2]{\par\noindent\hangindent=1.7em\hangafter=1%
+  \makebox[1.7em][l]{\textcolor{jade}{\sffamily\bfseries #1}}#2\par}
+% --- references. \bibentry{key}{text}; \cite{key}, \cite{a,b} (no spaces), \cite[Section 3]{key} link to it
+\newlength{\bibwidth}\setlength{\bibwidth}{1.7em}
+\newcommand{\references}{\par\addvspace{14pt}\Needspace{6\baselineskip}\hairline\vspace{7pt}%
+  \phantomsection\pdfbookmark[1]{References}{refs}\orient{REFERENCES}\par\nobreak}
+\newcommand{\bibentry}[2]{{\small\emergencystretch=3em\par\noindent\hangindent=\bibwidth\hangafter=1%
+  \hypertarget{bib:#1}{\makebox[\bibwidth][l]{\textcolor{jade}{\sffamily\bfseries #1}}}#2\par}}
+\renewcommand{\cite}[2][]{\textcolor{jade}{[\def\@sep{}\@for\@k:=#2\do{\@sep\def\@sep{,\,}%
+  \hyperlink{bib:\@k}{\@k}}%
+  \if\relax\detokenize{#1}\relax\else, #1\fi]}}
+\makeatother
+% One counter for all statements.
+\makeatletter
+\newcounter{statement}
+\def\st@begin#1#2{\refstepcounter{statement}\stmt{#1 \thestatement\if\relax\detokenize{#2}\relax\else\ (\MakeUppercase{#2})\fi}}
+\newenvironment{theorem}[1][]{\st@begin{THEOREM}{#1}}{\upr}
+\newenvironment{lemma}[1][]{\st@begin{LEMMA}{#1}}{\upr}
+\newenvironment{proposition}[1][]{\st@begin{PROPOSITION}{#1}}{\upr}
+\newenvironment{corollary}[1][]{\st@begin{COROLLARY}{#1}}{\upr}
+% headline results: boxed, same counter
+\newenvironment{headline}[1][]{\refstepcounter{statement}\Needspace{7\baselineskip}\par\vspace{10pt}\hairline\vspace{7pt}%
+  \orient{THEOREM \thestatement\if\relax\detokenize{#1}\relax\else\ (\MakeUppercase{#1})\fi}\par\nobreak}{\par\vspace{7pt}\hairline\vspace{7pt}}
+\newenvironment{proof}[1][Proof]{\par\noindent\textit{#1.}\ \ignorespaces}{\pmark\addvspace{3pt}}
+\newcounter{part@}
+\renewcommand{\section}[1]{\stepcounter{part@}\parttitle{\arabic{part@}}{#1}}
+\renewcommand{\paragraph}[1]{\lead{#1}}
+\setlength{\bibwidth}{3em}
+\makeatother
+\hypersetup{pdftitle={Skorokhod representations for exchangeable arrays},
+ pdfsubject={Transport tests, entropy and almost sure convergence},
+ pdfkeywords={exchangeability, invariant joining, hypergraph, entropy, graphon}}
+\field{PROBABILITY}\version{Research preprint}\paperdate{29 December 2026}
+\shorttitle{Skorokhod representations for exchangeable arrays}
+\footlinks{\hyperref[sec:1]{Transport}\slashsep\hyperref[anchors]{Anchors}\slashsep
+\hyperref[separation]{Oscillation}\slashsep\hyperref[verification]{Proof map}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\OT}{\operatorname{OT}}
+\newcommand{\iid}{i.i.d.\@}
+\begin{document}
+\papertitle[27]{Skorokhod representations\\for exchangeable arrays}{Research directed by Sinity. Arguments, checks and text by AI systems. No human review claimed.}
+
+\lead{Abstract.} Can exchangeable arrays converge almost surely on one space
+while each approximation remains jointly exchangeable with the limit?
+We give an exact test by transport on finite restrictions. Requiring joint
+exchangeability of the whole sequence changes the cost from a single error
+to a maximum over a time interval. The tests differ even for fair bits.
+Pairwise symmetry allows almost sure convergence to an \iid\ array
+even when every simultaneous joining forces every edge to oscillate.
+For finite alphabets we compute optimal costs for \iid\ targets.
+For real arrays of order
+$k\ge2$, finite-block convergence and convergence of binary threshold
+entropy densities suffice universally for pairwise symmetry exactly at
+targets generated by global, vertex and edge randomness alone.
+
+\section{Two transport tests}
+Write $\N=\{1,2,\ldots\}$, $[r]=\{1,\ldots,r\}$, $E=\binom{\N}{k}$ and $E_r=\binom{[r]}{k}$,
+with $k\ge1$ fixed. The entries of an array are indexed by these unordered
+edges. They take values in a Polish space $S$ with compatible metric $d\le1$.
+On $\R$ use $d(x,y)=1\wedge|x-y|$. Exchangeability means invariance in law
+under finitely supported permutations of the vertices. This countable group
+suffices since every permutation agrees on each finite block with one of finite support.
+
+Given exchangeable laws $P_1,P_2,\ldots,Q$ on $S^E$, we seek copies
+$Y^n\sim P_n$, $X\sim Q$ on one space such that almost surely
+$Y^n_e\to X_e$ for every $e$. Only the individual laws are prescribed.
+We require either \emph{pairwise symmetry}, exchangeability of $(Y^n,X)$
+for each $n$, or \emph{simultaneous symmetry}, exchangeability of
+$(Y^1,Y^2,\ldots,X)$ as one marked array. In both cases we permute vertices, never the levels $n$. The first
+condition puts no symmetry requirement on $(Y^m,Y^n)$ for $m\ne n$.
+
+For a nonempty finite set $I$ of levels put
+\[
+ T_r(I)=\min \E\left[\frac1{|E_r|}\sum_{e\in E_r}
+              \max_{n\in I}d(Y^n_e,X_e)\right],
+ \qquad T(I)=\sup_{r\ge k}T_r(I).
+\]
+Minimize over \emph{all} couplings of the indicated laws restricted to $E_r$.
+For finite $S$ these are finite linear programs.
+
+\begin{headline}[Transport tests]\label{tests}
+An almost sure representation with pairwise symmetry exists exactly when
+\[
+                        T(\{n\})\longrightarrow 0 .
+\]
+One with simultaneous symmetry exists exactly when
+\[
+             \lim_{m\to\infty}\ \sup_{N\ge m}T(\{m,\ldots,N\})=0 .
+\]
+\end{headline}
+
+\newpage
+\subsection*{Where finite-dimensional convergence falls short}
+Uchiha \cite{MO} asked the pairwise question for real arrays under
+weak convergence of every finite block. The post gives the positive
+argument for $k=1$. At $k=2$ an earlier AI-assisted Lean disproof by
+xor2k \cite{X}, on the statement by deepqntm \cite{D}, was credited and
+updated in deetilya's merged version \cite{U}. It compares repeated rows
+in a finite-colour model with rows in an independent random graph.
+The question here is which sequences admit the representation, and what
+changes if we ask for simultaneous symmetry.
+
+For fixed $r$, convergence on $E_r$ says precisely that $T_r(\{n\})\to0$.
+Indeed the average metric induces the product topology. Use ordinary
+Skorokhod representation and bounded convergence in one direction, and
+test bounded Lipschitz functions in the other. The same representation
+on $E_r$ even gives $\sup_{N\ge m}T_r(\{m,\ldots,N\})\to0$ as $m\to\infty$,
+by bounding the cost by the expected supremum of all errors on that
+finite block after time $m$.
+
+For $k\ge2$ the supremum over $r$ changes both questions. We will see
+two different failures for arrays of bits with the same fair \iid\ target.
+In Section~\ref{sec:6} the singleton costs stay at $1/2$ despite convergence
+on every block. In Theorem~\ref{separation} they go to zero at a prescribed
+rate, yet if their sum diverges the tail cost is one at every
+starting time. Here and below a \emph{joining} means a coupling invariant
+under simultaneous relabelling of its arrays.
+
+\subsection*{The sequence case}
+For completeness, finite-block convergence when $k=1$ gives simultaneous
+symmetry even on a Polish space. By de Finetti, conditional on its random
+directing measure each sequence has independent entries with that law. The laws
+of the directing measures converge weakly. Indeed the
+one-site laws are their barycentres and form a uniformly tight family.
+Given $\epsilon>0$, choose compact sets $K_j$ with every barycentre
+giving $K_j^c$ mass at most $\epsilon 2^{-2j}$ for $j\ge1$. With probability
+at least $1-\epsilon$ a directing measure $\mu$ satisfies
+$\mu(K_j)\ge1-2^{-j}$ for all $j$, by Markov's inequality. These closed
+conditions define a compact family by Prokhorov's theorem.
+
+Every subsequential limit has the right mixed moments of $\int f\,d\mu$
+for bounded continuous $f$, by testing distinct sites. These moments
+determine the law, by polynomial approximation on bounded boxes and
+a countable convergence-determining family of functions. Apply ordinary
+Skorokhod representation to the directing laws. Then use an independent
+uniform at each site, shared across levels, with the Blackwell--Dubins
+sampler \cite{BD}. This Borel sampler gives each prescribed law and,
+along any fixed weakly convergent sequence of laws, converges almost
+surely in the uniform argument. Condition on the coupled measures to
+conclude. On the line, ordinary quantiles suffice as in \cite{MO}.
+
+\subsection*{The cost of insisting on exact optimality}
+Even with arrays constant across edges, using optimal pairs throughout can
+prevent convergence. Let the common target value $V$ be uniform on $[0,1)$.
+List the half-open dyadic intervals $I_n$ in order of increasing depth.
+For law $P_n$ move the mass of $I_n$ to $2$. This attains the unavoidable
+cost $|I_n|$ for the truncated metric. Any optimizer must agree with $V$
+whenever its value is not $2$. Since it has no mass in $I_n$, it takes the
+value $2$ precisely on $\{V\in I_n\}$ up to null sets. Thus errors of size
+one recur at every depth although the optima vanish.
+
+\newpage
+\section{From finite windows to almost sure convergence}
+The singleton cost is an invariant transport distance of Ornstein
+$\bar d$ type \cite{O,LT}. For bits with disagreement cost there is just
+one orbit of sites, so one minimizes the mismatch probability at a single
+edge. We first identify the analogous quantity for any set of levels.
+
+\begin{lemma}[Finite windows]\label{windows}
+For nonempty $J\subseteq\N$ and any fixed edge $e$,
+\begin{equation}\label{window}
+ a(J):=\sup_{\substack{\varnothing\ne I\subseteq J\\ I\text{ finite}}}T(I)
+    =\min_{\lambda}\E_\lambda\sup_{n\in J} d(Y^n_e,X_e),
+\end{equation}
+where $\lambda$ joins the full arrays with levels in $J$ and the target.
+\end{lemma}
+\begin{proof}
+The coupling space for any of the products here is weakly compact.
+The marginal constraints are closed. Choose a compact set in factor $i$
+of mass at least $1-\epsilon 2^{-i}$, numbering from one. Their product
+gives uniform tightness, so Prokhorov applies. In particular every
+$T_r(I)$ is attained by bounded continuity of the objective. These values
+are nondecreasing in both $I$ and $r$. For $I$ use projection. To pass to a
+smaller block, pull back a coupling by a uniformly random injection of
+the smaller vertex set into the larger one. Every edge goes to a uniform
+edge and exchangeability preserves the marginals.
+
+Every joining bounds the left side of \eqref{window} from above by symmetry.
+Conversely take increasing finite nonempty $I_j$ exhausting $J$ and
+$r_j\uparrow\infty$. Extend an optimizer for $T_{r_j}(I_j)$ by sampling each
+full array from its conditional law given its own block, independently
+given the tuple of blocks. Add omitted levels independently. Average the
+resulting law over permutations of $[r_j]$ fixing its complement.
+All marginals are preserved, and now the expected $I_j$-maximum at
+each edge in the block equals $T_{r_j}(I_j)$.
+
+Take a weakly convergent subsequence. Each finite permutation is eventually
+a symmetry, hence a symmetry of the limit by continuity of relabelling.
+Each fixed finite $I\subseteq J$ and edge $e$ are eventually covered.
+By bounded continuity the limiting expected $I$-maximum there is at most
+$a(J)$. Monotone convergence along the exhaustion proves the claim.
+\end{proof}
+
+\lead{Gluing and lifting.}
+If a joining has law $Q(dx)K(x,dw)$, then for any relabelling $g$,
+$x\mapsto g_*K(g^{-1}x,\cdot)$ is another conditional kernel. The spaces
+are standard Borel, so regular conditional laws exist and uniqueness gives
+equivariance almost surely, simultaneously for our countable group. Thus
+we can join countably many such extensions by sampling independently
+given $X$. The product kernel is measurable and equivariant on a common
+conull set, as is seen on cylinders. We also use this to attach latent
+variables by their conditional laws given observed arrays.
+
+\lead{Proof of Theorem~\ref{tests}, simultaneous symmetry.}
+Necessity of both tests follows from \eqref{window} and bounded convergence,
+using the actual tail supremum in the simultaneous case. Indeed the finite
+intervals $[m,N]$ are cofinal in the finite subsets of $[m,\infty)\cap\N$.
+For sufficiency choose strictly increasing $m_j$ with $a([m_j,\infty)\cap\N)
+\le 2^{-j}$. Glue optimal joinings for $[m_j,m_{j+1})\cap\N$ over one $X$,
+adding the finite prefix independently. At each edge the sum of the block
+maxima has finite expectation. Thus the maxima tend to zero almost surely.
+Intersect over the countable set of edges.
+
+Write $D(P,Q)$ for the minimum one-edge mean distance in a joining.
+Gluing gives the triangle inequality. If $D=0$, a minimizer agrees on
+every edge almost surely. We have $T(\{n\})=D(P_n,Q)$ and
+$T(I)\le\sum_{n\in I}D(P_n,Q)$ by bounding a maximum by a sum.
+Once the pairwise test passes, every window of fixed
+length has vanishing cost as its starting index tends to infinity.
+
+\newpage
+\subsection*{Proof of Theorem~\ref{tests}, pairwise symmetry}
+Let $\eta_n=T(\{n\})\to0$. Glue optimal pairs over one target. This
+gives convergence in mean distance at every edge. To obtain almost sure
+convergence we first spread the errors over small cells, and then use
+one uniform variable to decide which approximations will be close.
+
+\lead{A common representation.}
+We use the Aldous--Hoover representation for jointly exchangeable
+unordered arrays \cite{A,K}. Apply it once to the glued array with entry
+space $S^{\{0,1,\ldots\}}$. Write the resulting copies as $F_0(Z)$ for
+the target and $F_n(Z)$ for the approximations. The $Z_s$ are independent
+uniforms on $[0,1)$, one for each vertex set of size at most $k$,
+including the empty set. At $e$ a common symmetric Borel rule reads only
+$Z_{\subseteq e}=(Z_s:s\subseteq e)$. In particular
+\[
+ f_{n,e}(Z)=d(F_n(Z)_e,F_0(Z)_e)
+\]
+has integral $\eta_n$ and depends on just $b=2^k$ uniforms.
+The empty-set mark allows mixtures. Throughout, versions modulo null
+sets suffice by countability of the edges and relabellings.
+
+\lead{Resampling.}
+Choose integers $\ell_n\ge0$ tending to infinity so slowly that
+$2^{b\ell_n}\eta_n\to0$. For instance take the floor of
+$\log_2(1/\max(\eta_n,1/n))/(2b)$. Given $Z$, resample every mark
+independently and uniformly in its half-open dyadic interval of length
+$2^{-\ell_n}$, obtaining $Z'=Z'(n)$. This preserves the product law and commutes
+with relabelling. Thus $(F_n(Z'),X)$ with $X=F_0(Z)$ has the right
+marginals and pair symmetry. Write $L_n(Z,dy)$ for the conditional law
+of $F_n(Z')$.
+
+At each edge the conditional mean of $f_{n,e}(Z')$ is a cell average.
+By nonnegativity and the volume of the local cell,
+\[
+ \E[f_{n,e}(Z')\mid Z]\le 2^{b\ell_n}\eta_n .
+\]
+The movement of the target also tends to zero in conditional mean.
+For every $a$ in a countable dense subset of $S$,
+$\E[d(F_0(Z')_e,a)\mid Z]\to d(X_e,a)$ almost surely by dyadic
+martingale convergence in the same $b$ variables. Indeed these are the averages
+over the cell containing the original
+local marks, for one fixed target function at all depths. Consequently
+\[
+ \limsup_n \E[d(F_0(Z')_e,X_e)\mid Z]\le 2d(X_e,a)
+ \quad\text{almost surely.}
+\]
+Take the infimum over $a$. Hence almost surely, for every $e$,
+\[
+                  \int d(y_e,X_e)\,L_n(Z,dy)\longrightarrow0.
+\]
+
+\lead{One decision for the whole array.}
+Enumerate $E$ as $e_1,e_2,\ldots$ and use the product metric
+$\rho(y,x)=\sum_{i\ge1}2^{-i}d(y_{e_i},x_{e_i})$. Put
+\[
+ s_n=\left(\int \rho(y,X)\,L_n(Z,dy)\right)^{1/2},
+ \qquad p_n=L_n(Z,\{y:\rho(y,X)\le s_n\}).
+\]
+The tail after $i$ terms is bounded by $2^{-i}$, so $s_n\to0$ almost
+surely. Markov's inequality gives $p_n\ge1-s_n$, also when $s_n=0$.
+Take one independent uniform $U$ on $[0,1)$. Given $(Z,U)$, sample
+$Y^n$ independently over $n$ from $L_n$ restricted and normalized
+inside the ball if $U<p_n$, outside otherwise. These kernels are
+measurable by the Borel graphs of the balls, with arbitrary defaults
+on zero mass. Integrating out $U$ recovers each $L_n$ in full, hence
+each pair law after resampling. Almost surely all sufficiently late
+choices fall inside shrinking balls. This gives convergence, with the
+enumeration free to break simultaneous symmetry.\pmark
+
+\newpage
+\section{Optimal transport to independent entries}
+In a representation of $Y\sim P$ let $Z_{<k}$ denote all marks of
+order less than $k$. We call these the lower marks. The conditional law
+$p_e$ of $Y_e$ given $Z_{<k}$ depends only on the marks on proper subsets
+of $e$, including the empty set. It is a Borel kernel obtained by integrating
+out the uniform at $e$. Given $Z_{<k}$ the law of the whole array is
+$\bigotimes_e p_e$. We write $p$ for $p_e$ at one fixed edge.
+
+\subsection*{Two entropy facts}
+For a finite alphabet use natural logarithms and $0\log0=0$.
+Write $H$ for Shannon entropy, $H_2$ for the entropy of a Bernoulli
+variable as a function of its success probability, and $Y_B$ for the
+restriction to edges inside $B$. The entropy per edge is
+\begin{equation}\label{entropy}
+     h(P)=\lim_{r\to\infty}\frac{H(Y_{[r]})}{\binom rk}=\E H(p).
+\end{equation}
+We include the argument to fix the normalization and cover arbitrary
+mixtures. Compare the entropy results for graph limits \cite{HJS}
+and invariant measures \cite{AFP}.
+
+Conditioning on all lower marks gives the lower bound. For the upper
+bound expose the first $l$ binary digits of each lower mark inside $[r]$,
+using half-open dyadic cells. Write $M_B$ for these digits inside $B$.
+Conditional subadditivity and then dropping all but incident digits give
+\begin{equation}\label{digits}
+ \frac{H(Y_{[r]})}{\binom rk}
+ \le \frac{l\log 2}{\binom rk}\sum_{j<k}\binom rj + H(Y_e\mid M_e).
+\end{equation}
+Let $r\to\infty$ at fixed $l$, then $l\to\infty$. The conditional letter
+probabilities converge by the bounded martingale theorem. Continuity and
+boundedness of entropy give \eqref{entropy}.
+
+\begin{lemma}[Independence from lower marks]\label{ind}
+In any joining of a finite-valued \iid\ edge array $X$ and a field of
+lower marks, the two entire fields are independent.
+\end{lemma}
+\begin{proof}
+Fix $l$ and $r\ge b\ge k$. Expand $H(X_B\mid M_B)$ for every $b$-set
+$B\subseteq[r]$ in the order induced by one ordering of $E_r$. Conditioning
+on the entire past in that order and on $M_{[r]}$ can only decrease each
+summand. Each edge occurs $\binom{r-k}{b-k}$ times. Thus
+\[
+ \sum_{|B|=b} H(X_B\mid M_B)
+ \ \ge\ \binom{r-k}{b-k} H(X_{[r]}\mid M_{[r]}).
+\]
+Without conditioning there is equality by independence. Subtract and use
+exchangeability to obtain, for mutual information,
+\[
+ \frac{I(X_{[b]};M_{[b]})}{\binom bk}
+ \le \frac{I(X_{[r]};M_{[r]})}{\binom rk}
+ \le \frac{H(M_{[r]})}{\binom rk}\longrightarrow0 .
+\]
+Arbitrary $b,l$ give independence on generating cylinders.
+\end{proof}
+The argument works for any nested equivariant discrete observations
+$M_B$ with $H(M_{[r]})=o(r^k)$, or a generating sequence of such
+quantizations. For related questions of unique coupleability with
+lower-order structures see \cite{CR}.
+
+\newpage
+\subsection*{From one random probability vector to the exact cost}
+Fix a finite alphabet $A$, a probability vector $q$ and an \iid\ target
+$Q=q^{\otimes E}$. For a real matrix $c$ on $A\times A$ let
+$\OT_c(u,v)$ be the minimum mean cost among couplings of the two vectors.
+Use the discrete metric for $D$ and write $\TV(u,v)=\frac12\sum_a|u_a-v_a|$.
+
+\begin{headline}[Cost and entropy]\label{cost}
+For every exchangeable $P$ on $A^E$ and any representation of it,
+\[
+     \min_{\lambda}\E_\lambda c(Y_e,X_e)=\E\,\OT_c(p,q),
+     \qquad D(P,Q)=\E\,\TV(p,q).
+\]
+The minimum is over joinings of $P,Q$. Consequently, for exchangeable
+$P_n$ with one-edge laws $q_n$, an almost sure representation with
+pairwise symmetry exists exactly when
+\[
+                 q_n\longrightarrow q
+          \quad\text{and}\quad h(P_n)\longrightarrow H(q).
+\]
+\end{headline}
+\begin{proof}
+Lift any joining to include the lower marks of the chosen representation
+of $Y$, using their conditional distribution given the whole $Y$.
+By Lemma~\ref{ind} the conditional law of $X_e$ given these marks is $q$.
+The conditional expected cost is at least $\OT_c(p_e,q)$.
+
+Conversely, given the marks, take independent optimal pairs at each edge,
+using the same Borel choice for each $(p_e,q)$. This reconstructs $P$ and
+gives the second array law $Q$ even conditionally on the marks. The rule
+commutes with permutations, so the resulting pair is a joining. For the
+Borel choice, delete one redundant marginal equation of the transport
+problem and enumerate the bases of its fixed full-row-rank constraint
+matrix. Each basic solution is linear in the marginals. A linear minimum
+on the nonempty compact polytope occurs at a vertex, represented by
+some feasible basis even in the degenerate case. Take the first feasible
+basis of least cost. All comparisons are Borel.
+
+For disagreement, match the mass $\min(u_a,v_a)$ at each letter $a$,
+then couple the normalized residuals independently if any mass remains.
+This maximal coupling has disagreement $\TV(u,v)$, the least possible
+by the diagonal bound. It also works measurably for two varying vectors.
+
+Write $p_n$ for the random vector of $P_n$. If $D(P_n,Q)\to0$ then
+$q_n=\E p_n\to q$, and $\E H(p_n)\to H(q)$ by bounded uniform continuity.
+Conversely Pinsker's inequality and Jensen's inequality give
+\begin{equation}\label{pinsker}
+ 2\big(\E\,\TV(p_n,q_n)\big)^2
+ \le \E\sum_{a\in A}p_n(a)\log\frac{p_n(a)}{q_n(a)}
+ = H(q_n)-h(P_n).
+\end{equation}
+Zero numerator terms are omitted. A zero coordinate of $q_n$ is zero
+almost surely in $p_n$. For the Pinsker bound, split letters into the set
+where $p_n(a)>q_n(a)$ and its complement. By the log-sum inequality this can only
+lower relative entropy and preserves total variation. Binary relative
+entropy in its first parameter has second derivative $1/(x(1-x))\ge4$
+and minimum zero at equality, giving the factor two by integration,
+with endpoints by limits. The two limits in the theorem give
+$D(P_n,Q)\to0$ by the triangle inequality. Apply Theorem~\ref{tests}.
+\end{proof}
+For instance, if $h(P)=0$, then $p_e$ is a point mass almost surely.
+Hence $Y$ is a function of the lower marks and is independent of $X$ in
+every joining. For matching one-edge laws the disagreement is exactly
+$1-\sum_a q_a^2$. No finite-block convergence assumption is needed
+in Theorem~\ref{cost}.
+
+\newpage
+\section{Binary thresholds on the real line}
+Let $P^t$ be the law obtained by replacing every real entry $y$ by
+$\one_{\{y\le t\}}$. Fix a countable dense set $D_0\subset\R$ avoiding
+the atoms of the one-edge law $q$ of $Q$. Write $v_t=q((-\infty,t])$.
+
+\begin{theorem}[Independent real target]\label{real}
+For $Q=q^{\otimes E}$ an almost sure representation with pairwise
+symmetry exists if and only if the one-edge laws $q_n$ converge weakly
+to $q$ and
+\[
+                h(P_n^t)\longrightarrow H_2(v_t)
+                           \qquad(t\in D_0).
+\]
+\end{theorem}
+\lead{Necessity for any target.}
+An almost sure representation with pairwise symmetry gives weak convergence on every finite
+block. At every $t\in D_0$ it also gives almost sure convergence of the
+bits since the target avoids equality at all edges. For any joining
+of two binary arrays with one-edge disagreement $\delta$, each block
+on one side is determined by the other block and the vector of errors.
+The entropy of that vector is at most $\binom rk H_2(\delta)$ by
+subadditivity. Applying this bound in both directions gives
+\begin{equation}\label{continuity}
+        |h(P_n^t)-h(Q^t)|\le H_2(\delta_n^t)
+\end{equation}
+for the disagreement $\delta_n^t$ in the thresholded pair. This tends
+to zero. In the independent case $h(Q^t)=H_2(v_t)$.
+
+\lead{A common partition for all selected cuts.}
+Here is a bound we will also use for dependent targets. Couple two fields
+of lower marks, preserving their marginal laws and joint symmetry.
+At a fixed edge let $p,p'$ be the conditional real laws on the two sides,
+computed under $P$ and $Q$, respectively. Set
+$W^t=p((-\infty,t])$ and $V^t=p'((-\infty,t])$. For cuts
+$t_1<\cdots<t_L$ in $D_0$ use the cells $(-\infty,t_1]$, $(t_j,t_{j+1}]$ and $(t_L,\infty)$.
+The two vectors of cell probabilities have total
+variation at most $\sum_j|W^{t_j}-V^{t_j}|$ by consecutive
+differences with zero discrepancies at the two ends.
+
+Given the paired fields, couple the cell labels maximally at each edge
+and draw within the chosen cells from the respective normalized restrictions.
+Use independent pairs over edges and fixed defaults on zero denominators.
+All choices are Borel and equivariant and each side has its prescribed
+conditional product law. Choose the cuts so the two unbounded cells have
+total target mass below $\epsilon$ and each bounded cell has diameter
+below $\epsilon$, possible by tightness and density. Counting a cost of
+one for disagreement or a target in the tails gives
+\begin{equation}\label{mesh}
+                D(P,Q)\le 2\epsilon+
+                         \sum_{j=1}^L \E |W^{t_j}-V^{t_j}|.
+\end{equation}
+
+\lead{Sufficiency in Theorem~\ref{real}.}
+Use one real representation of $P_n$ across all cuts, with parameters
+$W_n^t$, and use $V^t=v_t$ for $Q$. By \eqref{pinsker} on the bits,
+writing $v_{n,t}=q_n((-\infty,t])$,
+\[
+ \E |W_n^t-v_t|\le |v_{n,t}-v_t|
+                +\sqrt{\big(H_2(v_{n,t})-h(P_n^t)\big)/2}\longrightarrow0 .
+\]
+First send $n\to\infty$ at fixed partition in \eqref{mesh}, then
+$\epsilon\downarrow0$. Theorem~\ref{tests} finishes the proof.\pmark
+
+\lead{What the hypotheses do.}
+Different constant arrays have identical zero entropy densities at every
+cut. The marginal test distinguishes them. Continuity of the cuts matters
+even for necessity. Add $1/n$ to an \iid\ fair array of zeros and ones.
+This gives simultaneous convergence, yet at zero the approximating bits
+are constant and the limiting bits are fair.
+
+For a dependent target the entropy in \eqref{continuity} can be strictly
+below the one-edge entropy. The question becomes whether the missing
+information can be recovered from observations around an edge.
+
+\newpage
+\section{When do threshold entropies suffice?}
+Fix $k\ge2$ and a real target $Q$, with $D_0$ as above. Reserve $r$
+auxiliary vertices outside a fixed edge $e$ and call them \emph{anchors}.
+Use nested sets of anchors as $r$ grows. At a cut $t$ we observe the
+vector $A_r^t$ of threshold bits on all edges in this enlarged block
+that meet $e$ in at most one vertex. This includes edges entirely among
+the anchors. For $k=2$ we see the whole block except for $e$.
+
+\begin{headline}[Anchor characterization]\label{anchors}
+The following are equivalent.
+\entry{(i)}{The target is generated from global, vertex and edge marks alone. For a
+symmetric Borel rule $F$ and mutually independent uniforms,
+\[
+                 X_e=F(Z_\varnothing,(Z_{\{i\}})_{i\in e},Z_e).
+\]}
+\entry{(ii)}{For every $t\in D_0$, the target satisfies
+\[
+  H_Q(\one_{\{X_e\le t\}}\mid A_r^t)\ \downarrow\ h(Q^t)
+                  \qquad(r\to\infty).
+\]}
+\entry{(iii)}{For \emph{every} sequence of exchangeable approximations,
+weak convergence on every finite block to $Q$ and
+$h(P_n^t)\to h(Q^t)$ for all $t\in D_0$ imply an almost sure
+representation with pairwise symmetry.}
+\end{headline}
+Both convergence conditions are necessary by the argument for
+\eqref{continuity}. For $k=2$, (i) is automatic, even for mixtures.
+For $k\ge3$ we will see failure of (iii) with exact equality of the
+one-edge laws and all threshold entropy densities at every level.
+
+\subsection*{What prediction from anchors implies}
+For any law $R$, any representation and any cut $t$, let $B$ be the bit
+at $e$, $W$ its probability given the incident proper marks and
+$g_r=\E[B\mid A_r^t]$. The uniform at $e$ is independent of the
+observations and proper marks together, so $g_r=\E[W\mid A_r^t]$.
+As $H_2(x)+2x^2$ is concave on $[0,1]$, \eqref{entropy} gives
+\begin{equation}\label{prediction}
+ 2\E(W-g_r)^2\le \E H_2(g_r)-\E H_2(W)
+            = H_R(B\mid A_r^t)-h(R^t).
+\end{equation}
+The gap decreases to zero precisely when $W$ is measurable up to null
+sets from the infinite observations. Indeed use \eqref{prediction} in one
+direction and bounded martingale convergence and continuity in the other.
+
+In that case project $g_r$ in $L^2$ onto the incident proper marks.
+Of these, only the global and vertex marks can occur in the observations.
+Integrating out all unshared marks leaves a function of those shared marks
+alone. The projections converge to $W$, so $W$ uses only global and
+vertex marks \emph{in every representation}.
+
+This proves (ii) implies (i). In one real representation apply the argument
+at all edges and cuts in $D_0$ simultaneously. These half-lines determine
+the conditional law. Its symmetric version given just global and vertex
+marks is obtained by integrating out the intermediate marks, and agrees
+almost surely with the original kernel. The conditional products on finite
+blocks are therefore unchanged by this reduction. Sampling the kernel by
+independent edge uniforms, for instance by quantiles, recovers $Q$.
+
+\newpage
+\subsection*{Recovering a kernel from observed patterns}
+We prove (i) implies (ii). Fix a cut and first fix the global mark $u$.
+Write $W_u(x_1,\ldots,x_k)$ for the conditional probability of a one,
+given $u$ and the endpoint uniforms. How can one estimate it without
+knowing even $u$? Use pairs of edges sharing $k-1$ anchors to compare
+one endpoint with a fresh vertex. The resulting integral kernel is
+\[
+ C(x,x')=\int_{[0,1]^{k-1}} W_u(x,y)W_u(x',y)\,dy .
+\]
+Thus $C=TT^*$ on $L^2[0,1]$, where the Hilbert--Schmidt operator
+$T\colon L^2([0,1]^{k-1})\to L^2[0,1]$ has kernel $W_u$. Its
+Hilbert--Schmidt norm is at most one. For $m\ge1$ put
+$D_m=I-(I-C)^m$. Both $C$ and $D_m$ are positive contractions and
+\begin{equation}\label{tensor}
+                  D_m^{\otimes k}W_u\longrightarrow W_u
+                           \quad\text{in }L^2([0,1]^k).
+\end{equation}
+Indeed, for the singular values $\sigma_i$ of $T$, applying $I-D_m$
+in the first variable gives squared norm
+\[
+      \|(I-C)^mT\|_{\rm HS}^2
+       =\sum_i\sigma_i^2(1-\sigma_i^2)^{2m}\longrightarrow0
+\]
+by summability of $\sigma_i^2$. Symmetry gives this in every variable.
+Telescope the tensor product using contractivity. Each approximant is a finite
+sum of measurable integrals and has
+$L^2$ norm at most one. Thus \eqref{tensor} holds also in $L^2$ over $u$ by
+dominated convergence, without choosing singular vectors measurably.
+
+\fig{1}{
+\begin{tikzpicture}[x=1.13cm,y=.73cm]
+\foreach \x/\lab in {0/1,4/2,8/3}{
+ \draw[fill=sea,draw=jade,line join=round]
+   (\x,1.9)--(\x-.86,.88)--(\x+.86,.88)--cycle;
+ \draw[fill=sea,draw=jade,line join=round]
+   (\x,-.15)--(\x-.86,.88)--(\x+.86,.88)--cycle;
+ \foreach \v in {-.86,.86}{\fill[ink] (\x+\v,.88) circle (2pt);}
+ \fill[clay] (\x,1.9) circle (2.4pt) node[above,ink] {$x_{\lab}$};
+ \node[right,muted] at (\x+1,.88) {$y_{\lab}$};
+ \draw[jade] (\x,-.15)--(\x,-.68);
+ \fill[ink] (\x,-.15) circle (2pt) node[right] {$z_{\lab}$};
+}
+\draw[very thick,jade] (0,-.68)--(8,-.68);
+\node[below,ink] at (4,-.68) {\small central edge $\{z_1,z_2,z_3\}$};
+\end{tikzpicture}
+}{One step at each endpoint for $k=3$. Each triangle is a required edge.
+The two vertices of each $y_i$ are shared by its triangles. The seventh
+edge joins the three fresh endpoints.}
+
+Crucially $D_m$ is a linear combination of \emph{positive powers} of $C$.
+For a term $(C^{j_1}\otimes\cdots\otimes C^{j_k})W_u$, start a chain of
+$j_i\ge1$ steps at each $x_i$. At each step from $x$ to a fresh anchor
+$x'$ take a fresh tuple $y$ of $k-1$ more anchors. Require ones on
+$(x,y)$ and $(x',y)$. Require a one also on the central edge of the $k$
+final anchors. Use disjoint fresh vertices throughout. All edges are
+distinct and meet $e$ in at most one vertex. Conditional independence
+given $u$ and all vertex marks makes the pattern probability, integrated
+over anchor marks, exactly the indicated term at the original endpoints.
+
+Repeat on disjoint anchor sets. Given $u$ and the original vertex marks,
+these trials are \iid, so empirical frequencies recover the term almost
+surely. Countably many terms suffice. The closed $L^2$ subspace measurable
+from the observations thus contains $W_u$ evaluated at the endpoints.
+The argument works even at a cut carrying an atom. This proves (ii).
+
+For $k=2$ these patterns are paths of odd length $2(j_1+j_2)+1$.
+For $k>2$ two successive edges in a step share a whole tuple of vertices.
+The conditional independence used in that step is precisely where (i)
+matters. Additional marks on subsets of the tuple could affect both edges.
+
+\newpage
+\subsection*{Matching the observations without naming the vertex types}
+Assume (ii) and the convergence hypotheses in (iii). Fix a finite partition
+as in \eqref{mesh}, coding each real entry by its cell. Fix $r$ anchors,
+external to the countably many vertices on which we want the joining.
+Our first task is to couple the lower marks so that for a given edge of
+these new vertices the two observation vectors agree with high probability
+at \emph{all} the chosen cuts. The coupling must work symmetrically for
+all new vertices at once.
+
+\lead{The data at the anchors.}
+In a representation of either law let $\Theta$ contain all marks on
+subsets of the anchors of size at most $k$, including the global mark.
+Let $\Lambda$ record the cell labels of the internal anchor edges.
+For a new vertex $i$ collect in one bundle the marks involving $i$
+and otherwise only anchors, up to size $k$. Its \emph{profile} lists
+the cell labels on all edges consisting of $i$ and $k-1$ anchors.
+Given $\Theta$, the bundles are \iid, and so are the profiles, with a
+finite probability vector $\pi=\pi(\Theta)$. No mark involving two
+or more new vertices has been used.
+
+The laws of $(\Lambda,\pi)$ under $P_n$ converge weakly to the corresponding law under
+$Q$. Indeed, for every internal label vector $h$ and every list of profiles
+$a_1,\ldots,a_l$,
+\[
+ \E\!\left[\one_{\{\Lambda=h\}}\prod_{i=1}^l\pi(a_i)\right]
+  =\Pr(\Lambda=h,\ \text{the first }l\text{ new vertices have profiles }
+                           a_1,\ldots,a_l).
+\]
+These probabilities converge by finite-block convergence, since the cuts
+have null target boundary. This includes the empty list and allows repeated
+profile values. Polynomials
+are dense in the continuous functions on the compact simplex, proving
+the assertion. Ordinary Skorokhod representation gives couplings with
+\[
+  \Pr(\Lambda_n\ne \Lambda_Q)+k\,\E\,\TV(\pi_n,\pi_Q)\longrightarrow0.
+\]
+
+\lead{Extending to the new vertices.}
+Lift the coupled data to the two $\Theta$'s by their conditional laws.
+Given these, take \iid\ pairs of maximally coupled profiles and sample
+each bundle from its conditional law given its own anchor marks and
+profile, independently for these draws. Each side recovers the correct
+product law of bundles given its anchor marks. Supply all unused lower
+marks independently with their original laws. The resulting fields
+are jointly exchangeable on the new vertices, which we identify with $\N$.
+By a union bound the probability of any
+discrepancy in the internal labels or the $k$ profiles at our edge is
+bounded by the preceding display. Keep the anchors out of the output.
+
+\lead{From predictions to costs.}
+At each selected cut $t$, the matched data determine $A_r^t$ on both sides.
+At every observation of positive target probability the predictors $g_r$
+converge as functions of that observation, by convergence of the finite
+joint tables including the bit at $e$. For $g_r$ on a null observation take the
+value zero. Hence the two predictors differ
+by $o(1)$ in mean absolute value. The conditional entropies converge too,
+as differences of continuous finite entropies, including at zero cells.
+Use \eqref{prediction} on both sides and the assumed entropy limits to get
+\[
+ \limsup_n \E|W_n^t-W_Q^t|
+ \le 2\sqrt{\big(H_Q(\one_{\{X_e\le t\}}\mid A_r^t)-h(Q^t)\big)/2}.
+\]
+Apply \eqref{mesh} with this one coupling for all selected cuts. After
+the upper limit in $n$, let $r\to\infty$ by (ii), then
+$\epsilon\downarrow0$. Theorem~\ref{tests} gives (iii).
+
+\newpage
+\section{Simulating subset marks at vertices}
+To prove the remaining implication we approximate any target by arrays
+of type (i). A fixed edge will see exactly the right randomness. On
+larger blocks the only possible error comes from a collision of colours.
+
+\subsection*{A table at each vertex}
+Give every vertex $i$ an independent uniform colour in $[n]$ and an
+independent uniform priority in $[0,1)$. In an edge $e$ label $i$ by
+\[
+  L_e(i)=(\text{colour of }i,\ \text{rank of }i\text{ by priority among
+                  vertices of its colour in }e).
+\]
+Use any symmetric default output on a priority tie, a null event.
+These labels are distinct inside $e$. They also agree across all edges
+of a block with distinct colours, where every rank is one.
+
+Independently give each vertex $i$ a table of independent uniforms
+$U_i(A)$, one for each subset of $[n]\times[k]$ of size $1$ to $k-1$.
+For $f\subseteq e$ with $|f|\ge2$ use the simulated mark
+\begin{equation}\label{table}
+  \widehat Z_{e,f}=
+    \sum_{i\in f} U_i\big(\{L_e(j):j\in f\setminus\{i\}\}\big)
+                                \pmod{1}.
+\end{equation}
+For fair bits one can instead use independent fair tables and add
+modulo two. Two facts hold conditionally on all colours and priorities.
+
+\entry{1.}{Within one edge, distinct $f$ use disjoint sets of slots.
+Indeed a common slot specifies its vertex $i$ and the remaining labels,
+which determine $f$. Thus the simulated marks are independent and uniform.}
+\entry{2.}{The same argument works on an entire block with distinct
+colours. Every appearance of a given $f$ uses exactly the same slots,
+and distinct subsets use disjoint slots even across different edges.}
+
+\subsection*{Proof of Theorem~\ref{anchors}, (iii) implies (i)}
+Take a full representation of $Q$. Retain its global, vertex and edge
+uniforms. With independent data as above replace all marks of orders
+$2,\ldots,k-1$ by \eqref{table} separately in each edge. This defines
+exchangeable laws $P_n$ of type (i), since all data at a vertex can be
+sampled from one uniform. By fact 1, after integrating out just the edge uniform, the resulting
+random probability measure has the same distribution as the original
+conditional edge law for $Q$. In particular the one-edge laws agree and
+\eqref{entropy} gives $h(P_n^t)=h(Q^t)$ for every real $t$.
+By fact 2 the total variation error on any fixed $b$-vertex block
+is at most $\binom b2/n$.
+
+If $D(P_n,Q)$ tends to zero even along a subsequence, glue the corresponding
+optimal pairs over $Q$ and take a single joint representation as in
+Section~\ref{sec:2}. At $t\in D_0$ the bit disagreement is at most
+$q([t-\epsilon,t+\epsilon])+D(P_n,Q)/\epsilon$ for $0<\epsilon<1$,
+so tends to zero. Conditioning both bits on the same incident proper marks
+gives $\E|W_n^t-W_Q^t|\to0$ by Jensen. Each $P_n$ has (i), so the pattern
+argument and projection show that $W_n^t$ uses only the common global and
+vertex marks. This subspace is closed in $L^1$. Thus $W_Q^t$ uses only
+those marks too, and the half-line argument gives (i). Under (iii) the
+costs do tend to zero by Theorem~\ref{tests}. If (i) fails, the constructed
+costs have strictly positive lower limit.\pmark
+
+\newpage
+\subsection*{Two applications with exact disagreement}
+A law is \emph{dissociated} if its restrictions to disjoint vertex sets
+are independent. Both examples below have dissociated approximations
+with fair, pairwise independent entries. The limiting entries of the
+second example share randomness on faces.
+
+\begin{proposition}[Independent limit]\label{negative}
+For every $k\ge2$ there are dissociated laws $P_n$ with pairwise
+independent fair bits converging on all finite blocks to an \iid\ fair
+limit $Q$. In every joining with that limit the two arrays are independent. In
+particular $D(P_n,Q)=1/2$ for every $n$.
+\end{proposition}
+\begin{proof}
+Use the bit version of \eqref{table} with $f=e$ as the output.
+Conditional on colours and priorities each of two distinct edges
+contains a vertex absent from the other, hence has an unshared fair
+input. This gives pairwise independence. Disjoint blocks use disjoint
+vertex data, and fact 2 gives the block convergence. All randomness
+is at vertices, so \eqref{entropy} gives $h(P_n)=0$. The conclusion
+follows from Lemma~\ref{ind} by lifting the vertex data.
+\end{proof}
+The same independence conclusion applies to the earlier graph disproof
+\cite{X,U}. There the table of fair bits is global and indexed by the
+set of endpoint colours. The global table and all the vertex colours
+are lower marks. The repeated-row argument there gives the lower bound
+$1/12$, already enough to disprove the universal assertion in \cite{MO}.
+
+\begin{proposition}[Parity of faces]\label{parity}
+For every $k\ge3$ there is a dependent fair binary target $Q$ with
+$h(Q)=0$ and dissociated approximations $P_n$ with pairwise independent
+fair bits and $h(P_n)=0$, converging on all finite blocks to $Q$. Again every
+joining makes the arrays independent
+and $D(P_n,Q)=1/2$.
+\end{proposition}
+\begin{proof}
+Put $s=k-1$ and give the $s$-faces \iid\ fair bits $B_f$. Set
+\[
+                         X_e=\bigoplus_{f\in\binom es} B_f .
+\]
+The output is fair. On every $(k+1)$-set the sum modulo two of its
+edge bits is zero, since each face occurs twice. The target uses only
+lower marks, so has zero entropy per edge.
+
+For $P_n$ take the same parity with the simulated bits
+$\widehat Z_{e,f}$. Disjoint slots within each edge ensure fairness,
+and a vertex absent from the other edge of a pair contributes a fair
+slot used only once in the pair. Thus distinct entries are pairwise
+independent. As before we have dissociation, zero entropy density and
+block convergence. In particular all threshold entropy densities agree.
+
+Lift both the target face bits and the approximating vertex data in any
+joining. Apply Lemma~\ref{ind} at order $s\ge2$ to the \iid\ face array
+and the vertex data. They are independent, hence so are their outputs.
+\end{proof}
+At a cut strictly between the bits, no permitted anchor observation
+uses a face of $e$, since that would require at least two endpoints.
+The entropy in Theorem~\ref{anchors}(ii) stays at $\log 2$. At $k=2$
+the faces would be vertices and a single anchor would determine the
+endpoint parity from its two incident parities.
+
+\newpage
+\section{Pairwise success and simultaneous oscillation}
+The preceding obstructions already affect single pairs. We now arrange
+that every approximation can be very close to the target in a joining.
+The obstruction only appears when we impose symmetry across time.
+
+\begin{headline}[Simultaneous oscillation]\label{separation}
+Let $k\ge2$, let $Q$ have \iid\ fair bits and prescribe any sequence
+$0\le d_n\le1/2$ tending to zero. There are dissociated binary laws $P_n$
+with fair one-edge marginal and $D(P_n,Q)=d_n$. They admit an almost
+sure representation with pairwise symmetry.
+\entry{1.}{If $\sum_n d_n<\infty$ there is a simultaneous one attaining
+all the indicated costs.}
+\entry{2.}{If $\sum_n d_n=\infty$, in \emph{every} simultaneous joining
+of the approximations, even without a target, almost surely every edge
+takes both values infinitely often. In particular
+$\sup_{N\ge m}T(\{m,\ldots,N\})=1$ for every $m$.}
+\end{headline}
+The interval of costs is the full possible range, since the independent
+coupling with the fair target always costs $1/2$. The summability
+dichotomy concerns this construction. For general laws summability is
+sufficient by the window bound, but can be unnecessary.
+
+\lead{The forcing rule.}
+Assign a bit $c_n$ to each level. In the divergent case take successive
+finite blocks of $d_n$-mass at least one and give the blocks alternating
+bits, so both bit classes have divergent mass. Otherwise take any bits.
+Set $N_n=2^n$. Within level $n$ each vertex $i$ receives a uniform index
+$J_i^n\in[N_n]$ and a table of independent Bernoulli$(t_n)$ entries
+$B_i^n(a)$, $a\in[N_n]$. All indices and tables are independent at this
+level. An ordered pair of distinct vertices raises a flag if
+\[
+                        F_n(i,j)=B_i^n(J_j^n)=1 .
+\]
+Mark an edge if any ordered pair in it raises a flag. Its mark
+probability $r_n$ satisfies
+\begin{equation}\label{scale}
+                 t_n\le r_n\le k(k-1)t_n
+\end{equation}
+by one pair and the union bound. As a function of $t_n$ it is continuous
+by finite sampling, with endpoint values zero and one. Choose $t_n$
+so that $r_n=d_n$. One can also start with any
+$t_n\to0$ in $[0,1/(4k(k-1))]$ and take $d_n=r_n$ throughout.
+
+On marked edges output $c_n$. On the rest use independent bits given
+the vertex data, with probability of a one
+\[
+                         u_n=\frac{1/2-c_n r_n}{1-r_n}.
+\]
+This lies in $[0,1]$ since $r_n\le1/2$. The rule is symmetric,
+dissociated and gives a fair marginal. Theorem~\ref{cost} yields
+\[
+       D(P_n,Q)=r_n/2+(1-r_n)|u_n-1/2|=r_n .
+\]
+So the singleton test gives pairwise success. In the summable case take
+independent vertex data across levels and a fresh independent uniform
+at each edge shared across all levels. Threshold it at the conditional
+probabilities and at $1/2$ for the target. This simultaneous joining
+attains all costs. The first Borel--Cantelli lemma at each edge gives
+almost sure convergence.
+
+\newpage
+\subsection*{Why no simultaneous joining can avoid the flags}
+The row of data at a vertex can have arbitrary dependence across levels.
+The increasing table sizes limit the correlation of two lookups even
+under such dependence. We isolate the estimate used below.
+
+\begin{lemma}[Two independent rows]\label{lookup}
+Take a finite list of levels with positive table sizes $N_n$. Read tables $B^n$
+from one random row and indices $J^n$ from an
+independent row. At each level assume a uniform index and pairwise independent
+Bernoulli$(t_n)$ slots. Put $F_n=B^n(J^n)$ and $v_n=t_n(1-t_n)$. Then
+\begin{equation}\label{cov}
+     \E F_n=t_n,\qquad
+     N_n\Cov(F_m,F_n)^2\le N_m v_m v_n .
+\end{equation}
+If successive sizes at least double, for $S_*=\sum_n F_n$ and
+$T_*=\sum_n t_n$ we have
+\begin{equation}\label{miss}
+  \Var S_*\le (3+2\sqrt2)T_*,
+  \qquad T_*^2\,\Pr(S_*=0)\le\Var S_* .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The mean follows by conditioning on the index row. Set
+$C_{ab}=\Cov(B^m(a),B^n(b))$. For each $a$, Bessel's inequality against
+the orthogonal centered slots of table $n$ gives
+$\sum_b C_{ab}^2\le v_m v_n$ after normalization. If either variance
+vanishes, all these covariances vanish. Independence of the two rows,
+Jensen's inequality and uniformity now give
+\[
+ \Cov(F_m,F_n)^2
+   =(\E C_{J^m J^n})^2
+   \le \E C_{J^m J^n}^2
+   \le \E\sum_a C_{a J^n}^2
+   =\frac1{N_n}\sum_{a,b} C_{ab}^2 .
+\]
+For levels $j$ steps apart the ratio of the smaller size to the larger
+is at most $2^{-j}$. Hence twice the absolute covariance is bounded by
+$2\cdot 2^{-j/2}\sqrt{v_m v_n}\le 2^{-j/2}(v_m+v_n)$. Each variance occurs at most twice
+at each positive lag. Sum, using $v_n\le t_n$ and
+$1+2\sum_{j\ge1}2^{-j/2}=3+2\sqrt2$. On a miss the squared deviation
+of the count from its mean equals $T_*^2$.
+\end{proof}
+
+\lead{Proof of oscillation in Theorem~\ref{separation}.}
+Start with any simultaneous joining of the approximations. Lift the
+vertex data by their conditional laws given their respective arrays,
+independently over levels given the arrays. Section~\ref{sec:2} ensures
+joint symmetry. The forcing implications all hold almost surely.
+The rows, each containing one vertex's data at every level, form an
+exchangeable sequence. By de Finetti they are \iid\ given a directing
+measure $\mu$. Its projection to each level is almost surely the prescribed
+law of the entire index and table together. Indeed for any atom of that
+finite law of mass $p$, its random projected mass has moments $p,p^2$
+of orders one and two by the original \iid\ rows at that level. Take
+the countable intersection.
+
+Given such a $\mu$, fix $i\ne j$ and use Lemma~\ref{lookup} on any finite
+portion of either bit class in any tail. Sizes at least double and the
+$t_n$-mass diverges in each class by \eqref{scale}. For $T_*>0$ the
+conditional chance of no flag is at most $(3+2\sqrt2)/T_*$. Let the
+portion grow. The event of no flag anywhere on that tail is contained
+in every finite miss event, so has probability zero. Almost surely both
+classes raise flags on every tail.
+Integrate and intersect over ordered pairs. Every edge is forced to
+each bit infinitely often. Any tail joining extends by adding the omitted
+levels independently, so \eqref{window} gives tail cost one.\pmark
+
+\lead{The same costs with simultaneous success.}
+For any such $d_n$, start with the fair \iid\ target and independent
+vertex uniforms and fair vertex bits, all mutually independent. Replace
+$X_e$ by the parity of its vertex bits if all its uniforms are below
+$(2d_n)^{1/k}$. These laws too are dissociated and fair. Theorem~\ref{cost}
+gives cost $2d_n\cdot\frac12=d_n$. Using the same data at every level
+gives simultaneous symmetry and eventually no replacement at each edge,
+even for a divergent series.
+
+\newpage
+\section{An application to graphons}
+For a symmetric Borel function $W\colon[0,1]^2\to[0,1]$ let $P_W$ be
+the graph law obtained from \iid\ uniform vertex labels by inserting
+edges independently given the labels, with probabilities $W(x_i,x_j)$.
+For background on this sampling model and graphon distances see
+\cite{DJ,J}. We use the coupling formulation of the graphon $L^1$
+distance. With $(A_i,B_i)$ independent draws from a coupling $\gamma$
+of Lebesgue measure with itself, put
+\[
+  \delta_1(U,V)=\inf_\gamma
+          \E_\gamma |U(A_1,A_2)-V(B_1,B_2)|.
+\]
+
+\begin{proposition}[Graphon distance]\label{graphon}
+For disagreement cost, $D(P_U,P_V)=\delta_1(U,V)$.
+Thus $\delta_1(W_n,W)\to0$ is equivalent to almost sure representation
+with pairwise symmetry for these graph laws.
+\end{proposition}
+\begin{proof}
+For the upper bound use the paired labels above and a shared independent
+uniform at each edge for the two Bernoulli draws.
+
+Conversely lift any joining $(Y,X)$ of the graphs to include both vertex
+sequences $A,B$ by their respective posterior laws. We claim that seeing
+both endpoint pairs preserves the conditional edge probabilities.
+Indeed, writing $12$ for $\{1,2\}$,
+\[
+ h(P_U)\le H(Y_{12}\mid A_1,A_2,B_1,B_2)
+           \le H(Y_{12}\mid A_1,A_2)=h(P_U).
+\]
+For the first inequality repeat \eqref{digits} with the digits of
+both vertex sequences. Their entropy on $r$ vertices is at most
+$2rl\log 2$ regardless of their dependence. Let $r$ tend to infinity
+before $l$. The last equality is \eqref{entropy}. Strict concavity of
+binary entropy implies that the probability given all four labels still
+equals $U(A_1,A_2)$ almost surely. The same holds for $V(B_1,B_2)$.
+Hence the disagreement probability is at least the expected absolute
+difference of these parameters.
+
+By de Finetti the paired vertex sequence is conditionally \iid\ with a
+random directing law. This law almost surely has two uniform marginals,
+by the same two-moment argument as in Theorem~\ref{separation}, applied
+to a countable generating family of intervals. The last expectation
+is therefore an average over admissible couplings $\gamma$ and is at
+least $\delta_1(U,V)$. Now apply Theorem~\ref{tests}.
+\end{proof}
+
+\lead{An entropy test for this distance.}
+By Theorem~\ref{anchors}, $\delta_1(W_n,W)\to0$ is also equivalent to
+convergence in law of every finite sampled graph together with
+\[
+           \int H_2(W_n)\longrightarrow\int H_2(W).
+\]
+Indeed a cut between the two bits just complements them. All other
+continuity cuts give constant bits or the same test. For a constant
+target $a$ the distance itself reduces to $\int |W_n-a|$.
+
+\lead{Oscillation after any choice of representatives.}
+For $k=2$ the construction of Theorem~\ref{separation} gives graphons
+$W_n$ with $\|W_n-1/2\|_1=d_n\to0$. Yet when $\sum_n d_n=\infty$,
+for \emph{any} graphons $V_n$ on $[0,1]$ giving the same respective
+laws, almost everywhere
+\[
+                  \liminf_n V_n(x,y)=0,\qquad
+                  \limsup_n V_n(x,y)=1.
+\]
+Indeed sample the same vertex labels for all $n$ and reuse each
+independent edge uniform at all levels. This is a simultaneous joining.
+By oscillation at edge $12$ and Fubini, for almost every $(x,y)$ the
+bits $\one_{\{u<V_n(x,y)\}}$ oscillate for almost every $u$.
+Either a positive lower limit or an upper limit below one would leave
+an interval of thresholds on which the bits stabilize.
+
+\newpage
+\section{Proof map and credits}\label{verification}
+All array results have written proofs. Theorem~\ref{tests} uses
+Lemma~\ref{windows} and the representation in Section~\ref{sec:2}.
+The independent-target formulas (Theorems~\ref{cost} and \ref{real})
+use \eqref{entropy} and Lemma~\ref{ind}. Theorem~\ref{anchors}
+combines the partition bound \eqref{mesh}, prediction from anchors
+and the table construction. Theorem~\ref{separation} uses
+Theorems~\ref{tests} and \ref{cost} and the two-row estimate.
+
+A separate Lean~4 calculation checks a finite rational version of
+Lemma~\ref{lookup}. Each row law is a finite list of atoms with
+nonnegative rational weights of sum one. Two independent draws may
+use different laws. Uniform indices and the slot moments in the lemma
+are hypotheses. Dependence across levels within a row is allowed.
+\begin{scopetable}{Declarations in \lean{Flags.Level}}{Scope}
+\lean{flagMean}, \lean{self}, \lean{covariance}
+& Mean, variance and squared covariance bound \eqref{cov}, using \lean{Flags.bessel}\\
+\lean{expected}, \lean{centered}, \lean{chebyshev}
+& Count mean, centering and the second inequality in \eqref{miss}\\
+\lean{varianceSix}, \lean{missSix}
+& For doubling sizes, $\Var S_*\le6T_*$ and $T_*\Pr(S_*=0)\le6$ for $T_*>0$\\
+\end{scopetable}
+The restriction concerns whole row weights, even when the means are
+rational. The real constant $3+2\sqrt2$, passage from array laws to
+the rows, and infinite tails are outside the calculation. Lean~4.37.1
+reports only \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}
+for these declarations. The earlier disproof \cite{X,U} is separate.
+
+AI systems developed and checked proofs, text and code under Sinity's direction.
+We claim neither human review nor priority.
+
+\references
+\bibentry{MO}{Uchiha. \href{https://mathoverflow.net/questions/325496}{\emph{Skorokhod representation for weak convergence of exchangeable arrays}}. MathOverflow 325496 (2019), \href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}. Question paraphrased here.}
+\bibentry{D}{deepqntm. \href{https://github.com/lefttosolve2/open-math-agents/blob/faa8095368a652f77bbe766d6d52b8d6d15ed206/statements/mo-325496.lean}{Formal statement of MathOverflow 325496}. Left to Solve.}
+\bibentry{X}{xor2k. \href{https://github.com/lefttosolve2/open-math-agents/pull/193909}{Disproof for graphs}. Left to Solve, pull request 193909.}
+\bibentry{U}{deetilya. \href{https://github.com/lefttosolve2/open-math-agents/pull/248884}{Left to Solve, pull request 248884}. Updated \href{https://github.com/lefttosolve2/open-math-agents/blob/027f041c93f5baf49ec8c4c55780ef191b52a1f7/proofs/mo-325496.lean}{proof and source credits}.}
+\bibentry{A}{T. Austin. \href{https://doi.org/10.1214/08-PS124}{\emph{On exchangeable random variables and the statistics of large graphs and hypergraphs}}. Probability Surveys 5 (2008), 80--145.}
+\bibentry{AFP}{N. Ackerman, C. Freer and R. Patel. \href{https://arxiv.org/abs/1809.02290}{\emph{The entropy function of an invariant measure}}. Proceedings of the 14th and 15th Asian Logic Conferences (2019), 3--34.}
+\bibentry{BD}{D. Blackwell and L. E. Dubins. \emph{An extension of Skorohod's almost sure representation theorem}. Proceedings of the American Mathematical Society 89 (1983), 691--692.}
+\bibentry{CR}{L. N. Coregliano and A. A. Razborov. \href{https://arxiv.org/abs/2012.11773}{\emph{Natural quasirandomness properties}}. arXiv:2012.11773.}
+\bibentry{DJ}{P. Diaconis and S. Janson. \href{https://arxiv.org/abs/0712.2749}{\emph{Graph limits and exchangeable random graphs}}. Rendiconti di Matematica e delle sue Applicazioni (VII) 28 (2008), 33--61.}
+\bibentry{HJS}{H. Hatami, S. Janson and B. Szegedy. \href{https://arxiv.org/abs/1312.5626}{\emph{Graph properties, graph limits and entropy}}. arXiv:1312.5626.}
+\bibentry{J}{S. Janson. \href{https://arxiv.org/abs/1009.2376}{\emph{Graphons, cut norm and distance, couplings and rearrangements}}. arXiv:1009.2376.}
+\bibentry{K}{O. Kallenberg. \emph{Probabilistic Symmetries and Invariance Principles}. Springer, 2005.}
+\bibentry{LT}{R. Lyons and A. Thom. \href{https://doi.org/10.1017/etds.2014.70}{\emph{Invariant coupling of determinantal measures on sofic groups}}. Ergodic Theory and Dynamical Systems 36 (2016), 574--607.}
+\bibentry{O}{D. S. Ornstein. \emph{Ergodic Theory, Randomness, and Dynamical Systems}. Yale Univ. Press, 1974.}
+\end{document}

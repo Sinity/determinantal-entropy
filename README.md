@@ -21,6 +21,14 @@ treats four questions that are not about determinantal processes. Its proofs are
 A paper on [two independent copies of a Markov chain](two-copies/) finds the spectral gap of the pair
 and asks when the variance of an eigenfunction grows from a fixed start. Its proofs are written, and
 [Lean](two-copies/lean/) proves one example.
+[Skorokhod representations for exchangeable arrays](exchangeable-arrays/)
+([PDF](exchangeable-arrays/exchangeable-arrays.pdf)) gives two transport
+tests for almost sure convergence. In one example all edges can
+converge almost surely when each graph paired with the limit is
+exchangeable. Requiring the whole sequence to be jointly exchangeable
+forces every edge to oscillate almost surely.
+The array proofs are written. Lean checks finite rational estimates
+in Lemma 10.
 Eighteen earlier papers in this repository are now part of these seven. They are listed [below](#earlier-papers), and their files stay in place.
 
 ## Proof status
