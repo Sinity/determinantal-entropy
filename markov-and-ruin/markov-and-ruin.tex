@@ -1,0 +1,522 @@
+\documentclass[11pt,a4paper]{article}
+\makeatletter
+% merged-paper.sty: sinity-paper with numbered sections, amsthm statements and a standard bibliography. 2026-12-28.
+% inline.py in this directory makes one self-contained .tex file.
+% sinity-paper.sty: shared style of the Sinity mathematics papers. 2026-12-22.
+% Plain pdfLaTeX, two runs. Fonts: newpx (Pagella), Source Sans Pro, both in TeX Live.
+% Usage: \documentclass[11pt,a4paper]{article} \usepackage{sinity-paper}
+% See README.md beside this file for the commands. `inline.py` makes one self-contained .tex file.
+% --- reproducible PDF
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+% --- page and fonts
+\usepackage[T1]{fontenc}
+\usepackage[top=25.5mm,bottom=25mm,left=30mm,right=27mm,headheight=24pt,headsep=20pt,footskip=32pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{newpxtext,newpxmath}
+\newcommand*{\SourceSansPro@scale}{0.94}% select T1 directly, no LY1 encoding needed
+\renewcommand*{\sfdefault}{SourceSansPro-TLF}
+\usepackage{microtype}
+\usepackage{tikz,fancyhdr,needspace,booktabs,array}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{colorlinks=true,urlcolor=jade,linkcolor=jade,citecolor=jade,
+  hypertexnames=false,pdfauthor={Sinity},pdfdisplaydoctitle=true}
+\urlstyle{same}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb{N}}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{27E8}{\ensuremath{\langle}}
+\DeclareUnicodeCharacter{27E9}{\ensuremath{\rangle}}
+\DeclareUnicodeCharacter{03B1}{\ensuremath{\alpha}}
+% --- colours. jade: links, labels, marked objects. clay: second kind, or "not in Lean".
+\definecolor{ink}{HTML}{152B38}
+\definecolor{bodyink}{HTML}{17232B}
+\definecolor{jade}{HTML}{006F68}
+\definecolor{clay}{HTML}{994925}
+\definecolor{plum}{HTML}{6A4C93}
+\definecolor{muted}{HTML}{4B626B}
+\definecolor{thinrule}{HTML}{B9CDCC}
+\definecolor{sea}{HTML}{D9EFEB}
+\definecolor{paper}{HTML}{F0F5F5}
+\definecolor{warm}{HTML}{F9E5D8}
+\definecolor{amber}{HTML}{FFF4DC}
+\colorlet{lacquer}{clay}\colorlet{wash}{paper}
+% --- paragraphs and displays
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\setlength{\jot}{4pt}
+\renewcommand{\baselinestretch}{1.04}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\belowdisplayskip}{7pt plus 1.5pt minus 1.5pt}%
+  \setlength{\abovedisplayshortskip}{4pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{7pt plus 1.5pt minus 1.5pt}%
+  \color{bodyink}}
+\clubpenalty=10000 \@clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000 \brokenpenalty=7500
+\raggedbottom
+% --- small building blocks
+\newcommand{\smallcapline}[1]{{\sffamily\bfseries\fontsize{8.4}{10}\selectfont\textls[120]{#1}}}
+\newcommand{\orient}[1]{\textcolor{jade}{\smallcapline{#1}}}
+\newcommand{\hairline}{\par\nointerlineskip{\color{thinrule}\hrule height .45pt}\nointerlineskip}
+\newcommand{\masthead}[1]{{\color{muted}\sffamily\fontsize{9.2}{11}\selectfont #1}}
+\newcommand{\slashsep}{\hspace{1.2em}\textcolor{thinrule}{/}\hspace{1.2em}}
+\newcommand{\bd}[1]{\textbf{\color{ink}#1}}
+\newcommand{\lead}[1]{\par\noindent\bd{#1}\enspace}
+\newcommand{\word}[1]{\textnormal{\texttt{#1}}}
+\newcommand{\lean}[1]{\leavevmode{\ttfamily\small\detokenize{#1}}}% Lean names, _ allowed
+% material at the end of the last line, or on a line of its own if it does not fit
+\newcommand{\flushend}[1]{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil\hbox{#1}%
+  {\parfillskip=0pt\finalhyphendemerits=0\par}}
+\newcommand{\pmark}{\flushend{\textcolor{jade}{$\blacksquare$}}}
+\let\sq\pmark
+% --- opening block. \papertitle[size]{title, \\ allowed}{credit line}
+\newcommand{\@field}{}\newcommand{\field}[1]{\renewcommand{\@field}{#1}}
+\newcommand{\@short}{}\newcommand{\shorttitle}[1]{\renewcommand{\@short}{#1}}
+\newcommand{\@version}{}\newcommand{\version}[1]{\renewcommand{\@version}{#1}}
+\newcommand{\@pdate}{}\newcommand{\paperdate}[1]{\renewcommand{\@pdate}{#1}}
+\newcommand{\@flinks}{}\newcommand{\footlinks}[1]{\renewcommand{\@flinks}{#1}}
+\newcommand{\papertitle}[3][30]{\thispagestyle{opening}\pdfbookmark[0]{\@short}{title}%
+  {\fontsize{#1}{\fpeval{1.14*#1}}\selectfont\bfseries\color{ink}#2\par}\vspace{8pt}%
+  {\sffamily\color{ink}\large\bfseries Sinity\par}%
+  {\sffamily\small\color{muted}#3\par}\vspace{9pt}}
+\AtEndDocument{\label{lastpage}}
+% --- running heads
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{jade}\smallcapline{SINITY}}
+\fancyhead[R]{\masthead{\@short}}
+\fancyfoot[L]{\masthead{\ifx\@flinks\@empty\else\@flinks\slashsep\fi\@pdate}}
+\fancyfoot[R]{\masthead{\textbf{\textcolor{ink}{\thepage}}\hspace{.6em}/\hspace{.6em}\pageref*{lastpage}}}
+\renewcommand{\headrulewidth}{.4pt}\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{thinrule}\leaders\hrule height .4pt\hfill}}
+\fancypagestyle{opening}{%
+  \fancyhead[L]{\color{jade}\smallcapline{\@field}}%
+  \fancyhead[R]{\masthead{\ifx\@version\@empty\else\@version\slashsep\fi\@pdate}}%
+  \fancyfoot[L]{\masthead{\@flinks}}}
+% --- headings. \parttitle{number}{title} sets the label sec:number
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-10pt plus -3pt minus -2pt}{2.6pt}%
+  {\color{jade}\sffamily\bfseries\fontsize{12.6}{15.5}\selectfont}}
+\newcommand{\parttitle}[2]{\Needspace{7\baselineskip}\par\addvspace{16pt}%
+  \phantomsection\def\@currentlabel{#1}\label{sec:#1}\pdfbookmark[1]{#1\space\space#2}{sec:#1}%
+  {\color{ink}\fontsize{18}{22}\selectfont\bfseries
+  \noindent\llap{\textcolor{jade}{\fontsize{15}{18}\selectfont #1}\hspace{11pt}}#2\par}%
+  \nobreak\vspace{1.5pt}\@afterheading}
+\let\stitle\parttitle
+% --- statements. Headline results in a box; the others run in, with Lean names at the end
+\newcommand{\thmbox}[2]{\par\vspace{10pt}\hairline\vspace{7pt}\orient{#1}\par\nobreak{#2\par}\vspace{7pt}\hairline\vspace{7pt}}
+\newcommand{\@leansmall}[1]{{\ttfamily\detokenize{#1}}}
+\newcommand{\@endtag}{}
+\newcommand{\stmt}[2][jade]{\par\if@nobreak\vspace{2pt}\nobreak\else\Needspace{3\baselineskip}\addvspace{7pt}\fi\gdef\@endtag{}%
+  \noindent\textcolor{#1}{\smallcapline{#2}}\quad\ignorespaces}
+\newcommand{\thm}[2]{\stmt{THEOREM #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\lem}[2]{\stmt{LEMMA #1}\gdef\@endtag{\@leansmall{#2}}}
+\newcommand{\cathm}[1]{\stmt[clay]{COMPUTER-ASSISTED THEOREM #1}}
+\newcommand{\wthm}[1]{\stmt[clay]{THEOREM #1}\gdef\@endtag{\textcolor{clay}{\sffamily written proof, not formalized}}}
+\newsavebox{\@tagbox}
+\newcommand{\upr}{\ifx\@endtag\@empty\par\else
+  \sbox{\@tagbox}{\footnotesize\color{muted}[\@endtag]}%
+  \ifdim\wd\@tagbox>\linewidth\par{\raggedleft\footnotesize\color{muted}[\@endtag]\par}%
+  \else\flushend{\usebox{\@tagbox}}\fi\fi\gdef\@endtag{}\addvspace{3pt}}
+\newcommand{\leanend}[1]{\flushend{\footnotesize\color{muted}[\@leansmall{#1}]}}% inside \thmbox
+\newcommand{\pf}{\par\noindent\textit{Proof.}\ \ignorespaces}
+\newcommand{\pfs}{\par\noindent\textit{Proof sketch.}\ \ignorespaces}
+\renewcommand{\tagform@}[1]{\maketag@@@{\color{jade}\sffamily\small(\ignorespaces#1\unskip\@@italiccorr)}}
+% --- captions, notes, lists
+\newcommand{\figcaption}[2]{\par\vspace{2pt}{\small\bd{Figure #1.}\enspace #2\par}\vspace{5pt}}
+% \fig{number}{picture}{caption}: picture and caption never part. Prefer it to \figcaption.
+\newcommand{\fig}[3]{\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}{\centering #2\par}\vspace{7pt}%
+  {\small\bd{Figure #1.}\enspace #3\par}\end{minipage}\par\addvspace{9pt}}
+\newcommand{\tabcap}[2]{\par\nobreak\vspace{2pt}{\small\bd{Table #1.}\enspace #2\par}\vspace{5pt}}
+% what Lean checked: rows  \lean{names} & Theorem 1.1 \\   The option replaces the first heading.
+\newenvironment{leantable}[1][Lean name]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\centering\small
+  \renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.77\linewidth}@{\hspace{4mm}}l@{}}\toprule
+  {\sffamily\bfseries #1}&{\sffamily\bfseries In this paper}\\\midrule}{\bottomrule\end{tabular}\end{minipage}\par\addvspace{8pt}}
+\newcommand{\notebox}[2]{\par\addvspace{4pt}\begingroup\setlength{\fboxsep}{6pt}\noindent
+  \colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep}{\small #2}}\endgroup\par\addvspace{4pt}}
+\newcommand{\entry}[2]{\par\noindent\hangindent=1.7em\hangafter=1%
+  \makebox[1.7em][l]{\textcolor{jade}{\sffamily\bfseries #1}}#2\par}
+% --- references. \bibentry{key}{text}; \cite{key}, \cite{a,b} (no spaces), \cite[Section 3]{key} link to it
+\newlength{\bibwidth}\setlength{\bibwidth}{1.7em}
+\newcommand{\references}{\par\addvspace{14pt}\Needspace{6\baselineskip}\hairline\vspace{7pt}%
+  \phantomsection\pdfbookmark[1]{References}{refs}\orient{REFERENCES}\par\nobreak}
+\newcommand{\bibentry}[2]{{\small\emergencystretch=3em\par\noindent\hangindent=\bibwidth\hangafter=1%
+  \hypertarget{bib:#1}{\makebox[\bibwidth][l]{\textcolor{jade}{\sffamily\bfseries #1}}}#2\par}}
+\renewcommand{\cite}[2][]{\textcolor{jade}{[\def\@sep{}\@for\@k:=#2\do{\@sep\def\@sep{,\,}%
+  \hyperlink{bib:\@k}{\@k}}%
+  \if\relax\detokenize{#1}\relax\else, #1\fi]}}
+\newcommand{\provenance}[1]{\par\addvspace{12pt}\Needspace{4\baselineskip}\hairline\vspace{7pt}{\sffamily\small\color{muted}\bd{Provenance.} #1\par}}
+% --- tiles. \pinwheel{x}{y}{cell side}{centre side}
+\newcommand{\pinwheel}[4]{%
+  \pgfmathsetmacro{\ga}{(#3-#4)/2}\pgfmathsetmacro{\gb}{\ga+#4}
+  \draw[white,line width=.9pt] (#1+\gb,#2)--++(0,\ga) (#1+#3,#2+\gb)--++(-\ga,0) (#1+\ga,#2+#3)--++(0,-\ga) (#1,#2+\ga)--++(\ga,0);
+  \fill[ink] (#1+\ga,#2+\ga) rectangle ++(#4,#4);}
+% --- words. \offer{history}{0/x,1/x,2/o}: letters offered after a word; o continues, x completes a forbidden power
+\newcommand{\offer}[2]{\begin{tikzpicture}[x=9mm,y=1mm,baseline=0]
+  \foreach \l/\k [count=\i] in {#2} {\global\let\offern\i}
+  \coordinate (r) at ({(\offern+1)/2},15);
+  \foreach \l/\k [count=\i] in {#2} {\if x\k
+      \draw[clay,line width=.7pt,densely dashed] (r)--(\i,3.2);\draw[clay,line width=.7pt,fill=white] (\i,0) circle[radius=2.5mm];
+      \node[inner sep=0pt,text=clay] at (\i,0) {\small\word{\l}};
+    \else\draw[jade,line width=.8pt] (r)--(\i,3.2);\fill[jade] (\i,0) circle[radius=2.6mm];
+      \node[inner sep=0pt,text=white] at (\i,0) {\small\word{\l}};\fi}
+  \fill[ink] (r) circle[radius=.8mm];\node[anchor=south,inner sep=5pt] at (r) {\word{#1}};
+\end{tikzpicture}}
+
+\let\openbox\relax\usepackage{amsthm}
+\usepackage{enumitem}
+\setlist{topsep=2pt,itemsep=1.5pt,parsep=1pt,leftmargin=2em}
+\setlist[enumerate,1]{label=\textup{(\alph*)}}
+\let\@version\@empty\let\@flinks\@empty
+% --- sections
+\setcounter{secnumdepth}{2}
+\renewcommand{\@seccntformat}[1]{\textcolor{jade}{\csname the#1\endcsname}\hspace{.7em}}
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-18pt plus -4pt minus -2pt}{4pt}%
+  {\color{ink}\fontsize{17}{21}\selectfont\bfseries}}
+\renewcommand{\paragraph}[1]{\lead{#1}\ignorespaces}
+\numberwithin{equation}{section}
+% --- statements
+\newtheoremstyle{sinityplain}{9pt plus 2pt}{6pt plus 1pt}{\itshape}{0pt}{\color{jade}\sffamily\bfseries\small}{.}{.6em}%
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ {\normalfont\sffamily\small(#3)}}}
+\newtheoremstyle{sinityremark}{7pt plus 1pt}{5pt plus 1pt}{}{0pt}{\color{jade}\sffamily\bfseries\small}{.}{.6em}%
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ {\normalfont\sffamily\small(#3)}}}
+\theoremstyle{sinityplain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{sinityremark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem*{remark}{Remark}
+\renewcommand{\qedsymbol}{\textcolor{jade}{$\blacksquare$}}
+% --- abstract, status tags
+\renewenvironment{abstract}{\par\small\lead{Abstract.}}{\par\normalsize\vspace{4pt}}
+\newcommand{\status}[1]{\textcolor{clay}{\sffamily\small#1}}
+% --- Lean names may break after an underscore
+\newcommand{\lean@break}[1]{\ifx#1\relax\else#1\ifnum`#1=95 \discretionary{}{}{}\fi\ifnum`#1=46 \discretionary{}{}{}\fi\expandafter\lean@break\fi}
+\renewcommand{\lean}[1]{\leavevmode{\ttfamily\small\expandafter\lean@break\detokenize{#1}\relax}}
+% --- standard citations and bibliography
+\DeclareRobustCommand\cite{\@ifnextchar[{\@tempswatrue\@citex}{\@tempswafalse\@citex[]}}
+\renewenvironment{thebibliography}[1]{\par\addvspace{14pt}\Needspace{6\baselineskip}\hairline\vspace{7pt}%
+  \phantomsection\pdfbookmark[1]{References}{refs}\orient{REFERENCES}\par\nobreak\small
+  \list{\@biblabel{\@arabic\c@enumiv}}{\settowidth\labelwidth{\@biblabel{#1}}\leftmargin\labelwidth\advance\leftmargin\labelsep
+  \itemsep2pt\parsep0pt\@openbib@code\usecounter{enumiv}\let\p@enumiv\@empty\renewcommand\theenumiv{\@arabic\c@enumiv}}%
+  \sloppy\sfcode`\.\@m}{\endlist}
+\makeatother
+\field{PROBABILITY}\shorttitle{Merged chains, a Markov-like system, moving averages and ruin}\paperdate{29 December 2026}
+\hypersetup{pdftitle={Merged Markov chains, a Markov-like system, moving averages and ruin},pdfsubject={Four questions from MathOverflow on Markov chains and random sequences: merging states, a quadratic stationarity system, stationary moving averages, and a ruin problem with infinite-mean claims},pdfkeywords={Markov chain, long-run average cost, Markov decision process, fixed point, moving average, stationarity, innovations, ruin theory, heavy tails, conditioning on survival}}
+\DeclareMathOperator{\E}{E}
+\DeclareMathOperator{\Var}{Var}
+\renewcommand{\P}{\operatorname{P}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+\papertitle[24]{Merged Markov chains, a Markov-like system, moving averages and ruin}{AI systems developed the proofs, programs and text under Sinity's direction.}
+\begin{abstract}
+This paper treats four questions from MathOverflow on Markov chains and random sequences. Merging a set of states of a finite Markov chain into one of its members gives chains whose long-run average costs enclose the cost of the original chain, for every initial state and every cost function. A Markov-like system of three quadratic equations with positive coefficients off the diagonal has exactly one nonzero nonnegative solution, and the iteration proposed in the question converges to it from nearby starting points. For four variables uniqueness fails. An infinite moving average of uncorrelated innovations is strictly stationary if and only if its innovations are, for all square summable coefficients that do not all vanish, without any invertibility. For a reserve that gains a premium per step and pays claims with infinite mean, ruin is certain and its time has an exponential tail. Survival for a long time keeps the average claim just below the premium, so a proposed conjecture holds for a whole range of means and determines none. As the large claims become rare, the ruin time has an explicit limit law. Some of these statements were proved earlier in Lean on Left to Solve, and each section says which.
+\end{abstract}
+
+\section{Overview}
+Each of Sections~\ref{m} to~\ref{r} treats one question and can be read on its own.
+
+\paragraph{Merging states.} Shaull~\cite{MOm} conjectured that merging two states of a Markov chain, in one of the two directions, does not increase the long-run average cost. Theorem~\ref{m:main} shows that the cost of the original chain lies between the least and the largest cost of the merged chains, for any set of merged states. For two states the lower bound was proved earlier in Lean~\cite{Lm}.
+
+\paragraph{A Markov-like system.} Buber~\cite{MOt} asked whether a system of three quadratic equations, which resembles the equations for a stationary distribution, has a unique solution, and observed that an iteration seems to converge to it. Theorem~\ref{t:main} proves existence, uniqueness and local convergence when all entries off the diagonal are positive. Left to Solve records a Lean proof for a formal version in which every nonnegative solution has zero coordinates~\cite{Lt}.
+
+\paragraph{Moving averages.} AlbertRapp~\cite{MOi} asked whether an infinite moving average is strictly stationary only if its innovations are. Theorem~\ref{i:main} proves this for all square summable coefficients that do not all vanish. A Lean refutation on Left to Solve concerns a version in which all coefficients may vanish, which Left to Solve marks as mis-stated~\cite{Li}.
+
+\paragraph{Ruin.} linguisticturn~\cite{MOr} asked about a reserve with a premium per step and claims that are constant or Pareto with infinite mean, and proposed a conjecture on the average claim before ruin. Theorems~\ref{r:t1} to~\ref{r:t3} show that ruin is certain, which is known and was proved in Lean~\cite{Lr}, that its time has an exponential tail, that the conjecture holds for a whole range of means and so determines none, and they give the limit law of the ruin time as the large claims become rare.
+
+\section{Merging states of a Markov chain}\label{m}
+Let $P$ be a stochastic matrix on a finite set $S$, with $P(x,y)$ the probability of a step from $x$ to $y$. For a cost $w\colon S\to\mathbb R$ and an initial state $i$ let
+\[
+ c(P,w,i)=\lim_{T\to\infty}\frac1T\sum_{t=0}^{T-1}\E_i\,w(X_t).
+\]
+The limit exists, and it equals $\pi\cdot w$, where $\pi$ is the limiting distribution of the chain started at $i$ whenever this limit exists. For $R\subseteq S$ and $r\in R$ let $P_r$ be the chain on $(S\setminus R)\cup\{r\}$ with
+\[
+ P_r(x,y)=P(x,y)\ (y\notin R),\qquad P_r(x,r)=\sum_{y\in R}P(x,y),
+\]
+the cost $w$ restricted to its states, and the initial state $i$, or $r$ if $i\in R$. For $R=\{q,s\}$ the chains $P_s$ and $P_q$ are the chains obtained by merging $q$ to $s$ and $s$ to $q$ in~\cite{MOm}.
+
+\begin{theorem}\label{m:main}
+For all $P$, $w$, $i$ and $R$,
+\[
+ \min_{r\in R}c(P_r)\;\le\;c(P,w,i)\;\le\;\max_{r\in R}c(P_r).
+\]
+\end{theorem}
+
+\begin{proof}
+It suffices to prove the first inequality, since the second one is the first for $-w$. Consider the Markov decision process with states $S'=(S\setminus R)\cup\{*\}$. In a state $x\ne*$ there is one action, the cost is $w(x)$, and the next state is $y\notin R$ with probability $P(x,y)$ and $*$ with probability $\sum_{y\in R}P(x,y)$. In $*$ the actions are the states $r\in R$. The action $r$ has the cost $w(r)$ and the transition probabilities of the row of $r$, again with $R$ replaced by $*$. Always taking the action $r$ in $*$ gives the chain $P_r$, with $*$ renamed $r$.
+
+The original chain also arises from a policy. Map $X_t$ to the state $Y_t=X_t$ and no action if $X_t\notin R$, and to $Y_t=*$ with the action $A_t=X_t$ if $X_t\in R$. The pair $(Y_{t-1},A_{t-1})$ determines $X_{t-1}$. Let $\sigma$ be the policy that, in $*$ at time $t\ge1$, takes the action $r$ with probability $P(X_{t-1},r)/\sum_{y\in R}P(X_{t-1},y)$, and at time $0$ takes the action $i$ if $i\in R$. By induction on $t$, the states and actions generated by $\sigma$ have the same joint distribution as the images of $X_0,\ldots,X_t$. So $\sigma$ has the same costs as the original chain.
+
+Let $0<\beta<1$ and write $C(y,a)$ for the cost and $p(\cdot\mid y,a)$ for the transition probabilities of the action $a$ in the state $y$. Let $V$ be the unique solution of
+\[
+ V(y)=\min_a\Bigl(C(y,a)+\beta\sum_{z}p(z\mid y,a)V(z)\Bigr),\qquad y\in S',
+\]
+and let $r$ be a minimizing action in $*$. The deterministic stationary policy that takes the action $r$ in $*$ has the discounted cost $V$. For any policy, randomized and history dependent, the process $\sum_{u<t}\beta^uC(Y_u,A_u)+\beta^tV(Y_t)$ is a submartingale, since the conditional expectation of $C(Y_t,A_t)+\beta V(Y_{t+1})$ given the past is at least $V(Y_t)$. Letting $t\to\infty$, every policy has discounted cost at least $V$; see~\cite[Chapter~6]{Pu}. As there are finitely many choices of $r$, there are $r\in R$ and $\beta_n\to1$ with
+\[
+ \sum_{t\ge0}\beta_n^t\,\E\,w_r(Y^{(r)}_t)\;\le\;\sum_{t\ge0}\beta_n^t\,\E_i\,w(X_t)
+\]
+for all $n$, where $Y^{(r)}$ is the chain $P_r$ and $w_r$ its cost. Multiply by $1-\beta_n$. For a bounded sequence whose Ces\`aro means converge, the Abel means $(1-\beta)\sum\beta^ta_t$ converge to the same limit as $\beta\to1$. The Ces\`aro means converge for finite Markov chains. So $c(P_r)\le c(P,w,i)$.
+\end{proof}
+
+\paragraph{Remarks.} For $R=\{q,s\}$ the theorem gives the claim in~\cite{MOm}: one of the two merged chains costs at most as much as the original one. Nothing is assumed about reachability, recurrence or periodicity. If $q$ and $s$ lie in one recurrent class that the chain reaches almost surely, then the inequality also follows from the renewal reward theorem. With $C_x$ the expected cost and $L_x$ the expected length of an excursion from $x\in\{q,s\}$ until the next visit to $\{q,s\}$, one has $c(P_s)=C_s/L_s$ and $c(P_q)=C_q/L_q$, while $c(P,w,i)=(\rho_qC_q+\rho_sC_s)/(\rho_qL_q+\rho_sL_s)$ with the frequencies $\rho_q,\rho_s$ of the visits. If $q$ and $s$ are transient, the chain visits $\{q,s\}$ finitely often. Let $h_x$ be the probability to return to $\{q,s\}$ from $x\in\{q,s\}$, and let $D_x$ be the expected long-run cost on the event of no return. If $h_q,h_s<1$, then the long-run cost from $x$ is a convex combination of the costs $D_q/(1-h_q)$ and $D_s/(1-h_s)$ of the merged chains. The decision process argument covers all cases at once and also merges of more than two states.
+
+The limiting distribution from the initial state matters. As noted in~\cite{MOm}, an arbitrary stationary distribution does not satisfy the claim.
+
+\paragraph{Verification.} The program \texttt{merged-states.py} computes the costs exactly with rational arithmetic for $4000$ random chains with up to six states, merges of two or three states and random initial states and costs. The inequality holds in all cases. In $232$ cases both merged states are transient, and $2455$ cases have strict inequalities on both sides.
+
+\paragraph{Earlier work.} On Left to Solve, s66lem proved in Lean that for two states $q\ne s$ one of the two merged chains has a long-run average cost at most that of the original chain, for every initial distribution, when the three limits exist~\cite{Lm}. That is the lower bound of Theorem~\ref{m:main} for $|R|=2$.
+
+\section{A quadratic fixed point problem in three variables}\label{t}
+Let $A=(a_{ij})$ be a $3\times3$ matrix with zeros on the diagonal. Martin Buber asked about the equations $\pi_i\sum_{j\ne i}\pi_j=\sum_{j\ne i}\pi_ja_{ji}$, $i=1,2,3$. Write them as $\pi\circ(\pi B)=\pi A$, where $\circ$ is the product in each coordinate and $B$ has zeros on the diagonal and ones elsewhere~\cite{MOt}. For $\pi$ with positive entries they say that $\pi$ is a fixed point of
+\[
+ F_i(\pi)=\frac{\sum_{j\ne i}\pi_ja_{ji}}{\sum_{j\ne i}\pi_j},\qquad i=1,2,3,
+\]
+which is the iteration of the question. $F_i(\pi)$ is an average of the numbers $a_{ji}$, $j\ne i$, with weights $\pi_j$.
+
+\begin{theorem}\label{t:main}
+Let $a_{ij}>0$ for $i\ne j$. The system has exactly one solution $\pi\ne0$ with nonnegative entries. Its entries are positive, and the iteration $\pi\mapsto F(\pi)$ converges to it from all positive starting points in a neighbourhood of it.
+\end{theorem}
+
+\begin{proof}
+\emph{Boundary.} If $\pi\ge0$ solves the system and $\pi_i=0$, then $\sum_{j\ne i}\pi_ja_{ji}=0$, so $\pi_j=0$ for all $j$. So the nonzero nonnegative solutions are positive and are the fixed points of $F$.
+
+\emph{Slopes.} Put $x_i=\log\pi_i$ and $G_i(x)=\log F_i(e^x)$. Then $G_1$ is a function of $u=x_2-x_3$, namely $\log\bigl((e^ua_{21}+a_{31})/(e^u+1)\bigr)$, and
+\[
+ g_1=\frac{dG_1}{du}=\frac{\pi_2a_{21}}{\pi_2a_{21}+\pi_3a_{31}}-\frac{\pi_2}{\pi_2+\pi_3}
+\]
+is a difference of two numbers in $(0,1)$. Define $g_2$ and $g_3$ in the same way as the derivatives of $G_2$ and $G_3$ with respect to $x_1$, where $G_2$ depends on $x_1-x_3$ and $G_3$ on $x_1-x_2$. Then $|g_i|<1$ and the Jacobian of $G$ is
+\[
+ J=\begin{pmatrix}0&g_1&-g_1\\ g_2&0&-g_2\\ g_3&-g_3&0\end{pmatrix}.
+\]
+Its rows sum to zero, so its characteristic polynomial is $\lambda(\lambda^2-S)$ with $S=g_1g_2-g_1g_3+g_2g_3$, and $\det(I-J)=1-S$. Since $|g_3|<1$,
+\[
+ 1-S=1-g_1g_2+g_3(g_1-g_2)\ge1-g_1g_2-|g_1-g_2|=(1-\max(g_1,g_2))(1+\min(g_1,g_2))>0 .
+\]
+
+\emph{Uniqueness.} $G$ maps $\R^3$ into the box $K=\prod_i[\log\min_{j\ne i}a_{ji},\log\max_{j\ne i}a_{ji}]$. For $0\le t\le1$ the zeros of $x-tG(x)$ lie in the bounded set $\bigcup_ttK$. So the Brouwer degree of $x-G(x)$ on a large ball is the degree of the identity, which is $1$. Every zero is nondegenerate with $\det(I-J)>0$, so it has index $+1$, and there are finitely many zeros. Hence there is exactly one.
+
+\emph{Convergence.} At the fixed point the slopes satisfy more. The fixed point equation gives $\pi_2a_{21}+\pi_3a_{31}=\pi_1(\pi_2+\pi_3)$, so $g_1=\pi_2(a_{21}/\pi_1-1)/(\pi_2+\pi_3)=-\pi_3(a_{31}/\pi_1-1)/(\pi_2+\pi_3)$. As $a_{21},a_{31}>0$,
+\[
+ -\frac{\pi_2}{\pi_2+\pi_3}<g_1<\frac{\pi_3}{\pi_2+\pi_3},\quad
+ -\frac{\pi_1}{\pi_1+\pi_3}<g_2<\frac{\pi_3}{\pi_1+\pi_3},\quad
+ -\frac{\pi_1}{\pi_1+\pi_2}<g_3<\frac{\pi_2}{\pi_1+\pi_2}.
+\]
+$S$ is affine in each $g_i$, so on this box it is larger than its least value at a vertex. At each of the eight vertices $S+1$ is a quotient of polynomials in $\pi_1,\pi_2,\pi_3$ by $(\pi_1+\pi_2)(\pi_2+\pi_3)(\pi_1+\pi_3)$. In six cases all coefficients of the numerator are positive. The other two numerators are
+\[
+ \pi_1^2\pi_3+\pi_1\pi_2^2+\pi_2\pi_3^2-\pi_1\pi_2\pi_3,\qquad \pi_1^2\pi_2+\pi_1\pi_3^2+\pi_2^2\pi_3-\pi_1\pi_2\pi_3,
+\]
+which are positive by the inequality of the arithmetic and geometric means. So $-1<S<1$ at the fixed point. The eigenvalues of $J$ are $0$ and $\pm\sqrt S$, all of modulus less than one, and the iteration $x\mapsto G(x)$ converges locally, at a linear rate.
+\end{proof}
+
+\paragraph{Global convergence.} We have not proved that the iteration converges from every positive starting point. In the tests of \texttt{three-states.py} it did, for $1500$ random matrices with entries between $10^{-4}$ and $10^4$ and three random starting points each. The largest spectral radius at the fixed point was $0.961$.
+
+\paragraph{Zero entries.} With zeros off the diagonal a positive solution need not exist. If $a_{21}=a_{31}=0$ and the other entries off the diagonal are positive, then $\pi_1=0$ in every solution, and $(0,a_{32},a_{23})$ is the nonzero nonnegative solution.
+
+\paragraph{More variables.} The same system in $n$ variables, with $B=J-I$, can have several positive solutions for $n=4$. For $a_{ji}=10^{e_{ji}}$ with
+\[
+ (e_{ji})=\begin{pmatrix}\cdot&-2&1&-1\\1&\cdot&-1&2\\2&1&\cdot&-1\\0&1&-2&\cdot\end{pmatrix}
+\]
+there are exactly three positive solutions, approximately
+\[
+ (79.153,\,1.243,\,9.669,\,1.479),\ (20.612,\,5.136,\,4.853,\,16.866),\ (2.279,\,9.722,\,0.269,\,79.255).
+\]
+The program \texttt{three-states.py} computes a Gr\"obner basis over the rationals. It is in shape position with an eliminant of degree $12$ that has $8$ real roots, and exactly three of them give positive solutions. So uniqueness is special to three variables, and the degree argument above fails for $n=4$ because $\det(I-J)$ can be negative. F.~Poloni pointed out in a comment that the equations resemble the quadratic vector equations for Markovian binary trees~\cite{BMP}.
+
+\paragraph{Verification.} The program \texttt{three-states.py} checks the signs at the eight vertices symbolically, computes the example with four variables exactly, and runs the random tests.
+
+\paragraph{Earlier work.} Left to Solve records a Lean proof by dogaozden for a formal version with one parameter $a>0$, in which every nonnegative solution has at least two zero coordinates~\cite{Lt}. By Theorem~\ref{t:main} such an example needs a zero entry off the diagonal.
+
+\section{Stationary moving averages have stationary innovations}\label{i}
+Let $a=(a_j)_{j\ge0}$ be real with $\sum a_j^2<\infty$, and let $(\varepsilon_t)_{t\in\Z}$ be uncorrelated random variables with mean zero and finite variances $v_t$. Assume that
+\[
+ X(t)=\sum_{j\ge0}a_j\varepsilon_{t-j}
+\]
+converges in $L^2$ for every $t$, that is $\sum_ja_j^2v_{t-j}<\infty$. AlbertRapp asked whether $X$ is strictly stationary if and only if $(\varepsilon_t)$ is, and suspected that invertibility of the moving average plays a role~\cite{MOi}.
+
+\begin{theorem}\label{i:main}
+Let $a\ne0$.
+\begin{enumerate}
+\item[(i)] $X$ is strictly stationary if and only if $(\varepsilon_t)$ is strictly stationary.
+\item[(ii)] $X$ is weakly stationary if and only if the variances $v_t$ are all equal.
+\end{enumerate}
+In both cases there are finitely supported sequences $b^{(n)}$ on $\Z$ such that $\sum_kb^{(n)}_kX(t+k)\to\varepsilon_t$ in $L^2$ as $n\to\infty$, uniformly in $t$.
+\end{theorem}
+
+For $a=0$ the process $X=0$ is stationary for all innovations, so the assumption $a\ne0$ is needed. The converse directions are standard: if the innovations are strictly stationary, then the finite dimensional distributions of the partial sums $\sum_{j\le J}a_j\varepsilon_{t-j}$ are invariant under shifts, and so are their limits in probability. If the variances are equal to $\sigma^2$, then $\operatorname{Cov}(X(t),X(t+h))=\sigma^2\sum_ja_ja_{j+h}$.
+
+\begin{lemma}\label{i:dense}
+Let $A(\theta)=\sum_{j\ge0}a_je^{ij\theta}$ in $L^2$ of the circle, with $a\ne0$. The products $BA$ of trigonometric polynomials $B$ with $A$ are dense in $L^2$ of the circle.
+\end{lemma}
+\begin{proof}
+$A$ is the boundary function of the nonzero function $\sum a_jz^j$ in the Hardy space $H^2$. By the theorem of F.~and M.~Riesz, in the form $\int\log|A|>-\infty$ that follows from Jensen's inequality, $A\ne0$ almost everywhere~\cite[Chapter~2]{Du}. Let $h\in L^2$ be orthogonal to all products $e^{ik\theta}A$. Then the integrable function $\bar hA$ has all Fourier coefficients equal to zero, so $\bar hA=0$ almost everywhere, and $h=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{i:main}]
+Assume that $X$ is weakly stationary. This holds in particular if $X$ is strictly stationary, since $X(t)\in L^2$.
+
+\emph{The variances are bounded.} Let $a_{j_0}\ne0$. Then $a_{j_0}^2v_{t-j_0}\le\sum_ja_j^2v_{t-j}=\Var X(t)$, which does not depend on $t$.
+
+\emph{Approximation.} For a finitely supported sequence $b$ on $\Z$ put $g_m=\sum_kb_ka_{m+k}$ for $m\in\Z$, with $a_j=0$ for $j<0$. Then
+\[
+ \sum_kb_kX(t+k)=\sum_{m\in\Z}g_m\varepsilon_{t-m}
+\]
+in $L^2$, since $X(t+k)=\sum_ma_{m+k}\varepsilon_{t-m}$. The Fourier series of $g$ is $\sum_mg_me^{im\theta}=B(\theta)A(\theta)$ with $B(\theta)=\sum_kb_ke^{-ik\theta}$. By Lemma~\ref{i:dense} and Parseval's identity there are $b^{(n)}$ such that the corresponding $g^{(n)}$ converge to the unit vector $\delta$ at $0$ in $\ell^2(\Z)$. Since the $\varepsilon_s$ are orthogonal,
+\[
+ \E\Bigl|\sum_kb^{(n)}_kX(t+k)-\varepsilon_t\Bigr|^2=\sum_m\bigl(g^{(n)}_m-\delta_m\bigr)^2v_{t-m}\le\sup_sv_s\,\bigl\|g^{(n)}-\delta\bigr\|_2^2\to0
+\]
+uniformly in $t$.
+
+\emph{Conclusion.} The variance of $Y_n(t)=\sum_kb^{(n)}_kX(t+k)$ is a fixed combination of the covariances of $X$, so it does not depend on $t$. Its limit $v_t$ does not depend on $t$ either. This proves (ii). If $X$ is strictly stationary, then for $t_1,\ldots,t_l$ the distribution of $(Y_n(t_1+s),\ldots,Y_n(t_l+s))$ does not depend on $s$. As $n\to\infty$ these vectors converge in $L^2$ to $(\varepsilon_{t_1+s},\ldots,\varepsilon_{t_l+s})$, so the distribution of the limit does not depend on $s$ either. This proves (i).
+\end{proof}
+
+\paragraph{Invertibility.} The filters in the theorem may need future values of $X$. For $X(t)=\varepsilon_t-2\varepsilon_{t-1}$ one has $\varepsilon_t=-\sum_{k\ge1}2^{-k}X(t+k)$, and for equal positive variances $\varepsilon_t$ is not a limit in $L^2$ of linear combinations of $X(t),X(t-1),\ldots$. For $X(t)=\varepsilon_t-\varepsilon_{t-1}$, where the polynomial vanishes on the unit circle, the moving average is not invertible in the usual sense, but
+\[
+ \frac1n\sum_{j=0}^{n-1}(n-j)X(t-j)=\varepsilon_t-\frac1n\sum_{m=1}^n\varepsilon_{t-m}
+\]
+converges to $\varepsilon_t$ in $L^2$. The only property of $a$ that matters is that the boundary function of $\sum a_jz^j$ vanishes on a null set, and this holds for every nonzero square summable sequence. The theorem and its proof also hold for complex coefficients and for two-sided sequences $a$, provided that the Fourier series of $a$ vanishes only on a null set.
+
+\paragraph{Verification.} The theorem rests on the written proof. The program \texttt{innovations.py} computes the best filters supported on $[-n,n]$ for several polynomials with roots inside the disc and on the circle and shows how the error decreases with $n$.
+
+\paragraph{Earlier work.} On Left to Solve, marcusbuffett refuted in Lean a formal version of the question in which all coefficients may vanish. Left to Solve marks that version as mis-stated and the question as not solved~\cite{Li}.
+
+\section{Survival pins the average: a ruin problem with infinite-mean claims}\label{r}
+\subsection{The question}
+In MathOverflow question 401749~\cite{MOr}, linguisticturn considers $R_n=u+cn-S_n$ with $S_n=V_1+\dots+V_n$ and independent claims
+\[
+ V_i=\begin{cases}d&\text{with probability }1-q,\\ Y_i&\text{with probability }q,\end{cases}\qquad \P(Y>y)=\sqrt{b/y}\quad(y\ge b),
+\]
+where $0<q<1$ and $b,d>0$ (the question writes $v_{\mathrm D}=d$, $v_{\mathrm P}=b$). Ruin occurs at $\tau=\min\{n\ge1:R_n<0\}$. The mean claim is infinite. The question asks whether ruin is certain, how large $\tau$ is, and whether the following makes precise the idea that the running average settles before a catastrophic claim. Put $u=0$ and $c=(1+\eta)\mu$.
+
+\smallskip\noindent\emph{Conjecture.} There is $\mu>0$ such that for all $\eta,\varepsilon>0$ there is $n^*$ such that, among runs with $\tau>n^*$, for every $n$ with $n^*\le n<\tau$ the event $|S_n/n-\mu|<\eta\mu$ has probability at least $1-\varepsilon$.
+
+\smallskip
+We read this in the strong form $\P\bigl(|S_n/n-\mu|<\eta\mu\text{ for all }n\in[n^*,\tau)\bigm|\tau>n^*\bigr)\ge1-\varepsilon$, which implies the form with one $n$ at a time. Let $m=\min(d,b)$, the smallest possible claim, and
+\[
+ L(\theta)=\E e^{-\theta V},\qquad \rho(\theta)=e^{\theta c}L(\theta)\qquad(\theta>0).
+\]
+
+\subsection{Results}
+\begin{theorem}\label{r:t1}
+For all $c>0$, $u\ge0$ and $\theta>0$, $\P(\tau>n)\le e^{\theta u}\rho(\theta)^n$, and $\rho(\theta)<1$ for small $\theta$. Hence ruin is certain and $\E e^{\gamma\tau}<\infty$ for some $\gamma>0$.
+\end{theorem}
+
+The question cites~\cite{KLR} for certain ruin in the compound Poisson model with pure Pareto claims. Theorem~\ref{r:t1} is the elementary discrete-time version.
+
+\begin{theorem}\label{r:t2}
+Let $u=0$ and $c>m$. There is a unique $\theta^*>0$ minimizing $\rho$, and $r=\rho(\theta^*)<1$.
+\begin{enumerate}
+\item[(a)] $C\,r^ne^{-\theta^*\sqrt n}/n\le\P(\tau>n)\le r^n$ for some $C>0$ and all large $n$.
+\item[(b)] For every $\delta>0$ there is $r_1<r$ with
+\[
+ \P\bigl(\exists\,n\in[N,\tau):S_n/n\notin(c-\delta,c)\bigm|\tau>N\bigr)=O\bigl(N e^{\theta^*\sqrt N}(r_1/r)^N\bigr).
+\]
+\item[(c)] The conjecture holds for every $\mu\ge m$, in the strong form. For $\mu<m$ it has no content for small $\eta$: then $c<m$ and $\P(\tau>1)=0$.
+\end{enumerate}
+\end{theorem}
+
+So the conjecture is true, but it cannot single out a value of $\mu$. Conditioning on survival selects runs whose average hugs the premium $c$, the upper end of the window $\bigl((1-\eta)\mu,(1+\eta)\mu\bigr)$, whatever $\mu$ is.
+
+\begin{theorem}\label{r:t3}
+Let $u=0$ and fix $b,c,d$. Put $a=c-d$ and $K=\sqrt{\pi b}$. As $q\to0$:
+\begin{enumerate}
+\item[(a)] if $c>d$, then $q^2\E\tau\to a/(\pi b)$ and $\E e^{-tq^2\tau}\to 2K/\bigl(K+\sqrt{K^2+4at}\bigr)$ for $t\ge0$, so that $q^2\tau$ converges in distribution to $\frac{2a}{\pi b}UN^2$, with $U$ uniform on $[0,1]$ and $N$ standard normal independent;
+\item[(b)] if $c=d$, then $\E\tau=\E J/q$ exactly, where $J=\min\{j:\sum_{i\le j}(Y_i-c)>0\}$ does not depend on $q$ and $\E J<\infty$;
+\item[(c)] if $c<d$, then $\E\tau\to1$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Proofs}
+\emph{Theorem~\ref{r:t1}.} Markov's inequality gives $\P(\tau>n)\le\P(S_n\le u+cn)\le e^{\theta(u+cn)}\E e^{-\theta S_n}=e^{\theta u}\rho(\theta)^n$. Since $\rho(0+)=1$ and $(1-L(\theta))/\theta\to\E V=\infty$ by monotone convergence, $\rho(\theta)<1$ for small $\theta$.\qed
+
+\emph{The tilt.} Let $\P_\theta$ make the claims independent with law $e^{-\theta v}\P(V\in dv)/L(\theta)$. Then $\rho'/\rho=c-\E_\theta V$. The tilted mean $\E_\theta V$ is continuous and strictly decreasing in $\theta$ (its derivative is minus the tilted variance), tends to $\infty$ as $\theta\to0$ by monotone convergence, and tends to $m$ as $\theta\to\infty$: for $\delta>0$ and $\theta(m+\delta)\ge1$ the tilted first moment above $m+\delta$ is at most $(m+\delta)e^{-\theta\delta/2}/\P(V\le m+\delta/2)$. For $c>m$ there is therefore a unique $\theta^*$ with $\E_{\theta^*}V=c$, the unique minimizer of $\rho$. Under $\P_{\theta^*}$ the variables $X_i=V_i-c$ have mean $0$ and finite positive variance. Write $W_n=S_n-cn$. For an event $A$ determined by $V_1,\dots,V_n$,
+\begin{equation}\label{r:cm}
+ \P(A)=\E_{\theta^*}\bigl[r^ne^{\theta^*W_n};A\bigr].
+\end{equation}
+
+\emph{Theorem~\ref{r:t2}(a).} The upper bound is Theorem~\ref{r:t1}. Survival through $n$ is $\{W_1,\dots,W_n\le0\}$. Let $E=\{-\sqrt n\le W_n\le0\}$. By the central limit theorem $\P_{\theta^*}(E)\ge c_0>0$ for large $n$. On $E$, the cyclic shift of $(X_1,\dots,X_n)$ that starts just after the last index $j<n$ maximizing $W_j$ has all partial sums $\le0$, the cycle lemma~\cite{DM}. The $n$ shifts have the same law and $E$ is shift invariant, so $\P_{\theta^*}(E,\tau>n)\ge c_0/n$. On this event $e^{\theta^*W_n}\ge e^{-\theta^*\sqrt n}$, and~(\ref{r:cm}) gives the lower bound.\qed
+
+\emph{Theorem~\ref{r:t2}(b).} For $n<\tau$ the walk has survived through $n$, so $S_n\le cn$. The bad event at time $n$ is contained in $\{W_n\le-\delta n\}\cup\{W_n=0\}$. First, $\P(W_n\le-\delta n)\le e^{-\theta^*\delta n}\E e^{-\theta^*W_n}=(re^{-\theta^*\delta})^n$. Second, if some $V_i$ with $i\le n$ is a Pareto claim then, conditionally on the others, $W_n$ has a density, so $\P(W_n=0)=0$ unless $c=d$. If $c=d$ then $\P(W_n=0)=(1-q)^n$, and $r=1-q+qe^{\theta^*c}\E e^{-\theta^*Y}>1-q$. With $r_1=\max(re^{-\theta^*\delta},1-q)<r$, summing over $n\ge N$ and dividing by the lower bound of (a) at $N$ proves (b).\qed
+
+\emph{Theorem~\ref{r:t2}(c).} Given $\mu\ge m$ and $\eta>0$, the premium $c=(1+\eta)\mu$ exceeds $m$. Apply (b) with $\delta=2\eta\mu$, for which $(c-\delta,c)=\bigl((1-\eta)\mu,(1+\eta)\mu\bigr)$. If $\mu<m$ and $(1+\eta)\mu<m$, then $V_1\ge m>c$ and ruin occurs at time~$1$.\qed
+
+\emph{Ladder identity.} Let $u=0$, $T=\min\{n\ge1:W_n\le0\}$ and $F(s)=\E[s^T;T<\infty]$. Reversing $X_1,\dots,X_n$ shows that $\P(\tau>n)$ is the probability that $W_n\le W_k$ for all $k<n$, that is, that $n$ is a weak descending ladder epoch. These epochs form a renewal sequence with defective interarrival time $T$. Hence, for $0\le s<1$,
+\begin{equation}\label{r:ladder}
+ \frac{1-\E s^\tau}{1-s}=\sum_{n\ge0}\P(\tau>n)s^n=\frac1{1-F(s)},
+\end{equation}
+and $\E\tau=1/(1-F(1))$ by monotone convergence.
+
+\emph{A martingale.} Let $c>d$, so that $\rho(\theta)\ge(1-q)e^{\theta a}\to\infty$. For $0<s\le1$ let $\theta>0$ solve $s\rho(\theta)=1$. The root is unique since $\rho$ is convex with $\rho(0+)=1$ and $\rho'(0+)=-\infty$. Then $M_n=s^ne^{-\theta W_n}$ is a martingale. For $1\le n<T$ we have $W_n>0$, so $M_n\le1$, and $H=-W_T$ satisfies $0\le H\le c-m$ because $W_{T-1}\ge0$ and $X_T\ge m-c$. If $T=\infty$ then $M_n\to0$, because $W_n/n\to\infty$ almost surely (apply the strong law to the truncations $\min(V,k)$). Bounded convergence applied to $M_{T\wedge n}$ gives $\E[s^Te^{\theta H};T<\infty]=1$, that is,
+\begin{equation}\label{r:mart}
+ 1-F(s)=\E\bigl[s^T(e^{\theta H}-1);T<\infty\bigr].
+\end{equation}
+
+\emph{Theorem~\ref{r:t3}(a).} Integrating the tail gives $1-\E e^{-\theta Y}=K\sqrt\theta+O(\theta)$ as $\theta\to0$. Hence, for $\theta=zq^2$ with $z$ in a compact subset of $(0,\infty)$,
+\[
+ \rho(\theta)=(1-q)e^{\theta a}+qe^{\theta c}\E e^{-\theta Y}=1+a\theta-qK\sqrt\theta+O(q\theta+\theta^2),
+\]
+and for $s=e^{-tq^2}$ we get $q^{-2}\bigl(s\rho(zq^2)-1\bigr)\to az-K\sqrt z-t$. The limit is negative for $z<z_t$ and positive for $z>z_t$, where $\sqrt{z_t}=\bigl(K+\sqrt{K^2+4at}\bigr)/(2a)$. By convexity the root satisfies $\theta/q^2\to z_t$. In~(\ref{r:mart}), a first claim equal to $d$ (probability $1-q$) gives $T=1$ and $H=a$. Every other outcome contributes at most $q(e^{\theta(c-m)}-1)=O(q\theta)$. So $1-F(s)=a\theta(1+O(q))=az_tq^2(1+o(1))$. At $t=0$, $z_0=K^2/a^2$ and $\E\tau=1/(1-F(1))\sim a/(K^2q^2)=a/(\pi bq^2)$. For $t>0$,~(\ref{r:ladder}) gives
+\[
+ \E e^{-tq^2\tau}=1-\frac{1-s}{1-F(s)}\to1-\frac t{az_t}=\frac{K\sqrt{z_t}}{az_t}=\frac{2K}{K+\sqrt{K^2+4at}},
+\]
+using $az_t-t=K\sqrt{z_t}$. Finally, with $\sigma=4at/K^2$,
+\[
+ \E\exp\Bigl(-t\,\frac{2a}{\pi b}UN^2\Bigr)=\E(1+\sigma U)^{-1/2}=\frac{2\bigl(\sqrt{1+\sigma}-1\bigr)}{\sigma}=\frac2{1+\sqrt{1+\sigma}}=\frac{2K}{K+\sqrt{K^2+4at}},
+\]
+and the continuity theorem for Laplace transforms gives the convergence in distribution.\qed
+
+\emph{Theorem~\ref{r:t3}(b), (c).} If $c=d$, then $W$ moves only at Pareto claims, and $\tau$ is the time of the $J$-th Pareto claim. The waiting times are independent geometric variables with mean $1/q$, independent of the Pareto values, so Wald's identity gives $\E\tau=\E J/q$. As in Theorem~\ref{r:t1}, $\P(J>j)\le(e^{\theta c}\E e^{-\theta Y})^j$ with base $<1$ for small $\theta$. If $c<d$, then $\rho(\theta)\to e^{-\theta(d-c)}$ as $q\to0$ for fixed $\theta$. By Theorem~\ref{r:t1}, $\limsup\E\tau\le1/(1-e^{-\theta(d-c)})$ for every $\theta$, so $\E\tau\to1$.\qed
+
+\subsection{Numerical checks}
+The program \texttt{ruin-selection.py} uses only the standard library and fixed seeds, and runs in a few seconds.
+\begin{itemize}
+\item It checks the closed forms $\E e^{-\theta Y}=e^{-\theta b}-\sqrt{\pi b\theta}\,\mathrm{erfc}\sqrt{\theta b}$ and $\E Ye^{-\theta Y}=\frac{\sqrt{\pi b}}{2\sqrt\theta}\mathrm{erfc}\sqrt{\theta b}$ against quadrature.
+\item For $q=0.3$, $d=b=1$ and $c=1.1$ (so $\theta^*=0.576$, $r=0.844$), sampling under $\P_{\theta^*}$ with the weights~(\ref{r:cm}) gives $\E[c-S_n/n\mid\tau>n]=0.083,\ 0.048,\ 0.017,\ 0.0053$ for $n=10,40,160,640$. The quantity $n^{3/2}\P(\tau>n)/r^n$ stays between 9 and 29, which suggests $\P(\tau>n)\asymp r^nn^{-3/2}$. Theorem~\ref{r:t2}(a) proves less.
+\item For $d=b=1$, $c=2$, a simulation with 40\,000 runs for each $q$ gives:
+\end{itemize}
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}\toprule
+&$q=0.08$&$0.04$&$0.02$&$0.01$&limit\\\midrule
+$q^2\E\tau$&0.426&0.373&0.353&0.336&$1/\pi=0.318$\\
+$\E e^{-q^2\tau}$&0.742&0.768&0.780&0.789&0.798\\\bottomrule
+\end{tabular}
+\end{center}
+The errors roughly halve with $q$. Linear extrapolation from the last two columns gives $0.3185$ and $0.797$.
+
+\paragraph{Earlier work.} Left to Solve lists the certainty of ruin as a known result, with a Lean proof by yhay81 through the second Borel--Cantelli lemma~\cite{Lr}. The conjecture on the average claim before ruin is not treated there.
+
+\section{What is verified}
+All proofs in this paper are written proofs. They are not formalized in Lean. The programs in the directory \texttt{programs} test the statements on random examples and illustrate them numerically. One statement rests on a computation: the example with four variables in Section~\ref{t}, whose three positive solutions come from an exact Gr\"obner basis. The proof of Theorem~\ref{t:main} states the signs at the eight vertices. They come from short expansions, which can be done by hand and which the program confirms symbolically. No other proof depends on a program.
+\begin{itemize}
+\item \texttt{merged-states.py} compares the costs of Theorem~\ref{m:main} in rational arithmetic for $4000$ random chains. It needs only the standard library.
+\item \texttt{three-states.py} confirms the expansions at the eight vertices, computes the example with four variables and runs the iteration for random matrices. It needs SymPy, NumPy and SciPy.
+\item \texttt{innovations.py} computes the finite filters of Section~\ref{i}. It needs NumPy.
+\item \texttt{ruin-selection.py} simulates the reserve with fixed seeds and computes the tables of Section~\ref{r}. It needs only the standard library.
+\end{itemize}
+
+\provenance{AI systems developed the arguments, the programs and the text under Sinity's direction. The proofs were checked by AI systems and have had no independent human review. Literature searches on 28 and 29 December 2026 were not exhaustive, and we make no claim of priority. Text CC BY 4.0, programs Apache 2.0.}
+
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}
+\bibitem{MOi} AlbertRapp, \href{https://mathoverflow.net/questions/428247}{An infinite moving average is stationary iff its innovations are stationary}, MathOverflow 428247 (2022).
+\bibitem{MOt} M.~Buber, \href{https://mathoverflow.net/questions/161089}{Stationary distribution for Markov-like system?}, MathOverflow 161089 (2014).
+\bibitem{Lt} dogaozden, \href{https://lefttosolve.com/p/mo-161089}{Lean proof for MathOverflow 161089}, Left to Solve, 1 December 2026.
+\bibitem{Du} P.~L.~Duren, \emph{Theory of $H^p$ Spaces}, Academic Press, New York, 1970.
+\bibitem{DM} A.~Dvoretzky and Th.~Motzkin, \href{https://doi.org/10.1215/S0012-7094-47-01423-3}{A problem of arrangements}, Duke Math.\ J.\ 14 (1947), 305--313.
+\bibitem{KLR} D.~Kortschak, S.~Loisel and P.~Ribereau, \href{https://doi.org/10.1080/15326349.2015.973721}{Ruin problems with worsening risks or with infinite mean claims}, Stoch.\ Models 31 (2015), 119--152.
+\bibitem{MOr} linguisticturn, \href{https://mathoverflow.net/questions/401749}{A random walk/ruin theory problem with steps whose distribution has infinite mean}, MathOverflow 401749 (2021).
+\bibitem{Li} marcusbuffett, \href{https://lefttosolve.com/p/mo-428247}{Lean refutation of a formal version for MathOverflow 428247}, Left to Solve, 29 November 2026.
+\bibitem{BMP} B.~Meini and F.~Poloni, \href{https://doi.org/10.1137/100796765}{A Perron iteration for the solution of a quadratic vector equation arising in Markovian binary trees}, SIAM J.~Matrix Anal.\ Appl.\ 32 (2011), 248--261.
+\bibitem{Pu} M.~L.~Puterman, \emph{Markov Decision Processes: Discrete Stochastic Dynamic Programming}, Wiley, New York, 1994.
+\bibitem{Lm} s66lem, \href{https://lefttosolve.com/p/mo-191960}{Lean proof for MathOverflow 191960}, Left to Solve, 6 December 2026.
+\bibitem{MOm} Shaull, \href{https://mathoverflow.net/questions/191960}{Effects of merging states on the limiting distribution of a Markov chain}, MathOverflow 191960 (2015).
+\bibitem{Lr} yhay81, \href{https://lefttosolve.com/p/mo-401749}{Lean proof of a known result for MathOverflow 401749}, Left to Solve, 8 December 2026.
+\end{thebibliography}
+\end{document}

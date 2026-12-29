@@ -15,7 +15,9 @@ with two states, and about dependent sequences.
 
 There are also papers on
 [one discrete draw for a continuous determinantal process](pool/) and
-[order statistics that preserve a determinantal law](extraction/).
+[order statistics that preserve a determinantal law](extraction/). A paper on
+[merged Markov chains, a Markov-like system, moving averages and ruin](markov-and-ruin/)
+treats four questions that are not about determinantal processes. Its proofs are written.
 Eighteen earlier papers in this repository are now part of these seven. They are listed [below](#earlier-papers), and their files stay in place.
 
 ## Proof status

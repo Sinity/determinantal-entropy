@@ -22,11 +22,12 @@ This paper replaces [*Density bounds for finitely dependent hard-core processes 
 | --- | --- | --- |
 | Theorem 2, both parts | `theorem_one` in [`Statement.lean`](lean/renewal/Renewal/Statement.lean), `Renewal.densest_renewal`, `densest_of_gaps`, `densest_of_runs`, `unique_maximizer` | complete, from the definition of the process. The files use the number 1 of the earlier paper |
 | The criterion for renewal processes in Section 3 | `Renewal.renewal_iff` in [`Criterion.lean`](lean/renewal/Renewal/Criterion.lean) | complete |
+| The certificate for 34 sites behind *M*(2) < 0.3615 (Theorem 1) | `Finite28.exclude34` and `Finite28.margin34` in [`window34`](lean/window34/) | the finite contradiction only. The step from processes to it is a written proof |
 | Steps for Theorem 3 | [`Density.lean`](lean/Density.lean) | the algebra of the upper bound, and an abstract induction over blocks |
 
 **Written proofs, not in Lean:** all other results. The exact arithmetic of the programs is part of the proofs of Theorems 1, 3, 4 and 10 and Propositions 8 and 12.
 
-A separate AI session of the same model family read the whole paper, tested its steps with programs of its own, and rebuilt the Lean files and all exact checks. There was no human review, and we make no claim of priority.
+A separate AI session of the same model family read the whole paper, tested its steps with programs of its own, and rebuilt the Lean files and all exact checks. Another separate session rebuilt `window34`, which was added on 29 December 2026, and compared its numbers with the certificate. There was no human review, and we make no claim of priority.
 
 ## Reproduce
 
@@ -34,6 +35,7 @@ A separate AI session of the same model family read the whole paper, tested its 
 bash hard-core/programs/check.sh                # about 25 seconds, Python 3.10 or later, no packages
 python3 hard-core/programs/renewal/phase.py     # numerical, needs mpmath, no proof depends on it
 bash hard-core/lean/check.sh                    # Lean 4.37.1, downloads a built Mathlib, then about a minute
+bash hard-core/lean/window34/check.sh           # Lean 4.37.1 without Mathlib, about four minutes and 2.1 GB of memory
 ```
 
 `programs/lower/synthesize.py` shows how the certificate for *M*(2) was found. It needs NumPy and SciPy and is not part of the proof. To typeset the paper, run `pdflatex hard-core.tex` three times in this folder.
