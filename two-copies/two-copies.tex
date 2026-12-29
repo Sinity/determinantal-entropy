@@ -1,0 +1,437 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\title{Two independent copies of a Markov chain\\[3pt]
+\large Right spectral gaps and point-start variance}
+\author{Sinity}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For simultaneous independent copies of a stationary Markov kernel the right
+spectral gap stabilizes at two copies. We give its variational formula and,
+under a positive single-copy gap, compare it with the minimum error in
+advancing a cyclic label of bounded order, understood as an infimum.
+The same two-copy operator computes variance from a point. On the sign
+cube we characterize when every principal eigenfunction has nondecreasing
+variance from every point. Even isomorphic chains with the same principal
+observable can exhibit opposite late-time behavior at a fixed start.
+\end{abstract}
+
+\section{The mixed part of the product}
+
+Dasherman \cite{gap} asks how to calculate the right gap of two copies
+and whether positivity passes to the pair. The uniform two-state flip
+in julianibarz's disproof \cite{flip} has single gap 2, yet agreement of
+the copies is invariant. Our concern is the exact obstruction and its size.
+John Jiang's variance question \cite{old,new} also compares one-coordinate
+and mixed terms. For a finite chain, with $Q=P\otimes P$ and real $f$,
+\begin{equation}\label{diag}
+ \Var_x f(X_t)=(Q^t F)(x,x),\qquad F(a,b)=\tfrac12(f(a)-f(b))^2.
+\end{equation}
+Indeed, two independent runs start at $x$. Expanding the square separates
+the two one-coordinate terms from $-f\otimes f$. A spectral bound on
+the product need not impose monotonicity on this evaluation.
+
+Let $P$ be a Markov kernel preserving a probability $\pi$ on a measurable
+space, acting by integration on complex $L^2(\pi)$ with inner product
+linear in the second variable. Write $H=1^\perp\ne0$, $T=P|_H$,
+\[
+ a(A)=\sup_{\|u\|=1}\operatorname{Re}\ip{u}{Au},\qquad
+ w(A)=\sup_{\|u\|=1}|\ip{u}{Au}|,\qquad
+ \lambda=a(T),\quad g=1-\lambda .
+\]
+Thus $\lambda$ is the upper spectral endpoint of $(T+T^*)/2$.
+Real tests suffice for $a(T)$ by splitting real and imaginary parts.
+Use product measures and product sigma algebras. Let $G_m$ be the
+corresponding right gap for $m$ independent copies updated simultaneously.
+If $H=0$ all finite product spaces also have only constant functions
+modulo null sets and the unit-sphere convention is inapplicable.
+
+\begin{theorem}\label{tensor}
+For every finite $m\ge2$,
+\[
+ 1-G_m=\max\{\lambda,M\},\qquad
+ M=\sup_{u,s}\sum_{i,j}s_i s_j|\ip{u_i}{Tu_j}|^2,\qquad
+ w(T)^2\le M\le w(T).
+\]
+Here $u$ ranges over finite orthonormal systems in $H$ and $s_i\ge0$
+with $\sum_i s_i^2=1$. If $T$ is normal then $M=\|T\|^2$.
+\end{theorem}
+\begin{proof}
+Stationarity and Jensen give contractivity, and constants reduce $P$.
+Rectangle sums are dense by the monotone class theorem, so product
+$L^2$ is the Hilbert tensor product and the product kernel acts as
+$P^{\otimes m}$. Expanding $(\C 1\oplus H)^{\otimes m}$ and removing
+constants leaves one block $T^{\otimes |I|}$ per nonempty set $I$ of
+coordinates. The endpoint is the maximum of their endpoints.
+
+A unit finite tensor in $H\otimes H$ has Schmidt representation
+$\sum_i s_i u_i\otimes v_i$ by finite-dimensional singular value
+decomposition. Its quadratic form for $T\otimes T$ is
+\[
+ \sum_{i,j}s_i s_j\ip{u_i}{Tu_j}\ip{v_i}{Tv_j}.
+\]
+Cauchy--Schwarz bounds the modulus by the geometric mean of the sums
+in the theorem for $u$ and $v$. Taking $v_i=\overline{u_i}$ gives the
+sum for $u$ itself since the kernel is real. By density,
+$a(T\otimes T)=w(T\otimes T)=M$. A single vector gives $M\ge w(T)^2$.
+For normal $T$ the spectral theorem gives $w(T)=\|T\|$ and the tensor
+norm gives the matching upper bound.
+
+For any contraction $B$ one has $w(A\otimes B)\le w(A)$.
+Indeed the Halmos dilation \cite{halmos}
+\[
+ U=\begin{pmatrix} B&(I-BB^*)^{1/2}\\
+ (I-B^*B)^{1/2}&-B^*\end{pmatrix}
+\]
+is unitary by multiplication, using $B(I-B^*B)^{1/2}=(I-BB^*)^{1/2}B$
+by polynomial approximation. Compression cannot increase numerical
+radius. Approximate $U$ in norm by unitary spectral step functions.
+Tensoring each with $A$ gives an orthogonal sum of phase multiples of
+copies of $A$, of numerical radius at most $w(A)$. Taking limits proves
+the inequality. Apply it first with $A=B=T$, then with $A=T\otimes T$
+and $B=T^{\otimes(\ell-2)}$ for $\ell>2$.
+\end{proof}
+
+For a fixed system the optimization over $s$ takes the top eigenvalue
+of the symmetric part of the matrix of squared moduli, since taking
+absolute values of real coordinates cannot decrease the form.
+The outer supremum can fail to be attained. On independent uniform signs
+indexed by $n\ge2$, retain sign $n$ with probability $(1-1/n)/2$,
+otherwise refreshing it uniformly, independently across coordinates.
+Finite sign products form a complete orthonormal basis by cylinder
+density. Their eigenvalues are products of the corresponding retention
+probabilities. The centered norm is $1/2$, but every centered basis
+mode has eigenvalue strictly below it, and likewise every mixed pair
+lies strictly below $1/4$.
+
+Two finite tests delimit the formula. On four uniform states split into
+two pairs, move uniformly to the opposite pair with probability $b$,
+otherwise refresh uniformly on all states. The centered eigenvalues
+are $-b,0,0$ for $0\le b\le1$. Thus $\lambda=0$ allows every
+$G_2=1-b^2$ in $[0,1]$. For a nonnormal test label four states by two
+independent uniform signs $a,c$ and take $P_{ij}=(1+c_i a_j)/4$.
+This doubly stochastic kernel sends $a$ to $c$ and kills $c,ac$.
+Both $T$ and its tensor square send one unit basis vector to another
+and vanish on the orthogonal complement of the source. Their numerical
+radii are $1/2$ by $2|xy|\le |x|^2+|y|^2$. Thus $M$ can equal $w(T)$
+even for $T^2=0$, while $\|T\|^2=1$.
+
+\section{Approximate cyclic labels}
+
+Let $(X,Y)$ have law $\pi(dx)P(x,dy)$. Assume $g>0$ and put
+\[
+ K=\lceil4\pi/\sqrt g\rceil,\qquad
+ D=\inf_{\substack{2\le d\le K\\ b:S\to\Z/d\Z}}
+       \Pr\{b(Y)\ne b(X)+1\},
+\]
+where $b$ is measurable and may leave labels unused. Here and in angles
+$\pi$ denotes the circle constant.
+\begin{theorem}\label{period}
+For $G=G_2$,
+\[
+ \frac{g}{176 K^2}D\le G\le4D .
+\]
+Moreover $G=0$ exactly when some measurable cyclic label of order
+$d\ge2$ advances almost surely. One can then choose $d\le K$ and
+each class has mass $1/d$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{tensor} gives $1-w(T)\le G\le1-w(T)^2$.
+For a labeling of error $q<1/4$, choose a $d$th root $\omega$ nearest
+$-1$, so $|1-\omega|^2\ge3$. Put $v=\omega^b$ and $m=\E v(X)$.
+The error $v(Y)-\omega v(X)$ has second moment at most $4q$ and
+mean $(1-\omega)m$. In particular $|m|<1$. Center $v$ and normalize
+to a unit vector $v_0$. Then
+\[
+ \|v_0(Y)-\omega v_0(X)\|_2^2
+ \le\frac{4q-|1-\omega|^2|m|^2}{1-|m|^2}\le4q.
+\]
+Thus $w(T)\ge1-2q$ and $G\le4q$. For larger $q$ use $G\le1$.
+
+Conversely, for a unit $f\in H$ write $\epsilon=1-|\ip f{Tf}|$ and
+choose $|z|=1$ with $\|f(Y)-zf(X)\|_2=\sqrt{2\epsilon}$. Set
+$\beta=\sqrt{2\epsilon/g}$. We prove $D\le88K^2\beta^2$, which is
+immediate if $K\beta\ge1/8$. Otherwise use the gap inequality
+\[
+ \sqrt{2g}\,\|h-\E h\|_2\le\|h(Y)-h(X)\|_2
+\]
+obtained by expanding the square. For $h=|f|$ this gives
+$\||f|-1\|_2^2\le2\Var|f|\le\beta^2$.
+Among $1,z,\ldots,z^K$ two angles have circular distance at most
+$2\pi/K$, so for some $1\le k\le K$ and integer $j$,
+\[
+ |k\arg z-2\pi j|\le 2\pi/K\le\sqrt g/2 .
+\]
+The gap for $f$ gives $|1-z|\ge\sqrt{2g}-\sqrt{2\epsilon}>\sqrt g/2$,
+so $j$ is nonzero modulo $k$ and $k\ge2$.
+
+Put $u=f/|f|$ with value 1 at zeros and $h=|f|u^k$.
+The map $ru\mapsto ru^k$ for unit phases and $r\ge0$ is $k$-Lipschitz
+by $|ru-sv|^2=(r-s)^2+rs|u-v|^2$ and $|u^k-v^k|\le k|u-v|$.
+Thus $\|h(Y)-z^kh(X)\|_2\le k\sqrt{2\epsilon}$. Subtracting its
+mean replaces $h$ by $h_0=h-\E h$. The gap and triangle inequality give
+\[
+ (\sqrt{2g}-|1-z^k|)\|h_0\|_2\le k\sqrt{2\epsilon},
+ \qquad \|h_0\|_2\le\frac{k\beta}{\sqrt2-1/2}<1 .
+\]
+Since $\|h\|_2=1$, its mean is nonzero. For the phase $b_0$ of that mean,
+$\|h-b_0\|_2^2=2(1-|\E h|)\le2\|h_0\|_2^2$. Consequently
+$\|u^k-b_0\|_2\le\beta+\sqrt2\|h_0\|_2\le3k\beta$.
+
+Round $u$ to the nearest $k$th root of $b_0$, indexing in angular
+order and resolving ties by least index. Except on a set of probability
+at most $(36+36+16)k^2\beta^2$, both endpoints satisfy
+$|u^k-b_0|\le1/2$ and $|u(Y)-zu(X)|\le1/k$. This follows by the
+second moment bound and $\|u(Y)-zu(X)\|_2\le(2+\sqrt g)\beta\le4\beta$.
+Circular distance is at most $\pi/2$ times chord length. Each rounding
+therefore costs at most $\pi/(4k)$ in angle, the transition costs at
+most $\pi/(2k)$ and replacing $\arg z$ by $2\pi j/k$ costs at most
+$\sqrt g/(2k)<\pi/(4k)$ since $g\le2$. The total is less than the
+spacing $2\pi/k$, forcing index increment $j$. Number each orbit of
+addition by $j$ consecutively modulo $d=k/\gcd(k,j)\ge2$.
+This proves the asserted bound on $D$. Take the infimum over $f$.
+
+Finally if $G=0$, take labels with errors $q_n\to0$, passing to a
+fixed $d$. For a primitive root $\omega$ put $v_n=\omega^{b_n}$.
+The ratios $v_n\overline{v_m}$ change with probability at most $q_n+q_m$.
+The gap gives $1-|\ip{v_n}{v_m}|^2\le2(q_n+q_m)/g$.
+The minimum squared distance after rotation is $2-2|\ip{v_n}{v_m}|$.
+Select a subsequence and rotate successively to have summable distances.
+The $L^2$ limit $v$ has unit modulus and $v(Y)=\omega v(X)$ almost
+surely by stationarity. Its $d$th power is invariant, hence constant by
+the gap. One final rotation gives a root-valued function and thus a
+label, uniform by stationarity. Conversely any exact label of any order
+$d\ge2$ supplies a centered phase eigenfunction of modulus one, so $G=0$.
+\end{proof}
+
+\section{Variance from a point}
+
+We now assume a finite irreducible aperiodic chain and a nonconstant
+real eigenfunction $Pf=rf$. Then $|r|<1$ by finite-chain convergence,
+and $\pi f=0$. Jiang \cite{new} imposes no sign or ordering restriction
+on $r$. At a fixed start, $(P^tf)(x)$ is deterministic and has zero
+variance. Jiang's earlier formulation and clarification \cite{old}
+specify the running law, so we study
+\[
+ V_x(t)=\Var_x f(X_t)=(P^t f^2)(x)-r^{2t}f(x)^2 .
+\]
+This differs also from the stationary variance of $P^tf$ discussed by
+Schlichting \cite{old}, which equals $r^{2t}\pi(f^2)$. Evaluating
+$P^tf$ at $X_t$ instead gives variance $r^{2t}V_x(t)$. This last sequence
+is identically zero for $r=0$ and otherwise positive eventually but
+tending to zero, since $V_x(t)\to\pi(f^2)>0$. We use zeroth powers equal
+to one throughout. Constants give zero variance in every reading.
+
+Following Martin's observation~\cite{old}, etaubman~\cite{eta} already gave a two-state counterexample with positive entries, both holding probabilities above $1/2$ and eigenvalue $1/2$. In that example $V_x(2)=6$ and $V_x(3)=21/4$.
+Genbox \cite{gen} then disproved monotonicity of $V_x$ with a
+positive three-state transition matrix at $r=0$. Its rows are
+$(1,1,1)/3$ and two copies of $(1,1,2)/4$. They annihilate
+$(1,-1,0)^\top$, and from the first state averaging its square once
+and twice gives $2/3$ and $5/9$. Martin's earlier two-state observation
+\cite{old} applies even to positive eigenvalues. Take stationary masses
+$(p,1-p)$ with $0<p<1/2$ and $P=rI+(1-r)\mathbf1\pi$ for $0<r<1$.
+The centered indicator of state two is a principal eigenfunction
+(i.e., for the largest nonconstant eigenvalue). From state one its
+variance is $q_t(1-q_t)$ with $q_t=(1-p)(1-r^t)$, eventually strictly
+decreasing since $q_t$ increases to a number above $1/2$.
+This allows $r$ arbitrarily near one and holding probabilities above $1/2$.
+
+For reversible $P$ let $E_s$ be its spectral projection at $s$. Then
+\begin{equation}\label{rates}
+ V_x(t)-\pi(f^2)=\sum_{s\ne1}s^t(E_s f^2)(x)-r^{2t} f(x)^2 .
+\end{equation}
+The competing rates come precisely from the two types of blocks in
+Theorem~\ref{tensor}. For nonnegative spectrum combine equal bases,
+including $r^2$. The largest positive base with nonzero coefficient
+determines the eventual sign, and the opposite sign for first differences,
+by division by its $t$th power. Without such a base equality holds for
+$t\ge1$. With negative bases one can group by modulus separately on
+each parity for the sequence and its differences. In continuous time
+$e^{t(P-I)}$ replace $s^t$ by $e^{-(1-s)t}$ and $r^{2t}$ by
+$e^{-2(1-r)t}$. These comparisons require the leading surviving term.
+
+\subsection{A finite criterion for principal eigenfunctions}
+
+Consider the random walk on $\{-1,1\}^n$ multiplying the current state
+coordinatewise by a fresh copy of a random sign vector $Z$ at each step.
+It is reversible for uniform measure and translations act transitively.
+The sign products $\chi_A(x)=\prod_{i\in A}x_i$ form an orthonormal
+eigenbasis with eigenvalues $\E\chi_A(Z)$. Assume
+\[
+ \E Z_i=r\in(0,1),\qquad 0\le \E\chi_A(Z)<r\quad (|A|\ge2).
+\]
+Thus powers converge to uniform refresh, the principal eigenspace
+consists of linear scores, and every $G_m=1-r$. Write $s_{ij}=\E Z_iZ_j$
+for distinct indices.
+
+Define $B_t$ for integers $t\ge0$ by diagonal entries 1 and
+\[
+ (B_t)_{ij}=1-\frac{1-s_{ij}}{1-r^2}\left(\frac{s_{ij}}{r^2}\right)^t
+ \quad(i\ne j).
+\]
+\newpage
+\begin{theorem}\label{match}
+Every principal eigenfunction has nondecreasing variance from every
+point in discrete time if and only if all three conditions hold.
+\begin{enumerate}
+\item $s_{ij}\le r^2$ for all pairs.
+\item $s_{ij}\le\max(s_{ik},s_{jk})$ for all distinct $i,j,k$.
+\item $B_t$ is positive semidefinite for integers $1\le t<r^2/(1-r^2)$.
+\end{enumerate}
+In continuous time with generator $P-I$ the corresponding condition
+is $s_{ij}=2r-1$ for every pair.
+\end{theorem}
+\begin{proof}
+Absorb the starting signs into the coefficients $a_i$ of a linear
+score. By \eqref{rates}, its variance is
+\[
+ (1-r^{2t})\sum_i a_i^2+
+ 2\sum_{i<j}a_i a_j(s_{ij}^t-r^{2t}).
+\]
+Consequently the increment divided by $(1-r^2)r^{2t}$ has matrix $B_t$.
+The condition is $B_t\succeq0$ for every integer $t\ge0$. At zero this
+holds automatically by the covariance of $Z$. Any $s_{ij}>r^2$ gives an
+unbounded entry, impossible by a two-by-two minor.
+For $B_t$ positive semidefinite, take unit Gram vectors. Their pairwise
+distances are
+\[
+ d_{ij}(t)=\sqrt{\frac{2(1-s_{ij})}{1-r^2}}
+             \left(\frac{\sqrt{s_{ij}}}{r}\right)^t.
+\]
+If one $s_{ij}$ is strictly largest in a triple, divide the triangle
+inequality by $d_{ij}(t)$ and let $t\to\infty$ to obtain $1\le0$.
+This proves the ultrametric inequality in condition 2.
+
+Conversely, for $t\ge r^2/(1-r^2)$ the function $(1-s)s^t$ is
+nondecreasing on $[0,r^2]$ by differentiation. Thus the entries of
+$B_t$ lie in $[0,1]$ and $(B_t)_{ij}\ge\min((B_t)_{ik},(B_t)_{jk})$.
+At every threshold $h\in[0,1]$, entries at least $h$ define an
+equivalence relation. Its indicator matrix is positive semidefinite
+as a sum of outer products of class indicators. Integrating from 0 to 1
+recovers $B_t$. Condition 3 covers all remaining positive times.
+
+For continuous time the derivative divided by $2(1-r)e^{-2(1-r)t}$
+has diagonal 1 and off-diagonal entries
+\[
+ 1-\frac{1-s_{ij}}{2(1-r)}e^{(1+s_{ij}-2r)t}.
+\]
+Now $1+s_{ij}-2r=4\Pr(Z_i=Z_j=-1)\ge0$. Any strict inequality again
+gives an unbounded entry. Equality throughout gives the identity matrix.
+\end{proof}
+
+\paragraph{Why pairwise upper bounds alone fail.}
+With $r=4/5$, let the set of flipped signs be
+$\varnothing,\{1\},\{2\},\{3\},\{2,3\}$ with respective probabilities
+$(141,20,19,19,1)/200$. The triple rate is $21/50$ and the pair rates
+are $3/5,3/5,31/50$, all below $r^2$. The only early test is $B_1$,
+whose off-diagonal entries lie between $-1/10$ and 0, so it is positive
+definite by diagonal dominance. Yet condition 2 fails. From the all-plus
+start, $-2x_1+x_2+x_3$ gives variance
+$6+2(31/50)^t-8(3/5)^t$, eventually decreasing.
+
+\newpage
+\paragraph{Isomorphic walks with different variance curves.}
+Take $4/5\le r<1$ and $0<\delta<r-r^2$ on three signs. For a selected
+pair, with probability $\delta/(1-r^2)$ use a common sign of mean $r$,
+otherwise use two independent signs of that mean. Use an independent
+third sign of the same mean. The selected pair has rate $s=r^2+\delta$,
+the others $r^2$, and the triple $rs$. All eigenvalues and entries are
+strictly positive. Holding is at least $((1+r)/2)^3>1/2$.
+From $(1,1,1)$ take $f(x)=x_1+x_2-2x_3$, so $f$ vanishes initially.
+Selecting pair $12$ or $13$ respectively gives
+\[
+ V_{12}(t)=6+2s^t-8r^{2t},\qquad V_{13}(t)=6-4s^t-2r^{2t}.
+\]
+The first eventually decreases to 6 from above, the second increases
+to 6. The same holds in continuous time by replacing the pair powers
+by $e^{-(1-s)t}$ and $e^{-(1-r^2)t}$, respectively, since the initial
+mean vanishes. The two kernels are conjugate by a coordinate permutation
+fixing the start. The fixed score need not be preserved by that permutation.
+Thus even all product gaps and the full spectrum miss this distinction.
+A simple real principal eigenvalue would preclude this transitive example. Indeed, symmetries then send a normalized eigenfunction to its sign multiples,
+so its square is constant and $V_x(t)=(1-r^{2t})\pi(f^2)$.
+
+\subsection{A simple principal eigenvalue and a zero start}
+
+Four states suffice if we drop transitivity, and four are necessary
+for a zero start under reversibility and nonnegative spectrum. Indeed,
+on at most three states the orthogonal complement of $1,f$ has dimension
+at most one. At a zero of $f$, the $f$ component of $P^t f^2$ vanishes,
+and the remaining nonconstant term, if present, must equal
+$-\pi(f^2)s^t$ by evaluation at time zero. This yields nondecreasing
+variance in both time conventions.
+
+In order $A,B,C,D$ take
+\[
+ P=\begin{pmatrix}
+ 77/120&0&1/40&1/3\\
+ 0&77/120&1/40&1/3\\
+ 1/4&1/4&1/2&0\\
+ 10/117&10/117&0&97/117
+ \end{pmatrix},\qquad
+ \pi=(1/6,1/6,1/60,13/20).
+\]
+Rows sum to one, holding is at least $1/2$, and the connected off-diagonal
+edges have stationary flows $1/240$ to $C$ and $1/18$ to $D$ from
+each of $A,B$, equal in reverse. The antisymmetric score
+$f=(1,-1,0,0)^\top$ has eigenvalue $r=77/120$. On functions equal at
+$A,B$, collapse these states by adding their columns and keeping one
+of their rows. Expanding the determinant gives characteristic polynomial
+\[
+ (x-1)q(x),\qquad q(x)=x^2-\tfrac{4543}{4680}x+\tfrac{1063}{4680}.
+\]
+Since $q(0)>0$, $q(1/2)=-77/9360$ and $q(r)=449/28080$,
+the roots satisfy $0<b<1/2<a<r$. Thus $P$ is positive definite
+in $L^2(\pi)$ and the principal eigenvalue is simple.
+From $C$ the mean stays zero. Multiplying $f^2$ successively gives
+\[
+ V_C(0)=0,\quad V_C(1)=1/2,\quad V_C(2)=137/240,\quad
+ V_C(3)=590831/1123200,\qquad \pi(f^2)=1/3 .
+\]
+In particular $V_C(2)>V_C(3)>1/3$. In \eqref{rates} the two coefficients
+$A_0,B_0$ at $a,b$ satisfy $A_0+B_0=-1/3$ and
+$aA_0+bB_0=1/6$, so $A_0>0$. This proves eventual strict decrease
+also in continuous time, where the slower exponential has the same
+positive coefficient.
+
+\newpage
+\paragraph{Credits and verification.}
+The MathOverflow questions are paraphrased, with the original discussions
+and prior disproofs credited below. We claim no priority for either
+negative answer. The proofs here are written arguments prepared with
+AI assistance in derivation, drafting and checking. A separate Lean~4
+calculation verifies the displayed four-state discrete example by finite
+sums, including the drop, detailed balance, positivity and principal
+eigenvector comparison over ordered fields with the required arithmetic
+structure. The closed existential statement there uses rational scalars.
+The general theorems, real spectral arguments, minimality, continuous
+time and sign-cube results are outside that verification.
+
+\begin{thebibliography}{9}
+\bibitem{gap} Dasherman, \href{https://mathoverflow.net/q/430055}{Right spectral gap of vector of two independent Markov chains},
+MathOverflow 430055 (2022), CC BY-SA 4.0.
+\bibitem{flip} julianibarz, \href{https://github.com/lefttosolve2/open-math-agents/pull/142726}{Left to Solve, mo-430055, pull request 142726}, two-state flip.
+\bibitem{old} John Jiang, \href{https://mathoverflow.net/q/58241}{Is the variance of a test function of a Markov chain always increasing?},
+MathOverflow 58241 (2011). See James Martin's
+\href{https://mathoverflow.net/questions/58241/is-the-variance-of-a-test-function-of-a-markov-chain-always-increasing\#comment146264_58241}{comment 146264},
+Andr\'e Schlichting's \href{https://mathoverflow.net/a/58269}{answer 58269}
+and Jiang's clarification in comment 146334 there.
+\bibitem{new} John Jiang, \href{https://mathoverflow.net/q/58275}{Is the variance of an eigenfunction of a finite state space aperiodic irreducible Markov chain starting at a single state always non-decreasing?},
+MathOverflow 58275 (2011), CC BY-SA 2.5.
+\bibitem{eta} etaubman, \href{https://github.com/lefttosolve2/open-math-agents/pull/21191}{Left to Solve, mo-58275, pull request 21191}, description of the two-state example, 28 November 2026.
+\bibitem{gen} Genbox, \href{https://github.com/lefttosolve2/open-math-agents/pull/26965}{Left to Solve, mo-58275, pull request 26965},
+\href{https://github.com/lefttosolve2/open-math-agents/blob/855075a6b18c5339a419d7985945a9d6b555752a/proofs/mo-58275.lean}{three-state disproof}.
+\bibitem{halmos} P.~R. Halmos, Normal dilations and extensions of operators,
+\emph{Summa Brasil. Math.} \textbf{2} (1950), 125--134.
+\end{thebibliography}
+\end{document}

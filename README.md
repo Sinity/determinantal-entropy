@@ -18,6 +18,9 @@ There are also papers on
 [order statistics that preserve a determinantal law](extraction/). A paper on
 [merged Markov chains, a Markov-like system, moving averages and ruin](markov-and-ruin/)
 treats four questions that are not about determinantal processes. Its proofs are written.
+A paper on [two independent copies of a Markov chain](two-copies/) finds the spectral gap of the pair
+and asks when the variance of an eigenfunction grows from a fixed start. Its proofs are written, and
+[Lean](two-copies/lean/) proves one example.
 Eighteen earlier papers in this repository are now part of these seven. They are listed [below](#earlier-papers), and their files stay in place.
 
 ## Proof status
