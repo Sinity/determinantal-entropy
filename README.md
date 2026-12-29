@@ -37,6 +37,9 @@ finds the exact constant for one method of constructing such walks. Both have wr
 [The cost of deleting bonds in planar percolation](bond-deletion/) ([PDF](bond-deletion/deletion.pdf)) asks how much
 the threshold of the square grid rises when an independent random process deletes edges, no two of which share a vertex.
 Its theorems have written proofs. [Lean](bond-deletion/lean/) checks only finite steps.
+[The sharp power for long-run variance on the half-integer lattice](long-run-variance/) ([PDF](long-run-variance/variance.pdf))
+asks how slowly the variance of a sum can grow for a stationary one-dependent sequence of half-integers, and finds the
+order up to logarithms. Its proofs are written.
 Eighteen earlier papers in this repository are now part of these seven. They are listed [below](#earlier-papers), and their files stay in place.
 
 ## Proof status

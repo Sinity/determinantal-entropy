@@ -1,0 +1,803 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks,pdfauthor={Sinity},
+ pdftitle={The sharp power for long-run variance on the half-integer lattice}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\rate}{\mathcal V}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title{The sharp power for long-run variance\\on the half-integer lattice}
+\author{Sinity}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How slowly can the variance of a sum grow for a centered stationary
+one-dependent sequence in $\Z+1/2$? Under an absolute bound $B$ we
+show that the least asymptotic variance per site lies between
+$1/(384B^2)$ and $C(\log B)^4/B^2$ for all large $B$. This gives
+the power suggested by an inverse-variance inequality of David Ganz.
+For the lower bound we compare two independent weighted sums modulo
+one. For the upper bound we add integer differences to a signed
+product measure. We prove positivity for every output by tracking
+the change of its likelihood under shifts of partial sums.
+\end{abstract}
+
+\section{The variance problem}
+
+Write $\Lambda=\Z+1/2$. One-dependence on $\Z$ means that the
+restrictions to any two sets at distance greater than one are independent.
+For a stationary square-integrable sequence $X$ with this property write
+\[
+ S=\Var X_0,\qquad
+ \rate=\rate(X)=\lim_{m\to\infty}\frac1m\Var\Big(\sum_{j=1}^m X_j\Big)
+ = S+2\Cov(X_0,X_1).
+\]
+David Ganz \cite[\S11, Lemma 11.2]{Ganz} proved that for centered
+stationary one-dependent sequences in $\Lambda$ with finite second
+moment, $\rate\ge 1/(25\pi^4 S)$. Can the rate approach zero as the
+allowed values grow? How close can it come to the inverse-variance scale?
+
+Let $m(B)$ be the minimum of $\rate$ over these sequences with
+$|X_0|\le B$. For $B\ge1/2$ the class contains independent fair signs
+times $1/2$. The space of laws on the bi-infinite product of the finite
+alphabet is weakly compact. Stationarity, centering and factorization
+on separated cylinders are closed conditions, and $\rate$ is continuous
+on this class. Thus the minimum exists.
+
+\begin{theorem}\label{main}
+For every sufficiently large real $B$,
+\[
+ \frac{1}{384B^2}\le m(B)\le C\frac{(\log B)^4}{B^2}.
+\]
+In particular $m(B)=B^{-2+o(1)}$. The upper bound holds even with
+invariance under simultaneous sign reversal. For every sufficiently
+large variance budget $V_*$ there is also a bounded example with this
+symmetry, $S\le V_*$ and $\rate\le C(\log V_*)^3/V_*$.
+\end{theorem}
+
+The construction uses cancellation twice. Integer differences telescope
+in long sums, leaving only two boundary terms. To make the remaining
+variance small we use a signed step with second moment below $1/4$.
+Its negative masses must cancel after the differences have been added.
+A Fourier estimate handles outputs for which shifts of the latent
+path have a small effect on the likelihood. Otherwise a well-placed
+shift makes the output so much more likely that we can pay for a rare
+extra jump. This second case matters even for outputs of arbitrarily
+small probability.
+
+\section{A lower bound from two independent ramps}
+
+\begin{proposition}\label{lower}
+Every centered stationary one-dependent sequence in $\Lambda$ with
+finite second moment satisfies $\rate S\ge 1/384$.
+\end{proposition}
+\begin{proof}
+For odd $m\ge3$ let $L_i=\sum_{k=1}^{m-1}(k/m)X_{im+k}$ for $i=0,1$.
+Form the triangular weighted sum
+\[
+ U=\sum_{k=1}^{m-1}\frac{k}{m} X_k + X_m
+    +\sum_{k=1}^{m-1}\Big(1-\frac{k}{m}\Big)X_{m+k}
+   = L_0-L_1+\sum_{j=m}^{2m-1} X_j .
+\]
+The two ramps $L_0,L_1$ are independent copies, with a gap at site $m$.
+The last sum has an odd number of terms in $\Lambda$. Hence
+$U^2\ge f(L_0-L_1)$, where $f(t)$ is the squared distance to $\Lambda$.
+On $[0,1]$ this function equals $(t-1/2)^2$. Integrating twice by parts
+gives its absolutely convergent Fourier series
+\[
+ f(t)=\frac1{12}+\sum_{r=1}^\infty\frac{\cos(2\pi rt)}{\pi^2 r^2}.
+\]
+Each cosine has expectation $|\E e^{2\pi\ii r L_0}|^2\ge0$ at the
+difference. Thus $\Var U=\E U^2\ge1/12$.
+
+For the triangular coefficients $c_j$ above, extended by zero,
+$\sum c_j^2=(2m^2+1)/(3m)$ and $\sum(c_j-c_{j-1})^2=2/m$.
+Only adjacent covariances enter, so
+\[
+ \frac1{12}\le\Var U
+ = \rate\sum c_j^2+\frac{S-\rate}{2}\sum(c_j-c_{j-1})^2
+ = \frac{S}{m}+\frac{2(m^2-1)}{3m}\rate .
+\]
+Choose an odd $m$ with $|m-24S|\le1$, possible since $S\ge1/4$.
+Now $(m-24S)^2\le1$ gives $m^2-1\le 48S(m-12S)$.
+Rearranging yields $\rate\ge(m-12S)/(8(m^2-1))\ge1/(384S)$.
+\end{proof}
+
+\section{A finite path and the stationary law}\label{construction}
+
+Take a sufficiently large even integer $n$. All constants below are
+absolute. Set
+\begin{equation}\label{parameters}
+ N=\log n,\quad R=100N,\quad T=10^5 R N,\quad L=\sqrt n\,T,
+ \quad \eta=\frac1{nT^2},\quad \tau=\frac1{100R}.
+\end{equation}
+Use an integer edge law $p$ and a broad step law $b$ on $\Lambda$,
+respectively proportional to
+\begin{equation}\label{laws}
+ \cosh(y/L)^{-N},\qquad
+ \int_\R \exp\big(-|a|-(x/T-a)^2/2\big)\,da .
+\end{equation}
+Extend the two normalized formulas to all real arguments. We shall
+use the following bounds, uniform even far from the origin,
+\begin{align}
+ &|(\log p)'|\le N/L,\quad -N/L^2\le(\log p)''\le0,\quad
+      |(\log p)'''|\le 2N/L^3, \label{curv}\\
+ &b(x)\asymp T^{-1}e^{-|x|/T},\qquad
+      |\log b(x)-\log b(y)|\le |x-y|/T . \label{jump}
+\end{align}
+The first line follows by differentiation. For the second, translate
+$a$ by $x/T$ in the integral and use the triangle inequality. The normalizing sum for $b$ is comparable to $T$, and
+$\sum_{x\in\Lambda} x^2 b(x)\asymp T^2$ by \eqref{jump} and
+restriction to $T\le x\le2T$ for the lower bound.
+
+Let $A$ be the symmetric real signed mass on $\Lambda$ constructed in
+Lemma~\ref{symbol} below. It has total mass one, second moment
+$\asymp 1/n$ and $|A(x)|\le C e^{-|x|/R}$. Put
+\[
+ q=(1-\eta)A+\eta b .
+\]
+On a finite interval use the signed product with one copy of $q$ per
+site and one copy of $p$ per incident edge. If the site coordinates
+are $v_i$ and edge $i$ joins $i$ to $i+1$ with coordinate $y_i$, output
+\begin{equation}\label{output}
+ x_i=v_i+y_i-y_{i-1}.
+\end{equation}
+Every product here has finite total variation. Positivity will be
+proved for the outputs.
+
+First use only the internal edges of $[1,n]$, setting $y_0=y_n=0$.
+Let $z_j=\sum_{i=1}^j x_i$, $s=z_n$ and $P_j=\sum_{i=1}^j v_i$, with
+$P_0=0$. The edge values are forced to be $z_j-P_j\in\Z$, and the
+last equation says $P_n=s$. Thus we need the following assertion.
+
+\begin{proposition}\label{path}
+For every $x\in\Lambda^n$ the output mass is strictly positive,
+\begin{equation}\label{mass}
+ M(x)=\sum_{v\in\Lambda^n:\, P_n=s}\prod_{i=1}^n q(v_i)
+              \prod_{j=1}^{n-1}p(z_j-P_j)>0 .
+\end{equation}
+\end{proposition}
+
+We prove the proposition in Sections~\ref{fourier}--\ref{charge}.
+Here we give the passage to the theorem.
+
+\begin{proof}[Proof of Theorem~\ref{main} assuming Proposition~\ref{path}]
+The lower bound follows from Proposition~\ref{lower} and $S\le B^2$.
+For the upper bound return to \eqref{output} with both exterior edges
+included. On intervals of length a multiple of $n$, partition the sites
+into consecutive blocks of length $n$. First use the internal edges
+of each block. This gives a product of the positive laws \eqref{mass},
+each of total mass one. Adding the remaining edges convolves it with
+a probability. The signed products are consistent under restriction
+because unused factors have total mass one. By taking marginals, all
+interval laws are therefore probabilities.
+
+The Kolmogorov extension theorem now gives a stationary sign-symmetric
+sequence $X$, since the original formulas are translation invariant
+and symmetric. Separated finite sets at distance greater than one use
+disjoint site and edge factors, even if the sets interlace. Hence their
+laws factor, and the cylinder criterion gives independence of the full
+restrictions to arbitrary such sets.
+
+All second moments are finite even in total variation. In a sum over
+$m$ sites the internal edges telescope, and symmetry gives
+\[
+ \Var\Big(\sum_{i=1}^m X_i\Big)
+ =m\sum_x x^2q(x)+2\sum_y y^2p(y).
+\]
+Thus $\rate(X)\asymp 1/n$ since $\eta T^2=1/n$, and
+$S\asymp L^2/N$. Indeed $\log\cosh u\asymp\min(u^2,|u|)$, so the
+normalizer for $p$ is comparable to $L/\sqrt N$ and its second
+moment to $L^2/N$ by Gaussian and exponential comparison, using
+$L/\sqrt N\le y\le 2L/\sqrt N$ for the lower bounds.
+
+Clip each coordinate symmetrically at the least $B_n\in\Lambda$
+above $100L$. To bound the cost put $\lambda=N/(2L)$. From
+$\cosh u\ge e^{|u|}/2$ and the normalizer estimate we have
+$\sum_y p(y)e^{\lambda |y|}\le C2^N$. Also
+$\sum_x |q(x)|e^{\lambda |x|}\le C R$ by the exponential bounds.
+Taking absolute masses in the one-site formula gives
+\[
+ \E e^{\lambda|X_0|}\le C R\,4^N,\qquad
+ \E[X_0^2\mathbf1_{\{|X_0|>B_n\}}]\le C L^2 R\,4^N e^{-25N}.
+\]
+The second inequality uses $t^2\le C\lambda^{-2}e^{\lambda |t|/2}$.
+By Cauchy--Schwarz the one-site second moment and the adjacent product
+expectation each change by at most
+$C L^2\sqrt R\,e^{-(25-\log4)N/2}=o(1/n)$. Symmetry, centering, the lattice
+and one-dependence survive clipping.
+
+The resulting bound on absolute values is $B_n\asymp\sqrt n(\log n)^2$.
+Take the largest even $n$ with $B_n\le B$. Then $B<B_{n+2}$ gives
+$1/n=O((\log B)^4/B^2)$ and $S\asymp B^2/\log B$.
+For the marginal budget use the largest even
+$n\le cV_*/(\log V_*)^3$ for a sufficiently small absolute $c$, since
+$S\asymp n(\log n)^3$ after clipping.
+\end{proof}
+
+In particular any prescribed positive rate can be attained exactly
+with bounded values. Start below it and add independent identically
+distributed centered integer noise, independent of the sequence, with
+variance equal to the difference. A symmetric law on $\{0,\pm k\}$
+suffices for large enough $k$.
+
+\section{A signed step with stable Fourier products}\label{fourier}
+
+We construct the signed step by specifying its Fourier series.
+To see the design, suppose we want the sum of $n$ such steps to
+have a particular nonnegative distribution on $\Z$. We might try
+the $n$th root of its characteristic function. We smooth the logarithm
+before taking this root, and multiply by a factor that changes sign
+under translation by $2\pi$ to put the individual steps in $\Lambda$.
+The target function vanishes near the ends of the period, where
+this last factor changes rapidly. We need the approximation to tolerate
+both real frequency shifts and exponential tilts of the steps.
+
+\begin{lemma}\label{symbol}
+There is a symmetric real signed mass $A$ of total one on $\Lambda$,
+with $|A(x)|\le C e^{-|x|/R}$ and $\sum x^2A(x)\asymp 1/n$, such that
+$G(z)=\sum_{x\in\Lambda} A(x)e^{\ii zx}$ satisfies
+\begin{equation}\label{bounds}
+ |G(z)|\le e^{C/n}\quad (|\Im z|\le 1/R),\qquad
+ |G(z)-1|\le C|z|^2/n\quad (|\Im z|\le 1/R,\ |\Re z|\le 1/2).
+\end{equation}
+For arbitrary real $|\lambda_i|,|\theta_i|\le1/R$ and $s\in\Z$,
+\begin{equation}\label{coefficient}
+ \Re\left(\frac1{2\pi}\int_{-\pi}^{\pi} e^{-\ii ts}
+         \prod_{i=1}^n G(t+\lambda_i-\ii\theta_i)\,dt\right)
+ \ge -C R^{-8}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{The target.}
+Take 24 independent differences, each of two independent draws from
+the density proportional to $e^u$ on $[0,1/24]$. Let $F$ be the density
+of their sum, rescaled in height to have $F(0)=1$. Its inverse Fourier
+transform on the real line is
+\begin{equation}\label{target}
+ h(s)=\frac1{2\pi}\int_\R e^{-\ii ts}F(t)\,dt
+ =c_0\left|\frac{e^{(1-\ii s)/24}-1}{1-\ii s}\right|^{48}
+ \asymp (1+|s|)^{-48}
+\end{equation}
+by direct integration, since the numerator has modulus at least
+$e^{1/24}-1$. Consequently $0\le F\le1$, $F''(0)<0$ and $F$ is
+$C^{46}$ by Fourier inversion. It is positive on $(-1,1)$ and zero
+outside $[-1,1]$. At distance $d<1/24$ inside either endpoint it equals
+$d^{47}$ times a smooth factor positive up to $d=0$. Indeed the 48
+nonnegative distances of the summands from their respective extremes
+sum to $d$. Scaling the first 47 distances by $d$ leaves an integral of
+a smooth positive function over a fixed simplex.
+
+\emph{The smoothed logarithm.}
+Extend $F$ from $[-\pi,\pi]$ periodically and set
+\[
+ \begin{gathered}
+ D(t)=\log(F(t)+R^{-8}),\qquad
+ \rho(t)=(F(t)+R^{-8})^{1/47},\\
+ U(z)=\int_\R \frac{R}{\sqrt{2\pi}}e^{-R^2(z-u)^2/2}D(u)\,du .
+ \end{gathered}
+\]
+Thus $U$ is even, entire and periodic. The endpoint description gives
+$|F^{(j)}|\le C_j\rho^{47-j}$ for $0\le j\le45$. Hence $\rho$ is
+uniformly Lipschitz and $|D^{(j)}|\le C_j\rho^{-j}$ for $1\le j\le45$.
+For $0\le j\le44$ and $|\lambda|,|\theta|\le1/R$ we have
+\begin{equation}\label{jets}
+ |U^{(j)}(t+\lambda-\ii\theta)-D^{(j)}(t)|
+ \le C_j/(R\rho(t)^{j+1}).
+\end{equation}
+Move the derivatives onto $D$ by integration by parts. The shifted
+Gaussian has integral one by contour translation, and modulus at most
+$e^{1/2}$ times the real Gaussian centered at $t+\lambda$. On
+$|u-t|\le c\rho(t)$ for small enough $c$, use the mean value theorem,
+comparability of $\rho(u)$ and $\rho(t)$ throughout this interval, and
+the first absolute moment about $t$ of order $1/R$. Outside, the
+Gaussian tail beats every inverse power of $R$ since
+$R\rho(t)\ge R^{39/47}$. The global bounds on the derivatives grow
+at most polynomially in $R$ and $D=O(\log R)$.
+
+\emph{Putting the step on the right lattice.}
+Define
+\begin{equation}\label{formulaG}
+ G(z)=J(z)\exp\big((U(z)-U(0))/n\big),\qquad
+ J(z)=\frac{\tanh(R\cos(z/2))}{\tanh R}.
+\end{equation}
+For $|\Im z|\le1/R$ we have
+$|\Im(R\cos(z/2))|\le R\sinh(1/(2R))<\pi/4$.
+When the imaginary part of the argument lies in $[-\pi/4,\pi/4]$,
+the hyperbolic tangent has modulus at most one by comparison of
+the squared moduli of the hyperbolic sine and cosine. Thus $|J|\le1+O(e^{-2R})$ and
+$J=1+O(e^{-R})$ for $|\Re z|\le1+1/R$ in the strip, since there $\Re(R\cos(z/2))\ge0.8R$.
+By \eqref{jets},
+$\Re U\le C$ and $U(0)=O(R^{-1})$. This proves the global bound in
+\eqref{bounds}. For $|\Re z|\le1/2$ the first two derivatives of $U$
+are bounded and those of $J$ are $O(R^2 e^{-R})$ by differentiation.
+Hence $G''=O(1/n)$ there. Integrate from $G(0)=1$, $G'(0)=0$ to
+obtain the local bound.
+
+Since $G(z+2\pi)=-G(z)$, set
+\[
+ A(x)=\frac1{2\pi}\int_{-\pi}^{\pi}G(t)e^{-\ii tx}\,dt,\qquad x\in\Lambda .
+\]
+The integrand is periodic. Shifting the contour by $-\ii\sgn(x)/R$
+gives the claimed exponential bound. For each fixed $n$ the strip can
+be widened slightly by strictness of the $\pi/4$ bound. Thus the series
+converges absolutely even on the original closed strip and represents
+$G$ there by Fourier uniqueness on the real line and analytic continuation.
+Reality, symmetry and total mass follow from the formula for $G$.
+Finally \eqref{jets} gives $U''(0)=F''(0)/(1+R^{-8})+O(R^{-1})$,
+so $\sum x^2A(x)=-G''(0)=(-F''(0)+o(1))/n$.
+
+\emph{Shifted products.}
+Write
+\[
+ E(t)=n^{-1}\sum_{i=1}^n U(t+\lambda_i-\ii\theta_i)-U(0)-D(t).
+\]
+The bound on the right of \eqref{jets} holds also for $E^{(j)}$
+and $(e^E-1)^{(j)}$. Indeed $E=o(1)$, and in the chain rule a product
+of $k\ge1$ derivatives of $E$ of total order $j$ costs at most
+$C_j\rho^{-j}(R\rho)^{-k}$ with $R\rho\to\infty$ uniformly. On $[-\pi,\pi]$ we have
+\[
+ \prod_{i=1}^n G(t+\lambda_i-\ii\theta_i)
+ = F(t)+F(t)(e^{E(t)}-1)+O(R^{-8}).
+\]
+Indeed the $J$ factors have bounded product everywhere and product
+$1+O(ne^{-R})$ on the support of $F$ in this period. For $0\le j\le44$
+the middle term has $j$th derivative bounded by
+$C_j R^{-1}\rho^{46-j}\le C'_j/R$. It vanishes near $\pm\pi$.
+Integrating by parts, the complex coefficient in \eqref{coefficient}
+therefore differs from $h(s)$ by at most
+\[
+ C R^{-1}(1+|s|)^{-44}+C R^{-8}.
+\]
+The first term is $o(h(s))$ for $|s|\le R^{1/6}$ by \eqref{target},
+and $O(R^{-8})$ beyond. Taking real parts proves the lemma.
+\end{proof}
+
+\section{Pieces with small cumulative scores}\label{pieces}
+
+Fix the output in \eqref{mass}. Refer to $P_j$ as the height at
+slot $j$, so step $j$ connects slots $j-1$ and $j$. Put
+\[
+ p_j(h)=p(z_j-h)\quad(1\le j<n),\qquad p_0=p_n=1,\qquad
+ a_j(h)=(\log p_j)'(h).
+\]
+The score $a_j(h)$ is the first-order change in the log likelihood
+at slot $j$ when we raise the height from $h$.
+
+Consider a piece of $\ell\le n$ consecutive $A$ steps starting at
+height $h$, read in either direction. A reversed step uses the negative
+increment, also of mass $A$ by symmetry. Let $j_1,\ldots,j_\ell$ be
+the arrival slots in traversal order. Denote the increments in that order by $r_i$,
+and put $u_k=r_1+\cdots+r_k$ for the relative positions.
+Call the piece \emph{controlled} if
+\begin{equation}\label{controlled}
+ \max_{r\le\ell}\left|\sum_{k=1}^r a_{j_k}(h)\right|\le 2\tau .
+\end{equation}
+The normalized signed mass at displacement $d$ is
+\begin{equation}\label{kernel}
+ K(d)=\sum_{u_\ell=d}\prod_{i=1}^{\ell}A(r_i)
+                   \prod_{k=1}^{\ell}\frac{p_{j_k}(h+u_k)}{p_{j_k}(h)} .
+\end{equation}
+An empty piece has unit mass at zero. Put
+\[
+ \theta_i=\sum_{k=i}^\ell a_{j_k}(h),\qquad
+ W_k(u)=\frac{p_{j_k}(h+u)}{p_{j_k}(h)}e^{-a_{j_k}(h)u}.
+\]
+The identity $\sum_k a_{j_k}(h)u_k=\sum_i\theta_i r_i$ lets us
+replace the step masses in \eqref{kernel} by $A(r_i)e^{\theta_i r_i}$
+and the ratios by $W_k(u_k)$. Now $|\theta_i|\le4\tau$
+on a controlled piece by subtraction of two prefix sums, and
+$0<W_k\le1$ by concavity. We use only
+bounded products of convolution operators, retaining cancellation
+within each endpoint sum.
+
+\begin{lemma}\label{quadratic}
+For a controlled piece let $K_Q$ be the kernel after these tilts
+with $W_k(u)$ replaced by
+\[
+ Q_k(u)=e^{-\kappa_k u^2/2},\qquad
+ \kappa_k=-(\log p_{j_k})''(h)\in[0,N/L^2].
+\]
+Uniformly in the output, start and endpoint,
+\begin{align}
+ |K(d)|+|K_Q(d)|&\le C e^{-|d|/(2R)}, \label{tail}\\
+ |K(d)-K_Q(d)|&\le C\ell N R^4 L^{-3} e^{-|d|/(4R)}. \label{replace}
+\end{align}
+\end{lemma}
+\begin{proof}
+On $\ell^2(\tfrac12\Z)$ convolution by $A(x)e^{\theta x}$ has norm at
+most $\sup_t |G(t-\ii\theta)|$ by Plancherel. For $|\theta|\le1/R$,
+multiplying up to $n$ such bounds gives at most $e^C$ by
+\eqref{bounds}. Multiplication by $W_k$ or $Q_k$ is a contraction.
+Add $\sgn(d)/(2R)$ to every tilt. This multiplies the endpoint entry
+by $e^{|d|/(2R)}$, giving \eqref{tail} by the norm bound.
+
+For \eqref{replace} first add just $\sgn(d)/(4R)$ to all tilts.
+Telescope the diagonal replacements. At the changed slot, just after convolution and before the diagonal
+factor, the incoming entry at $u$ is bounded by $C e^{-|u|/(2R)}$ by another tilt up to
+this slot, since $4\tau+1/(4R)+1/(2R)<1/R$. The outgoing entry to
+$d$ is bounded by $C$. By \eqref{curv}, Taylor's theorem for the log
+and the Lipschitz bound one for the exponential on the negative axis,
+\[
+ |W_k(u)-Q_k(u)|\le C N |u|^3/L^3\qquad (u\in\R).
+\]
+Sum over $u\in\tfrac12\Z$ using $\sum |u|^3 e^{-|u|/(2R)}=O(R^4)$,
+then over the changed slots, and undo the first tilt. This estimate
+takes absolute values only after summing each incoming and outgoing
+part of the path.
+\end{proof}
+
+Represent each $Q_k(u)$ by $\E e^{\ii\xi_k u}$ with independent
+centered normals $\xi_k$ of variances $\kappa_k$, allowing zero
+variance. The resulting frequency shift of step $i$ is the suffix
+sum $\lambda_i=\sum_{k=i}^\ell \xi_k$. Its variance is at most
+$nN/L^2=N/T^2$. Even after adding or subtracting one further independent
+normal of variance $T^{-2}$ to each shift, possibly the same normal
+for all steps, the probability that any of at most $n$ shifts exceeds
+$1/R$ in modulus is at most
+\begin{equation}\label{exception}
+ 2n\exp\left(-\frac{T^2}{2R^2(N+1)}\right)=O(n^{-100}).
+\end{equation}
+All Fourier expansions below can be integrated term by term for
+fixed $n$ since the tilted step series converge absolutely.
+
+There are two ways to end a piece. When no broad step occurs the
+total is fixed, and we need only bound the possible negative mass.
+When a broad step absorbs the displacement, even a very short run
+must give a relative error small enough to multiply over all runs.
+
+\newpage
+\begin{lemma}\label{fixed}
+If the whole forward path from zero is controlled, then
+$K(s)\ge -C R^{-8}e^{-|s|/(4R)}$.
+\end{lemma}
+\begin{proof}
+Add $\beta=\sgn(s)/(4R)$ to the tilts. Both the sum of the $n$ steps
+and $s$ are integers since $n$ is even. Fourier inversion gives
+\[
+ e^{\beta s}K_Q(s)
+ =\E\left[\frac1{2\pi}\int_{-\pi}^{\pi} e^{-\ii ts}
+ \prod_{i=1}^n G(t+\lambda_i-\ii(\theta_i+\beta))\,dt\right].
+\]
+Use \eqref{coefficient} for the real part outside the exceptional event
+\eqref{exception}, and the uniform product bound on that event.
+Since $n N R^4/L^3=o(R^{-8})$, \eqref{replace} gives the claim.
+\end{proof}
+
+\begin{lemma}\label{broad}
+For one or two controlled pieces of combined length $\ell\le n$, either
+choice of signs and any real $w$,
+\begin{equation}\label{broadtest}
+ \sum_{d,e} K_1(d)K_2(e)\frac{b(w\pm d\pm e)}{b(w)}
+ =1+O\left(\frac{\ell}{nR^2}+\frac{\ell N R^6}{L^3}+n^{-50}\right).
+\end{equation}
+Use an empty second piece in the one-piece case. Two empty pieces give
+one exactly. The absolute errors sum to $o(1)$ over any family of
+tests of total length at most $n$.
+\end{lemma}
+\begin{proof}
+Write $y=\pm d\pm e$. The ratio is at most $e^{(|d|+|e|)/T}$ by
+\eqref{jump}. Thus replacing both kernels by their quadratic versions
+costs $O(\ell N R^6/L^3)$ by \eqref{tail}--\eqref{replace}, since
+each endpoint sum of a remaining exponential costs $O(R)$.
+
+The point of the Gaussian mixture in \eqref{laws} is the identity
+\begin{equation}\label{mixture}
+ \frac{b(w+y)}{b(w)}
+ =\E\exp\left(\frac{U y}{T}-\frac{y^2}{2T^2}\right),
+\end{equation}
+where $U$ has density proportional to $e^{-|u+w/T|-u^2/2}$.
+This follows by setting $a=u+w/T$. The normalized density is at most
+$C e^{|u|-u^2/2}$ uniformly in $w$, by factoring out $e^{-|w|/T}$.
+Discard $|U|>T/(4R)$ at cost $O(n^{-50})$ in the test. Indeed for
+$|d|+|e|\le T$ bound the integrand by $e^{|U|}$ and use the Gaussian
+tail and \eqref{tail}. For $|d|+|e|>T$ bound the discarded expectation
+by the entire ratio, since the integrand is positive. The resulting
+sum is $O(R^2 e^{-T/(4R)})$.
+
+Only after integrating out this exceptional part do we use the
+strip estimate for $G$. For a retained value of $U$, add $\pm U/T$ to the tilts on each
+piece with its chosen sign. Represent $e^{-y^2/(2T^2)}$ by one further independent normal
+of variance $T^{-2}$ shared by both pieces with the same respective
+signs as in $y$. Now the endpoints are free, so summing the steps yields an expectation of a product of
+$\ell$ symbols $G$, with no inversion integral. The imaginary shifts
+are at most $4\tau+1/(4R)<1/R$ in modulus. Off the exceptional event
+the real shifts are at most $1/R$ in modulus, and the product differs
+from one by $O(\ell/(nR^2))$ by \eqref{bounds} and telescoping.
+On the exceptional event the product is bounded. Averaging proves
+\eqref{broadtest}, since the discarded probability is also $O(n^{-50})$.
+Finally $R^{-2}+n N R^6/L^3+n^{-49}=o(1)$, as required.
+\end{proof}
+
+\newpage
+\section{Which heights to hold fixed}\label{records}
+
+Expand the product of $q$'s in \eqref{mass} by the set $J$ of broad
+steps, those carrying $b$. We shall compare the terms with positive
+weights obtained by replacing runs of $A$ steps by constant levels.
+The comparison levels may be off the path lattice. All actual paths
+remain on it.
+
+\subsection{Records and their weights}
+
+For $J=\{j_1<\dots<j_m\}\ne\varnothing$ put $j_0=0$.
+A \emph{record} specifies $J$ and the actual heights
+$P_{j_i}=h_i\in\Z+j_i/2$ for $1\le i<m$. Put $h_0=0$ and $h_m=s$.
+The latter is the height at slot $n$. We leave $P_{j_m}$ free if
+$j_m<n$. Read the runs of $A$ steps as follows.
+\begin{center}
+\begin{tabular}{lll}
+Run & Arrival slots in order & Start level\\ \hline
+Forward, $1\le i\le m$ & $j_{i-1}+1,\ldots,j_i-1$ & $h_{i-1}$\\
+Reverse & $n-1,n-2,\ldots,j_m$ & $s$
+\end{tabular}
+\end{center}
+An empty range gives an empty run. Together with the fixed slots
+$j_i$ for $0<i<m$, these arrivals count each interior likelihood once.
+In particular, when $j_m<n$ the likelihood at $j_m$ is the last one
+in the reverse run.
+
+Write $f_i=P_{j_i-1}-h_{i-1}$ and $e=P_{j_m}-s$ for the displacements.
+Then the broad increments are exactly
+\begin{equation}\label{increments}
+ c_i=h_i-h_{i-1}-f_i+\mathbf1_{\{i=m\}}e .
+\end{equation}
+The plus sign comes from reading the last run backwards. For example,
+with $n=10$ and $J=\{3,4,7\}$ the forward arrivals are $(1,2)$, the
+empty list and $(5,6)$, and the reverse arrivals are $(9,8,7)$.
+Step 7 goes from $h_2+f_3$ to $s+e$.
+
+Every choice of the steps in the runs determines exactly one path in
+this record via \eqref{increments}. In fact each visited slot $j$ has
+height in $\Z+j/2$ in either direction. On the reverse run this uses
+$s+(n-j)/2\equiv j/2\pmod{1}$. Thus the resulting broad increments
+lie in $\Lambda$. Conversely every path in this record is obtained
+in this way.
+
+The \emph{baseline} assigns $H_j=h_i$ on $j_i\le j<j_{i+1}$
+for $0\le i<m$, and $H_j=s$ for $j_m\le j\le n$. Its weight is
+\begin{equation}\label{baseline}
+ W=\eta^m(1-\eta)^{n-m}\prod_{i=1}^m b(h_i-h_{i-1})
+                       \prod_{j=1}^{n-1}p_j(H_j).
+\end{equation}
+Let $Z$ sum these weights over all nonempty records, keeping different
+labels even when the weights coincide. We have $0<Z<\infty$.
+For fixed $J$ bound the last $b$ and all likelihoods by their suprema,
+and sum the remaining $b$ factors backwards using \eqref{jump} on
+translates of $\Z$. The actual expansion is absolutely summable for
+fixed $n$ by finite total variation.
+
+There is also one empty record $J=\varnothing$, with a single forward
+run from zero, arrivals $1,\ldots,n$ and prescribed displacement $s$.
+It has no term in $Z$.
+
+\subsection{Records with small scores}
+
+A run is \emph{good} if its prefix score sums at its start have modulus
+strictly below $\tau$. A record is good if all runs are good. Call the
+other runs and records \emph{bad}.
+
+In a good nonempty record divide the contribution by $W$. For each $i<m$ sum
+the forward kernel against $b(c_i)/b(h_i-h_{i-1})$. At $i=m$ sum
+the last forward and the reverse kernels together against this ratio,
+since $c_m=s-h_{m-1}-f_m+e$. This gives exactly a product of tests
+\eqref{broadtest}. The absolute errors sum to $o(1)$ by Lemma~\ref{broad},
+so the contribution before division is $(1+o(1))W$ uniformly.
+
+If the empty record is good, its contribution is $M_0 K(s)$ where
+\[
+ M_0=(1-\eta)^n\prod_{j=1}^{n-1}p_j(0).
+\]
+By Lemma~\ref{fixed} its negative part is at most
+$C M_0 R^{-8}e^{-|s|/(4R)}$. We compare with \emph{all} $n$
+singleton baselines $J=\{i\}$. Each uses the level $s$ for $j\ge i$,
+so the corresponding weight $W_{\{i\}}$ satisfies
+\[
+ \frac{W_{\{i\}}}{M_0}=\frac{\eta}{1-\eta}\, b(s)
+ \prod_{j=i}^{n-1}\frac{p_j(s)}{p_j(0)} .
+\]
+The score sum at zero over any such suffix has modulus at most
+$2\tau$ by goodness. Taylor's inequality from \eqref{curv} gives
+\begin{equation}\label{single}
+ \frac{Z}{M_0}\ge c\,\frac{n\eta}{T}
+ \exp\left(-\frac{|s|}{T}-2\tau|s|-\frac{nN s^2}{2L^2}\right).
+\end{equation}
+For $|s|\le T$ the combined cost in the exponent is at most
+$|s|/(8R)$ by \eqref{parameters}. Since $n\eta/T=T^{-3}$, the
+negative part relative to $Z$ is $O(T^3/R^8)=o(1)$. For $|s|>T$
+use just $J=\{n\}$, which gives $Z/M_0\ge c(\eta/T)e^{-|s|/T}$.
+Now the relative cost is at most $C n T^3 e^{-T/(5R)}=o(1)$.
+Here we used only weights in $Z$. We still have to account for the
+possibility that some of those records are bad.
+
+\section{Paying for large scores}\label{charge}
+
+We prove two estimates simultaneously. The total weight of bad
+nonempty baselines is $o(Z)$, and the actual contribution of bad
+records, including the empty record if bad, is $o(Z)$ in absolute
+value. We will group the signed sums before estimating their moduli.
+
+\subsection{Cutting a bad run}
+
+Start at the fixed end of the run and use its traversal direction.
+The following rule partitions the run into pieces.
+\begin{enumerate}
+\item From the current height $u$, accumulate the scores $a_j(u)$
+of the remaining arrivals. End the piece at the first arrival for
+which the sum has modulus at least $\tau$. Call this piece active.
+If there is no such arrival, take the rest as one inactive piece.
+\item Record the actual displacement $d$ of this piece, summing over
+its internal paths with that displacement. If slots remain, restart
+at $u+d$ and repeat.
+\end{enumerate}
+The interval and flag of each piece are decided before any of its
+steps are chosen. Thus specifying the successive displacements leaves
+exactly the endpoint sums in \eqref{kernel}, with no extra restrictions
+on the internal paths. For the empty record require that the
+displacements sum to $s$. For the estimate of bad baseline weights
+alone follow the rule with every $d=0$, a comparison convention
+regardless of the cosets.
+
+Each piece is controlled since one score has modulus at most
+$N/L<\tau$. Each bad run has at least one active piece and at most
+one inactive tail. Write $k$ for the total number of active pieces,
+$t$ for all pieces in bad runs and $U=\sum |d|$. Then
+$1\le k\le t\le2k$.
+
+For a fixed list of displacements let $W_*$ include the original
+mixing factors, the likelihoods at all fixed slots and, at each
+arrival, the likelihood at the start of its piece or uncut good run.
+Include also the original broad factors $b(c_i^*)$, where $c_i^*$
+is \eqref{increments} with the recorded displacements summed along
+bad runs and displacements of good runs set to zero. When $J$ is
+empty there are no such factors. For the baseline procedure
+$W_*=W$.
+
+In the actual group divide by $W_*$. This leaves the cut kernels at
+their specified displacements and a product of tests for the good runs.
+At the last broad step, if just one incident run was cut, its displacement
+is already included in the offset for the other. If both were cut there
+is no test there. By Lemma~\ref{broad} the product of the tests is
+$1+o(1)$ uniformly in these offsets. Thus by \eqref{tail} the modulus
+of the group is at most
+\begin{equation}\label{group}
+ C^{t+1} W_* e^{-U/(2R)} .
+\end{equation}
+This bound also covers the baseline procedure with $U=0$.
+
+\subsection{Building a more likely record}
+
+Keep the old broad steps. In each bad run insert a broad step at the
+first step of every piece in traversal order. Thus for arrival slots
+$[l,r]$ in numerical order we insert step $l$ going forward and
+step $r+1$ going backwards. If $J$ was empty insert step $n$ too,
+counting it only once. There are $q'\le t+1\le3k$ inserted steps.
+
+Keep the fixed starts, slots 0 and $n$, and the levels on good runs.
+For each cut piece with start $u$ assign all its arrival slots other
+than $n$ a common level. Write $A_*$ for the sum of its scores at $u$.
+On an active piece take $u+T\sgn(A_*)$, and on an inactive piece take $u$.
+Round this level once to the nearest point of $\Z+l/2$, using the
+leftmost slot $l$ of the interval and a fixed tie rule.
+
+To check that this gives a baseline of the form \eqref{baseline},
+observe that each such arrival interval is now exactly one level
+between broad steps. In the reverse run its right boundary step is
+the insertion just made. Its left boundary step is the next insertion
+in traversal order or the old last broad step. In particular if the
+reverse run is cut, step $n$ becomes broad, slot $n$ alone retains
+$s$, and the old last broad step begins a new internal level. Every
+old nonfinal broad step still starts its old level, even when that
+level shrinks to one slot. For an originally empty record the final
+arrival $n$ cannot be a first crossing since $a_n=0$. Its inactive
+tail may consist of that slot alone. Then no internal level is needed
+for this tail. Omitting slot $n$ from the rounding changes no likelihood.
+Write $W'$ for the resulting nonempty baseline weight.
+
+\subsection{Likelihood gain and jump lengths}
+
+On a piece of length $\ell$ denote the new level by $u+\epsilon$,
+taking $\epsilon=0$ if the level disappears. Then
+$|\epsilon|\le T+1$, or $|\epsilon|\le1$ if inactive. The log
+likelihood gain over the start likelihoods is at least
+$\epsilon A_*-\ell N\epsilon^2/(2L^2)$ by \eqref{curv}. The total
+gain is therefore at least
+\begin{equation}\label{gain}
+ k(T-1)\tau-2k\tau-\frac{nN(T+1)^2}{2L^2}
+ \ \ge\ 900 k N,
+\end{equation}
+since $T\tau=1000N$ and the curvature term is $(1+o(1))N/2$.
+
+Let $I$ be the inserted set and $c'_j$ the jump in the new baseline
+at broad step $j$. We claim
+\begin{equation}\label{length}
+ \sum_{j\in I}|c'_j|+\sum_{i=1}^m |c'_{j_i}-c_i^*|
+ \le U+2t(T+1).
+\end{equation}
+In a run cut into $r$ pieces, write the successive heights as
+$u_0,\ldots,u_r$ and the new levels as $y_i=u_{i-1}+\epsilon_i$.
+The broken line $u_0,y_1,\ldots,y_r,u_r$ has length at most
+$\sum_i |u_i-u_{i-1}|+2\sum_i|\epsilon_i|$, by inserting intermediate
+heights. The first $r$ segments pay
+for insertions and the last pays the change on this side of the
+old broad step. Use the triangle inequality if both sides change.
+The same reasoning works backwards. For the originally empty record
+the last segment pays for closing at $s=u_r$. If the last level
+disappears, shortcut it by the triangle inequality.
+
+For old jumps use the Lipschitz bound on $\log b$ in \eqref{jump}, which
+controls the \emph{ratio} even for arbitrarily large jumps. For new
+ones use the lower bound there and include the mixing cost.
+By \eqref{gain}--\eqref{length}, the bound \eqref{group} divided by
+$W'$ is at most
+\[
+ C^{t+1} n^{-900k}\left(\frac{C T}{\eta}\right)^{q'}
+ \exp\left(\frac{2t(T+1)}{T}-U\Big(\frac1{2R}-\frac1T\Big)\right)
+ \le n^{-800k} e^{-U/(3R)} ,
+\]
+where $T/\eta=nT^3$. Indeed $q'\le3k$, $t\le2k$ and
+$(T+1)/T\le2$, so the prefactors and the first exponential cost at
+most $n^{100k}$ for large $n$. We retain the displacement decay
+because the signed steps have unbounded support.
+
+\subsection{Counting the sources of a record}
+
+Fix the image record, $k$, and the procedure (actual groups or
+baselines). To recover a source it suffices to specify $I$ and the
+ordered displacements, reading forward runs in order and the reverse
+run last. Remove $I$ to find $J$. Read the old $h_i$ for $i<m$ at
+their unchanged slots $j_i$, and use $s$ for the final level. The
+empty case is recognized by removal of all broad steps. Now replay
+the run tests and cuts from the old starts with the supplied displacements.
+This recovers the group without undoing any rounding.
+
+Pad the two lists to lengths $3k$ and $2k$ with end markers. Summing
+the residual exponential over half-grid displacements costs at most
+$(1+C R)^{2k}$, since a padded slot contributes at most
+\[
+ 1+\sum_{d\in\frac12\Z}e^{-|d|/(3R)}
+ =2+\frac{2}{e^{1/(6R)}-1}\le2+12R.
+\]
+Thus the total charge to any image in either procedure
+is bounded by
+\[
+ W'\sum_{k\ge1} n^{-800k}(n+1)^{3k}(1+C R)^{2k}=o(W').
+\]
+Images may themselves be bad. We sum over all labelled images in
+$Z$ just once, proving both estimates.
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{path}]
+The good nonempty records have baseline weight $Z-o(Z)$ and contribute
+$(1+o(1))(Z-o(Z))$ by Section~\ref{records}. A good empty record
+costs at most $o(Z)$ in negative mass by \eqref{single} and its tail
+case. The sum of the moduli of the bad groups is $o(Z)$. Therefore
+$M(x)\ge(1-o(1))Z>0$ uniformly for every output $x$.
+\end{proof}
+
+\paragraph{Scope and credits.}
+The logarithmic losses leave open whether $m(B)=O(B^{-2})$.
+The result concerns scalar sequences and gives no construction of
+a planar matching. Sinity directed the research. OpenAI Codex
+contributed to the construction, proofs, checks and writing.
+The arguments are written proofs throughout, with no claim of
+formal verification.
+
+\begin{thebibliography}{1}
+\bibitem{Ganz}
+David Ganz, \emph{Finitely dependent nets in every dimension},
+version 1, \S11, Lemma 11.2,
+\url{https://hexagonmath.org/pdf/2612.08166v1}.
+\end{thebibliography}
+\end{document}
