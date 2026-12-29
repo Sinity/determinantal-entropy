@@ -1921,30 +1921,44 @@ $w_i=1/k$. This common exponent is sharp.
 \end{lemma}
 
 \begin{proof}
-For an increasing test on bits write $F$ for its expectation under
-independent bits as a function of their biases. It is the multilinear
-extension of the test. Put
-\[
-                        H(x)=F\big((x_i^{w_i})_i\big).
-\]
-Start with $X_i=\ind_{A_i}$ and average each $X_i$ over one block
-at a time. The resulting variables remain increasing in the remaining
-blocks and acquire no new inputs. We will show that $\E H(X)$
-can only increase. This proves \eqref{D}, since powers fix bits and
-the final vector is the vector of the original marginal probabilities.
+Let $F$ give the expectation of an increasing test under independent
+bits as a function of their biases. Put $H(x)=F((x_i^{w_i})_i)$.
+Starting with $X_i=\ind_{A_i}$, average the vector over the finitely
+many blocks read, one at a time. This preserves monotonicity and adds
+no inputs. It suffices to show that $\E H(X)$ never decreases, since
+powers fix bits and we end with the event probabilities.
 
-Fix the other blocks. Only coordinates in the reader set $I$ can vary.
-Their vector $X$ is associated since these coordinates are increasing
-functions of a single block with unchanged law. Freeze the other
-arguments in $H$ and their corresponding biases in $F$. It suffices
-to prove
+Fix the other blocks. By independence the current block keeps its law.
+Only its readers $I$ can vary, and their vector is associated by
+monotonicity. Averaging the other bits at their fixed biases leaves
+an increasing test on $I$. So, restricting $X,F,H$ to $I$, we need
 \begin{equation}\label{clip}
                           \E H(X)\le H(\E X)
 \end{equation}
-for an associated vector in $[0,1]^I$ when $\sum_{i\in I}w_i\le1$.
-Rounding each coordinate up into $\{1/n,\ldots,1\}$ preserves
-association. By continuity we can work with finite-valued, strictly
-positive coordinates.
+for associated $X$ in $[0,1]^I$ with $\sum_{i\in I}w_i\le1$.
+
+Round $X$ up coordinatewise to $\{1/n,2/n,\ldots,1\}$. This preserves
+association and suffices by continuity and bounded convergence.
+Keep the name $X$ for the rounded vector. Increasing tests on its
+support extend to bounded increasing measurable tests on the cube
+by taking the maximum over support points below or equal to the
+argument, using the test minimum for an empty set.
+
+Fix $\epsilon>0$. Among increasing maps $Y$ from this support into
+$[1/n,1]^I$ with $\E Y=\E X$, maximize
+$\E H(Y)-\epsilon\sum_j\E Y_j^2$. The feasible set is closed in a
+finite cube and contains $X$, so a maximizer exists by continuity.
+We show that the penalty forces it to be constant.
+
+Write $a_j=\min Y_j$, $b_j=\max Y_j$. If $Y$ varies, choose $i$ with
+$t=b_i/a_i=\max_j b_j/a_j>1$. Move just the two extreme levels
+$A=\{Y_i=a_i\}$ and $B=\{Y_i=b_i\}$ towards each other by replacing
+$Y_i$ by $Y_i+sU$, where
+\[
+ U=\ind_A/\PP(A)-\ind_B/\PP(B).
+\]
+Both masses are positive. This preserves the mean, and for small
+$s>0$ the finitely many distinct levels stay in order.
 
 For $z\in(0,1]^I$ put $P(z)=\prod_{j\in I}z_j^{w_j}$.
 Differentiating in one bias and factoring out the other biases gives
@@ -1957,48 +1971,23 @@ Differentiating in one bias and factoring out the other biases gives
 Here $\ind_S$ is the bit vector of $S$ on $I$. Thus $D_i$ is
 nonnegative and nonincreasing in every coordinate.
 
-For $t\ge1$ clip each $X_i$ to the interval $[a_i,t a_i]$,
-writing $Z_i(t)=\min(t a_i,\max(a_i,X_i))$. Choose the least
-$a_i=a_i(t)\ge0$ giving $\E Z_i(t)=\E X_i$. The clipped mean
-is continuous nondecreasing in $a_i$, from zero to at least the
-target by $a_i=1/t$. Increasing $t$ at fixed lower endpoint can
-only increase the mean, so the least admissible lower endpoint
-is nonincreasing. At fixed upper endpoint the reverse holds, so
-$t a_i(t)$ is nondecreasing. These endpoints are Lipschitz, since
-for $s<t$,
+Since $a_j\le Y_j\le t a_j$, on $A$ we have $P(Y)/Y_i\ge P(a)/a_i$
+and on $B$ we have $P(Y)/Y_i\le t^{\sum_j w_j-1}P(a)/a_i\le P(a)/a_i$.
+Thus the right derivative of $\E H(Y)$ along this move at $s=0$ satisfies
 \[
-   0\le t a_i(t)-s a_i(s)\le(t-s)a_i(s),\qquad a_i(s)\le1/s .
+ \E[\partial_i H(Y)U]\ge w_i\frac{P(a)}{a_i}\E[D_i(Y)U]\ge0 .
 \]
+The first inequality uses the sign of $U$ on each level. The second
+uses association, since $D_i(Y)$ and $U$ are both decreasing and
+$\E U=0$. The penalty adds $-2\epsilon\E[Y_iU]=2\epsilon(b_i-a_i)>0$,
+contradicting maximality. Comparing $X$ with the constant maximizer
+$\E X$ and letting $\epsilon\downarrow0$ proves \eqref{clip}.
 
-Almost everywhere in $t$, $\dot Z_i$ is nondecreasing in $X_i$
-with mean zero. From left to right its values are the nonpositive
-lower endpoint speed, zero, and the nonnegative upper speed.
-At a tie where the derivatives exist the speed is zero. There are
-only finitely many atoms to consider. Put $a=(a_i(t))_{i\in I}$.
-On $\{\dot Z_i<0\}$ we have $Z_i=a_i$, so $P(Z)/Z_i\ge P(a)/a_i$.
-On $\{\dot Z_i>0\}$ we have $Z_i=t a_i$, so
-\[
-              P(Z)/Z_i\le t^{\sum_{j\in I} w_j-1} P(a)/a_i
-                                   \le P(a)/a_i .
-\]
-Using the signs of $\dot Z_i$ and $D_i$ gives
-\[
- \frac{d}{dt}\E H(Z)
- \le \sum_{i\in I}w_i\frac{P(a)}{a_i}\,\E[\dot Z_i D_i(Z)]\le0 .
-\]
-The last inequality is association with opposite monotonicities,
-since $D_i(Z)$ is nonincreasing in $X$. At $t=1$ the vector is
-$\E X$. When $1/t$ is below every possible input value, clipping
-can only decrease the coordinates and hence, by mean preservation,
-$Z=X$ almost surely. Throughout this finite interval,
-$a_i\ge\E X_i/t$ ensures that $H(Z)$ is Lipschitz. Integration
-proves \eqref{clip}, completing the block argument.
-
-Finally let all readers of one block copy a single event on it
-of probability $p\in(0,1)$. Their intersection forces
-$p\le p^{\sum_i w_i}$, with the sum over those readers. Thus the
-weight bound is necessary for a universal comparison, and $k$ copies
-force a common exponent to be at most $1/k$.
+Finally, let all readers of one Bernoulli block copy its success
+event of probability $0<p<1$. Testing their intersection forces
+$p\le p^{\sum_i w_i}$ over those readers. Thus the budget is necessary
+for a universal bound, and $k$ copies force a common exponent at
+most $1/k$.
 \end{proof}
 
 \subsection{Cells with few unmatched vertices}
@@ -2619,10 +2608,11 @@ distinct roles in the history of the ergodic problem. None of the
 proofs here depends on the correctness of that external code.
 
 This is independent AI research by OpenAI Codex under Sinity's direction.
-The work of the AI includes original mathematical arguments, drafting,
-integration and checking of proofs. The proof of
-Lemma~\ref{lem:decouple} is included in full. We do not make a claim of
-priority for the general comparison.
+Codex developed the arguments, drafted the article and checked the proofs.
+For Lemma~\ref{lem:decouple} it derived
+the extremal proof from the derivative factorization in the
+\href{https://github.com/Sinity/determinantal-entropy/blob/483308ff4489152a195aea7c2e1890efb8eb5d34/bond-deletion/deletion.tex#L1949-L1958}{earlier version}
+and formalized the finite case. We claim no priority for the comparison.
 
 Theorems~\ref{th:lower}--\ref{th:feasible} are written mathematical results.
 The imported planar estimates are specified in Section~\ref{sec:inputs}
@@ -2630,14 +2620,13 @@ and the critical spectral input in Section~\ref{sec:lower}. The product
 and anisotropic comparisons in Section~\ref{sec:local} are separate
 consequences of the cited results.
 
-The accompanying Lean~4.37.1 supplement verifies finite Bernoulli
-versions of \eqref{project} and both inequalities in \eqref{S} under
-\eqref{V}, and the deterministic identities and bounds
-\eqref{tel1}--\eqref{tel2} on a given merger tree, with the exponential
-addition law, $1+t\le\exp(t)$ and $\exp(\log t)=t$ for $t>0$ supplied
-for the logarithmic estimate.
-The scope is limited to these components. The percolation and
-matching theorems, including the vacancy bounds, have written proofs.
+Lean~4.37.1 verifies finite Bernoulli versions of \eqref{project} and
+both bounds in \eqref{S} under \eqref{V}, and \eqref{tel1}--\eqref{tel2}
+on a given merger tree. The logarithmic estimate assumes the exponential
+addition law, $1+t\le\exp(t)$ and $\exp(\log t)=t$ for $t>0$.
+With Mathlib it verifies \eqref{D} and sharpness for finite products
+of finite preordered blocks. Rounding for general laws and the percolation
+and matching theorems remain outside the formalization.
 
 \begin{thebibliography}{99}
 \markboth{References}{}

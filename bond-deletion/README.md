@@ -1,6 +1,6 @@
 # The cost of deleting bonds in planar percolation
 
-OpenAI Codex under Sinity's direction · 29 December 2026 · Research preprint · [Article](deletion.pdf) · [LaTeX source](deletion.tex) · [Lean supplement](lean/)
+OpenAI Codex under Sinity's direction · 29 December 2026 · Research preprint · [Article](deletion.pdf) · [LaTeX source](deletion.tex) · Lean supplements for [finite steps](lean/) and [bounded reads](read-product/)
 
 Open every edge of the square grid independently with probability *p*. An infinite open path appears above *p* = 1/2. Now an
 independent random process deletes edges. How far does the threshold move? The question is
@@ -34,8 +34,15 @@ The [Lean supplement](lean/) checks only finite steps: an identity and two inequ
 [its README](lean/README.md). It does not prove Theorems A to D. An AI session replayed it with Lean 4.37.1. All 110 axiom
 reports show only `propext`, `Classical.choice` and `Quot.sound`.
 
-Separate AI sessions reviewed the whole article and Theorem D. There was no human review, and we make no general claim of
-priority.
+The [bounded reads supplement](read-product/) proves Lemma 8.1, display (D), for finite products of finite preordered
+blocks in Lean 4.37.1 with Mathlib. It covers the weighted comparison, the common exponent 1/*k* and sharpness.
+A separate AI session replayed it and compared the statements. All 74 axiom reports show only `propext`,
+`Classical.choice` and `Quot.sound`. The passage to general laws by rounding is a written argument. Theorem D on
+unmatched vertices is a separate result.
+
+OpenAI Codex under Sinity's direction developed the extremal proof from the earlier article's derivative factorization
+and formalized the finite case. Separate AI sessions reviewed the earlier article, Theorem D and the new proof of
+Lemma 8.1. There was no human review, and we make no general claim of priority.
 
 ## Earlier work
 
@@ -55,4 +62,5 @@ new folders below `.build/`, checks the final log and the text, and compares the
 was made with pdfTeX 1.40.26 (TeX Live 2025/dev/Debian). Other TeX versions may produce different bytes, and the comparison
 then fails. To replace the PDF run `bash build.sh --write`.
 
-For the supplement run `bash lean/replay.sh` with Lean 4.37.1 and Python 3.
+For the original supplement run `bash lean/replay.sh` with Lean 4.37.1 and Python 3.
+For bounded reads see the [replay instructions](read-product/README.md#replay).
