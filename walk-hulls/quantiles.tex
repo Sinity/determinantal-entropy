@@ -1,0 +1,225 @@
+\section{Variance and drift after deletion}\label{sec:quant}
+
+It remains to prove Proposition~\ref{prop:local} for $m=d$.
+From here on we work under the reduction in Section~\ref{sec:aux}
+at a high time, with the mark fixed when present. The first
+$d-1$ columns will select a hyperplane through zero. The last must
+fall near the negative cone of the others. In the plane this means
+aiming near the opposite ray. We can tolerate an error of constant
+size along the ray in normalised coordinates, but across it we can
+afford only a fixed physical distance. A weak limit at the scale of
+the whole endpoint gives little information at that thickness.
+
+A way to inspect the available spread at finer scales is to delete
+the largest steps. We use the second moment that survives to control
+a range of Fourier frequencies. When that fails in the plane we
+will need the \emph{mean} that survives the same deletion.
+
+\subsection{The cuts and the two regimes}
+
+Write
+\[
+ \widehat W=D_c W,\quad \widehat S=S D_c^{-1},\quad
+ \widehat h=\|\widehat W\|,\quad \widehat Y=D_cY .
+\]
+Thus $\|\widehat S\|\le M_c\|S\|$ and
+$1/\|\widehat S\|\le\widehat h\le h\le C/\sqrt t$. In all cases
+$t/\|\widehat S\|\to\infty$ by \eqref{eq:slow} and, for the large
+marks, the power saving \eqref{eq:power} and $M_c\le M=t^{o(1)}$.
+In particular $t\widehat h\to\infty$.
+
+All cuts use the original law, in units of $t\,d\mu$, before division
+by $\sqrt l$, even when the observation scale is $\tau=lt$. First discard $|Y|>K$. Inside
+$|Y|\le K$ delete $e^H$ units of mass in decreasing order of
+$|\widehat Y|$ for
+$0\le H\le s-C_0$. Order ties with a common independent uniform
+variable. Write $L_H$ for this inner deletion and $E_H$ for the
+nested retained events. Put
+\begin{align*}
+ R_H&=\mathop{\rm ess\,sup}_{E_H}|\widehat Y|,\qquad
+ Q_H=t\E[\widehat Y\widehat Y^\top\ind_{E_H}],\\
+ q_H&=\tr Q_H,\qquad d_H=t\E[\widehat Y\ind_{E_H}],\qquad
+ j_*=\lfloor s-C_0\rfloor .
+\end{align*}
+Here $R_H$ denotes a radius of steps and $q_H$ a trace, distinct
+from $R_n^{(m)}$ and the correction $q(s)$ in \eqref{eq:det}.
+Increase $C_0$ when necessary. We have
+\begin{equation}\label{pl:radii}
+ c t\widehat h^2\le q_H\le d,\quad
+ c\widehat h\le R_H\le C e^{-H/2},\quad
+ R_{j_*}\asymp\widehat h,\quad
+ R_i^2\le C e^{-i}q_{i-1}\quad(1\le i\le j_*).
+\end{equation}
+Indeed $t\Pr(E_H^c)\le d/K^2+e^H\le2e^H$. The core form
+\eqref{eq:core} survives, giving the lower trace bound in a top
+left singular direction of $\widehat W$, hence the radius lower
+bound. Use $g=1$ through $K$ for the upper trace bound and
+$e^H R_H^2\le d$ by the inner deletion. At $j_*$ take $C'$ with
+$\Pr(|X|>C')<e^{-C_0-1}\le e^{j_*}/t$. Finally the additional
+deletion between $i-1$ and $i$ gives
+$(1-e^{-1})e^i R_i^2\le q_{i-1}$.
+
+We distinguish two regimes. Set $\delta_*=10^{-5}$. This small
+parameter controls the frequency and angular tests. The allowance
+in \eqref{eq:tvslope} remains $a_*=1/4$.
+\begin{itemize}
+\item In the \emph{regular case}, meaning $d\ge3$ or
+the separate route for Theorem~\ref{thm:proj}(2), we show
+\begin{equation}\label{eq:regular}
+ q_H\ge c e^{-.99H}.
+\end{equation}
+In part (2) there are no large marks under consideration, so this
+already follows from $h\asymp t^{-1/2}$ and \eqref{pl:radii}.
+\item For $d=2$ under \eqref{eq:power}, call $H$ bad if
+$H\ge H_*$ and $q_H<e^{-(1-\delta_*)H}$ with $H_*$ sufficiently
+large and fixed. We will prove
+\begin{align}
+ q_H&\ge c e^{-1.67H}\qquad\text{at every lag},\label{pl:q}\\
+ \log M_c&\le\delta_* H,\qquad
+ |d_H|\ge e^{.294H}\qquad\text{at bad lags}.\label{pl:mean}
+\end{align}
+\end{itemize}
+
+\subsection{Stopping at the second singular value}
+
+Write $L=L(s-u,s)$ with squared singular values
+$e^{m_1(u)},\ldots,e^{m_d(u)}$ in decreasing order. They are
+nondecreasing in $u$ and their logarithms are Lipschitz, by
+$L'=\mathcal A(s-u)L/2$, the bounds on $\mathcal A$ and min--max.
+At differentiability points $m_1'=v_1^\top\mathcal A(s-u)v_1$
+for any top left singular vector $v_1$, testing its maximising
+right vector at that point on both sides. By \eqref{eq:tvvol}
+and \eqref{eq:tvslope},
+\begin{equation}\label{eq:logs}
+ \sum_i m_i(u)\le1.25u+O(1),\qquad
+ \sum_{i\ge2}m_i'(u)=\tr((I-v_1v_1^\top)\mathcal A(s-u))
+ \quad\text{a.e.}
+\end{equation}
+
+Take $d\ge3$. First use the uncompressed
+$Q_E=t\E[|Y|^2\ind_E]$ with $t\Pr(E^c)\le2e^H$. For every unit $w$ orthogonal to a top left singular vector $v_1$,
+\[
+ e^{s-u}\E[(w^\top W(s-u)X)^2\ind_E]\le e^{m_2(u)}Q_E.
+\]
+At $u=s$ the left side is bounded below by $c_*>0$ by \eqref{eq:core}
+at $W(0)$ after deletion of probability at most $2e^{-C_0}$, taking
+$C_0$ large. Assume $Q_E<\epsilon_0<\min(c_*,.005)$, the remaining
+case being immediate. Stop at the first $U$ with
+$m_2(U)=b_*=\log(\epsilon_0/Q_E)$. On $H+C_1\le u\le U$ the
+deleted part inside the earlier ball costs at most
+$8K^2 e^{H-u}\le .005$ for fixed large $C_1$.
+Thus Lemma~\ref{lem:force} applies on the perpendicular space.
+Consequently by \eqref{eq:logs}
+$\sum_{i\ge2}m_i(U)\ge p_0(U-H-C_1)$, $p_0=1.72$, even for an
+empty interval. By \eqref{eq:tvvol} and \eqref{eq:tvslope}, with
+$r_*=1.25$,
+\[
+ 2b_*\le r_*U+O(1),\qquad
+ b_*\le p_0H-(p_0-r_*)U+O(1).
+\]
+Since $p_0>r_*$ this gives
+$b_*\le p_0r_*H/(2p_0-r_*)+O(1)$ with coefficient $215/219<.985$,
+so $Q_E\ge c e^{-.985 H}$.
+
+The stopping at the second value is what uses the dimension.
+If only the fastest direction expands, the other $d-1$ directions
+all force expansion once the deletion becomes cheap. Their combined
+rate exceeds the available volume rate. With just two directions
+this last comparison fails.
+
+For $E=E_H$ we have $q_H\ge Q_E/M_c^2$. If $\log M_c\le\delta_* H$
+this suffices for \eqref{eq:regular}. Otherwise \eqref{eq:short}
+applies since $M_c\le M$ in case 3 and gives an even stronger bound.
+
+\subsection{The slow direction in the plane}
+
+Now let $d=2$. Locally write $m=m_1$, $P=m_2$ for the two logarithms,
+$A_u=\mathcal A(s-u)$, $q=t\E[|Y|^2\ind_{E_H}]$ and
+$d_{\rm raw}=t\E[Y\ind_{E_H}]$. We will first show that if $q$
+is small, the rate in \emph{both} directions must be almost one.
+A fixed fractional error in this rate would accumulate over a long
+interval.
+
+Keep $E_H$ fixed as $u$ runs from $H$ to $s$. At $z=s-u$ put
+$Y_z=e^{u/2}L Y$, $t_z=te^{-u}$. Then
+\[
+ t_z\E[|Y_z|^2\ind_{E_H}]\le e^{m(u)}q=:x(u),\qquad
+ t_z\Pr(E_H^c)\le2e^{H-u}.
+\]
+Thus the trace contribution to the scatter at $z$ on $|Y_z|\le2K$
+is at most $x(u)+8K^2 e^{H-u}$. Also
+\[
+ |\zeta(z)|\le 10x(u)/K+20\sqrt{16d}\,e^{(H-u)/2}.
+\]
+For the retained part use $a_f d_{Y_z}\le20$ supported above
+$2K$. For the deleted part use Cauchy--Schwarz, $g\ge1/8$ on
+the transition and the trace bound. Set $e(u)=x(u)+e^{(H-u)/2}$,
+$\lambda=\lambda_{\min}(A_u)$. Since $a_g=3/2$ above $2K$ and
+$D(z)\succeq(1+\lambda)I/2$,
+\begin{align*}
+ J(z)&\succeq\tfrac34(1+\lambda)(I-bb^\top)-Ce(u)I,\\
+ A_u&\succeq bb^\top+\tfrac34(1+\lambda)(I-bb^\top)-Ce(u)I ,
+\end{align*}
+where $b=b(z)$ and the second line uses \eqref{eq:motion}.
+This gives $\lambda\ge\min(1,\tfrac34(1+\lambda))-Ce(u)$.
+Starting with $\lambda\ge0$ and substituting twice gives
+\begin{equation}\label{eq:all}
+ A_u\succeq(1-Ce(u))I .
+\end{equation}
+
+Take $U=H$ if $x(H)\ge\epsilon_0$ for a small fixed $\epsilon_0$,
+otherwise stop at the first $U\ge H$ with $x(U)=\epsilon_0$.
+This time exists since at $u=s$ the retained core gives a uniform
+lower bound at $W(0)$. If $U>H$, \eqref{eq:all} implies
+$m'\ge1/2$ almost everywhere after a bounded initial interval
+up to $U$, by taking $\epsilon_0$ small. Thus $x(u)$ decays at
+least exponentially going back from $U$ on that part, so
+$\int_H^U e(u)\,du\le C$. Integrating \eqref{eq:all} and using
+\eqref{eq:logs} gives
+\[
+ 2(U-H)\le1.25U+O(1),\qquad
+ P(U)-P(u)\ge U-u-O(1)\quad(H\le u\le U).
+\]
+Let $b_*=\log(\epsilon_0/q)$. At $z=\max(u,U)$,
+$m(z)\ge b_*$ and $m(z)\ge P(z)$. Use both bounds in
+$m(z)+P(z)\le1.25z+O(1)$ and subtract $z-u-O(1)$ from the
+resulting bound on $P(z)$. For $H\le u\le s$ we get
+\begin{equation}\label{pl:slow}
+ P(u)\le u+\min\{.25z-b_*,-.375z\}+O(1)
+ \le u-.6b_*+O(1) ,
+\end{equation}
+since the two affine functions cross at $z=1.6b_*$.
+Putting $u=H$ and using $P(H)\ge0$ gives
+$q\ge c e^{-5H/3}$. Now $q_H\ge q/M_c^2$, which proves
+\eqref{pl:q} when $\log M_c\le\delta_*H$.
+Otherwise \eqref{eq:short} gives $q_H\ge c e^{-.98H}$, covering
+the remaining range and ruling out bad lags there for large $H_*$.
+
+At a bad lag $q\le M_c^2 q_H\le e^{-(1-3\delta_*)H}$.
+The core gives $q\ge ct\|W\|^2\ge c e^{-.625s}$, since
+$\|W\|^2\ge|\det W|$ in the plane and
+$\mathcal V(0,s)\le1.25s+O(1)$. Thus $1.58H\le s$ after
+increasing $H_*$. By \eqref{pl:slow},
+\[
+ P(u)\le u-.599H\le .981H\qquad(H\le u\le1.58H).
+\]
+Suppose $|d_{\rm raw}|\le e^{.295H}$.
+Take a slow left singular unit vector $w$ at $u$.
+Writing $z=s-u$, $Y_z=e^{u/2}L Y$, $t_z=te^{-u}$, we obtain
+\begin{align*}
+ t_z\E[g(|Y_z|)(w^\top Y_z)^2\ind_{\{|Y_z|\le2K\}}]
+   &\le e^{P(u)} q+8K^2 e^{H-u},\\
+ |w^\top b(z)| &\le e^{(P(u)-u)/2}|d_{\rm raw}|
+              +C e^{P(u)/2}\sqrt q+8K e^{H-u}.
+\end{align*}
+For the latter estimate subtract the part weighted by $1-f$ on the
+retained set using Cauchy and \eqref{eq:tails}, then add the deleted
+part with weight $f$. The retained terms are exponentially small
+since $.981<1-3\delta_*$ and $.295<.599/2$. Both left sides are
+arbitrarily small throughout $H+C_1\le u\le1.58H$ by first taking
+$C_1$ and then $H_*$ large. Thus the outer scatter $w^\top Nw$
+at the earlier frame is arbitrarily close to one by \eqref{eq:frame}.
+Lemma~\ref{lem:force} now gives $P'=w^\top A_u w>7/4$ almost
+everywhere on this interval. Integration contradicts the upper
+bound since $(7/4)\cdot .58>.981$. Therefore
+$|d_H|\ge |d_{\rm raw}|/M_c\ge e^{.294H}$, proving \eqref{pl:mean}.

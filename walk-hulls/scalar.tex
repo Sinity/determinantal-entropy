@@ -1,0 +1,206 @@
+\section{How much spread is visible in a projection?}\label{sec:normals}
+
+The normal to the first columns will vary with the sample. We
+prepare estimates uniform over a set of normals. There are two
+sources of spread. The retained steps control low frequencies by
+a quadratic estimate. Steps just deleted are larger and can also
+be used, even where individual phases may wrap round the circle.
+
+\subsection{Small intervals}
+
+Work in compressed variables, before division by $\sqrt l$. Let
+$\phi(\xi)=\E_\pi e^{i\xi^\top\widehat Y}$, $G=1-|\phi|^2$. We have
+$t\E_\pi|Y|^2\le C$ and the density relative to $\mu$ is bounded
+above and below by positive constants on $|Y|\le K$. With an
+independent copy $Y'$,
+\begin{equation}\label{eq:basic}
+ G(\xi)=\E_\pi(1-\cos(\xi^\top(\widehat Y-\widehat Y'))),\qquad
+ tG(\xi)\ge c\,\xi^\top Q_j\xi\quad (|\xi|R_j\le\delta_1)
+\end{equation}
+for fixed small $\delta_1>0$. Restrict the first draw to $E_j$
+and the second to $\mathcal C$. The second compressed radius is
+at most $C\widehat h\le CR_j$. Use the quadratic lower bound for
+$1-\cos$ near zero and \eqref{eq:core} with $z=\xi^\top\widehat Y$
+and vector $\widehat W^\top\xi$. Also
+$G(\xi-\xi')\le2G(\xi)+2G(\xi')$ by the squared difference of
+unit complex exponentials on $\widehat Y-\widehat Y'$.
+
+If $Z$ is a sum of at least $\tau/3$ independent $\widehat Y$'s
+divided by $\sqrt l$, with any deterministic translation, then
+for a unit vector $N$ and radius $r_0>0$,
+\begin{equation}\label{eq:scalar}
+ \Pr_\pi(|N^\top Z-b_0|\le r_0)
+ \le C\frac{r_0+R_j/\sqrt l}{\sqrt{N^\top Q_jN}} .
+\end{equation}
+Indeed, for a scalar variable with characteristic function $\psi$,
+the interval probability is at most
+\[
+ C L^{-1}\int_{-L}^L|\psi(z)|\,dz,\qquad 0<L\le1/r_0 .
+\]
+Use the translate of the inverse Fourier transform of
+$(1-|z|/L)_+$, a multiple of $L$ times a squared sinc bounded
+below by $cL$ on the interval. Take $L=1/r_0$ and partition
+$[-L,L]$ into at most $1+2L R_j/(\delta_1\sqrt l)$ intervals of
+length at most $\delta_1\sqrt l/R_j$. In one interval the set
+$\tau G(zN/\sqrt l)\le u$ has diameter at most
+$C\sqrt{u/(N^\top Q_jN)}$ by taking differences in
+\eqref{eq:basic}. Integrate this length bound against
+$e^{-u/6}\,du/6$ since $|\psi|\le e^{-\tau G/6}$ at the indicated
+argument. This proves \eqref{eq:scalar}.
+
+\subsection{Angular tests and frequency shells}
+
+Fix $\sigma=\delta_*/100$, $\alpha_j=\alpha e^{-\sigma j}$ with
+$\alpha>0$ small. Let $v_j$ be a top unit eigenvector of $Q_j$.
+For integers $0\le j\le j_*$ we will test the normal $N$ by
+\begin{equation}\label{pl:angles}
+ \begin{aligned}
+ |N^\top v_j|&\ge\alpha_j,\qquad
+ t\Pr(L_j,\ |N^\top\widehat Y|\ge\alpha_j R_j)\ge e^j/4,\\
+ |N^\top d_j|&\ge\alpha_j |d_j|\qquad(j\text{ bad}).
+ \end{aligned}
+\end{equation}
+All indices in the regular case count as good. The first test sees
+the largest retained variance. The second keeps the normal away
+from orthogonality to at least a quarter of the inner deletion.
+The third will be used only in Section~\ref{sec:plane}.
+
+Put $x=|z|$. For fixed sufficiently small $\delta_0\le\delta_1$
+divide the frequencies into the centre $x\le\delta_0\sqrt l/R_0$,
+the shells
+\[
+ \delta_0\sqrt l/R_j\le x\le\delta_0\sqrt l/R_H,\qquad
+ H=j+1,\quad 0\le j<j_*,
+\]
+and an outer range treated below. Endpoints of the intervals can be
+assigned either way. Assume the tests through $H$ on each shell and
+through index zero in the centre. Fixed positive reductions of all
+angular thresholds are harmless.
+
+For $\theta\in\R^d$, $|\theta|\le x^{\delta_*/4}$,
+and sufficiently large $x$, on a shell with $H=j+1$ we have
+\begin{equation}\label{pl:scalar}
+ \tau G((zN+\theta)/\sqrt l)\ge c x^2\alpha_H^2 q_H
+\end{equation}
+if $H$ is good (meaning not bad), or $x>\sqrt l e^{2H}$.
+Indeed \eqref{eq:basic} gives this at $\theta=0$ since
+$N^\top Q_H N\ge \alpha_H^2 q_H/d$ by \eqref{pl:angles}. On good shells the right hand side dominates
+$c x^{\delta_*}$ by $x\ge c\sqrt l e^{H/2}$ and the good lower bound
+for $q_H$ (adjust constants for $H<H_*$). In the second range it
+dominates $c x^{1.15}$ by \eqref{pl:q} or \eqref{eq:regular}, since
+$2-(1.67+2\sigma)/2>1.15$. Absorb the perturbation by
+$G(\xi-\xi')\le2G(\xi)+2G(\xi')$ and
+$\tau G(\theta/\sqrt l)\le C|\theta|^2$. Centrally the same argument
+gives $c x^2$ using $v_0$.
+
+For any interval of length $X\ge\delta_0\sqrt l/R_j$, the portion
+where $\tau G((zN+\theta)/\sqrt l)\le u$ has length at most
+\begin{equation}\label{pl:measure}
+ C\alpha_j^{-1}X\min(1,\sqrt{u/(le^j)}).
+\end{equation}
+Here $\theta$ is arbitrary. Indeed a pair of independent draws
+from $\pi$ has probability at least $ce^j/t$ of compressed
+projected difference at least $c\alpha_jR_j$ in absolute value.
+Use the mass test for the first draw, and the core for the second.
+For each fixed first projection $b$ the core puts constant mass
+at distances at least $c(|b|+|\widehat W^\top N|)$ from $b$ by
+\eqref{eq:core} and boundedness. At each sublevel frequency,
+on at least half the qualifying pair mass the quantity $1-\cos$
+of the phase difference is at most $Cu/(le^j)$, by Markov's
+inequality. For each such candidate pair the period in $z$ is
+at most $C\sqrt l/(\alpha_jR_j)$ and the fraction per period is
+at most $C\min(1,\sqrt{u/(le^j)})$. Integrating over pairs and
+including two possible partial periods proves \eqref{pl:measure}.
+
+\subsection{Summing the cost of short gaps}\label{sec:pieces}
+
+At two observation times separated by a gap of order $r\tau$,
+only that many fresh draws remain. We need an integral with weight
+$r$ for each dyadic gap scale, down to a single step. For
+$0<r\le2$ consider
+\[
+ r\exp\{-c r\tau G((zN+\theta)/\sqrt l)\}
+\]
+on the preceding ranges where \eqref{pl:scalar} or its central
+version applies and $|\theta|\le x^{\delta_*/4}$. At bounded $x$
+sum $O(r)$ directly. At large $x$ centrally, or on any shell above
+$\sqrt l e^{2H}$, summing over geometric $r$ of ratio two costs
+$O(x^{-2})$ or $O(x^{-1.15})$ respectively, both integrable.
+
+On the rest of a good shell subdivide each sign into pieces
+$X\le x\le2X$ starting at $\delta_0\sqrt l/R_j$. On the part
+in question reserve half the exponential for \eqref{pl:scalar}.
+Integrate the other half by \eqref{pl:measure} on the whole
+piece. The integral is at most
+\begin{equation}\label{pl:piece}
+ C\frac{\sqrt r X}{\alpha_j\sqrt{le^j}}
+     \exp(-c r X^2\alpha_H^2 q_H).
+\end{equation}
+Summing over dyadic $r$ gives at most
+$C/(\alpha_j\alpha_H\sqrt{le^j q_H})$ by geometric summation
+on either side of $rX^2\alpha_H^2q_H=1$. There are $O(1+H)$
+pieces up to $\sqrt l e^{2H}$, so this is summable in $H$ since
+$2\sigma<\delta_*/2$. Importantly, the bound is uniform
+\emph{after} integration over a piece with $N,\theta$ fixed.
+The direction can change between gap scales or between terms
+averaged at one scale. In the plane the uncovered part of a bad
+shell will require averaging the phase itself.
+
+\subsection{The outer range and a fixed physical core}\label{sec:outer}
+
+Assume $|\widehat W^\top N|\ge c_0\widehat h$ with $c_0>0$ fixed.
+Consider $\delta_0\sqrt l/R_{j_*}\le x\le L_1\sqrt l/\widehat h$
+for a fixed large $L_1$, $|\theta|\le x^{\delta_*/4}$. The physical
+frequency
+\[
+ \xi=\widehat W^\top(zN+\theta)/\sqrt l
+\]
+lies in a compact annulus by \eqref{pl:radii}, since
+$|\theta|=o(x)$ uniformly there. Consider the full lattice
+\[
+ \mathcal L=\{\lambda\in\R^d:
+       \lambda^\top(x_i-x_0)\in2\pi\Z,\ 1\le i\le d\}
+\]
+from the fixed core points. We have
+\[
+ G((zN+\theta)/\sqrt l)\ge c\,\dist(\xi,\mathcal L)^2 .
+\]
+Indeed restrict both draws to the core under $\mu$ at constant cost.
+The resulting integral of $1-\cos(\xi^\top(X-X'))$ has zeros only
+in $\mathcal L$ by continuity at the defining support points.
+Translation by any zero preserves that integral since the phases
+agree almost everywhere there. Near zero it dominates $c|\xi|^2$
+by \eqref{eq:core}. Compactness gives the bound.
+
+Suppose for each nonzero $\lambda\in\mathcal L$ of length at most
+$2L_1+2$ there is some bounded $A\perp N$ with
+\begin{equation}\label{pl:dual}
+ |A^\top\widehat S^\top\lambda|\ge c_\lambda|\widehat S^\top\lambda|
+ \qquad(c_\lambda>0\ \text{fixed}).
+\end{equation}
+This finite list includes any relevant nonzero nearest point since
+the origin is a candidate. Test $\widehat S^\top(\xi-\lambda)$
+against $A$. The term $zN/\sqrt l$ drops out, and
+$|\theta|/\sqrt l=o(1/\widehat h)$ whereas
+$|\widehat S^\top\lambda|\ge|\lambda|/\widehat h$. Thus
+$\dist(\xi,\mathcal L)\ge c/(\widehat h M_c\|S\|)$, including the
+origin by the annulus. Under \eqref{eq:power},
+\begin{equation}\label{pl:outer}
+ \tau G((zN+\theta)/\sqrt l)\ge c x^{c'}
+\end{equation}
+for some $c'>0$. Indeed $\widehat h\le C/\sqrt t$ gives a lower
+bound $cl(t/(M_c\|S\|))^2$, a positive power of $t$ since
+$M_c=t^{o(1)}$, while $x\le t^{1+o(1)}$.
+
+Under Theorem~\ref{thm:proj}(2) we only need the integral of
+$\exp(-c\tau G)$ in $z$ for fixed bounded $\theta$. Reserve half
+the exponent for the distance just obtained. For the other half
+sum Gaussian bounds about each of the finitely many candidates
+on the affine line of speed $|\widehat W^\top N|/\sqrt l$. This
+gives an outer integral at most
+\[
+ \frac C{\sqrt t\,\widehat h}
+ \exp\left(-\frac{c lt}{\widehat h^2\|S\|^2}\right)=o(1)
+\]
+since $M_c=1$, $\widehat h\asymp t^{-1/2}$ and $\|S\|=o(t)$.
+This avoids any assumption of a power rate for an integrable step.

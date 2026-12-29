@@ -1,0 +1,266 @@
+\section{Matching construction}\label{sec:construction}
+
+The preceding run sets the
+time available to accumulate drift. The preceding run of the same
+colour sets the size of the fluctuations. We choose the second moments
+first, then adjust the probabilities to balance these two clocks.
+
+\begin{proof}[Proof of the construction in Theorem~\ref{thm:schedule}]
+All logarithms are natural. We first realise any real coefficients
+$c_i$ with $C>2\sqrt\chi$ as exact upper limits:
+\begin{equation}\label{eq:realised}
+ \limsup_{x\to\infty}
+ \frac{\log\Pr(|U_i|>x)+q_i\log x}{B(\log x)}=c_i .
+\end{equation}
+For the strict margin in the theorem, apply this construction to
+$c_i-2\delta$ with $\delta>0$ small enough to preserve the strict
+inequality on $C$. The eventual upper bounds then hold with
+$c_i-\delta$.
+
+\paragraph{The area of a return.}
+Choose a period with $C>2\sqrt{NS}$. Merge cyclic neighbours of
+the same colour and subtract each level's minimum, which can only
+decrease $NS$. Cut at a run boundary. Run $h$ ends at $s=j+x_h$,
+where $j$ is the cycle index and $0=x_0<x_1<\cdots<x_N=1$.
+Write $l_h=x_h-x_{h-1}$, and for its colour $i$ put $L_h=L_i(s)$.
+The previous end of colour $i$ has phase $\pi$ and time
+$s-\Lambda_h$, whereas the previous end overall has time $s-l_h$.
+Subscripts on time-dependent quantities always use these actual
+times, even across a cut. In particular phase $1$ follows phase $N$
+of cycle $j-1$.
+
+Abbreviate $l=l_h$, $\Lambda=\Lambda_h$. We have
+$0<l<\Lambda\le1$ since $r\ge2$ and the runs are maximal.
+Starting at $L_\pi$, the level grows at rate $\lambda_i$ with
+an extra slope $-1$ just on the final stretch of length $l$. Thus
+\[
+ L_h-L_\pi=\lambda_i\Lambda-l,\qquad
+ I_h:=\int_{s-\Lambda}^s L_i(u)\,du
+ =L_\pi\Lambda+\tfrac12(\lambda_i\Lambda^2-l^2).
+\]
+For each colour its return intervals tile the circle, so its
+$\Lambda_h$ sum to one and $\sum_{h=1}^N I_h=S$ over all colours.
+Set
+\[
+ A=\frac N{2S},\qquad R_h=\sqrt{2A}\,C_i\Lambda_h-2A I_h,\qquad
+ \bar R=\frac{\sqrt{2A}\,C-2AS}{N}>1 .
+\]
+Then $\sum_h R_h=N\bar R$. Starting at $D_0=0$, take
+$D_h-D_{h-1}=R_h-\bar R$. This gives $D_N=D_0$ and makes
+$R_h+D_{h-1}-D_h=\bar R$ for every phase.
+
+\paragraph{Atoms and times.}
+For all sufficiently large integers $j$ put
+\begin{align*}
+ F(s)&=As^2\log s, & M(s)&=\sqrt{2A}\,s\log s,\\
+ b_h&=F(s)+D_h\log s, &
+ W_h&=\lambda_i F(s)+C_i M(s)-L_h F'(s).
+\end{align*}
+The negative jump has magnitude and probability
+\[
+ J_h=\lfloor\exp((b_h+W_h)/2)\rfloor,\qquad p_h=e^{-b_h}.
+\]
+Equivalently the exponent is $b_h/q_i+H_h$, where
+$2H_h=C_iM(s)-L_hF'(s)-\lambda_i D_h\log s$.
+Give $U_i$ these atoms at $-J_h$ over all runs of colour $i$,
+mass $\sum p_hJ_h$ at $+1$ over the same runs, and the balance at
+zero. Indeed $\log(p_hJ_h)=-\alpha_i F(s)/2+O(j\log j)$, so both
+series of masses converge and a late start leaves positive mass
+at zero. Take these centred, integrable, nonconstant integer
+coordinates independently. Define the right endpoint by
+\[
+ t_h=\left\lfloor\frac{e^{b_h}}{j(\log j)^2}\right\rfloor .
+\]
+Since $b_h-b_{h-1}=lF'(s)+O(\log j)$, these times eventually
+increase strictly. For the left endpoint $T=t_{h-1}$,
+\begin{equation}\label{eq:lefttime}
+ \log T=b_{h-1}-\log j-2\log\log j+o(1).
+\end{equation}
+The floor has vanishing logarithmic cost, as does replacing $j-1$
+by $j$ in the denominator at the cut. Start the intervals after
+a full cycle of atoms so all predecessors exist, discarding further
+initial intervals as needed.
+
+\paragraph{Successive uses of one colour.}
+Uniformly over the finitely many phases, Taylor expansion gives
+\[
+ b_h-b_\pi=\Lambda F'(s)+O(\log j),\qquad
+ W_h-W_\pi=lF'(s)+O(\log j).
+\]
+Indeed $M'=O(\log j)$, $F''=O(\log j)$ and the coefficient in the
+expansion of $W_h-W_\pi$ is $\lambda_i\Lambda-L_h+L_\pi=l$.
+As $\log J_h=(b_h+W_h)/2+o(1)$, the successive increments in
+$\log J_h$, $\log(p_hJ_h)$ and $\log(p_hJ_h^2)$ are respectively
+\[
+ \tfrac12(\Lambda+l)F'(s),\qquad
+ -\tfrac12(\Lambda-l)F'(s),\qquad lF'(s)
+\]
+up to $O(\log j)$ each. In particular sizes increase strictly.
+The masses and first moment contributions decrease at least
+geometrically, while the second moment contributions grow at least
+geometrically. All estimates may start late enough to ensure this.
+
+\paragraph{Tails between atoms.}
+At each large atom, $\Pr(|U_i|\ge J_h)=(1+o(1))p_h$ by the
+probability gaps. Also $B(\log J_h)\sim M(s)/\sqrt{q_i}$ since
+$\log J_h\sim F(s)/q_i$ and $\log F(s)\sim2\log s$. Hence
+\[
+ \log\Pr(|U_i|\ge J_h)+q_i\log J_h
+ =q_i H_h+o(1)
+ \le \tfrac12 q_i C_i M(s)+O(\log j).
+\]
+For every $\epsilon>0$ the right side is eventually at most
+$(c_i+\epsilon)B(\log J_h)$, even for $c_i<0$.
+For any large real $x$ use the first $J_h>x$ and the eventual
+decrease of $-q_i u+(c_i+\epsilon)B(u)$, since $B'(u)\to0$.
+This proves the upper bound in \eqref{eq:realised}. Some end of
+colour $i$ has $L_h=0$ since its minimum occurs at a run end.
+Along this phase take $x=J_h-1$ to obtain the reverse bound.
+
+\paragraph{The drift relative to the variance.}
+Erase on $D=\{U_i\le-J_h\}$, writing $V=U_i\mathbf1_{D^c}$,
+$a=\mathbb E V$ and $v=\operatorname{Var}V$. The geometric estimates give
+\[
+ t_h\Pr(D)=O\big(1/(j(\log j)^2)\big),\quad
+ a\asymp p_hJ_h,\qquad v\asymp p_\pi J_\pi^2\asymp e^{W_\pi}.
+\]
+Indeed $a$ is the omitted absolute first moment, and the last
+retained negative atom controls the second moment, which tends
+to infinity while $a$ stays bounded. Thus
+\begin{align*}
+ \log(Ta^2/v)
+ &=b_{h-1}-b_h+W_h-W_\pi-\log j-2\log\log j+O(1).
+\end{align*}
+To see the cancellation explicitly, use $F'''(s)=2A/s$ and
+$M''(s)=\sqrt{2A}/s$. Then
+\begin{align*}
+ b_{h-1}-b_h
+ &=-lF'(s)+\tfrac12 l^2 F''(s)+(D_{h-1}-D_h)\log j+o(1),\\
+ W_h-W_\pi
+ &=lF'(s)-(\tfrac12\lambda_i\Lambda^2+L_\pi\Lambda)F''(s)
+     + C_i\Lambda M'(s)+o(1).
+\end{align*}
+The remaining curvature term is exactly $-I_h F''(s)$. Since
+$F''(s)=2A\log s+3A$ and $M'(s)=\sqrt{2A}(\log s+1)$, we get
+\begin{equation}\label{eq:balanced}
+ \log(Ta^2/v)=(\bar R-1)\log j-2\log\log j+O(1).
+\end{equation}
+This proves the two tests \eqref{eq:tests}, even with the second
+moment in place of variance. Moreover
+\[
+ \log(Tv/J_\pi^2)=\log T-b_\pi+O(1)
+   =(\Lambda-l)F'(s)+O(\log j).
+\]
+Thus $Tv/J_\pi^2$ dominates every power of $j$. By taking the
+geometric mean with $Ta^2/v$, we see that $Ta/J_\pi$ does too.
+
+\paragraph{One bound for all later times.}
+Allow an error $E_i$ with a fixed bound and conditional mean zero
+given $U$. Take independent copies of the whole experiment over
+times and walks. In each trial replace $U_i+E_i$ by $V+E_i$,
+keeping the original error. This has mean $a$, variance at most
+$2v$ eventually by conditional centring, and centred absolute
+value at most $KJ_\pi$ for a fixed $K$. Write $Y_n$ for its sum
+from time one through $n$ in a single walk.
+
+Put $Z=a-V-E_i$ and $\theta=\min\{1/(KJ_\pi),a/(8v)\}$.
+By $e^u\le1+u+u^2$ for $|u|\le1$,
+$\mathbb E e^{\theta Z}\le e^{2v\theta^2}$. Consequently
+$\exp(\theta(na-Y_n)-2nv\theta^2)$ is a nonnegative supermartingale
+starting at one. If $Y_n\le na/2$ at any $n\ge T$, its value there
+is at least $\exp(T\theta a/4)$. Stopping at the first crossing
+up to a finite horizon and then letting the horizon increase gives
+\[
+ \Pr(\exists n\ge T:\ Y_n\le na/2)
+ \le \exp\{-c\min(Ta^2/v,Ta/J_\pi)\}
+\]
+for a constant $c>0$. By \eqref{eq:balanced} the minimum exceeds
+$j^\eta$ eventually for any $0<\eta<\bar R-1$.
+
+The probability of any deletion through $t_h$ is at most
+$t_h\Pr(D)$. Both error bounds sum over cycles, phases and any
+fixed finite number $m$ of walks. By Borel--Cantelli, on every
+sufficiently late interval $[T,t_h]$ all original endpoints have
+the same selected coordinate at least $Ta/2$ throughout. This
+diverges since $\log(Ta)=F(s)/q_i+O(j\log j)$. Every convex
+combination has the same lower bound in that coordinate. The
+intervals cover a final ray, so the distance of the simultaneous
+hull from zero tends to infinity almost surely. Intersect these
+events over $m$ in a countable family of walks.
+\end{proof}
+
+\paragraph{Prescribed directions and powers.}
+Take $d\ge r$ and complete $U$ by independent uniform coordinates
+on $\{-1,0,1\}$. For any real dual basis $\ell_1,\ldots,\ell_d$
+let $G$ have these rows. To obtain an integer step $X$, round each
+entry of $G^{-1}U$ to its floor plus a Bernoulli variable of parameter
+its fractional part, independently given $U$. Add an independent
+uniform vector on $\{0,\pm e_1,\ldots,\pm e_d\}$. Then $GX=U+E$
+with bounded conditionally centred $E$. The event $U=0$ gives
+positive mass to zero and both signs of every unit, so the centred
+law is aperiodic and generates the lattice as a semigroup. Separation
+in coordinate $i$ gives a distance bound $Ta/(2\|\ell_i\|)$, still
+diverging. The same escape proof allows any bounded independent
+centred noise. The erasures in the tests concern the original $U_i$.
+
+For $f=\sum_i z_i\ell_i$ let $I=\{i\le r:z_i\ne0\}$.
+If $I$ is empty then $f(X)$ is bounded. Otherwise the analogue of
+\eqref{eq:realised} for $f(X)$ holds with
+\[
+ q=\min_{i\in I}q_i,\qquad c_f=\max_{i\in I:\,q_i=q} c_i.
+\]
+Indeed a union bound at fixed positive multiples of $x$ suffices
+above, since $B(\log(ax))\sim B(\log x)$ for fixed $a>0$ and larger
+powers give negligible tails. Below, select an index realising the
+maximum and fix all other coordinates of $U$ at zero, an independent
+event of positive probability. Along its minimum-level phase use
+$x=|z_i|J_h/2$, since the error is bounded. Thus all positive moments
+below $q$ are finite and all above $q$ diverge, by tail integration
+and the subsequence bound respectively. At $q$ the moment diverges
+if $c_f>0$ and is finite if $c_f<0$, since
+$\int^\infty \exp(-\epsilon B(u))\,du<\infty$ for $\epsilon>0$.
+At zero the leading coefficient alone does not decide the moment.
+Indeed in the strict construction we may add a common constant to
+all $D_h$ without changing their differences. For $c_i=0$ the
+contribution $p_hJ_h^{q_i}$ is asymptotic to
+\[
+ s^{-q_i\lambda_i D_h/2}\exp(-q_i L_h F'(s)/2).
+\]
+Making all $D_h$ sufficiently large makes this summable, whereas
+making them all negative gives divergence on a minimum-level phase.
+For the norm the same tail formula holds with all active indices
+included, by equivalence with $\max_i|\ell_i(X)|$.
+
+In particular, for $1\le p_i\le2$ and $\Delta=\sum_i(2/p_i-1)>1$,
+use shares $(2/p_i-1)/\Delta$ on the positive terms. There are at
+least two, each giving $p_i<q_i$, hence the required $p_i$ moments
+are finite in all directions of the basis. At $\Delta=1$ with
+all $p_i>1$ the same prescription gives $q_i=p_i$ on the active
+set and bounded projections elsewhere. It excludes a single share
+of one.
+
+\paragraph{When a period attains the infimum.}
+There is a small refinement at the boundary for the tail formulation
+with an $o(1)$ in the coefficient. Suppose a finite period achieves
+$NS=\chi$ and $C=2\sqrt\chi$. Now $\bar R=1$. Add
+$K_0 s\log\log s$ to $W_h$ at every phase, with
+$K_0\min_h\Lambda_h>4$, leaving $b_h$ unchanged. This is $o(M(s))$,
+so \eqref{eq:realised} persists. The extra increment between uses is
+$K_0\Lambda_h\log\log j+o(1)$ by differentiation. It preserves all
+geometric comparisons and changes the right side of
+\eqref{eq:balanced} to
+\[
+ (K_0\Lambda_h-2)\log\log j+O(1).
+\]
+Thus $Ta^2/v$ eventually exceeds $(\log j)^2$, still enough for
+summability of the exponential bound. All other estimates for
+escape are unchanged. This gives no strict margin at equality.
+
+For equal shares the once-per-colour period gives
+$NS=(r-1)/2=\chi$, so the common coefficient
+$q^{3/2}\sqrt{(r-1)/2}/r$ is attained in this sense. For example,
+in the plane $\lambda_1=\lambda_2=1/2$ gives $S=1/4$, $A=4$,
+$q=4/3$ and $c_1=c_2=4/(3\sqrt6)$. Each return has area $1/8$,
+each $R_h=1$, and $K_0=5$ suffices. For unequal shares in two
+colours one likewise has $\chi=2\lambda_1\lambda_2$. We need no
+general assertion that a minimizing period exists.

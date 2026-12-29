@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={The sharp tail cost of deterministic coordinate erasures},
+  pdfauthor={Sinity}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf{1}}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\dist}{dist}
+\allowdisplaybreaks[2]
+\raggedbottom
+\widowpenalty=5000
+\clubpenalty=5000
+
+\title{The sharp tail cost of deterministic\\ coordinate erasures}
+\author{Sinity}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A centred walk can appear to have positive drift in one coordinate
+until a rare negative jump arrives. We study schedules that use one
+such coordinate at a time to separate several walks from the origin.
+With summable deletion costs and a bounded variance ratio, we
+determine the infimum of a weighted sum of tail coefficients at the scale
+$\sqrt{\log x\,\log\log x}$ in the logarithm of the tail probability.
+It equals the optimal average cost in a classical continuous cyclic
+lot-sizing problem. We derive the
+lower bound from the two tests and turn periodic production schedules
+into independent integer coordinates whose simultaneous endpoint hull
+escapes to infinite distance. For equal powers we attain the bound.
+\end{abstract}
+
+\input{statement}
+\input{lower}
+\input{construction}
+
+\section*{Credits and verification}
+
+Karai posed the question. Correia supplied the earlier planar example
+and the idea of truncating jumps over whole intervals. The present
+argument adapts that idea by scheduling a single coordinate and
+balancing the drift against the variance at each change. It builds on
+the staggered jumps and logarithmic spacing in Sinity's companion
+manuscript \href{https://sinity.github.io/math/papers/walk-hulls.pdf}{\emph{Convex hulls of random walk endpoints. A sharp tail
+scale for escape and return}}. The periodic cost comes
+from classical cyclic lot sizing \cite{lots}. The contribution here is
+the reduction in both directions between this cost and the tail cost
+of the erasure method.
+
+The new proofs are AI work in the Sinity project. OpenAI models were
+used for mathematical development, review, writing and finite checks.
+Google Gemini assisted with a preliminary review of earlier related
+calculations. The results here have written proofs. Finite checks of
+the scheduling and construction calculations do not verify the limit
+arguments. No formal verification or independent certification of
+this article is claimed.
+
+\begin{thebibliography}{9}
+
+\bibitem{karai}
+Keivan Karai,
+\href{https://mathoverflow.net/questions/457939}{A question on the
+convex hull of independent random walks}, MathOverflow 457939,
+7 November 2023. Question paraphrased under
+\href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0}.
+
+\bibitem{correia}
+Tom\'as Correia,
+\emph{Two lattice walks whose hull eventually avoids the unit ball},
+3 December 2026,
+\href{https://doi.org/10.5281/zenodo.24796362}{doi:10.5281/zenodo.24796362}.
+See the
+\href{https://github.com/Toolbloxindex/solved-problems/blob/cd967f7f15374f3f45ecca2fd03ab8e5fc416ff0/proof-editions/v0.0.202612030007/mo-457939/v2-24796362/PROOF.md}{archived proof}
+(\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0})
+and the
+\href{https://github.com/Toolbloxindex/solved-problems/blob/cd967f7f15374f3f45ecca2fd03ab8e5fc416ff0/proof-editions/v0.0.202612030007/mo-457939/corrections/64224cac1884d70661a5/PROOF.md}{corrected description}
+of 4 December 2026.
+
+\bibitem{lots}
+Alexander Grigoriev, Vincent J.~Kreuzen and Tim Oosterwijk,
+Cyclic lot-sizing problems with sequencing costs, \emph{J. Scheduling} \textbf{24}
+(2021), 123--135.
+\href{https://doi.org/10.1007/s10951-020-00645-8}{doi:10.1007/s10951-020-00645-8}.
+\end{thebibliography}
+\end{document}

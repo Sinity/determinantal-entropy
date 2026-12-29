@@ -1,0 +1,261 @@
+\section{The obstruction}\label{sec:obstruction}
+
+We prove Theorem~\ref{thm:schedule}(a). On a logarithmic time axis
+we track the drift last obtained in each colour. We can discard
+some gaps between uses of a colour at a small cost in time. For the
+remaining gaps, the erasure probabilities bound the number of returns
+from above and the periodic optimization bounds it from below.
+
+\subsection{Logarithmic time and the cost of a return}
+
+\paragraph{Thinning.}
+Start at an integer $v_0>\max(1,\log t_0)$. Given $v$, take the first
+$k$ with $\log t_k\ge v+1$, keep its colour and erasure, and advance
+to $v'=\lfloor\log t_k\rfloor$. The selected indices strictly increase.
+We have $e^{v'}\le t_k$ and $t_{k-1}<e^{v+1}$. Thus after relabelling
+the new endpoints as $u_0,u_1,\ldots$ and the selected data accordingly,
+\begin{equation}\label{eq:thin}
+ h_k=u_k-u_{k-1}\ge1,\qquad
+ \delta_k=e^{u_k}\Pr(\mathcal D_k),\qquad \sum_k\delta_k<\infty,\qquad
+ \E V_k^2\le K^2 e^{u_{k-1}}a_k^2
+\end{equation}
+for some fixed $K>0$. Here we used the second moment version of
+\eqref{eq:tests}. The new exponential times serve only in inequalities.
+
+\paragraph{The tail bound.}
+For a step of colour $i$ define $y_k=u_k+2\log a_k$. We claim
+\begin{equation}\label{eq:envelope}
+ y_k\le\lambda_i u_k+(C_i+o(1))B(u_k).
+\end{equation}
+Write $u=u_k$, $q=q_i$, $c=c_i$. Given $\tau>0$, set
+\[
+ z=u/q+(c q^{-3/2}+\tau)B(u),\qquad R=e^z.
+\]
+By centring and the sign of the deleted values, eventually
+\[
+ a_k=\E[|U_i|\ind_{\mathcal D_k}]
+ \le R e^{-u}+\int_R^\infty\Pr(|U_i|>x)\,dx .
+\]
+This follows by splitting $|U_i|$ into its minimum with $R$ and
+its excess over $R$, using $\delta_k\le1$. For any fixed $\eta>0$,
+substitution $x=e^w$ and \eqref{eq:tail} bound the integral by
+\[
+ \int_z^\infty e^{-(q-1)w+(c+\eta)B(w)}\,dw
+ \le \frac{2R}{q-1}\exp\{-qz+(c+\eta)B(z)\}
+\]
+for large $u$, since $B'(w)\to0$. As $B(z)/B(u)\to1/\sqrt q$,
+\[
+ \frac{-qz+(c+\eta)B(z)+u}{B(u)}
+ \longrightarrow -q\tau+\eta/\sqrt q .
+\]
+Choose $\eta$ to make this negative. Then $a_k=O(R e^{-u})$.
+Taking logarithms and sending $\tau$ down to zero proves
+\eqref{eq:envelope}, including for negative $c$.
+
+\paragraph{A potential.}
+Set $Y_i(0)=0$. At step $k$ replace $Y_{i(k)}$ by $y_k$ and leave
+the other entries unchanged, denoting the result by $Y_i(k)$. Put
+\[
+ P_k=\sum_i Y_i(k)-u_k,\qquad g_k=P_k-P_{k-1}.
+\]
+A \emph{return} is a step $k$ with an earlier use of the same colour.
+Denote the most recent such use by $l=l(k)$ and write
+\[
+ b_k=u_{k-1}-u_l,\qquad d_k=\log(a_l/a_k).
+\]
+We have
+\begin{equation}\label{eq:return}
+ g_k=b_k-2d_k,\qquad
+ 1-e^{-d_k}\le K\sqrt{\delta_l}\,e^{g_k/2}.
+\end{equation}
+The first follows by subtracting $y_l$ from $y_k$ and then subtracting
+$h_k$. For the second, the drift lost is bounded by the contribution
+from $\mathcal D_l\setminus \mathcal D_k$. Thus by Cauchy--Schwarz and \eqref{eq:thin},
+\[
+ a_l-a_k\le\E[|V_k|\ind_{\mathcal D_l}]
+ \le\sqrt{\Pr(\mathcal D_l)\E V_k^2}
+ \le K a_k\sqrt{\delta_l}\,e^{b_k/2}.
+\]
+Divide by $a_l$ and use $a_k/a_l=e^{-d_k}$ to get \eqref{eq:return}.
+
+Each use is the predecessor of at most one return, so $\delta_l\to0$
+along returns. When $g_k<0$ on a return,
+$0<-g_k\le2d_k$ and eventually
+$d_k\le-\log(1-K\sqrt{\delta_l})\le2K\sqrt{\delta_l}$.
+There are at most $T$ steps through log time $T$, including at most $r$
+first uses. Cauchy--Schwarz and \eqref{eq:thin} give
+\begin{equation}\label{eq:neg}
+ \sum_{u_k\le T}(-g_k)_+=O(\sqrt T)=o(B(T)).
+\end{equation}
+For any $\epsilon>0$, the function
+$\lambda_i u+(C_i+\epsilon)B(u)$ increases eventually and tends to
+infinity. By \eqref{eq:envelope} it therefore bounds even the last
+stored value $Y_i(k)$ at $u=u_k$ for all large $k$, including any
+value left from a fixed initial segment. Summing and using
+\eqref{eq:neg} with $P_0=-u_0$ gives
+\begin{equation}\label{eq:variation}
+ -o(B(u_k))\le P_k\le(C+o(1))B(u_k),\qquad
+ \sum_{u_k\le T}|g_k|=O(B(T)).
+\end{equation}
+Indeed, positive variation equals net increase plus negative variation.
+In particular $C\ge0$. Every colour recurs, since a permanently fixed
+entry would remove a positive linear term from the upper bound.
+
+\subsection{How many returns can a time interval afford?}
+
+Fix $\epsilon>0$ and use the nonnegative levels at all late endpoints
+\[
+ X_i(k)=\lambda_i u_k+(C_i+\epsilon)B(u_k)-Y_i(k),\qquad
+ \sum_i X_i(k)=(C+r\epsilon)B(u_k)-P_k .
+\]
+Write $\Delta B_k=B(u_k)-B(u_{k-1})$. The updated entry of $Y$ changes
+by $h_k+g_k$, so
+\begin{equation}\label{eq:step}
+ X_i(k)-X_i(k-1)=(\lambda_i-\ind_{\{i(k)=i\}})h_k+e_{i,k},
+ \qquad e_{i,k}=(C_i+\epsilon)\Delta B_k-\ind_{\{i(k)=i\}}g_k .
+\end{equation}
+In particular $\sum_{u_k\le T}\max_i|e_{i,k}|=O(B(T))$ by
+\eqref{eq:variation}. Each level is $O(B(u_k))$. Taking any
+$i\ne i(k)$ in \eqref{eq:step} gives $h_k=O(B(u_k))$ because
+$\lambda_i>0$.
+
+Choose $T=u_n\to\infty$ along a subsequence with
+\[
+ \frac{P_n}{B(T)}\longrightarrow
+ p=\liminf_{k\to\infty}\frac{P_k}{B(u_k)}\in[0,C].
+\]
+Fix $0<\rho<1$. Let $u_m$ be the first endpoint at least $\rho T$.
+Then $u_m=\rho T+O(B(T))$ and $B(u_m)/B(T)\to\sqrt\rho$.
+Throughout $m\le k\le n$, the definition of the lower limit gives
+$P_k\ge(p-o(1))B(u_k)$ uniformly. Since $p\ge0$, we obtain
+\begin{align}
+ \max_{m\le k\le n}\sum_i X_i(k)
+   &\le (C+r\epsilon-p\sqrt\rho+o(1))B(T),\label{eq:height}\\
+ \sum_{m<k\le n}(g_k)_+
+   &=P_n-P_m+\sum_{m<k\le n}(-g_k)_+
+     \le \bigl(p(1-\sqrt\rho)+o(1)\bigr)B(T).\label{eq:budget}
+\end{align}
+The second estimate uses \eqref{eq:neg}. The step ending at $u_m$
+is outside this sum.
+
+Consider returns with $m\le l(k)<k\le n$ and $b_k>0$. Their gaps
+consist of the whole intervening steps $l(k)+1,\ldots,k-1$.
+If $g_k\ge b_k/2$, remove the gap from the word of colours on
+$(u_m,T]$. Take the union of all these removals, using the original
+indices even for overlapping gaps. The total removed length is at
+most $2\sum_{m<k\le n}(g_k)_+=O(B(T))$.
+
+Mark all the other positive-gap returns in this range, whether or
+not their own steps survive. For a marked return, thinning ensures
+$b_k\ge1$, so $d_k=(b_k-g_k)/2>b_k/4\ge1/4$. Thus \eqref{eq:return}
+and injectivity of $k\mapsto l(k)$ imply
+\[
+ \sum_{\text{marked }k}e^{-g_k}
+ \le \frac{K^2}{(1-e^{-1/4})^2}\sum_{l\ge1}\delta_l=:M<\infty .
+\]
+If there are $J>0$ marks, Jensen's inequality gives
+\begin{equation}\label{eq:jensen}
+ J\log(J/M)\le\sum_{\text{marked }k}g_k
+ \le \bigl(p(1-\sqrt\rho)+o(1)\bigr)B(T).
+\end{equation}
+This estimate needs no upper bound on the drift drops $d_k$.
+Consecutive uses of one colour have gap zero and require no mark.
+
+\subsection{The number of returns forced by periodic schedules}
+
+We now convert almost the entire interval into a bounded number
+of periodic schedules. Fix $\zeta>0$. Charge each step $m<k\le n$
+the error
+\[
+ w_k=\max_i|e_{i,k}|+h_k\ind_{\{\text{step }k\text{ removed}\}} .
+\]
+Its sum over the interval is $O(B(T))$. Set aside the steps with
+$w_k>\zeta B(T)$. There are $O_\zeta(1)$ of them, of total length
+$O_\zeta(B(T))$ by the step length bound. Divide each remaining
+string of consecutive indices greedily into maximal successive blocks
+of error sum at most $\zeta B(T)$. Two adjacent blocks of a string
+have combined error greater than this threshold, so the total number
+of blocks is $O_\zeta(1)$. Constants here and below may depend on the
+other fixed parameters.
+
+In each block omit the removed steps, concatenate the retained steps
+with their original lengths, and merge consecutive equal colours.
+Ignore empty blocks. The combined duration is $(1-\rho)T-o(T)$.
+The total number of runs across the blocks is at most
+\begin{equation}\label{eq:runs}
+ J+O_\zeta(1).
+\end{equation}
+Indeed, allow a first run per colour per block. Between consecutive
+retained runs of colour $i$ in a block, choose a retained step of a
+different colour. Its nearest bracketing uses of $i$ in the original
+word both lie in this block. Their gap contains the chosen step and
+so was not removed. The later use is therefore marked. For fixed $i$
+these marks are distinct, since each lies strictly after the last
+retained $i$ of one run and no later than the first retained $i$ of
+the next. Different colours cannot use the same mark.
+
+A marked step may be removed. In $ABABA$, mark the third step and
+remove the gaps for the fourth and fifth steps. The word becomes
+$ABA$. Its second $A$-run is charged to the original third step.
+
+\paragraph{Exact levels.}
+For a block beginning at step $a+1$, start at $X_i(a)+3\zeta B(T)$
+in each coordinate and use precisely the slopes of the periodic
+optimization on every retained step. Hold the levels fixed for
+omitted steps, which take no time in the concatenation. After any
+prefix ending at $k$, the discrepancy from $X_i(k)+3\zeta B(T)$
+is bounded by the sum of the $w$'s in the prefix, by \eqref{eq:step}
+and the bound one on the absolute slopes. All vertices, and hence
+the linear pieces between them, stay at height at least $2\zeta B(T)$
+in every coordinate. The new sum $W$ is constant and by
+\eqref{eq:height} satisfies
+\[
+ 0<W\le (C+r\epsilon-p\sqrt\rho+3r\zeta+o(1))B(T).
+\]
+
+\paragraph{Closing a block.}
+Let $x,y$ be its initial and terminal vectors. To go from $y$ back
+to $x$ in time $D=2W/\min_i\lambda_i$, use colour proportions
+\[
+ f_i=\lambda_i+(y_i-x_i)/D .
+\]
+They sum to one and are positive since $|y_i-x_i|\le W$.
+Divide $D$ into $\lceil D/(\zeta B(T))\rceil$ equal rounds. In each
+round use all colours successively for the indicated fractions of
+its length. The resulting path agrees with the straight segment
+from $y$ to $x$ at every round boundary. In between, its velocity
+differs in each coordinate by at most one from that of the segment,
+so its displacement from the segment is at most $\zeta B(T)$
+coordinatewise. This closes the path exactly with nonnegative
+levels, using only $O_\zeta(1)$ additional intervals.
+
+For a retained duration $H$ in this block, divide both time and
+levels by $H+D$. The slopes are unchanged. If the closed word has
+$N$ maximal cyclic runs, then \eqref{eq:chi} gives
+\[
+ N\ge\chi(H+D)/W\ge\chi H/W .
+\]
+Merging at the joins only decreases the count. Summing over the
+blocks and using \eqref{eq:runs} yields
+\begin{equation}\label{eq:many}
+ J+O_\zeta(1)\ge
+ \frac{\chi\bigl((1-\rho)T-o(T)\bigr)}
+ {(C+r\epsilon-p\sqrt\rho+3r\zeta+o(1))B(T)} .
+\end{equation}
+
+\paragraph{Taking limits.}
+The denominator coefficient in \eqref{eq:many} has positive limit.
+In particular $J$ is at least a positive constant times $T/B(T)$,
+so $\log(J/M)\ge(\tfrac12-o(1))\log T$. Combining
+\eqref{eq:jensen} and \eqref{eq:many}, using $B(T)^2=T\log T$
+and letting $T$ tend to infinity along the chosen subsequence, gives
+\[
+ p(1-\sqrt\rho)(C+r\epsilon-p\sqrt\rho+3r\zeta)
+ \ge \tfrac12\chi(1-\rho).
+\]
+First send $\epsilon,\zeta$ down to zero. Divide by $1-\sqrt\rho$
+and let $\rho$ increase to one. We conclude that
+\[
+ \chi\le p(C-p)\le C^2/4 .
+\]
+Since $C\ge0$, this proves the obstruction.\hfill$\square$

@@ -29,6 +29,11 @@ exchangeable. Requiring the whole sequence to be jointly exchangeable
 forces every edge to oscillate almost surely.
 The array proofs are written. Lean checks finite rational estimates
 in Lemma 10.
+[Convex hulls of random walk endpoints](walk-hulls/) ([PDF](walk-hulls/paper.pdf)) takes several independent
+walks with a common centred step at the same time. It finds how heavy the tails of the step must be for the
+convex hull of their positions to escape from zero, up to a constant in the exponent.
+A companion on [deterministic coordinate erasures](coordinate-erasures/) ([PDF](coordinate-erasures/paper.pdf))
+finds the exact constant for one method of constructing such walks. Both have written proofs only.
 Eighteen earlier papers in this repository are now part of these seven. They are listed [below](#earlier-papers), and their files stay in place.
 
 ## Proof status

@@ -1,0 +1,447 @@
+\section{A separating plane and its consequences}\label{sec:records}
+
+Take any sequence $s_j\to\infty$. At each scale write
+$\nu_g,\nu_f$ for the step laws of densities $g/\E g,f/\E f$
+relative to $\mu$. Both normalisers are at least $1-d/(tK^2)$
+by \eqref{eq:tails}. Hence on any fixed multiple of $t$ draws the
+original product law dominates each weighted product law times a
+positive constant. Under $\nu_g$ sums of $\lfloor t\rfloor$ copies of
+$Y$ have bounded second moments. Indeed
+$t|\E[(g-f)Y]|\le9d/K$ by \eqref{eq:tails}, so the mean of one
+draw is $O(1/t)$, and \eqref{eq:frame} controls its second moment.
+By tightness, extract a weak limit $Z$ of the sums. The
+argument splits according to whether the support of $Z$ fits
+inside a closed half-space through zero. The laws used at the
+different stages are summarised below.
+\[
+ \begin{array}{ll}
+ \mu & \text{original probabilities, quantiles and mark intensity}\\
+ \nu_g & \text{terminal limit and transport to earlier frames}\\
+ \nu_f & \text{unprescribed draws with a bounded mark}\\
+ \pi & \text{exponential tilt, either full or transverse}
+ \end{array}
+\]
+
+\subsection{Two choices of tilt}\label{sec:tilt}
+
+Call a unit vector $v$ a separator if $v^\top Z\ge0$ almost surely.
+If there is none, we will centre all the coordinates. If there is a
+unique separator, we may need to counter the drift with a large
+step along $-e$, where $e$ is a unit vector with $v^\top e\ge c_{\rm ax}>0$.
+Here we centre only the directions perpendicular to $e$. The
+remaining drift must point along $+e$. This choice can depend on
+the actual step, including its direction within the cone.
+
+Write $H=\R^d$ in the first situation and $H=e^\perp$ in the second.
+Use $P_H$ for orthogonal projection onto $H$, and $P_w=I-ww^\top$
+for projection perpendicular to a unit vector $w$. We use the second
+situation only in $d\ge2$. There is a fixed $K_1>K$ and a step
+law $\pi$ supported on $|Y|\le K_1$, with density relative to $\mu$
+bounded above and bounded away from zero there, satisfying
+\begin{equation}\label{eq:tilt}
+ P_H\E_\pi Y=0,\quad
+ t|\E_\pi Y|+t\E_\pi|Y|^2\le C,\quad
+ t\E_\pi[(w^\top Y)^2]\ge c\quad(w\in H,\ |w|=1).
+\end{equation}
+In the transverse case
+\begin{equation}\label{eq:axial}
+ t\E_\pi Y=B_{s,e}e,\qquad 0<c\le B_{s,e}\le C .
+\end{equation}
+The constants are uniform over the allowed axes on the sequence.
+
+Indeed $\E\min(1,(w^\top Z)_+)$ has positive infimum over these
+unit test directions. In the transverse case the union of the test
+directions is compact and avoids both signs of the unique separator.
+By a finite net and the uniform first moment of the prelimit sums,
+their corresponding expectations are at least some $\ell>0$
+eventually. Thus the projection of the sum of $k=\lfloor t\rfloor$
+draws under $\nu_g$ exceeds $\ell/2$ with probability at least $\ell/2$. Apply
+this also to $-w$. In the unique case $v^\top Z$ is nonnegative
+and not identically zero, so a positive threshold in that direction
+has positive probability as well.
+
+Condition each draw under $\nu_g$ on $r\le K_1$. The chance in the
+original $\nu_g$ product of removing any draw is at most
+$d/(K_1^2\E g)$ by the trace bound. Fix $K_1$ large enough to keep
+all the preceding probabilities bounded below. For the one-step
+moment generating function $M_s$ of $Y$ after truncation,
+\[
+ k\log M_s(\theta)\ge c|\theta|+\log c\qquad(\theta\in H)
+\]
+for fixed small $c>0$. Thus a minimum on $H$ occurs at a uniformly
+bounded $\theta_s\in H$. Tilt the truncated law by
+$\exp(\theta_s^\top Y)/M_s(\theta_s)$ to obtain $\pi$.
+Differentiation gives the centring in \eqref{eq:tilt}.
+The opposite projection events give a uniform positive lower
+bound on the variance of each such projection of the truncated sum.
+Divide by $k$ and compare one-step variances via the squared
+difference of two independent copies under the bounded tilt.
+
+For $j=1,2$,
+\[
+ \E_{\nu_g}\big[\ind_{\{r\le K_1\}} e^{j\theta_s^\top Y}\big]
+ =1+O(1/t).
+\]
+Use the mean bound under $\nu_g$, \eqref{eq:tails} for the removed
+first moment and the weighted trace for the quadratic remainder on
+the ball. The same estimates give the upper bounds in \eqref{eq:tilt}.
+The product likelihood of $\pi$ relative to $\nu_g$ on $k$ draws
+therefore has bounded second moment. In the unique case the
+probability of a sum projection on $v$ below any fixed negative
+threshold tends to zero also under $\pi$, by Cauchy--Schwarz.
+The negative part tends to zero in mean by the bounded second moment
+of the sum. The positive event above survives under $\pi$ with
+probability bounded below. Indeed restrict the truncated sums to a
+large fixed ball, losing arbitrarily little by their second moments,
+then use the lower likelihood bound there. The expected projection
+is thus bounded away from zero. Since the mean lies on the line
+of $e$ and $v^\top e\ge c_{\rm ax}$, this proves \eqref{eq:axial}.
+
+Finally, on the truncated product support for $n$ draws the density
+of the original product relative to the tilted one is
+\begin{equation}\label{eq:transfer}
+ \left(\E[g\ind_{\{r\le K_1\}}e^{\theta_s^\top Y}]\right)^n
+ \exp\left(-\theta_s^\top\sum Y_i\right)\prod_i g(|Y_i|)^{-1}.
+\end{equation}
+The normaliser is $1+O(1/t)$. This gives a positive lower bound
+when both $n/t$ and the norm of the sum are bounded by fixed constants.
+
+\subsection{Expansion forced by the outer steps}\label{sec:force}
+
+The following estimates quantify what happens when the part of
+the scatter inside $2K$ misses a direction. They will be used twice,
+for a separator and after deleting large steps. At any one time let
+$\nu$ be the image on the unit sphere of
+$t g r^2\ind_{\{r>2K\}}\,d\mu$ under $Y\mapsto Y/r$. Put
+\[
+ N=\int uu^\top\,d\nu(u)\preceq I,\qquad
+ \mathcal T H=\int (u^\top H u)uu^\top\,d\nu(u).
+\]
+For symmetric matrices, with the Frobenius inner product
+$\langle H,L\rangle=\tr(HL)$, the operator $\mathcal T$ is
+self-adjoint and positive semidefinite. Its norm is at most one by
+$\int(u^\top H u)^2\,d\nu\le\tr(H^2N)$. It also maps positive
+semidefinite matrices to positive semidefinite matrices.
+By Young's inequality in \eqref{eq:motion} and
+$\zeta\zeta^\top\preceq\kappa J$,
+\begin{equation}\label{eq:force}
+ \mathcal A\succeq .98bb^\top+(1-50\kappa)J
+ \succeq .98bb^\top+c_0(N+\mathcal T\mathcal A),\qquad c_0=.749 .
+\end{equation}
+Indeed the part of $J$ from $r>2K$ is
+$\tfrac34(N+\mathcal T\mathcal A)$ since $2D=I+\mathcal A$.
+
+\begin{lemma}\label{lem:force}
+Let $P$ project onto a $(d-1)$-dimensional subspace, $d\ge2$.
+If $t\E[g(r)(w^\top Y)^2\ind_{\{r\le2K\}}]\le .01$ for each unit
+$w$ in that subspace, then
+\[
+ \tr(P\mathcal A)>\begin{cases}.7&d=2,\\1.72&d\ge3.\end{cases}
+\]
+In the plane we also have $w^\top\mathcal A w>7/4$ whenever
+$w^\top Nw$ is sufficiently close to one, uniformly in the unit
+vector and the frame.
+\end{lemma}
+\begin{proof}
+Put $n=d-1$, $z=|Pb|^2$, $m_0=\tr(PN)$. Then
+$m_0+z\ge .99n$ by \eqref{eq:frame}. Iterating \eqref{eq:force} gives
+\[
+ \tr(P\mathcal A)\ge .98z+c_0m_0+c_0^2\frac{m_0^4}{n^2d}.
+\]
+Indeed $\tr(PN^2)=\int u^\top PNu\,d\nu\ge m_0^2/n$ by Cauchy
+on matrices. By $N^2\preceq N$ the integrand is at most
+$|Pu|\sqrt{u^\top Nu}$, so another Cauchy gives
+$(\tr(PN^2))^2\le d\,\tr(P\mathcal T N)$.
+For $n=1$ and $n\ge3$ the linear terms suffice. For $n=2$ use
+$m_0^4\ge4h^3m_0-3h^4$ at $h=1.1$. The lower bound
+$.98(1.98-m_0)+.749m_0+.56(4h^3m_0-3h^4)/12$
+has positive slope and intercept greater than $1.735$.
+
+For the last assertion pass to a limit with $w^\top Nw=1$,
+by compactness of the matrices, directions and measures of mass
+at most two on the circle. Inequality \eqref{eq:force} persists
+since only continuous directional moments occur. In this limit
+$N=(1-x)ww^\top+xI$ with $0\le x\le1$. By iteration in matrix order,
+\[
+ w^\top\mathcal A w\ge \sum_{j\ge0} c_0^{j+1} w^\top\mathcal T^j Nw .
+\]
+To bound the terms let $a_j=\langle I,\mathcal T^{j+1}I\rangle$.
+By the spectral theorem these are moments of a positive measure
+on $[0,1]$. The consecutive ratios are nondecreasing by Cauchy
+and start at $r_0=(1+x^2)/(1+x)$, since $\mathcal T I=N$.
+Self-adjointness gives
+$a_{j+1}=x a_j+(1-x)w^\top\mathcal T^j Nw$.
+For $x<1$ this yields
+\[
+ w^\top\mathcal T^j Nw\ge
+ \frac{r_0-x}{1-x}a_j=\frac{a_j}{1+x}\ge r_0^j .
+\]
+For $x=1$ the left side equals one. Since $r_0\ge4/5$, the series
+is at least $c_0/(1-4c_0/5)>7/4$. The strict gap in the limit
+proves the uniform assertion.
+\end{proof}
+
+\subsection{What a separator forces}
+
+Now suppose $v^\top Z\ge0$ almost surely for some unit $v$.
+A separating hyperplane at the final scale already constrains
+what can have happened earlier. Transporting its normal to earlier scales will show
+that a gain in transverse dispersion would have cost a definite
+amount of $F$. We will need two versions of this observation.
+Call $s_j$ approximate records if
+\begin{equation}\label{eq:record}
+ \liminf_j(F(s_j)-F(s_j-H))\ge0\qquad(H>0\ \text{fixed}).
+\end{equation}
+They leave no room for such a loss.
+
+\begin{lemma}\label{lem:record}
+Suppose $v$ separates the limiting law. After extraction
+all fixed-lag differences in \eqref{eq:record} converge. If the limit for $H$ has absolute value at most $Q$, then
+\begin{equation}\label{eq:fixedlag}
+ \lim_j m(s_j-H,s_j)\ge H-C(1+Q)
+\end{equation}
+with $C$ independent of $H$.
+
+Assume in addition that the times are approximate records. Then
+all these differences tend to zero. For fixed $H$ the limiting $L(s_j-H,s_j)$ preserves the axis
+of $v$ and fixes $v^\perp$ pointwise. Also $b(s_j)\to Bv$,
+$B\ge\eta$, and for each $\rho>0$
+\begin{equation}\label{eq:transverse}
+ t\E[g|P_vY|^2\ind_{\{r\ge\rho\}}]\longrightarrow0,\qquad
+ t\E[f(r)(v^\top Y)^2]\longrightarrow0 .
+\end{equation}
+Under $\nu_f$, if $a=n/t\to a_0>0$ finite, the sum of $n$ copies
+of $Y$, or one fewer, converges in law to
+$a_0 Bv+\mathcal N(0,a_0P_v)$.
+\end{lemma}
+
+\begin{proof}
+\emph{Transport and changes of law.}
+Use relative time $z\le0$, at absolute time parameter $s_j+z$.
+Write subscript $j$ for the translated functions, denote the
+terminal step law by $\nu_{g,j}$ and set
+\[
+ T_j(z)=W(s_j+z)W(s_j)^{-1},\qquad
+ v_j(z)=\frac{T_j(z)^{-\top}v}{|T_j(z)^{-\top}v|}.
+\]
+Thus $Y_j(z)=T_j(z)Y_j(0)$. We have
+$T_j'=-D_jT_j$, $T_j(0)=I$, and
+$v_j'=D_jv_j-(v_j^\top D_jv_j)v_j$.
+On compact intervals the maps and their inverses are uniformly
+bounded. By the derivative bounds above and diagonal extraction,
+$b_j,D_j,\zeta_j,J_j,T_j,v_j$ converge locally uniformly on $(-\infty,0]$.
+In this proof unindexed functions of $z$ denote their limits, so
+$v(0)=v$. The differential equations for $b,T,v$ pass to the limit
+in integral form. In particular $q(z)=\max(\eta,|b(z)|)$ in this
+limit.
+
+Fix $z\le0$. For any nonnegative measurable functions $k_j$ of a draw at
+$s_j+z$ with $|k_j-1|\le C\min(1,r_j(z))$ uniformly in $j$, we claim
+\begin{equation}\label{eq:test}
+ \liminf_j t_j(z)\E[g_j(z) k_j\, v_j(z)^\top Y_j(z)]\ge0 ,
+ \qquad t_j(z)=e^{s_j+z}.
+\end{equation}
+Here and below the expectation in such formulas uses the original
+step law. Change the step law at the terminal frame $\nu_{g,j}$ by
+the factor $L_j=g_j(z)k_j/g_j(0)$ and normalise. The ratio of the
+two $g$'s is bounded by the bound on their logarithmic slope and
+the distortion of $T_j(z)$. It equals one near zero, uniformly in
+$j$ for this $z$. Thus $L_j$ is bounded and
+$|L_j-1|\le C_z\min(1,r_j(0))$. In particular
+$\E_{\nu_{g,j}}(L_j-1)^2=O(1/t_j(0))$ by \eqref{eq:frame}.
+Indeed this also gives $\E_{\nu_{g,j}} L_j\to1$, and the normalised
+factor has mean one and second moment
+\[
+ 1+\frac{\operatorname{Var}_{\nu_{g,j}} L_j}
+          {(\E_{\nu_{g,j}} L_j)^2}=1+O(1/t_j(0)).
+\]
+The product likelihood on $\lfloor t_j(0)\rfloor$ draws has bounded
+second moment. Under the changed law the terminal sum therefore
+has probability tending to zero of projection on $v$ below $-a$
+for each $a>0$, by Cauchy--Schwarz and the weak limit above.
+Its second moment remains bounded. Indeed the changed step second
+moment is $O(1/t_j(0))$ by bounded density and the norm of the change in mean
+is at most
+\[
+ \big(\E_{\nu_{g,j}}|Y_j(0)|^2\big)^{1/2}
+ \frac{\sqrt{\operatorname{Var}_{\nu_{g,j}} L_j}}{\E_{\nu_{g,j}} L_j}
+ =O(1/t_j(0)).
+\]
+Hence the projected expectation
+of the sum has nonnegative lower limit. Now
+\[
+ v_j(z)^\top Y_j(z)=\frac{v^\top Y_j(0)}{|T_j(z)^{-\top}v|},
+ \qquad \E[g_j(z)k_j]\longrightarrow1 .
+\]
+Thus the quantity in \eqref{eq:test} is the projected expectation
+times
+\[
+ \frac{t_j(z)\E[g_j(z)k_j]}{\lfloor t_j(0)\rfloor |T_j(z)^{-\top}v|},
+\]
+a factor converging to a positive finite number.
+The argument uses the same terminal separator at every fixed lag.
+
+At this lag let $w=v_j(z)$ and omit prelimit indices on the
+other quantities. Write $c=v(z)^\top b(z)$,
+$\zeta_v=v(z)^\top\zeta(z)$, $A_f=a_f d_Y$ and
+$L_R=1-(w^\top Y/R)\ind_{\{r\le R\}}$. Use the four tests
+\[
+ k_j=f/g,\qquad (f/g)L_R,\qquad
+ (f+M A_f)/g,\qquad (f+M A_f L_R)/g
+\]
+for fixed $M,R>0$. They satisfy the requirements since $A_f$ is
+bounded and supported where $g\ge1/8$ away from zero. The first
+two give
+\begin{equation}\label{eq:separate}
+ c\ge0,\qquad
+ \limsup_j t\E[f(r)(w^\top Y)^2\ind_{\{r\le R\}}]\le R c .
+\end{equation}
+The last two, sending $M$ to infinity after taking limits, give
+\begin{equation}\label{eq:finite}
+ \zeta_v\ge0,\qquad
+ \limsup_j t\E[A_f\,(w^\top Y)^2\ind_{\{r\le R\}}]\le R\zeta_v .
+\end{equation}
+
+\smallskip
+\noindent\emph{Loss in the transported frame.}
+The following estimates up to the comparison with the record value
+apply to every extracted limit, even without \eqref{eq:record}.
+If $c\le\eta$, \eqref{eq:separate} at $R=2K$ (where $g\le f$ on the ball) and \eqref{eq:frame} imply
+\[
+ \liminf_j w^\top N_j w\ge1-c^2-2Kc>0.99,\qquad
+ N_j=t\E[gYY^\top\ind_{\{r>2K\}}].
+\]
+Using \eqref{eq:force} twice and $\tr(\mathcal T N)=\tr(N^2)$
+gives at such a limiting lag
+\begin{equation}\label{eq:small}
+ v(z)^\top\mathcal A(z)v(z)>.7,\qquad
+ \tr\mathcal A(z)\ge .99c_0+.99^2c_0^2>1.25 .
+\end{equation}
+Here $\tr N_j^2\ge(w^\top N_j w)^2$ and $c_0=.749$.
+Thus $\delta(z)=1-\tr\mathcal A(z)<-1/4$.
+
+For $c>\eta$ use $c'=(1-v^\top Dv)c+\zeta_v$ from the transport
+equation, with $v=v(z)$, $P=I-vv^\top$. Hence by \eqref{eq:motion}
+\begin{align}
+ \delta-2(\log c)' &=
+ -|Pb|^2-\tr(PJ)-2(Pb)^\top P\zeta-2\zeta_v/c \notag\\
+ &\le -\tfrac12|Pb|^2-(1-2\kappa)\tr(PJ)-2\zeta_v/c .
+ \label{eq:loss}
+\end{align}
+Here $|P\zeta|^2\le\kappa\tr(PJ)$. Define $q_v=\max(\eta,c)$.
+Almost everywhere $U=2(\log q_v)'-\delta$ is nonnegative, at least
+$1/4$ on $c\le\eta$, and controls the three losses in
+\eqref{eq:loss} on $c>\eta$. We use that an absolutely continuous
+function has derivative zero almost everywhere on each level set.
+
+Let $R(z)=2\log(q(z)/q_v(z))\in[0,C_b]$ on the limiting
+path. The difference in \eqref{eq:record} passes to the limit by
+compact convergence and equals in the limit
+\begin{equation}\label{eq:tvpay}
+ -\int_{-H}^0 U(z)\,dz+R(-H)-R(0).
+\end{equation}
+If its magnitude is bounded by $Q$, the integral of $U$ is at
+most $Q+C_b$. Also $\tr(P_{v(z)}\mathcal A(z))\le C U(z)$
+almost everywhere. For $c\le\eta$ use boundedness. For $c>\eta$
+use \eqref{eq:motion}, \eqref{eq:loss} and
+$|P\zeta|^2\le\kappa\tr(PJ)$. In the backward lag $u$ the
+inverse transpose of $L=L(s_j-u,s_j)$ has derivative
+$-\mathcal A(s_j-u)L^{-\top}/2$, and the direction of
+$L^{-\top}v$ is $v_j(-u)$. Hence in the limit
+\[
+ \lim_j m(s_j-H,s_j)\ge\lim_j -2\log|L(s_j-H,s_j)^{-\top}v|
+ =\int_{-H}^0 v(z)^\top\mathcal A(z)v(z)\,dz
+ \ge H-C(1+Q)
+\]
+by \eqref{eq:tvvol}. This proves \eqref{eq:fixedlag}.
+
+Now assume \eqref{eq:record}. Then
+\begin{equation}\label{eq:pay}
+ 0\le-\int_{-H}^0 U(z)\,dz+R(-H)-R(0).
+\end{equation}
+As $R\le2\log(1/\eta)$, $U$ is integrable on the whole past.
+There are $H_i\to\infty$ with $U(-H_i)\to0$ where the inequalities
+hold. There $c>\eta$ eventually and $|Pb|\to0$, hence $R(-H_i)\to0$.
+It follows from \eqref{eq:pay} that $U=0$ almost everywhere.
+Consequently $c>\eta$ almost everywhere and by continuity, throughout
+the past including its endpoint,
+\begin{equation}\label{eq:rigid}
+ c\ge\eta,\qquad b=cv,\qquad \tr(PJ)=0,\qquad \zeta_v=0.
+\end{equation}
+In particular $\zeta=0$ and $J$ is supported on the line of $v$.
+Equation \eqref{eq:motion} gives $Dv$ parallel to $v$.
+Thus $v(z)=v(0)$ is constant, and $T(z)$ and its inverse preserve
+that line and its orthogonal complement. Moreover $R(z)=0$,
+so \eqref{eq:tvpay} is zero for every $H$. Since $\mathcal A$
+vanishes on $v^\perp$ by \eqref{eq:motion}, the limiting diffusive
+transition $e^{-H/2}T(-H)$ fixes $v^\perp$ pointwise.
+
+\smallskip
+\noindent\emph{Returning to the terminal frame.}
+We use the soft weight for transverse dispersion and the compact
+weight for the axial estimate. The two arguments differ near the
+outer edge of the support of $f$.
+Fix $\rho>0$ and take $H$ large with $e^{H/2}\rho>2K$.
+At $z=-H$, $r_j(z)\ge e^{H/2}r_j(0)$ since $D_j\succeq I/2$.
+Hence on $r_j(0)\ge\rho$, $a_g(r_j(z))d_{Y_j(z)}\ge3/4$. The ratios of the
+two $g$'s and of the two $t$'s are bounded in both directions for
+this fixed $H$. Now $\tr(P_v J_j(z))\to0$, and
+\[
+ |P_vY_j(0)|\le C_H|P_vY_j(z)|+o_j(1)|Y_j(z)|
+\]
+by convergence of $T_j(z)^{-1}$ and invariance of the splitting.
+The trace bound in \eqref{eq:frame} proves the first limit in \eqref{eq:transverse}.
+
+For the axial second moment with weight $f$, the ball $r\le\rho$
+costs at most $\rho c(0)+o(1)$ by \eqref{eq:separate}. Fix
+$\epsilon>0$. Each vector in $\rho\le|y|\le4K-\epsilon$ is moved
+by some fixed $z\le0$ to $2K<|T(z)y|<4K$, by continuity and
+\eqref{eq:speed}. Take a finite cover by neighbourhoods on whose
+closures the corresponding $a_f(|T(z)y|)$ are bounded below by
+positive constants. This persists for $T_j$ eventually. On each
+piece use \eqref{eq:finite} at that lag with $R=4K$, $d_Y\ge1/2$
+and $\zeta_v=0$. The exact identity for $v_j(z)^\top Y_j(z)$
+transfers this vanishing bound back to $v^\top Y_j(0)$. Finally
+the outer strip $4K-\epsilon\le r\le4K$ costs at most
+$d\sup_{r\ge4K-\epsilon} f(r)/g(r)$, tending to zero with $\epsilon$.
+
+In the transverse space $f\le8g$ gives Lindeberg's condition by the
+first limit. As $f=g$ near zero, the transverse second moment
+multiplied by $t$ still tends to the identity there by \eqref{eq:frame}.
+The mean is $b/(t\E f)$. The central limit theorem in this space
+and the vanishing axial variance give the assertion.
+\end{proof}
+
+\subsection{Paying for a mark}\label{sec:mark}
+
+Along separating approximate records suppose also that $F$ is
+differentiable with $F'(s)>0$ and that $B_s\le\eta$ implies
+$F'(s)=\delta(s)$. The last condition holds almost everywhere by
+Section~\ref{sec:flow}. We show that this increase can be charged
+to a draw pointing against the drift. Eventually
+$B_s>\eta$. Otherwise a subsequence with $B_s\le\eta$ gives
+$c(0)\le\eta$ in the extracted limit, where the small projection
+estimate gives $\delta(0)<-1/4$, contradicting $F'(s)=\delta(s)>0$.
+Put $u=b/B_s$, $P_u=I-uu^\top$. Taking the trace in
+\eqref{eq:motion} and differentiating the correction in \eqref{eq:det}
+gives
+\[
+ F'=-\tr(P_u J)-2u^\top\zeta/B_s
+    =t\E\big[d_Y(-g a_g|P_uY|^2-2a_f u^\top Y/B_s)\big].
+\]
+Positive contributions require $2K<r<4K$, $x=-u^\top Y>0$ and
+$|P_uY|^2<43x/B_s$ by the bounds on the weights. This forces
+$x>4B_s$, since otherwise $r^2\le16+172$. Call a draw a mark if
+\begin{equation}\label{eq:mark}
+ Y\in\mathcal E_s=\{y:2K<|y|<4K,\ x=-u^\top y>4B_s,\
+ g a_g|P_u y|^2<2a_f x/B_s\},
+\end{equation}
+with weights evaluated at $|y|$. The integrand is bounded above by
+a constant, so
+\begin{equation}\label{eq:rate}
+ 0<F'\le C\lambda_s,\quad
+ \lambda_s=t\Pr(Y\in\mathcal E_s)\le d/K^2,\qquad
+ t\Pr_{\nu_f}(Y\in\mathcal E_s)=o(1).
+\end{equation}
+For the last bound use \eqref{eq:transverse}, $u\to v$ and
+$|u^\top Y|>4\eta$ on marks.

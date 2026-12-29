@@ -1,0 +1,372 @@
+% Only inline vector drawings are used. Disable automatic EPS conversion.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\definecolor{deepteal}{RGB}{0,105,106}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Convex hulls of random walk endpoints: a sharp tail scale for escape and return},pdfauthor={Sinity}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf{1}}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\loss}{\Lambda}
+\allowdisplaybreaks[2]
+\raggedbottom
+\widowpenalty=5000
+\clubpenalty=5000
+
+\title{Convex hulls of random walk endpoints\\[4pt]
+\large A sharp tail scale for escape and return}
+\author{Sinity}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $m$ independent walks start at zero in $\R^d$, $d\ge2$, with a
+common centred step law. Write $p_*=2d/(d+1)$ and
+$\loss(x)=\sqrt{\log x\,\log\log x}$. If
+$\Pr(|X|>x)\le x^{-p_*}\exp(o(\loss(x)))$, the convex hull of
+the simultaneous endpoints almost surely visits every neighbourhood
+of zero infinitely often for $m=d$, and contains zero infinitely
+often for $m>d$. Replacing the little-oh by a big-oh allows a
+centred lattice law for which the distance tends to infinity for
+every fixed finite $m$. We prove an explicit positive coefficient
+in the exponent on the return side. For unequal projected powers
+the coefficients enter through a weighted sum with negative terms
+permitted below power two. We also give a test that can exploit tails
+which are heavy at different scales. The proof follows an expanding
+ellipsoid. If visits fail, most time intervals in a suitable
+partition contribute expansion in essentially one direction each.
+Counting how many such directions are needed for volume growth
+gives the coefficient.
+\end{abstract}
+
+\section{The tail scale}
+
+At time $n$ join the positions of two independent planar walks
+by a segment. Even if both walks have mean zero, the entire
+segment can eventually leave every bounded set. How heavy must
+the tails be for this to happen? The answer involves a correction
+to the critical power, already in dimension two.
+
+Fix $d\ge2$. All increments $X^{b,j}$, across both walk labels $b$
+and times $j$, are independent copies of one $\R^d$-valued vector $X$
+with $\E|X|<\infty$ and $\E X=0$. All walks start at zero. For
+positive integers $m,n$ set
+\[
+ X_n^b=\sum_{j=1}^n X^{b,j},\qquad
+ C_n^{(m)}=\conv\{X_n^1,\ldots,X_n^m\},\qquad
+ R_n^{(m)}=\dist(0,C_n^{(m)}).
+\]
+We use the Euclidean metric. Only the positions at time $n$ enter
+the hull. The rank is the dimension of the linear span of the support
+of $X$. We keep $m$ fixed in time.
+
+For $x>e$ put $\loss(x)=\sqrt{\log x\,\log\log x}$, using natural
+logarithms. An upper bound with $\exp(o(\loss(x)))$ means that for
+each $\epsilon>0$ the bound with $\exp(\epsilon\loss(x))$ holds
+eventually.
+
+\begin{theorem}[A common power]\label{thm:main}
+Let $p_*=2d/(d+1)$.
+\begin{enumerate}
+\item If $\Pr(|X|>x)\le x^{-p_*}\exp(o(\loss(x)))$, then almost surely
+\[
+ \liminf_{n\to\infty}R_n^{(d)}=0,\qquad
+ 0\in C_n^{(m)}\quad\text{infinitely often for }m>d .
+\]
+In rank less than $d$ the exact conclusion holds also for $m=d$.
+\item In each dimension there is a centred aperiodic law generating
+$\Z^d$ as a semigroup, with
+\[
+ \Pr(|X|>x)\le x^{-p_*}\exp(C\loss(x))\quad(x\text{ large})
+\]
+for a finite $C$, such that $R_n^{(m)}\to\infty$ almost surely for
+every finite $m\ge1$. The law has every positive absolute moment
+below $p_*$.
+\end{enumerate}
+\end{theorem}
+
+Thus the order of the correction in the exponent is sharp for a
+universal guarantee. We do not determine a best leading constant.
+In the plane $p_*=4/3$. Even a power of $\log x$ multiplying the
+critical tail fits in part (1). At this exponent a finite moment
+implies the weak power bound by Markov's inequality, and both are
+covered by the theorem. Liminf zero means infinitely many
+visits to every neighbourhood of zero. Exact containment is a
+different matter, even on a lattice (Section~\ref{sec:exact}).
+
+\subsection{How much of the leading term is allowed?}
+
+There is room for a positive multiple of $\loss(x)$ in the logarithm
+of the tail. Put
+\[
+ D_d=\begin{cases}23/2&d=2,\\32/3&d\ge3.\end{cases}
+\]
+The return conclusion of Theorem~\ref{thm:main}(1) still holds if
+\begin{equation}\label{eq:isotropic}
+ \limsup_{x\to\infty}
+ \frac{\log\Pr(|X|>x)+p_*\log x}{\loss(x)}
+ <\frac{p_*^{3/2}}{d}\sqrt{\frac{d-1}{2D_d}} .
+\end{equation}
+In the plane the right side is $(4/3)^{3/2}/(2\sqrt{23})$.
+We use $\log 0=-\infty$. The coefficient comes from a result
+in which the different directions can share the cost.
+
+Fix a basis $\ell_1,\ldots,\ell_d$ of real linear functionals
+and $1\le p_i\le2$. Put
+\[
+ \beta_i=2/p_i-1,\qquad \Delta=\sum_i\beta_i,\qquad
+ J_*=\sum_{i<j}\min(\beta_i,\beta_j).
+\]
+We order the rows so $\beta_1\ge\cdots\ge\beta_d$, giving
+$J_*=\sum_i(i-1)\beta_i$. If $\Delta=1$ and all $p_i>1$ then
+$J_*>0$ since at least two shares $\beta_i$ are positive.
+
+\begin{theorem}[Projected powers and leading coefficients]\label{thm:proj}
+\leavevmode
+\begin{enumerate}
+\item Let $\Delta\le1$ and all $p_i>1$. Suppose for real $c_i$ that
+\begin{equation}\label{eq:tailass}
+ \limsup_{x\to\infty}
+ \frac{\log\Pr(|\ell_i(X)|>x)+p_i\log x}{\loss(x)}\le c_i .
+\end{equation}
+When $\Delta=1$ require also
+\begin{equation}\label{eq:mixed}
+ \boxed{\quad\sum_i\frac{\bar c_i}{p_i^{3/2}}<\sqrt{J_*/D_d}\quad}
+ \qquad
+ \bar c_i=\begin{cases}
+ c_i & p_i<2,\\
+ \max(c_i,0)& p_i=2 .
+ \end{cases}
+\end{equation}
+Then all visit conclusions of Theorem~\ref{thm:main}(1) hold.
+For the exact conclusion with $m>d$ one may use $D_d=32/3$
+also in the plane.
+\item If $\Delta\le1$ and some $p_i=1$, the same conclusions hold
+with just integrability in that direction and finite second
+moments in all the others.
+\item If $\Delta=1$ and every $p_i>1$, escape is possible with
+$\Pr(|\ell_i(X)|>x)\le x^{-p_i}\exp(C\loss(x))$ for all large $x$
+and all $i$, even with bounded projections where $p_i=2$.
+If $\Delta>1$, escape is possible with
+$\E|\ell_i(X)|^{p_i}<\infty$ for all $i$.
+In both cases there is a centred aperiodic law generating
+$\Z^d$ as a semigroup for which almost surely
+$R_n^{(m)}\to\infty$ for every finite $m\ge1$.
+\end{enumerate}
+\end{theorem}
+
+No independence of step coordinates is assumed. In part (1) taking
+$c_i=0$ gives all the little-oh bounds, including at power two.
+A negative coefficient below two can compensate a positive one
+elsewhere. In part (2) all other powers must be two and we require
+actual second moments in those rows. We make no weak-two assertion
+there. With $p_i=p_*$ we have $\beta_i=1/d$ and $J_*=(d-1)/2$,
+so the coordinate projections give \eqref{eq:isotropic}.
+
+For comparison, the companion article
+\href{https://sinity.github.io/math/papers/coordinate-erasures.pdf}{\emph{The sharp tail cost of
+deterministic coordinate erasures}} gives
+$(p_*^{3/2}/d)\sqrt{(d-1)/2}$ as the minimum common coefficient
+for escape by the schedules satisfying its two tests. Thus the
+sufficient bound in \eqref{eq:isotropic} is $1/\sqrt{D_d}$ of
+that benchmark. This comparison concerns a particular construction.
+We use no result of the companion in the proofs here, and make no
+claim at equality in \eqref{eq:mixed}.
+
+\subsection{Tails that peak at different scales}
+
+Taking a separate limsup in each direction can overestimate the cost.
+The following test uses just the one-dimensional laws and keeps
+the scales synchronised. Put $A(s)=\sqrt{s\log s}$ for $s>1$,
+so $\loss(x)=A(\log x)$. For $Z_i=|\ell_i(X)|$ set
+\begin{align}
+ U_i(t)&=\inf_{x>0}\left\{x+
+ \sqrt{t\,\E[Z_i^2\ind_{\{Z_i\le x\}}]}+
+ t\,\E[Z_i\ind_{\{Z_i>x\}}]\right\},\notag\\
+ r_i(s)&=2\log U_i(e^s)-(1+\beta_i)s .\label{eq:gauge}
+\end{align}
+The two terms after the cutoff measure the fluctuation of the
+small steps and the expected total size of the remaining steps.
+
+\begin{theorem}[A rolling test]\label{thm:rolling}
+Suppose the rank is $d$, all $p_i>1$ and $\Delta=1$.
+Assume $\max_i U_i(t)\le t^{1-\zeta_0}$ eventually for some
+$\zeta_0>0$. If there is a constant $C_*<2\sqrt{J_*/D_d}$ such that
+for every fixed $D_0>0$,
+\begin{equation}\label{eq:roll}
+ \limsup_{s\to\infty}\frac1{A(s)}
+ \sum_i\ \sup_{s-D_0 A(s)\le z\le s} r_i(z)\le C_* ,
+\end{equation}
+the visit conclusions of Theorem~\ref{thm:proj}(1) hold.
+For $m>d$ one may again use $D_d=32/3$ in every dimension.
+\end{theorem}
+
+Each row takes its own supremum within the common time interval.
+Section~\ref{sec:rows} derives this test from the coefficient
+hypothesis at $\Delta=1$ and gives a planar example where oscillating
+tails pass \eqref{eq:roll} while \eqref{eq:mixed} fails in every basis.
+
+\subsection{The question and the planar mechanism}
+
+Keivan Karai \cite{karai} asked on MathOverflow whether $d$
+independent driftless walks on $\Z^d$ with a common law must have
+their endpoint hull meet the unit ball infinitely often. The post
+also makes a preliminary assertion of infinitely many exact
+containments with more walks. In a correction Karai specified
+$d+1$ for that case, which suffices for all $m>d$ by inclusion.
+Tom\'as Correia \cite{correia,correction} gave a planar counterexample
+to the question and reported Lean verification for the open unit ball.
+
+Correia's argument already implies escape for any fixed finite number
+of walks. We give the deduction to separate this feature from the
+moment bounds. In the archived proof \cite{archive} the two coordinates
+are independent copies of $Y-1$, where
+\[
+ a_j=4^j,\qquad \alpha_j=\frac1{(j+1)(j+2)},\qquad
+ \Pr(Y=a_j)=\alpha_j/a_j\quad(j\ge0),
+\]
+with remaining mass at zero. Then $\E Y=\sum_j\alpha_j=1$.
+Every nonzero projection has infinite absolute moment of each order
+$p>1$, as one sees by fixing the other step coordinate at zero.
+
+For the block $(k+1)a_k\le n<(k+2)a_{k+1}$, replace $Y$ by
+$Y\ind_{\{Y<a_k\}}$ at every step before subtracting one. The probability
+of any change up to the end
+of the block in one coordinate walk is at most $16/(k+2)$, since
+$\sum_{j\ge k}\alpha_j/a_j\le 2\alpha_k/a_k$.
+The modified step has drift $-1/(k+1)$ and variance at most
+$\sum_{j<k}\alpha_j a_j\le3\alpha_k a_k$ by the backward ratio
+$(j+2)/(4j)\le3/4$ for $j\ge1$. The accumulated drift has magnitude
+at least $a_k$ throughout the block. Kolmogorov's maximal inequality
+through $(k+2)a_{k+1}$ at deviation $a_k/2$ costs at most
+$96/(k+2)$. Thus except with probability $O_m(1/k)$ the coordinate
+stays below $-a_k/2$ for all $m$ walks throughout the block.
+Failure in both independent coordinates has summable probability.
+Borel--Cantelli gives escape, also in higher dimensions by adjoining
+coordinates. The extension to divergence and more walks here is a
+deduction from Correia's estimates. His reported formal result
+concerns two walks and finitely many visits to the open unit ball.
+
+In particular, centring alone does not give the preliminary assertion
+for $m>d$ in \cite{karai}. In the discussion Timothy Budd points to
+Andrey Rekalo's
+account of Wendel's formula \cite{rekalo,wendel}, with symmetry and a
+hyperplane condition. Under central symmetry alone an elementary bound
+suffices for infinitely many exact containments when $m>d$. For any
+$d+1$ endpoints take a nontrivial linear dependence. Sign the points
+according to its coefficients, with arbitrary choices at zero
+coefficients. The normalised absolute coefficients then give a convex
+combination equal to zero. Both global sign choices work, so independent
+fair signs succeed with probability at least $2^{-d}$. They preserve
+the joint law by symmetry. A uniform positive bound at each time
+gives positive probability of infinitely many successes, hence
+probability one by the permutation argument in Section~\ref{sec:blocks}.
+
+\paragraph{A separate scalar statement.}
+The Left to Solve entry bearing the same question number
+\cite{lts,interne,arod} concerns a sequence $f:\mathbb N\to\Z$
+with $f(n+1)\le f(n)+1$ which takes negative and positive values
+arbitrarily late. It must take the value zero arbitrarily late.
+Indeed, starting at any negative value, the first subsequent
+nonnegative value has a negative predecessor and so equals zero.
+The two cited proof files use this argument. Oscillation is a
+hypothesis there. The statement supplies no probabilistic conclusion
+for the hull of several walks.
+
+\subsection{Why this scale?}
+
+On the escape side we arrange for one coordinate at a time to
+separate all the endpoints from zero. The price of handing over
+from one coordinate to another is controlled by the curvature of
+the logarithmic jump schedule. A schedule of order $j^2\log j$
+allows a summable error at cost $O(j\log j)$ in the tail exponent.
+This is $\loss(x)$ in the size variable.
+
+For returns, consider the endpoints at one large time. If their
+typical positions surround zero, an extra walk can close a simplex
+around it. But the typical positions can also lie almost entirely
+on one side of zero. The rare steps that restore the mean to zero
+may be so large that they are unlikely to appear at all by that
+time. We must choose the time as well as the size of one such step.
+
+At logarithmic time $s=\log t$ we normalise the fluctuations and
+the apparent drift of $t$ draws together. This gives an ellipsoid
+and a measure of how much its volume falls short of a critical
+growth rate. We follow a direction for which that growth is nearly
+realised. A loss in that direction reveals a jump in a cone. We
+can then change the step law to centre the motion perpendicular
+to the jump. With an extra walk this suffices for a simplex.
+With exactly $d$ walks the hull typically has codimension one.
+We count opportunities to hit a thin slab, using a common time
+average in the plane when too little variance remains.
+
+The coefficient comes from counting directions over time.
+If visits fail, an upper envelope of the volume saving has total
+decrease $O(A(T))$ up to log time $T$. Allow a small multiple of
+$\log T$ of decrease per interval. Even with a cap of order $A(T)$ on
+length, we need only $O(T/A(T))$ intervals since $A(T)^2=T\log T$.
+In almost all of them one expanding direction must persist or we
+would have too many chances for a jump. Such an interval supplies
+essentially one new column to a volume determinant. The other columns
+must come from earlier, smaller scales. The $i$th most recent goes
+back at least $i-1$ intervals. This explains the weights in $J_*$.
+
+Section~\ref{sec:escape} gives the escape example.
+Sections~\ref{sec:flow}--\ref{sec:records} develop the frame
+and limiting laws. Section~\ref{sec:blocks} formulates the local
+trials and proves them for an extra walk. Sections~\ref{sec:cone}
+and~\ref{sec:selection} select the jump and the times and complete
+the global argument. Sections~\ref{sec:quant}--\ref{sec:plane}
+prove the deferred slab estimates for exactly $d$ walks.
+All arguments allow atoms and singular laws.
+We use standard probability results including Kolmogorov's maximal
+inequality, the Lindeberg central limit theorem, Borel--Cantelli
+and the Hewitt--Savage law \cite{durrett}.
+
+\input{escape}
+\input{flow}
+\input{records}
+\input{blocks}
+\input{cone}
+\input{selection}
+\input{quantiles}
+\input{scalar}
+\input{slabs}
+\input{plane}
+\input{exact}
+
+\clearpage
+\section*{Credits and proof status}
+
+Keivan Karai posed the question. Tom\'as Correia supplied the earlier
+planar example and its block argument. The present work builds on
+earlier calculations in the same project on finite variances,
+staggered jumps and the critical power. The planar argument develops
+the project's method of averaging over a common time, using signed
+distance in place of the determinant in a parallel calculation.
+The choice of times approaching a lower limit in the coefficient
+argument was inspired by the schedule analysis in the companion.
+All new proofs are AI work by OpenAI Codex
+under Sinity's direction. Codex
+also drafted and checked the text. Google Gemini assisted with a
+preliminary review of earlier calculations. The results here have
+written proofs. No formal verification or independent review of
+this edition is claimed.
+
+\input{references}
+\end{document}

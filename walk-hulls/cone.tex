@@ -1,0 +1,197 @@
+\section{How a loss of expansion supplies a jump}\label{sec:cone}
+
+At an approximate record the cloud of endpoints in the terminal
+frame has an especially simple limit. But the loss allowed in
+\eqref{eq:tvslope} need not vanish even on fixed intervals.
+For the large mark we seek only a unique separator. This explains
+the extra freedom to tilt in Section~\ref{sec:tilt}.
+
+Fix a nonzero physical covector $w$ and represent it by unit vectors
+$p_z=S(z)^\top w/|S(z)^\top w|$. Thus $L(x,y)^\top p_x$ is a
+positive multiple of $p_y$. Set
+\begin{align}
+ \mathcal G(x,y)&=\int_x^y \tr(P_{p_z}\mathcal A(z))\,dz,\notag\\
+ Z_p(x,y)&=2\log|L(x,y)^\top p_x|-(y-x)\notag\\
+ &=F(x)-F(y)+2\log(q(x)/q(y))-\mathcal G(x,y).
+ \label{eq:tvcost}
+\end{align}
+Indeed $\partial_y L(x,y)=L(x,y)\mathcal A(y)/2$, so the derivative
+of the log squared length is $p_y^\top\mathcal A(y)p_y$.
+Use \eqref{eq:tvvol}. Both quantities are additive on intervals.
+The nonnegative $\mathcal G$ measures the part of volume growth
+missed by the direction, and $Z_p$ compares its own growth to the
+critical rate.
+
+Use constants
+\begin{equation}\label{eq:pricing}
+ \rho=\begin{cases}.40& m=d=2,\\ .60&\text{otherwise},\end{cases}
+ \qquad D_{\rm eff}=1+2/a_*+1/\rho .
+\end{equation}
+Thus $D_{\rm eff}=D_d$ for $m=d$ and $32/3$ for an extra walk.
+
+\begin{lemma}[Projected decrease]\label{lem:cone}
+Let $d\ge2$ and assume \eqref{eq:power}. Consider high times
+$s\to\infty$ with fixed allowance, with a separating terminal limit.
+Suppose $R\to\infty$, $R=o(s)$, and for some covector at each
+scale,
+\begin{equation}\label{eq:past}
+ \mathcal G(s-u,s)\le \rho u+C\qquad (0\le u\le10^6 R).
+\end{equation}
+Suppose for some $0<h_1\le R$ and fixed $\sigma_1<1$ that
+\begin{equation}\label{eq:forward}
+ F(s)-F(s+u)\le C+\sigma_1 u\quad (0\le u\le h_1),\qquad
+ Z_p(s,s+h_1)\longrightarrow-\infty .
+\end{equation}
+Then on a subsequence there are trials with a fixed constant
+and intensity $\lambda_s\ge c e^{-R}$.
+\end{lemma}
+
+\begin{proof}
+\emph{The past determines the separator.}
+Extract a limit for $p_s$. For any unit separator $v$ take the
+compact past limit in the proof of Lemma~\ref{lem:record}.
+Use its notation $c(z)=v(z)^\top b(z)$, $\zeta_v\ge0$ on $z\le0$.
+Where $c>\eta$,
+\[
+ v(z)^\top\mathcal A(z)v(z)=1+2\zeta_v/c-2(\log c)'
+ \ge1-2(\log c)' .
+\]
+Where $c\le\eta$ we have \eqref{eq:small}. Integrating with the
+cutoff $\max(\eta,c)$ gives
+\[
+ \int_{-u}^0 v(z)^\top\mathcal A(z)v(z)\,dz\ge .7u-O(1) .
+\]
+Moreover $c>\eta$ somewhere. Otherwise the uniform strict trace
+bound in \eqref{eq:small} on the entire limiting past contradicts
+$\mathcal V(s-u,s)\le1.25u+O(1)$ from \eqref{eq:tvslope} at a
+large fixed lag. The scalar equation for $c$ with nonnegative
+source $\zeta_v$ now gives $c(0)>0$.
+
+For fixed $u$, put $L=L(s-u,s)$. The preceding integral is the
+limiting log squared length under $L^\top$ of the unit direction of
+$L^{-\top}v$, by the same differentiation as in \eqref{eq:fixedlag}.
+For $p_{s-u}$ the corresponding log is
+$\mathcal V(s-u,s)-\mathcal G(s-u,s)$. The area of the two images
+is at most $|\det L|$, since every singular value is at least one.
+Divide by their lengths. The limiting sine between $v$ and $p_s$
+is at most $\exp((\rho-.7)u/2+O(1))$. Now let $u\to\infty$.
+Every separator is parallel to the limit of $p_s$, and both signs
+cannot have positive projection on the same limiting $b(0)$.
+Thus $v$ is unique. Orient the covector so $p_s\to v$.
+Write $b_*=\lim v^\top b(s)>0$.
+
+\smallskip
+\noindent\emph{Halve the projection.}
+Apply the cutoff of a later time to the steps of the current frame.
+Put $L_u=L(s,s+u)$, $Y_u=W(s+u)X$ and
+\[
+ c_u=t\E[f(|Y_u|)Y]=e^{-u/2}L_u b(s+u),\qquad c_0=b(s).
+\]
+Then $|p_s^\top c_{h_1}|\le\exp(Z_p(s,s+h_1)/2)=o(1)$.
+On each fixed forward interval $[0,h_0]$, on the other hand,
+$p_s^\top c_u\ge b_*-o(1)$ uniformly. Indeed the changes of $f$
+are nonnegative and confined to $2K\le|Y|\le4Ke^{5h_0}$ by
+\eqref{eq:speed}. On the part of that annulus with $v^\top Y<0$
+the negative projection has vanishing first moment in $t$ units.
+Use \eqref{eq:test} at lag zero with one plus an arbitrary fixed
+multiple of the indicator of that part, then let the multiple
+increase, using $t|\E[gY]|=O(1)$ and the positive minimum of $g$
+on the annulus. Replacing $v$ by $p_s$ costs $o(1)$ since the
+annulus has bounded mass in $t$ units.
+
+Stop at the first $U\le h_1$ with $p_s^\top c_U=b_*/2$.
+Thus $U\to\infty$. The mean vector need not point along the
+separator. We must rule out its turning almost perpendicular to
+$p_s$ before the stop. Up to $U$ put $r_u=c_u/|c_u|$. We have
+\[
+ H_u=L_uL_u^\top=t\E[g(|Y_u|)YY^\top]+e^u c_uc_u^\top,\qquad
+ \det H_u\le C e^{(1+\sigma_1)u}
+\]
+by \eqref{eq:frame}, \eqref{eq:tvvol} and \eqref{eq:forward}.
+For unit $w'\perp r_u$ the determinant of the compression to
+$(r_u,w')$ is at least $e^u|c_u|^2(w')^\top H_u w'$ by positivity
+of the scatter, and at most $\det H_u$ since $H_u\succeq I$.
+Writing $\omega_u=(d/du)f(|Y_u|)=a_f(|Y_u|)d_{Y_u}(D(s+u))$,
+we have $0\le\omega_u\le20$, supported on $2K<|Y_u|<4K$.
+Thus by \eqref{eq:tails} and $g\ge1/8$ on the support,
+\[
+ t\E\omega_u\le C e^{-u},\qquad
+ t\E[\omega_u|P_{r_u}Y|^2]\le160\tr(P_{r_u}H_u)
+ \le C e^{\sigma_1 u}/|c_u|^2 .
+\]
+By Cauchy and differentiation under the expectation,
+\begin{equation}\label{eq:cosine}
+ t\E[\omega_u|P_{r_u}Y|]\le C e^{-(1-\sigma_1)u/2}/|c_u|,
+ \qquad
+ |(\log(p_s^\top r_u))'|
+ \le\frac{t\E[\omega_u|P_{r_u}Y|]}{p_s^\top c_u}.
+\end{equation}
+The second estimate uses $r_u'=P_{r_u}c_u'/|c_u|$.
+Since $|c_u|\ge p_s^\top c_u\ge b_*/2$, the integral is bounded.
+The initial cosine is bounded below, so $p_s^\top r_u\ge c_3>0$
+throughout.
+
+\smallskip
+\noindent\emph{Select the cone.}
+Use $-p_s^\top Y\ge(c_3/2)|Y|$. Outside this cone, when
+$-p_s^\top Y>0$, $|P_{r_u}Y|\ge c_4|Y|$ by compactness, since
+neither axial sign is possible. By \eqref{eq:cosine} the integral
+of the positive part of $t\E[\omega_u(-p_s^\top Y)]$ contributed
+by those draws after a sufficiently large fixed $h_0$ is at most
+$b_*/8$. The net projected decrease from $h_0$ to $U$ is at least
+$b_*/2-o(1)$. This leaves at least $b_*/4$ inside the cone.
+Each draw contributes weight $\int_0^U\omega_u\,du\le1$.
+At a contributing lag $u\in[h_0,U]$ we have
+$|Y|\ge2K e^{h_0/2}$ and
+\[
+ |p_s^\top Y|\le4K e^{u/2}|L_u^\top p_s|
+ \le4K e^{h_1+Z_p(s,s+h_1)/2}\le4K e^R ,
+\]
+using monotonicity of the transported length. Take all draws
+in this cone with $2K e^{h_0/2}\le |Y|\le (8K/c_3)e^R$.
+The resulting Borel set has actual intensity
+$\lambda_s\ge c e^{-R}$. Let $h_0$ increase sufficiently slowly
+along a diagonal. Then \eqref{eq:cone} holds and $\lambda_s=o(1)$
+since $g(r)r^2\to\infty$. This already suffices with an extra walk.
+
+\smallskip
+\noindent\emph{What survives compression.}
+For $m=d$ we prove \eqref{eq:short}. Fix a mark, $e=-y/M$,
+and for $0\le u\le10^6R$ put $L=L(s-u,s)$, $k=Le/|Le|$. Define
+\[
+ J_e(u)=\mathcal V(s-u,s)-2\log|Le|,\qquad
+ J_e'(u)=\tr(P_k\mathcal A(s-u)).
+\]
+As $|Le|\ge |p_{s-u}^\top Le|=|p_s^\top e|\,|L^\top p_{s-u}|$,
+\[
+ 0\le J_e(u)\le\mathcal G(s-u,s)+O(1)\le \rho u+C' .
+\]
+For unit $x\perp e$, area gives $|Le|\,|P_k Lx|\le|\det L|$.
+Hence $\|P_k L\|^2\le e^{J_e(u)}$ and $P_k L=P_k L D_M$ exactly.
+If $t\Pr(E^c)\le2e^H$, each unit direction perpendicular to $k$
+therefore sees scatter inside the earlier $2K$ ball at most
+\[
+ e^{J_e(u)}t\E[|D_MY|^2\ind_E]+8K^2 e^{H-u}.
+\]
+Indeed the earlier step is $e^{u/2}LY$ and the earlier time is
+$te^{-u}$. Use the following constants, where $f_0$ is the
+lower bound in Lemma~\ref{lem:force}.
+\[
+ \begin{array}{c|cccc}
+  &\rho& b_1 & \gamma_0 & f_0\\ \hline
+ d=2 &.40&2.40&.98&.70\\
+ d\ge3 &.60&1.56&.95&1.72
+ \end{array}
+ \qquad \rho b_1<\min\{\gamma_0,f_0(b_1-1)\}.
+\]
+For $H\le2\cdot10^5 R$ take $H+C_1\le u\le b_1H+C_2$,
+within the protected range eventually. Choose $C_1$ to make
+the deleted term at most $.005$, then $C_2>C_1$ with
+$f_0(C_2-C_1)>\rho C_2+C'$. If the retained trace were less
+than $c e^{-\gamma_0H}$ for sufficiently small fixed $c$, the
+first term would be at most $.005$ throughout. Lemma~\ref{lem:force}
+gives $J_e'\ge f_0$ there. Integration contradicts the upper bound
+at $b_1H+C_2$, even at $H=0$. Since $\log M\le R+O(1)$, this
+proves \eqref{eq:short}. Proposition~\ref{prop:local} now gives
+the stated trials.
+\end{proof}

@@ -1,0 +1,400 @@
+\section{How much expansion can one interval supply?}\label{sec:selection}
+
+We now deduce the visit assertions in full rank using the trials
+of Section~\ref{sec:blocks}. Suppose they fail for the target in
+that section. By permutation invariance the probability of infinitely
+many hits is then zero. Consequently the probability of any hit after
+time $N$ tends to zero as $N\to\infty$.
+Along any sequence of high times with fixed allowance, every terminal
+weak limit under $\nu_g$ must have a separator. Otherwise the ordinary
+trial gives a hit with probability bounded below along a subsequence.
+The remaining problem is to find enough opportunities for one
+exceptional draw.
+
+\subsection{Increases at local maxima}
+
+For some fixed integer $K_0$ the integral of $(F')_+$ is finite on
+the set of $s\ge K_0$ high with allowance zero and satisfying
+\[
+ F(s)=\max_{[s-K_0,s]}F .
+\]
+Indeed restrict to differentiability points with positive derivative
+where the level-set rule following \eqref{eq:det} holds. For fixed
+sufficiently large $K_0,L_0$ we can arrange trials with constant
+$L_0$ and $F'(s)\le L_0\lambda_s$ at every late such point.
+Otherwise choose failures with $K_0=L_0=j$ and $s\ge j$.
+Every fixed-lag comparison \eqref{eq:record} holds on this
+sequence. Extract a separating limit. By Section~\ref{sec:mark},
+\eqref{eq:rate} and the second case of Proposition~\ref{prop:local}
+we get fixed constants along a further subsequence. This contradicts
+failure since the trial requirements weaken as $L_0$ increases.
+
+If the integral were infinite, partition unit intervals with
+integer endpoints into residue classes of their left endpoints
+modulo an integer $q_0$ with $e^{q_0-1}>8L_0$. In a divergent
+class take one such point per interval of positive integral, with
+derivative at least half the integral there over the indicated set.
+Their intensities sum to infinity, contrary to Lemma~\ref{lem:block}.
+This selection needs trials only at countably many deterministic
+points.
+
+\subsection{A slowly declining envelope}
+
+A running maximum would charge all its increases to these trials,
+but it could stay far above the current value for too long. Instead
+let each past value lose height at rate $a_*=1/4$ after a
+delay of $K_0$. Define
+\[
+ P(s)=\max_{0\le z\le s}\{F(z)-a_*(s-K_0-z)_+\},\qquad Q=P-F .
+\]
+This is a Lipschitz envelope. Old competitors are nonincreasing with
+speed at most $a_*$, and new ones are controlled by the Lipschitz
+bound for $F$. Thus where $P'>0$ we have $P=F$ and $P'=F'$ almost
+everywhere. Contact implies both conditions of the preceding paragraph.
+At contact the derivative equality uses the almost-everywhere
+level-set rule for $P-F$. Hence $\int_0^\infty(P')_+<\infty$,
+so $F\le P\le O(1)$. This contradicts $F\to\infty$ in part (2)
+of Theorem~\ref{thm:proj} and for $\Delta<1$ in part (1), by
+Section~\ref{sec:flow}. This also finishes the one-dimensional
+extra-walk argument.
+
+Henceforth $d\ge2$, $\Delta=1$ and all $p_i>1$. Take the row
+version of \eqref{eq:roll} with $C_*<2\sqrt{J_*/D_{\rm eff}}$
+and use \eqref{eq:power}. We have these hypotheses for all the
+remaining cases, with $D_{\rm eff}$ as in \eqref{eq:pricing}.
+Since $\sum_i(1+\beta_i)=d+1$, Hadamard gives
+\[
+ -F(s)\le \sum_i r_i^S(s)+O(1)\le(C_*+o(1))A(s).
+\]
+Thus $C_*\ge0$ under failure. Write
+\[
+ P_*=\liminf_{s\to\infty}\frac{-P(s)}{A(s)}\in[0,C_*],
+ \qquad V(I)=\int_I(-P')_+ .
+\]
+We count only decreases of $P$. The number of intervals on which
+the decrease reaches a given threshold will be controlled by $P_*$.
+On the other hand a low value of $P$ forces a large determinant,
+leaving at most $C_*-P_*$ of the row allowance near a time realising
+the lower limit. Combining the two constraints will bound
+$P_*(C_*-P_*)$ from below.
+
+\subsection{An interval with little decrease}
+
+Fix $0<\theta<1$ and $0<\delta<D_0<\infty$. Let $T\to\infty$,
+write $A=A(T)=\sqrt{T\log T}$ and choose
+\begin{equation}\label{eq:choices}
+ 0<v_0<\frac1{2D_{\rm eff}},\qquad 0<b_0<\frac{a_*}{2+a_*},\qquad
+ v_0(1/b_0+1/\rho)<\gamma<1/2,\qquad R=\gamma\log T .
+\end{equation}
+Choose $v_0$ first, then $b_0$ close enough to its upper limit
+and finally $\gamma$. This is possible by \eqref{eq:pricing}.
+
+\begin{lemma}\label{lem:interval}
+Let $I=[l_0,r_0]\subset[\theta T,T]$ have length in
+$[\delta A,D_0 A]$ and $V(I)\le v_0\log T$. Write
+$m_1\ge\cdots\ge m_d\ge0$ for the logarithms of the squared singular
+values of $L(l_0,r_0)$. For every fixed $\epsilon>0$, all sufficiently
+late such intervals with $\sum_{i>1}m_i\ge\epsilon A$ give trials
+at some $s\in I$ with actual intensity $\lambda_s\ge c e^{-R}$
+and fixed trial constant, uniformly in the interval.
+\end{lemma}
+
+\begin{proof}
+\emph{Two one-sided tests.}
+For a nonnegative integrable density on an interval, the set of
+points from which some forward interval has average greater than
+$b>0$ has length at most the total integral divided by $b$.
+Indeed let $f$ be $bx$ minus the cumulative integral up to $x$.
+Its future running minimum is nondecreasing and $b$-Lipschitz.
+If an earlier minimum drops out of the range, compare its value
+with $f$ at the new left endpoint. The running minimum is locally
+constant off contact and its increase across the interval is at
+least $b$ times the length minus the total integral. Thus the
+length off contact has the stated bound. The backward version
+follows by reflection.
+
+Call $s\in I$ regular if $V([s,y])\le b_0(y-s)$ for every
+$y\in[s,r_0]$. The regular set is closed and the excluded length
+is at most $V(I)/b_0$. At a regular point short of $r_0$ some
+maximiser in $P(s)$ must be recent, in $[s-K_0,s]$. Otherwise
+there is a strict gap on that compact set, so for a short time to
+the right only already old competitors can win and $P$ falls at
+rate $a_*>b_0$. Thus $Q(s)\le K_0\operatorname{Lip}F$ at regular
+points short of $r_0$. In particular they are high with one fixed
+allowance, since $P(s)\ge F(s-u)-a_*u$.
+
+For $z$ with right margin at least $V(I)/a_*+1$ take the first
+$w\ge z$ with a recent maximiser. Such times form a closed set and
+until the first one $P'=-a_*$ almost everywhere, proving existence.
+Then $Q(w)=O(1)$ and $F(w)-F(z)\le w-z+O(1)$ by
+$\mathcal V(z,w)\ge0$. This gives $Q(z)=O(1+V(I))$, also on
+any subinterval with its own right margin. If $s\le z$ is regular,
+\[
+ a_*(w-z)\le V([s,w])\le b_0(w-s),\qquad
+ F(s)-F(z)\le b_0(w-s)+O(1)+(w-z).
+\]
+Eliminating $w$ gives
+\begin{equation}\label{eq:forwardregular}
+ F(s)-F(z)\le C+\sigma_1(z-s),\qquad
+ \sigma_1=\frac{b_0(1+1/a_*)}{1-b_0/a_*}<1 .
+\end{equation}
+
+\smallskip
+\noindent\emph{Initialising one direction.}
+Suppose the lemma fails. Choose a sequence of counterexamples
+with $T\to\infty$, requiring at the $j$th interval that no trial
+works even with constant $j$ and minimum intensity $e^{-R}/j$.
+We will follow one physical covector through almost its entire
+length.
+
+In the first $\sqrt A$ units take a stretch of length
+$B_0=(10^6+10)R$ followed by an equal buffer, with total decrease
+at most one over both. This is possible by partition since
+$\sqrt A/(R\log T)\to\infty$. On the first stretch $Q$ is bounded by the
+buffer argument, and $F$ has bounded oscillation by the finite
+positive variation of $P$. Thus all times there are high with
+one fixed allowance. For every fixed $l>0$, at all sufficiently
+late scales every transition of length $l$ within this stretch
+satisfies
+\[
+ l-C_5\le 2\log\|L\|\le\mathcal V\le l+C_5 ,
+\]
+where $C_5$ is independent of $l$. The upper bound follows from
+\eqref{eq:tvvol}. A violating sequence for the lower bound would
+give a separating limit contradicting \eqref{eq:fixedlag} at this
+fixed lag, taking a margin of one.
+
+Apply this to $l$ and $2l$ for any sufficiently large fixed $l$. Number the
+successive whole $l$-steps from right to left, so adjacent products
+are $A_{i+1}A_i$. Dividing each matrix by its norm gives
+$u_i v_i^\top+E_i$ with unit vectors and
+$\|E_i\|\le e^{-l/2+3C_5/2}$ since the second squared singular value is at most
+$\exp(\mathcal V-2\log\|L\|)\le e^{2C_5}$. Each adjacent normalised product has norm at least
+$2c=e^{-3C_5/2}$. Make the error below $c^2/100$.
+Then $|v_{i+1}^\top u_i|\ge c$. Starting on $v_1$, every normalised
+output lies within $c/4$ of either sign of $u_i$. Indeed the next
+leading part then has length at least $3c/4$ and the direction error
+is at most twice the error norm divided by that length. Each step
+therefore retains length at least $c/2$ after division by its norm.
+A partial step has inverse norm at most one. Thus on the entire stretch the log squared norm is at least
+\[
+ \lfloor B_0/l\rfloor\big(l-C_5+2\log(c/2)\big).
+\]
+Choose a unit covector at the left endpoint maximising the transpose
+norm on the stretch and use the physical covector it represents.
+By \eqref{eq:tvcost} its total cost $\mathcal G$ there is
+$O(R/l)+O(l+1)$ for each sufficiently large fixed $l$.
+This choice does not depend on the decomposition into steps.
+Divide by $R$, first take the upper limit in $T$, then let $l$
+increase. The cost is $o(R)$.
+
+Choose a regular point $s$ in the last $10R$ of this stretch with
+\eqref{eq:past} holding with zero additive constant. The backward
+test for the cost density on the stretch excludes only $o(R)$
+length, the forward test on all of $I$ excludes less than $R$,
+and there are $10^6R$ preceding units available.
+
+\smallskip
+\noindent\emph{Continuing the same direction.}
+Consider any such start, meaning a regular $s$ satisfying
+\eqref{eq:past} with zero allowance and with right margin at
+least $R+V(I)/a_*+2$. At all sufficiently late counterexamples,
+for every such $s$ and every regular $z\in[s,s+R]$,
+\begin{equation}\label{eq:drop}
+ Z_p(s,z)\ge-\sqrt R .
+\end{equation}
+Otherwise take one violating pair per offending interval and
+extract. Regularity gives high times, hence a separating limit,
+and \eqref{eq:forwardregular} applies up to $z$. The violation
+gives the divergent loss in \eqref{eq:forward}. Lemma~\ref{lem:cone}
+produces trials with a fixed constant and intensity $\ge c e^{-R}$
+on a subsequence, contradicting the chosen failures. Reorienting
+the covector affects neither additive quantity.
+
+Fix $\kappa_0>0$ with
+$(1-\kappa_0)\gamma>v_0(1/b_0+1/\rho)$.
+We claim that there is a regular $s'\in[s+\kappa_0R,s+R]$ again
+satisfying \eqref{eq:past} with zero allowance. Take the last regular
+point $z$ in this window. It exists since the excluded length is
+smaller than the window. By \eqref{eq:tvcost}, \eqref{eq:drop}
+and bounded $Q$ at the endpoints,
+\[
+ \mathcal G(s,z)\le V(I)+O(1)+\sqrt R .
+\]
+Apply the backward average test at threshold $\rho$ on $[s,z]$
+to the cost density. Together with the nonregular set in the window,
+including everything after $z$, the excluded length is at most
+\[
+ V(I)/b_0+\big(V(I)+O(1)+\sqrt R\big)/\rho < (1-\kappa_0)R .
+\]
+At a surviving $s'$ any backward lag crossing $s$ splits into
+the new controlled piece and an old piece of length at most
+$10^6 R$. Additivity proves the claim.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \fill[deepteal!11] (0,0) rectangle (4.4,.36);
+ \fill[MidnightBlue!11] (4.4,0) rectangle (10.4,.36);
+ \fill[gray!25] (10.4,0) rectangle (11.8,.36);
+ \draw[->] (-.25,0)--(12.4,0) node[right] {$\log t$};
+ \foreach \x/\lab in {0/{s-10^6R},4.4/s,6.1/{s+\kappa_0R},10.4/z,11.8/{s+R}}{
+   \draw (\x,.36)--(\x,-.1) node[below] {$\lab$};}
+ \fill (8.3,.18) circle(1.7pt) node[below=7pt] {$s'$};
+ \draw[<->,deepteal] (0,.72)--node[above]{controlled past}(4.4,.72);
+ \draw[<->,MidnightBlue] (4.4,.72)--node[above]{backward test}(10.4,.72);
+ \draw[<->] (6.1,-.82)--node[below]{search window}(11.8,-.82);
+\end{tikzpicture}
+
+\small The last regular point $z$ bounds the interval to test.
+Beyond it the forward test already fails.
+\end{center}
+
+Iterate until the required margin fails. Each step has length
+at least $\kappa_0 R$. By \eqref{eq:drop} and additivity the total
+$Z_p$ between the first and last starts is at least $-O(A/\sqrt R)$.
+On this part the log squared determinant differs from the duration
+by $O(1+V(I))$ and the top log squared singular value is at least
+the duration minus $o(A)$. The omitted ends have length
+$O(\sqrt A+R+\log T)=o(A)$ and determinant cost $o(A)$ by bounded
+velocity. Adjoining them cannot reduce the norm, since all singular
+values are at least one. Thus $\sum_{i>1}m_i=o(A)$, a contradiction.
+\end{proof}
+
+\subsection{Counting columns of different ages}
+
+Take $T\to\infty$ with $-P(T)/A\to P_*$. Partition
+$[\theta T,T]$ from the left, ending each interval when the
+decrease $V$ reaches $v_0\log T$, its length reaches $D_0 A$,
+or time $T$ is reached, whichever comes first. Write
+$s_0=\theta T,\ldots,s_N=T$ for the endpoints and
+$h_j=s_j-s_{j-1}$. The finite positive variation of $P$ gives
+\[
+ V([\theta T,T])=P(\theta T)-P(T)+o(1)
+ \le (P_*(1-\sqrt\theta)+o(1))A
+\]
+by the lower limit defining $P_*$. Consequently
+\begin{equation}\label{eq:count}
+ N\le1+\frac{(P_*(1-\sqrt\theta)+o(1))A}{v_0\log T}
+       +\frac{(1-\theta)T}{D_0 A}.
+\end{equation}
+
+Call an interval exceptional if $h_j\ge\delta A$ and
+$\sum_{i>1}m_i\ge\epsilon A$ as in Lemma~\ref{lem:interval}.
+There are $o(T/A)$ exceptional intervals. Otherwise take alternate
+ones in their own ordering, giving log time gaps at least
+$\delta A$. The trial intensities on a subsequence sum to at least
+a constant times $T^{-\gamma} T/A\to\infty$, contradicting
+Lemma~\ref{lem:block}. Here $c e^{-R}$ is used only as a lower
+bound on the sum. Both probability bounds in \eqref{eq:block}
+use the actual mark intensities.
+
+On every other interval $m_2\le E_*A$ with
+$E_*=\epsilon+C_d\delta$, using the velocity bound if $h_j<\delta A$.
+Thus, up to a known factor, such an interval can supply only one
+new column to a matrix square root. To see the effect on volume
+let $\ell$ be the matrix of the prescribed rows and set
+\[
+ X_j=e^{-s_j/2}\ell S(s_j),\qquad Q_j=X_jX_j^\top,\qquad
+ \log\det Q_j=s_j-F(s_j)+O(1).
+\]
+Since $X_j=X_{j-1} L(s_{j-1},s_j)$, keeping the top eigenterm
+of $LL^\top$ in this congruence gives a vector $w_j$ with
+\begin{equation}\label{eq:update}
+ Q_j\preceq e^{E_*A}Q_{j-1}+w_jw_j^\top,\qquad
+ w_jw_j^\top\preceq Q_j .
+\end{equation}
+
+Fix $j\ge d-1$ with its last $d-1$ intervals nonexceptional.
+Iterate \eqref{eq:update} to dominate $Q_j$ by $e^{(d-1)E_*A}$
+times the Gram matrix of rows of
+\[
+ \left[\ X_{j-d+1}\ \middle|\ w_{j-d+2}\ \middle|\ \cdots\
+                         \middle|\ w_j\ \right].
+\]
+The oldest time supplies $d$ possible columns, each later time
+only one. Set
+\[
+ R_i=\sup_{s_{j-d+1}\le z\le s_j} r_i^S(z).
+\]
+Each squared entry from row $i$ and time $s_k$ is at most
+$(Q_k)_{ii}\le\exp(\beta_i s_k+R_i)$ by \eqref{eq:update}.
+Since $\theta>0$ is fixed, the span of times is bounded by a
+fixed multiple of $A(s_j)$, so \eqref{eq:roll} for the row lengths
+and $C_*\ge0$ give $\sum_i R_i\le(C_*+o(1))A$ uniformly.
+The rows may take their maxima at different times.
+
+By Cauchy--Binet the determinant of the Gram matrix is a sum
+of squared minors. Bound each by a fixed constant times the
+largest squared monomial in its determinant expansion. Each row
+appears once. The $i$th most recent assigned time is at most
+$s_{j-i+1}$. Pairing the decreasing shares with the most recent
+times first maximises the weighted sum of times. Hence
+\[
+ s_j-F(s_j)\le d(d-1)E_*A+(C_*+o(1))A+
+                 \sum_{i=1}^d\beta_i s_{j-i+1}+O(1).
+\]
+The factors from expansion of the finitely many minors contribute
+only bounded logarithms. Since
+$F(s_j)\le P(s_j)\le-(P_*\sqrt\theta-o(1))A$ and $\Delta=1$,
+\begin{equation}\label{eq:ages}
+ \sum_i\beta_i(s_j-s_{j-i+1})
+ \le (C_*-P_*\sqrt\theta+d(d-1)E_*+o(1))A.
+\end{equation}
+Here is the most favourable assignment for three rows. The
+largest share receives the newest column. The horizontal lengths
+show how far each of the others has to go back.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \foreach \x/\lab in {0/{s_{j-2}},3.1/{s_{j-1}},7.3/s_j}{
+   \draw[gray!65] (\x,.15)--(\x,-1.38);
+   \node[above] at (\x,.16) {$\lab$};}
+ \node at (1.55,.39) {$h_{j-1}$};
+ \node at (5.2,.39) {$h_j$};
+ \draw[<->,gray] (.08,.06)--(3.02,.06);
+ \draw[<->,gray] (3.18,.06)--(7.22,.06);
+ \fill (7.3,-.25) circle(1.7pt);
+ \draw[thick,deepteal,<-] (3.1,-.72)--(7.3,-.72);
+ \draw[thick,MidnightBlue,<-] (0,-1.19)--(7.3,-1.19);
+ \node[right] at (7.55,-.25) {$\beta_1\cdot 0$};
+ \node[right,deepteal] at (7.55,-.72) {$\beta_2 h_j$};
+ \node[right,MidnightBlue] at (7.55,-1.19) {$\beta_3(h_{j-1}+h_j)$};
+\end{tikzpicture}
+\end{center}
+Thus the left side is $(\beta_2+\beta_3)h_j+\beta_3 h_{j-1}$.
+On summing, an interior duration receives weight $\beta_2+2\beta_3$.
+
+In general each interior duration receives weight
+$\sum_i(i-1)\beta_i=J_*$ except within $O(d)$ intervals of an
+exception or an end. The missing terms cost $o(T)$ in all since
+each length is at most $D_0 A$ and the exception count is $o(T/A)$.
+Sum \eqref{eq:ages}, use \eqref{eq:count} and $A^2=T\log T$,
+divide by $T$ and take the time limit. This gives
+\[
+ J_*(1-\theta)\le
+ (C_*-P_*\sqrt\theta+d(d-1)E_*)
+ \left(\frac{P_*(1-\sqrt\theta)}{v_0}+\frac{1-\theta}{D_0}\right).
+\]
+Send $\delta,\epsilon$ to zero and then $D_0$ to infinity for
+fixed $\theta,v_0$. Divide by $1-\sqrt\theta$, let $\theta\uparrow1$
+and finally let $v_0\uparrow1/(2D_{\rm eff})$. We obtain
+\[
+ \frac{C_*^2}{4}\ \ge\ P_*(C_*-P_*)\ \ge\ J_*/D_{\rm eff},
+\]
+a contradiction. This proves the full-rank assertions, intersecting
+over tolerances $1/k$ for neighbourhood visits.
+
+\paragraph{Singular laws.}
+In rank zero every endpoint is zero. In positive rank $r<d$ identify
+the support span isometrically with $\R^r$ and choose a basis from
+the restrictions of the $\ell_i$. Apply the extra-walk argument
+there, since $m\ge d>r$. For Theorem~\ref{thm:proj}(2) there is
+at most one merely integrable direction and the other rows have
+actual second moments. If all selected rows have finite second
+moments, one can designate any row as integrable. In part (1) if
+the selected shares sum to less than one we have strict slack,
+including in rank one. Otherwise every omitted share is zero,
+so $J_*$ is unchanged and the capped sum cannot increase.
+The extra-walk constant $32/3$ remains available even if $r=2$.
+Thus we obtain infinitely many exact containments almost surely.
+This reduction uses projected tails, without applying the full-rank
+rolling test to zero rows.

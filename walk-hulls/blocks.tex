@@ -1,0 +1,222 @@
+\section{From one block to infinitely many visits}\label{sec:blocks}
+
+Fix a target. With $m=d+1$ it is exact containment of zero.
+With $m=d\ge2$ it is $R_n^{(d)}<\varepsilon$ for a fixed
+$\varepsilon>0$. We call either event a hit. Further walks can be
+ignored. Let $\mathcal F_k$ be the history through step $k$ of all
+the walks. A trial at scale $s$, of intensity $0<\lambda_s\le1$
+and constant $L_0\ge2$, is an event $E_s$ measurable by
+$\lfloor L_0t\rfloor$ which implies a hit in $[t,L_0t]$ and satisfies
+\begin{equation}\label{eq:block}
+ \Pr(E_s)\ge\lambda_s/L_0,\qquad
+ \Pr(E_s\mid\mathcal F_{\lfloor t/4\rfloor})\le L_0\lambda_s
+ \quad\text{almost surely}.
+\end{equation}
+
+\begin{lemma}\label{lem:block}
+It suffices to find arbitrarily late finite collections of trials
+with a common fixed $L_0$, successive $t$'s separated by a factor
+greater than $8L_0$, and $\sum_s\lambda_s\ge1$.
+\end{lemma}
+\begin{proof}
+Put $V=\sum_s\ind_{E_s}$ and $\Sigma=\sum_s\lambda_s$. Then
+$\E V\ge\Sigma/L_0$ and $\E V^2\le L_0\Sigma+L_0^2\Sigma^2$.
+In a cross term the earlier event is measurable at the conditioning
+time of the later one. Thus by Cauchy--Schwarz every tail has a hit
+with probability bounded away from zero. Continuity from above gives
+positive probability of infinitely many hits. The latter event for
+the actual hull is invariant under finite permutations of the iid
+time columns of increments, since all sufficiently late endpoints
+are unchanged. It has probability one by the Hewitt--Savage law.
+\end{proof}
+
+\subsection{The local assertion}
+
+Call $s$ high with allowance $C$ if
+\begin{equation}\label{eq:tvslope}
+ F(s-u)-F(s)\le C+a_*u\quad(0\le u\le s),
+ \qquad a_*=1/4 .
+\end{equation}
+This bounds expansion on the whole preceding interval. It allows
+a fixed loss even at short lags. The stronger approximate record
+condition \eqref{eq:record} will be needed only for a bounded mark.
+
+\begin{proposition}[Three ways to get a trial]\label{prop:local}
+Work in full rank, with \eqref{eq:power} or in the setting of
+Theorem~\ref{thm:proj}(2). Suppose $s\to\infty$ through high times
+with one fixed $C$. Use any of the following inputs.
+\begin{enumerate}
+\item \emph{Ordinary.} The terminal limit under $\nu_g$ has no
+separator. Put $\lambda_s=1$.
+\item \emph{Bounded mark.} We have the separating approximate
+record limit of Lemma~\ref{lem:record} and the marks of
+\eqref{eq:mark}--\eqref{eq:rate}.
+\item \emph{Large mark.} Let $d\ge2$ and assume \eqref{eq:power}.
+The terminal limit has a unique unit separator $v$. There are
+Borel sets of marks $\mathcal M_s$ of intensity
+$\lambda_s=t\Pr(Y\in\mathcal M_s)>0$ with, uniformly over
+$y\in\mathcal M_s$,
+\begin{equation}\label{eq:cone}
+ M=|y|\to\infty,\qquad \log M=o(s),\qquad e=-y/M,\qquad v^\top e\ge c>0 .
+\end{equation}
+For $m=d$ suppose in addition that with $D_M=P_e+ee^\top/M$,
+\begin{equation}\label{eq:short}
+ t\E[|D_MY|^2\ind_E]\ge c e^{-.98H}
+ \quad\text{for}\quad
+ 0\le H\le\min(s-C_0,10^5\log M),\quad t\Pr(E^c)\le2e^H ,
+\end{equation}
+for fixed $c>0$ and sufficiently large fixed $C_0$. Here $E$ can be
+any event on an original draw, including an independent uniform
+variable to split atoms.
+\end{enumerate}
+In each case there is a subsequence on which trials exist with the
+indicated intensities and one fixed constant.
+\end{proposition}
+
+The idea is to reserve one slot of the first walk in cases 2 and 3.
+We give both the change of law and the geometry since they interact.
+The original intensity pays for the exceptional step. All estimates
+on the other steps can be made under an auxiliary product law.
+
+\subsection{One multiplier for every insertion}\label{sec:aux}
+
+In a marked trial prescribe one original draw $Y=y$ in walk one at
+some index in $I_t=(t/2,3t/4]\cap\Z$. Use independent draws with law
+$\pi$ in the remaining slots of all walks. Use the full tilt of
+Section~\ref{sec:tilt} in case 1, $\pi=\nu_f$ in case 2 and the
+transverse tilt for this $e$ in case 3. From now on $\pi$ denotes the law used for
+the unprescribed draws in any of the three cases. Keep it fixed
+throughout the block. In case 1 set $y=0$ and omit no draw.
+
+Denote the sum of the unprescribed $Y$'s of walk $i$ through $n$
+by $T_i(n)$. For an integer $l\ge1$ put $\tau=lt$ and observe all
+integer times $n$ with $a=n/\tau\in[1,5/4]$. In case 2 set $l=1$.
+For the other two cases our auxiliary target is a hit at some
+such $n$ with
+\begin{equation}\label{eq:norms}
+ |T_i(n)|\le l^2\qquad\text{for every }i .
+\end{equation}
+We need a positive lower bound on its probability for one
+\emph{fixed} $l$ on a subsequence, uniformly in the insertion.
+
+Here is the useful order of limits. If no such $l$ and subsequence
+exist, then for every fixed $l$ the infimum of the probabilities
+over all slots and marks tends to zero (just the probability in
+case 1). Choose successively later indices with $l=j$, $s>j^2$,
+$\inf M>j^2$ in case 3, and an insertion with probability below
+$1/j$. It suffices to contradict this after further extraction.
+Thus the Gaussian calculations in cases 1 and 3 may assume
+\[
+ l\to\infty,\qquad \log l=o(s),\qquad l/M\to0\ \text{in case 3}.
+\]
+In case 2 it suffices to obtain a hit with positive probability
+bounded below after further extraction from any sequence of
+insertions, by the same infimum argument. There is no norm
+requirement in this case.
+
+\paragraph{The columns.}
+In cases 1 and 2 use $D_c=I$, $M_c=1$. In case 3 put
+\[
+ M_c=M/\sqrt l,\qquad D_c=P_e+ee^\top/M_c .
+\]
+This compresses the axis just enough to make the inserted step
+a unit vector after the central limit scaling. It is weaker than
+$D_M$ in \eqref{eq:short}, so the same lower bound holds for
+$D_c$. In every case put
+\begin{equation}\label{eq:columns}
+ \widehat Y=D_cY,\quad
+ Z_i=\frac{D_c W X_n^i}{\sqrt l}
+     =\frac{D_c T_i(n)}{\sqrt l}+\ind_{\{i=1\}}\frac{D_c y}{\sqrt l}.
+\end{equation}
+After extraction, for every convergent sequence $a\to a_0$ the
+untranslated terms $D_c T_i(n)/\sqrt l$ converge jointly to
+independent Gaussians. The following table gives their common
+limit and the limiting translation of the first column.
+\[
+ \begin{array}{c|c|c}
+  &\text{untranslated limit}&\text{translation}\\ \hline
+ 1 &\mathcal N(0,a_0\Sigma)&0\\
+ 2 &a_0 Bv+\mathcal N(0,a_0 P_v)& y_0\\
+ 3 &\mathcal N(0,a_0\Sigma)&-e_\infty
+ \end{array}
+\]
+In case 2 use Lemma~\ref{lem:record} and take $y\to y_0$. In
+case 3 take $e\to e_\infty$, $B_{s,e}\to B_\infty>0$.
+In cases 1 and 3 take a limit $\Sigma$ of $t$ times the covariance
+of $\widehat Y$ under $\pi$. By \eqref{eq:tilt} it is positive
+definite on the whole space or on $e_\infty^\perp$, respectively,
+and in case 3 it vanishes on the axis. The scaled mean in case 3
+is $O(l/M)$ and $D_c y/\sqrt l=-e$ exactly. Centred summands
+are bounded by $2K_1/\sqrt l$, so Lindeberg applies.
+This argument needs only weak convergence on the diagonal. It makes
+no Gaussian assertion at the fixed multiplier used for transfer.
+
+In case 3 the raw sums divided by $\sqrt l$ need not be tight.
+Instead set $a_i=e^\top T_i(n)$, the uncompressed heights.
+With probability $1-o(1)$ throughout the observation window,
+\begin{equation}\label{eq:paths}
+ c_1 l\le a_i\le C_1 l,\qquad |T_i(n)|\le l^2\qquad\text{for all }i.
+\end{equation}
+Indeed the expected squared maximum of the centred sums through
+the block is $O(l)$ by the martingale maximal inequality and
+\eqref{eq:tilt}. Their means are $(a l+O(1/t))B_{s,e}e$, with
+the error allowing for the omitted draw. Thus $a_i/l-aB_{s,e}$
+tends to zero in probability uniformly over the window.
+The marked height is $-M+O(l)$. In case 1 the same maximal bound
+gives \eqref{eq:norms} with probability tending to one.
+We can intersect these events with a success of probability bounded
+below. When taking uniform slices through given columns in
+Section~\ref{sec:slabs} we will also cap their heights in advance.
+
+\paragraph{Transfer at the fixed multiplier.}
+Once the required lower bounds are proved, fix the resulting $l$.
+In case 2 the probability of any additional mark in $I_t$ of walk
+one is $o(1)$ by \eqref{eq:rate}. Exclude it and transfer through
+the end of the block by the product comparison for $\nu_f$.
+In case 3 the auxiliary law excludes other marks eventually since
+$\inf M>K_1$. In cases 1 and 3 take the first hit satisfying
+\eqref{eq:norms}. Sum the disjoint prefix events at their respective
+times. All candidate slots precede these times. Formula
+\eqref{eq:transfer} on each walk costs only a fixed factor since
+$l$ is fixed, uniformly over the insertions.
+
+For either marked case, under the original law require exactly
+one mark in $I_t$ of walk one and the indicated hit. Integrate its
+value against the original step law restricted to the mark set
+and add the disjoint slot choices. The probability is at least
+$c|I_t|\lambda_s/t\ge c'\lambda_s$. Only the original Borel events
+of hits, bounds and marks need to be integrated. The comparison
+is pointwise in the insertion, so no measurable choice of a tilt
+or of auxiliary spatial tests is needed. The conditional upper
+bound in \eqref{eq:block} follows from the union bound on fresh
+slots, and is trivial in case 1. This proves the reduction.
+
+\subsection{An extra walk}
+
+Take $n=\lceil\tau\rceil$. For ordinary trials choose small balls
+about vertices of a fixed simplex strictly enclosing zero. The
+limiting Gaussian has positive density everywhere. For bounded
+marks the first limiting column has axial height $B+v^\top y_0\le-3B$
+and the others have height $B>0$. Choose the first target on the
+axis and the other $d$ targets about their axial centre in a regular
+transverse simplex enclosing that centre in its relative interior.
+These targets are in the respective supports. Small balls give
+strict containment. In dimension one only opposite signs are needed.
+
+For a large mark use raw coordinates in the terminal frame. Write
+each column as its transverse part and height, and divide by the
+absolute height. In the transverse plane magnify the resulting
+coordinates by $\sqrt l$. The $d$ positive columns now have height
+one and transverse parts
+$\sqrt l\,P_e T_i(n)/a_i$. They converge to independent nondegenerate
+transverse Gaussians divided by $B_\infty$. The negative column has
+height $-1$ and transverse part tending to zero in probability
+since $P_e T_1(n)/\sqrt l$ is tight and $l/M\to0$. One may identify
+the moving planes by rotations tending to the identity.
+Use the same simplex argument. These operations preserve containment
+of zero, since an invertible linear change and positive rescaling of
+individual columns do so, the latter by inverse rescaling of the
+coefficients and renormalisation. Weak convergence on open balls
+gives a positive probability bounded below. This proves
+Proposition~\ref{prop:local} for $m>d$. We use its remaining case
+below and prove it in Sections~\ref{sec:quant}--\ref{sec:plane}.

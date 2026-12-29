@@ -1,0 +1,309 @@
+\section{A moving frame for the walk}\label{sec:flow}
+
+For the return proof first work in full rank under Theorem~\ref{thm:proj}(1)
+or (2), or Theorem~\ref{thm:rolling}. In the argument with $m>d$
+we also allow $d=1$, including a single integrable direction.
+Write $\mu$ for the original law. Use $s\ge0$ for logarithmic time,
+$t=e^s$ for the scale and $n$ for an actual integer time. A prime on a
+function of time means differentiation in $s$. We use Euclidean operator
+norms and quadratic form order. Constants $c,C>0$ may change from line
+to line. They can depend on the law, dimension and fixed parameters.
+On an extracted sequence they are uniform in the scale, the time in
+the specified block and the moving frames.
+
+\subsection{Two weights}
+
+We want a linear change of coordinates $W=W(s)$ in which both the
+typical fluctuations in $t$ draws and the net displacement due to
+truncation stay bounded. Either can account for most of the motion in
+one direction. We therefore include the square of the accumulated
+mean in the normalisation.
+
+Fix $K>10^5d$. Choose a smooth positive decreasing (in the weak sense)
+weight $g$ equal to one through $K$, with
+\[
+ a_g(r)=-rg'(r)/g(r)\in[0,3/2],\qquad a_g(r)=3/2\quad(r\ge2K).
+\]
+Choose the slope by smooth interpolation and integrate. Take a smooth
+nonincreasing weight $f$, equal to one through $2K$ and zero from
+$4K$ onwards, with
+\[
+ a_f(r)=-rf'(r)\le4,\qquad a_f(r)>0\quad(2K<r<4K).
+\]
+For example integrate a smooth probability density in $\log r$,
+positive inside the transition interval of length $\log 2$, flat at
+both ends and bounded by four. In particular $f\le8g$ since
+$g\ge1/8$ through $4K$.
+
+We construct an invertible $W$ with inverse $S$ satisfying
+\begin{equation}\label{eq:frame}
+ Y=WX,\quad r=|Y|,\quad C_g=t\E[gYY^\top],\quad
+ b=t\E[fY],\qquad C_g+bb^\top=I .
+\end{equation}
+In particular $|b|\le1$ and $0\preceq C_g\preceq I$. Weights
+without arguments are evaluated at $r$. The positive tail of
+$g$ lets us follow the second moments across large gaps in the support.
+Using a compact cutoff for $b$ will locate useful jumps in a bounded
+annulus. Since $r^2g(r)$ increases, $\tr C_g\le d$ implies
+\begin{equation}\label{eq:tails}
+ t\Pr(r>K)\le d/K^2,\qquad t\E[gr\,\ind_{\{r>R\}}]\le d/R .
+\end{equation}
+
+Fix once and for all a closed physical ball $\mathcal C$ about zero
+with $d+1$ affinely independent support points $x_0,\ldots,x_d$
+in its interior. Such points exist since any affine hyperplane carrying
+the law contains the mean. For some $c>0$,
+\begin{equation}\label{eq:core}
+ \int_{\mathcal C}(z-\xi^\top x)^2\,d\mu(x)\ge c(z^2+|\xi|^2).
+\end{equation}
+Indeed a vanishing affine function almost everywhere there vanishes
+at those points by continuity. The bound persists with half the constant
+if an arbitrarily chosen sufficiently small fraction of the probability
+is removed, by boundedness on the ball.
+
+\subsection{Constructing the path}
+
+It would suffice to find one such frame at each scale for many
+fixed-time questions. Here we also need to compare nearby scales
+and differentiate the volume. We start with the second moment
+alone, turn on the drift term continuously, then evolve in time.
+At $t=1$ first solve $C_g=I$ by minimising over invertible matrices
+\[
+ \E\int_0^{|WX|^2}g(\sqrt y)\,dy-2\log|\det W|.
+\]
+For some fixed $\alpha,\beta_0>0$, every unit $v$ satisfies
+$\Pr(|v^\top X|\ge\alpha)\ge\beta_0$ by \eqref{eq:core} and
+boundedness of the core. Test a top right singular vector of $W$.
+Both the expectation above and $\E[g r^2]$ are at least
+$c\|W\|^{1/2}-C$, by the power law of $g$. Thus the objective tends
+to infinity as the norm grows or as a bounded matrix approaches
+singularity. For bounded matrices the integral and $gr^2+fr$ are
+dominated by $C(1+|X|^{1/2})$, giving continuity. Locally on invertible
+matrices differentiation under the expectation is valid for these
+integrals and the entries in \eqref{eq:frame}. On the tail, $r$ is
+comparable with $|X|$ and differentiated integrands have the same
+growth bound by homogeneity. At a minimum variation along $-HW$ for
+symmetric $H$ gives $2\tr(H(I-C_g))=0$.
+
+Introduce $G_\tau=C_g+\tau bb^\top$ for $0\le\tau\le1$. Write
+$d_Y(H)=Y^\top HY/r^2$ off zero, with value zero at zero. Define
+\[
+ \mathcal P H=t\E[g a_g d_Y(H)YY^\top],\qquad
+ \mathcal H H=t\E[a_f d_Y(H)Y].
+\]
+Variation of $G_\tau$ along $-HW$ at fixed $s,\tau$ equals
+$-\mathcal L H$, where
+\[
+ \mathcal L H=HG_\tau+G_\tau H-\mathcal P H
+       -\tau\big((\mathcal H H)b^\top+b(\mathcal H H)^\top\big).
+\]
+On $G_\tau=I$ we have $\tau|b|\le1$, $C_g\preceq I$ and
+\eqref{eq:tails}. By quadratic forms $\|\mathcal P\|\le3/2$.
+Since $a_f$ is supported through $4K$ and vanishes through $2K$,
+$\|\mathcal H\|\le16d/K$. Hence
+$\|2\,\mathrm{Id}-\mathcal L\|\le3/2+32d/K<2$ on the space of
+symmetric matrices. In particular $\mathcal L$ is invertible there
+and remains so nearby.
+
+For a path in $(s,\tau)$ with derivative indicated by a dot, solve
+\[
+ \dot W=-HW,\quad
+ H=\mathcal L^{-1}\big(\dot s(C_g+2\tau bb^\top)+\dot\tau bb^\top\big).
+\]
+This smooth vector field keeps $\dot G_\tau=0$. On compact parameter
+intervals solutions with $G_\tau=I$ stay in a compact subset of
+invertible matrices. The trace bound and the preceding lower bound
+on $\E[g r^2]$ bound the norm. At a singular limit a left null vector
+would annihilate both terms of $G_\tau$ by dominated convergence.
+Thus the ordinary differential equation continues, first along $\tau$
+from zero to one at $s=0$, then along $s$ at $\tau=1$.
+
+
+\subsection{Speed and volume}
+
+Set $W'=-DW$, so $S'=SD$. Abbreviate $d_Y=d_Y(D)$,
+$J=\mathcal P D$ and $\zeta=\mathcal H D$. We have
+\begin{equation}\label{eq:motion}
+ 2D=I+bb^\top+J+\zeta b^\top+b\zeta^\top,\qquad
+ b'=(I-D)b+\zeta .
+\end{equation}
+In particular $\|D\|\le 2/(1/2-32d/K)<5$. Excluding $J$, the
+terms on the right of the first equation dominate $(1-160d/K)I$.
+The Neumann series for $(2\,\mathrm{Id}-\mathcal P)^{-1}$ preserves
+positive semidefinite order, so $D\succeq0$. By Cauchy--Schwarz,
+\[
+ \zeta\zeta^\top\preceq
+ \left(t\E\left[\frac{a_f^2 d_Y}{g a_g}
+            \ind_{\{2K<r<4K\}}\right]\right)J\preceq\kappa J,\qquad
+ \kappa=430d/K^2<10^{-6} ,
+\]
+where the ratio is taken only on the indicated interval. Consequently
+\begin{equation}\label{eq:coercive}
+ 2D=I+(b+\zeta)(b+\zeta)^\top+J-\zeta\zeta^\top
+ \succeq I+(1-\kappa)J .
+\end{equation}
+Every radius $|W(s)x|$ for $x\ne0$ has logarithmic derivative
+$-d_{W(s)x}$ between $-5$ and $-1/2$. Thus
+\begin{equation}\label{eq:speed}
+ h=\|W(s)\|\le C/\sqrt t,\qquad
+ e^{H/2}|y|\le|W(s-H)S(s)y|\le e^{5H}|y|\quad(0\le H\le s).
+\end{equation}
+
+The derivatives of $b,D,\zeta,J$ are uniformly bounded. Indeed,
+differentiate the two linear maps at a fixed $\|H\|\le1$. The factors
+$d_Y(H)$ and $a_g,a_f$ have bounded derivatives in time since $Y/r$
+has bounded derivative off zero and $ra_g'(r),ra_f'(r)$ are bounded.
+Differentiating $t g a_g$ costs at most $C t g\ind_{\{r>K\}}$ and
+$|Y'|\le5r$. For $t a_f$ use the compact transition interval and
+\eqref{eq:tails}. This bounds both derivatives in operator norm.
+Now \eqref{eq:motion} bounds $b'$, and differentiating
+$\mathcal L D=I+bb^\top$ on $G_1=I$ gives bounded $D'$ by the
+uniform inverse bound. The claims for $\zeta,J$ follow.
+
+Consider the ellipsoid $S(s)\{y:|y|\le1\}$ in physical space.
+For diffusive motion its radii would be of order $\sqrt t$, giving
+a squared volume of order $t^d$. Replacing just one radius by a
+linear displacement of order $t$ would raise this to $t^{d+1}$.
+Measure the saving against that allowance by
+\begin{align}
+ \delta&=d+1-2\tr D,\qquad
+ B_s=|b(s)|,\quad \eta=1/(1000K),\quad q(s)=\max(\eta,B_s),\notag\\
+ F(s)&=\int_0^s\delta(u)\,du-2\log q(s)
+      =\log\frac{t^{d+1}(\det S(0))^2}{q(s)^2(\det S(s))^2}.
+ \label{eq:det}
+\end{align}
+The bounded correction accounts for changes of drift length. It will
+cancel the axial terms of \eqref{eq:motion}. The function $F$ is
+Lipschitz and $F'=\delta$ almost everywhere on $\{B_s\le\eta\}$,
+including the level set.
+
+Remove the diffusive factor from the transition from a later frame
+back to an earlier one. Write
+\[
+ \mathcal A=2D-I,\quad
+ L(x,y)=e^{-(y-x)/2}W(x)S(y),\quad m(x,y)=2\log\|L(x,y)\|
+ \quad(0\le x\le y).
+\]
+Here $m(x,y)$ measures expansion, distinct from the number of walks.
+The singular values of $L$ are at least one, and
+$L(x,z)=L(x,y)L(y,z)$. Its squared volume factor satisfies
+\begin{equation}\label{eq:tvvol}
+ \mathcal V(x,y)=2\log|\det L(x,y)|=\int_x^y\tr\mathcal A
+ =y-x+F(x)-F(y)+2\log\frac{q(x)}{q(y)} .
+\end{equation}
+The last term has absolute value at most $C_b=2\log(1/\eta)$.
+For fixed $s$, $L(s-u,s)$ has derivative
+$\mathcal A(s-u)L(s-u,s)/2$ in $u$.
+
+\subsection{What the tail bounds buy}
+
+For a basis functional $\ell$ and its prescribed $p$, put
+$Z=\ell(X)$ and $R=|\ell S|$ (row norm). From $|Z|\le Rr$,
+centring and \eqref{eq:frame},
+\begin{equation}\label{eq:moment}
+ R^2=t\E[g Z^2]+t^2|\E[(f-1)Z]|^2 .
+\end{equation}
+For every fixed nonzero $\ell$, $R\to\infty$ by \eqref{eq:speed}.
+Integrability gives $\E[g Z^2]=o(R)$ by dominated convergence
+after division by $R$, using $gZ^2/R\le|Z|\sup_r r g(r)$.
+Also $\E[(1-f)|Z|]\to0$. Consequently
+\begin{equation}\label{eq:slow}
+ R=o(t),\qquad \|S(s)\|=o(t),\qquad th\to\infty .
+\end{equation}
+If $\E Z^2<\infty$, then
+$t|\E[(1-f)Z]|\le t\sqrt{\Pr(r>2K)\E Z^2}=O(\sqrt t)$ by
+\eqref{eq:tails}, so $R=O(\sqrt t)$. Thus in part (2) of
+Theorem~\ref{thm:proj}, Hadamard's inequality gives
+$(\det S)^2=o(t^{d+1})$ and $F(s)\to\infty$. Moreover for $d\ge2$
+at least one row has length $O(\sqrt t)$, so the least singular
+value $1/h$ of $S$ is $O(\sqrt t)$ and $h\asymp t^{-1/2}$.
+
+\subsection{From the projected tails to row lengths}\label{sec:rows}
+
+For the remaining return hypotheses the proof works directly
+with the row lengths
+\[
+ L_i(s)=|\ell_i S(s)|,\qquad
+ r_i^S(s)=2\log L_i(s)-(1+\beta_i)s .
+\]
+In fact $L_i(s)\le C U_i(t)$. To see this, fix a cutoff $x$
+and put $V=t\E[Z_i^2\ind_{\{Z_i\le x\}}]$,
+$H=t\E[Z_i\ind_{\{Z_i>x\}}]$. In \eqref{eq:moment} the outer
+scatter costs at most $CL_i H$ by $Z_i\le L_i r$ and boundedness
+of $rg(r)$. The inner drift costs at most $tx\Pr(r>2K)\le Cx$.
+Hence
+\[
+ L_i^2\le V+C L_i H+(Cx+H)^2 .
+\]
+Solving and then taking the infimum proves the claim. In full rank
+$U_i$ is therefore positive. The hypotheses of Theorem~\ref{thm:rolling} give
+\eqref{eq:roll} for $r_i^S$ and, shrinking the power saving to absorb
+fixed constants,
+\begin{equation}\label{eq:power}
+ \|S(s)\|\le t^{1-\zeta_1}\qquad(s\text{ large})
+\end{equation}
+for some $\zeta_1>0$. These two bounds on the frame itself will
+suffice on the critical face.
+
+Now assume \eqref{eq:tailass} with $p=p_i>1$. For any fixed
+$\epsilon>0$ take
+\[
+ \log x=s/p+(\bar c_i p^{-3/2}+\epsilon) A(s).
+\]
+For sufficiently small fixed $\epsilon'>0$ the tail majorant
+$H_0(y)=y^{-p}\exp((\bar c_i+\epsilon')A(\log y))$
+valid at large $y$ satisfies $H_0(x)\le e^{-s}$. Indeed
+$A(\log x)/A(s)\to p^{-1/2}$, so
+$(\log H_0(x)+s)/A(s)\to-p\epsilon+\epsilon'/\sqrt p<0$.
+Its log derivative in log radius tends to $-p$ and is eventually
+at most $-(1+p)/2$. Integrating beyond $x$ and including the
+boundary term gives $H=O(x)$. If $p<2$, the log derivative of
+$y^2H_0(y)$ is eventually at least $(2-p)/2$ in log radius.
+Integrating $2yH_0(y)$ up to $x$ from a fixed starting point gives
+$O(x^2e^{-s})$. Thus $V=O(t+x^2)=O(x^2)$ even for negative $c_i$.
+If $p=2$, monotonicity of the exponential factor gives
+\[
+ V\le Ct\left(1+(\log x)\exp((\bar c_i+\epsilon')A(\log x))\right)
+ =O(x^2)
+\]
+by the strict margin in the choice of $\epsilon'$. The lower bound
+$L_i\ge c\sqrt t$ explains why a negative coefficient at two
+cannot save anything in this argument.
+
+It follows on letting $\epsilon\downarrow0$ that
+$\limsup r_i(s)/A(s)\le2\bar c_i p_i^{-3/2}$. This gives the
+power saving for $U_i$ and \eqref{eq:power}. At $\Delta=1$ we
+obtain \eqref{eq:roll} with $C_*=2\sum_i\bar c_i p_i^{-3/2}$,
+since $A(z)/A(s)\to1$ uniformly on each indicated interval, also
+for rows with a negative coefficient. At $\Delta<1$, Hadamard's
+inequality in the prescribed basis gives directly
+$F(s)\ge(1-\Delta)s-O(A(s))\to\infty$.
+
+\paragraph{An oscillating example.}
+Take $d=2$, $p=4/3$ and independent nonnegative variables with
+\[
+ \Pr(Z_\pm>e^u)=\exp\{-pu\pm a\sin(\log u)A(u)\}
+\]
+for large $u$, where $a>0$ is arbitrary. The log derivatives in
+$u$ are $-p+O(A(u)/u)$, so these specify decreasing integrable
+tails. Place the remaining mass at zero and centre each variable.
+In every nonzero linear combination the limsup coefficient at $p$
+is at least $a$. Fix the other variable at its atom and use a
+subsequence maximising the chosen tail. A fixed rescaling costs
+$O(1)$ in the log tail, a bounded translation $o(1)$. No larger
+power is possible in any direction, so $\Delta\le1$ forces both
+powers to equal $p$. For large $a$, \eqref{eq:mixed} fails in
+every basis.
+
+Yet \eqref{eq:roll} holds in the original coordinates with $C_*=0$.
+In the cutoff above replace $\bar c_i$ by $\pm a\sin(\log(s/p))$.
+At $\log x=s/p+O(A(s))$ the change in the sine is $O(A(s)/s)=o(1)$,
+absorbed by the fixed $\epsilon$. For integration use the actual
+varying tails, whose derivatives have the bounds just used, up to a
+constant factor in the majorant for centring. We get
+\[
+ r_\pm(s)/A(s)\le\pm2ap^{-3/2}\sin(\log(s/p))+o(1).
+\]
+The sine varies by $o(1)$ over each fixed multiple of $A(s)$.
+Thus the leading terms cancel even after separate suprema, and
+each row has the required power saving.

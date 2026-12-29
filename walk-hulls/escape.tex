@@ -1,0 +1,133 @@
+\section{Escape by staggered jumps}\label{sec:escape}
+
+Rare negative jumps can leave a centred walk with an apparent positive
+drift. We pass the task of separating the hull to another coordinate
+before those jumps are likely to arrive. The spacing of the jump levels
+will control the loss in the critical tail bound.
+
+\subsection{Sharing the time axis}
+
+Fix the basis of Theorem~\ref{thm:proj}. After relabelling, take
+$2\le r\le d$ active directions with positive shares
+$\lambda_1,\ldots,\lambda_r$ summing to one. Write
+$c_0=0$, $c_i=\sum_{a=1}^i\lambda_a$ and $q_i=2/(1+\lambda_i)$.
+Thus $1<q_i<2$.
+We construct one law with the following property for every linear
+functional $h=\sum_i z_i\ell_i$. If $I=\{i\le r:z_i\ne0\}$ is empty,
+$h(X)$ is bounded. Otherwise, with $q=\min_{i\in I}q_i$,
+\begin{equation}\label{eq:shares}
+ \Pr(|h(X)|>x)\le x^{-q}\exp(C_h \loss(x))\quad(x\text{ large}),
+ \qquad \E|h(X)|^q=\infty .
+\end{equation}
+In particular all positive moments below $q$ are finite.
+When $r=d$ with equal shares, $q=p_*$ for every nonzero $h$,
+and the same conclusions hold for $|X|$ by norm equivalence and a
+finite union bound. At $\Delta=1$ with $p_i>1$ use $\lambda_i=\beta_i$ for
+$\beta_i>0$, so $q_i=p_i$ there and every remaining projection
+is bounded. There are at least two active directions since each
+$\beta_i<1$. For $\Delta>1$ take the positive terms $2/p_i-1$
+divided by $\Delta$ as shares. There are at least two since each
+term is at most one. Then $p_i<q_i$ on the active set and the other
+projections are bounded.
+
+We write $\log_2$ for base-two logarithms and $\log$ for natural ones. For $s=j+c_i$ and
+integers $j\ge j_0$ set
+\[
+ \Phi(s)=s^2\log_2 s,\qquad b_{ij}=\Phi(s),\qquad H_j=8j\log_2 j,
+ \qquad
+ A_{ij}=\lfloor 2^{b_{ij}/q_i+H_j}\rfloor,\quad
+ t_{ij}=\lfloor 2^{b_{ij}}/j^3\rfloor .
+\]
+Use independent coordinates of $U$. In direction $i\le r$ give
+$-A_{ij}$ probability $2^{-b_{ij}}$ and $+1$ probability
+$\sum_j A_{ij}2^{-b_{ij}}$, with the rest at zero. Both series of
+masses converge since $H_j=o(b_{ij})$ and $q_i>1$. Take $j_0$ large
+enough to leave positive mass at zero in every coordinate. Use uniform
+steps on $\{-1,0,1\}$ elsewhere. This centred integer vector already
+has zero, each unit and a negative multiple of each unit in its support.
+
+For fixed $i$ the gaps of $b_{ij}$ tend to infinity and $A_{ij}$ is
+eventually strictly increasing. At large $x$ take the first $j$ with
+$A_{ij}>x$. Then
+\[
+ x^{q_i}\Pr(|U_i|>x)\le 2 A_{ij}^{q_i}2^{-b_{ij}}
+ \le 2^{1+q_i H_j}.
+\]
+Since $x\ge A_{i,j-1}$, $\log x\asymp j^2\log j$, so
+$H_j=O(\loss(x))$. Conversely $A_{ij}\ge 2^{b_{ij}/q_i+H_j}/2$,
+so even individual contributions to the $q_i$ moment tend to infinity.
+
+\paragraph{Prescribed directions on the original lattice.}
+Let $M$ have rows $\ell_i$. Round each entry of $M^{-1}U$ to its
+floor plus an independent Bernoulli variable conditional on $U$,
+with parameter the fractional part of that entry. Add an independent
+uniform vector on $\{0,\pm e_1,\ldots,\pm e_d\}$ to obtain $X$.
+Then $MX=U+E$ with bounded conditionally centred error $E$.
+Thus $X$ is centred and integrable, and $U=0$ gives positive mass
+to zero and both signs of each unit, proving aperiodicity and
+semigroup generation. The upper bound in \eqref{eq:shares} follows
+by a union bound at fixed multiples of $x$, since $\loss(ax)\sim \loss(x)$
+for fixed $a>0$. For divergence choose an index attaining $q$ and
+fix all other coordinates of $U$ at zero, an independent event of
+positive probability. The bounded error cannot cancel more than
+half the magnitude of the remaining term for sufficiently large jumps.
+In fact, for this index $i$ and $x_j=|z_i|A_{ij}/4$ we have
+\[
+ x_j^q\Pr(|h(X)|>x_j)\ge c_h 2^{qH_j}
+ \qquad\text{with}\qquad H_j\asymp \loss(x_j).
+\]
+Thus this particular law exhibits the stated order of loss along a
+sequence for each such projection.
+
+\subsection{Separation on each interval}
+
+Use fresh independent copies of the entire experiment. Order the
+times $t_{ij}$ by $j$ and then by $i$. They eventually increase
+strictly since successive arguments of $\Phi$ differ by a fixed
+positive share and $\Phi'$ tends to infinity. Write $\lambda=\lambda_i$.
+For the preceding time $T$ in this order,
+\[
+ \log_2 T=\Phi(s-\lambda)-3\log_2 j+O(1).
+\]
+Indeed $c_{i-1}=c_i-\lambda$, and at wraparound $(j-1)+c_r=j$
+with denominator $(j-1)^3$. Floors cost at most one bit eventually.
+The preceding level of the \emph{same} coordinate uses $s-1$.
+
+In $\ell_i(X)=U_i+E_i$ set jumps of $U_i$ of indices at least $j$
+to zero from time zero onwards, keeping the original $E_i$.
+In one walk the chance of any change by $t_{ij}$ is at most
+$t_{ij}\sum_{k\ge j}2^{-b_{ik}}\le 2/j^3$ eventually.
+The modified step has mean $a$ and variance $v$ satisfying
+\[
+ a\ge \tfrac12\,2^{-(1-\lambda)\Phi(s)/2+H_j},\qquad
+ v\le C\,2^{\lambda \Phi(s-1)+2H_{j-1}} .
+\]
+The mean retains at least the first missing contribution. For the
+second moment, the bounds $2^{\lambda b_{ik}+2H_k}$ for retained
+jump contributions grow at least geometrically eventually. The
+bounded error is absorbed using $(u+e)^2\le2u^2+2e^2$.
+
+For the modified coordinate sums $Y_n$, Kolmogorov's maximal
+inequality for $Y_n-na$ through $2N$ bounds the chance of
+$Y_n<na/2$ somewhere on $[N,2N]$ by $8v/(Na^2)$.
+Summing for $N=T,2T,4T,\ldots$ costs at most $16v/(Ta^2)$.
+Its base-two logarithm is bounded above by
+\begin{align*}
+ &\lambda \Phi(s-1)+(1-\lambda)\Phi(s)-\Phi(s-\lambda)\\
+ &\qquad +3\log_2 j-2(H_j-H_{j-1})+O(1).
+\end{align*}
+Taylor expansion about $s-\lambda$ bounds the first line by
+$\lambda(1-\lambda)\Phi''(s)/2$ since
+$\Phi''(u)=2\log_2 u+3/\log 2$ is increasing.
+This costs at most $\tfrac14\log_2 j+O(1)$, whereas
+$H_j-H_{j-1}=8\log_2 j+O(1)$. Thus the second error probability
+is $O(j^{-12})$.
+
+Both bounds are summable. For fixed $m$ take a union bound over the
+walks and apply Borel--Cantelli. Almost surely on each sufficiently
+late interval $[T,t_{ij}]$ each endpoint satisfies
+$\ell_i(X_n^b)\ge Ta/2$ throughout, with the same $i$ for all walks. This tends to infinity since
+$\log_2(Ta)\ge \Phi(s)/q_i-O(j\log j)$. Every hull point therefore has
+norm at least $Ta/(2\|\ell_i\|)$. There are finitely many directions
+and the intervals cover all large times. Intersect over $m$ in one
+countable family of walks.

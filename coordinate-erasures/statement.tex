@@ -1,0 +1,158 @@
+\section{Two tests for a deterministic schedule}
+
+Keivan Karai \cite{karai} asked whether the convex hull of the positions
+of $d$ independent walks with a common centred step law on $\Z^d$
+must meet the unit ball
+infinitely often almost surely. Tom\'as Correia \cite{correia} gave a
+planar counterexample for the open ball. His argument truncates rare
+jumps and uses the independence of two coordinates to bound the chance
+that both fail to separate the hull from zero during a given interval.
+We ask how far this idea goes when we choose just one
+coordinate for each interval in advance and require a summable bound
+on the probability of seeing a deleted jump. How light can the tails be
+if the remaining drift must also compete with the fluctuations?
+
+\paragraph{Tails.}
+Fix $r\ge2$ and $\lambda_1,\ldots,\lambda_r>0$ with $\sum_i\lambda_i=1$.
+Write
+\[
+ \alpha_i=1-\lambda_i,\qquad q_i=\frac{2}{1+\lambda_i},\qquad
+ B(u)=\sqrt{u\log u}\quad(u>1).
+\]
+All logarithms are natural. Thus $1<q_i<2$ and $\sum_i(2/q_i-1)=1$.
+For real $c_i$ define the cost by
+\[
+ C_i=2c_iq_i^{-3/2},\qquad C=\sum_i C_i.
+\]
+Let $U=(U_1,\ldots,U_r)$ have integrable, centred, nonconstant real
+coordinates. The tail condition is
+\begin{equation}\label{eq:tail}
+ \limsup_{x\to\infty}
+ \frac{\log\Pr(|U_i|>x)+q_i\log x}{B(\log x)}\le c_i
+ \qquad(1\le i\le r),
+\end{equation}
+where $\log 0=-\infty$.
+
+\paragraph{Erasures.}
+A deterministic schedule consists of strictly increasing positive
+integers $t_0,t_1,\ldots$ and, for each interval $[t_{k-1},t_k]$,
+a colour $i=i(k)\in\{1,\ldots,r\}$ and an event $\mathcal D_k\subseteq\{U_i<0\}$
+on the common one-step probability space. Write
+\[
+ V_k=U_i\ind_{\mathcal D_k^c},\qquad a_k=\E V_k>0.
+\]
+The two tests are
+\begin{equation}\label{eq:tests}
+ \sum_{k\ge1}t_k\Pr(\mathcal D_k)<\infty,\qquad
+ \sup_{k\ge1}\frac{\operatorname{Var} V_k}{t_{k-1}a_k^2}<\infty.
+\end{equation}
+The first pays for erasures all the way from step one through the
+right endpoint. The second compares the standard deviation of the
+modified sum with its mean at the left endpoint. We impose no nesting
+of the events and no independence among coordinates.
+
+\paragraph{Periodic schedules.}
+On the circle of length one, colour finitely many consecutive intervals
+of positive length, using the same $r$ colours. Count maximal runs
+cyclically, and denote their total number by $N$. With $\sigma(x)$ the
+colour at $x$, require nonnegative continuous piecewise linear periodic
+levels $L_i$ satisfying, inside each run,
+\[
+ L_i'(x)=\lambda_i-\ind_{\{\sigma(x)=i\}} .
+\]
+Thus colour $i$ occupies time $\lambda_i$, and $S=\sum_i L_i(x)$ is
+constant. Conversely, these durations let us integrate the slopes and
+shift each level to have minimum zero. Taking the infimum over all such
+colourings and levels, put
+\begin{equation}\label{eq:chi}
+ \chi=\chi(\lambda)=\inf NS,\qquad
+ \frac12\left(\sum_i\sqrt{\lambda_i\alpha_i}\right)^2
+ \le\chi\le\frac r2\sum_i\lambda_i\alpha_i .
+\end{equation}
+
+For completeness, if colour $i$ occurs in $n_i$ runs, it has $n_i$ intervening
+idle intervals. On a run of length $h$ its level has integral at least
+$\alpha_i h^2/2$, and on an idle interval of that length at least
+$\lambda_i h^2/2$. Cauchy--Schwarz gives
+\[
+ \int_0^1 L_i(x)\,dx
+ \ge \frac{\alpha_i\lambda_i^2+\lambda_i\alpha_i^2}{2n_i}
+ =\frac{\lambda_i\alpha_i}{2n_i}.
+\]
+Sum and use Cauchy--Schwarz again with $\sum_i n_i=N$. For the upper
+bound use each colour once with each minimum zero, giving equality in
+the integral estimates. The bounds coincide for $r=2$ and also when
+all shares are equal.
+
+\begin{theorem}[Sharp cost of deterministic erasures]\label{thm:schedule}
+\leavevmode
+\begin{enumerate}
+\item[(a)] If $U$ satisfies \eqref{eq:tail} and admits a schedule
+satisfying \eqref{eq:tests}, then $C\ge 2\sqrt\chi$.
+\item[(b)] If $C>2\sqrt\chi$, there are independent centred
+nonconstant integer coordinates $U_i$ attaining equality in
+\eqref{eq:tail} for every $i$, with a schedule satisfying
+\eqref{eq:tests} and the following escape property. For independent
+copies $U^{b,j}$ of this vector, let $X_n^b=\sum_{j=1}^n U^{b,j}$. Almost surely, for
+every fixed finite $m\ge1$,
+\[
+ \dist\bigl(0,\conv\{X_n^1,\ldots,X_n^m\}\bigr)\longrightarrow\infty
+ \qquad(n\to\infty).
+\]
+The same conclusion holds at $C=2\sqrt\chi$ if some finite period
+attains $\chi$. In the strict case one can alternatively require
+\eqref{eq:tail} with $c_i-\delta$ in place of $c_i$ for a common
+$\delta>0$, by changing the law.
+\end{enumerate}
+\end{theorem}
+
+In particular the infimum of $C$ at fixed shares is $2\sqrt\chi$,
+even if we require escape in addition to the tests. For equal shares,
+$\chi=(r-1)/2$ and $q_i=q=2r/(r+1)$, so the minimum of a common
+coefficient $c_i=c$ is
+\[
+ \frac{q^{3/2}}{r}\sqrt{\frac{r-1}{2}} .
+\]
+The same thresholds hold with $\E V_k^2$ in \eqref{eq:tests}, since
+the ratio then increases by $1/t_{k-1}$. These conclusions concern
+the specified tests. The construction proves concentration separately.
+We draw no converse for escape of arbitrary walks.
+
+\subsection{The classical lot-sizing cost}
+
+The optimization in \eqref{eq:chi} is a special case of continuous
+cyclic lot sizing. For the model see Grigoriev, Kreuzen and Oosterwijk
+\cite[Section~2]{lots}. Equal shares correspond to their case of
+identical products. We give the correspondence to specify the units
+and the constant.
+
+Use real rates. One machine can make one product at a time, each
+at rate at most one. Product $i$ has constant demand rate $\lambda_i$.
+Stocks evolve by production less demand and must be nonnegative
+and periodic. Each unit of stock costs one
+per unit time and each change of product costs one, including a change
+across the end of a cycle. Changes take no time. Since total demand
+has rate one, periodicity forces production at full capacity almost
+everywhere. Indeed, over a period of length $a$ the machine must
+produce $a$ units in total. Thus in a cycle with finitely many
+changes the production rate of product $i$ is the indicator that
+the machine is making $i$.
+
+Given a unit circle schedule, reverse time and choose any $a>0$.
+Make product $\sigma(-t/a)$ and take stocks
+\[
+ I_i(t)=aL_i(-t/a),\qquad
+ I_i'(t)=\ind_{\{\sigma(-t/a)=i\}}-\lambda_i
+\]
+away from switches. These are precisely the inventory equations.
+Conversely, reversing the production order and setting
+$L_i(x)=I_i(-ax)/a$ recovers admissible levels. Subtracting the minimum stock
+of each product preserves feasibility and can only reduce the cost.
+The mean cost of the cycle is
+\[
+ \frac N a+\frac1a\int_0^a\sum_i I_i(t)\,dt
+ =\frac N a+aS\ge 2\sqrt{NS},
+\]
+with equality at $a=\sqrt{N/S}$. Taking the infimum over the unit
+schedules gives exactly $2\sqrt\chi$. The same
+scale $\sqrt{N/S}$ will appear as $\sqrt{2A}$ in the construction.

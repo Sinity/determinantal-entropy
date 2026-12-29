@@ -1,0 +1,418 @@
+\section{In the plane, average over the common time}\label{sec:plane}
+
+We finish Proposition~\ref{prop:local} for two planar walks under
+\eqref{eq:power}. We can no longer count on a variance
+bound with exponent strictly below one. At a bad cut, however, the
+retained mean is large. It produces a rapid change in the phase
+as we vary the time. To use it we must keep both walks in the
+calculation. Freezing the first walk would freeze a different
+line at each time.
+
+Measure the signed distance from the second column to the line of
+the first. At a nondegenerate exact hit the endpoints are on opposite rays. Displacing
+both points in the normal direction then moves the signed distance
+to first order, with the two contributions having the same sign.
+This will make the mean useful even when one endpoint has been
+compressed almost onto the transverse axis.
+
+\subsection{A patch of opposite rays}
+
+Use Section~\ref{sec:aux} and number its three cases as in
+Proposition~\ref{prop:local}. Here we first work along an arbitrary
+sequence and extract further as necessary. Fix a nonnegative smooth
+time weight $\omega$ supported in $(1,5/4)$, positive on an open
+subinterval. At time $n$ put
+\[
+ A=Z_1,\qquad B'=Z_2,\qquad N=N(A)=\frac{(-A_2,A_1)}{|A|},
+ \qquad g_0=N^\top B',\qquad k=-\frac{A^\top B'}{|A|^2}.
+\]
+Here $A,B'$ are the compressed columns \eqref{eq:columns}.
+In particular the large mark supplies translation $-e$.
+We work directly with the law of this pair. No density or change
+of volume for the compression is needed.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \draw[thin,gray] (-4,0)--(5.4,0);
+  \draw[thick,deepteal] (-2.8,1.3)--(4.4,0);
+  \draw[densely dashed,MidnightBlue] (-2.8,0)--(-2.8,1.3)
+     node[midway,left] {$g_0$};
+  \draw[->,MidnightBlue] (0,0)--(0,1.45) node[right] {$N$};
+  \draw[thin] (-2.57,0)--(-2.57,.23)--(-2.8,.23);
+  \fill (-2.8,1.3) circle(1.9pt) node[above] {$B'$};
+  \foreach \x/\y/\lab in {0/0/{0},4.4/0/A}{
+     \fill (\x,\y) circle(1.9pt) node[below=2pt] {$\lab$};}
+  \fill (-2.8,0) circle(1.3pt) node[below=2pt] {$-kA$};
+\end{tikzpicture}
+
+\small In compressed coordinates $B'=-kA+g_0 N$.
+\end{center}
+
+Indeed $N^\top A=0$ and $N^\top N=1$ give
+$(dN)^\top B'=kN^\top dA$. Hence $dg_0=N^\top(k\,dA+dB')$
+and the gradient in these variables is $(kN,N)$. In particular the coefficient of a common
+displacement is $1+k$, which stays away from zero even when
+compression drives $k$ to zero.
+
+Use a nonnegative smooth compactly supported weight $b_0(A,B')$, independent
+of scale after extraction. On its support require $|A|\ge c$,
+$k\ge-1/4$, $|\widehat W^\top N|\ge c_0\widehat h$, and, for marked
+trials, a transverse component of $N$ bounded below relative to
+$u=b/B_s$ in case 2 or $e$ in case 3. In cases 1 and 2
+require $k\ge c>0$. Use the slab test
+\begin{equation}\label{pl:hit}
+ |g_0|\le \varepsilon c_0\widehat h/(2\sqrt l).
+\end{equation}
+It allows us to put the columns on one line by subtracting from
+the second physical endpoint its component along
+$\widehat W^\top N/|\widehat W^\top N|$. The change has length
+at most $\varepsilon/2$ and changes the compressed scaled column
+by $o(1)$. In cases 1 and 2 the positive lower bound on $k$
+then gives opposite rays. In case 3 we will use the raw heights
+\eqref{eq:paths} only \emph{after} counting successes. There is
+no height condition in the smooth weight.
+
+We shall use frequencies up to $Z_{\max}$, the last dyadic power
+of two at most $L_1\sqrt l/\widehat h$, for a fixed large $L_1$
+chosen after $c_0$. Require also on the support, for the finite list of Section~\ref{sec:outer},
+the exclusions \eqref{pl:dual} with this $A$.
+
+These choices are possible on open sets about a pair of limiting
+support points with $g_0=0$ at some interior ratio where the time
+weight is positive. Indeed pass to limits of the axes,
+$\widehat W/\widehat h$, and the finitely many unit dual directions.
+In case 1 choose the first column with a normal satisfying the width
+test with slack and avoiding the finite exclusions, and take a negative
+multiple for the second.
+In case 2 pass also to $y\to y_0$. The limiting first axial height
+is $aB+v^\top y_0<0$,
+where $a$ is the chosen ratio, and the second is $aB>0$. In case 3
+the limiting lines of support have heights $-1,0$ along $e_\infty$. In both marked cases
+the first transverse coordinate ranges over the real line. Choose
+a normal with transverse component and matrix projection both greater
+than a fixed $2c_0$ (one can bisect the acute angle between a transverse
+unit vector and a top left singular direction). Vary it slightly to
+avoid the finite exclusions and choose the second transverse coordinate
+for $g_0=0$. In case 3 this is zero. We take $b_0$ positive on a
+neighbourhood of the pair. All support conditions then hold for late
+terms. The choice of $c_0$ is independent of the list length.
+
+\paragraph{Removing exceptional angles.}
+We need the tests of \eqref{pl:angles} for $N=N(A)$. The angular
+restrictions will depend on the resolution at which we examine the
+slab. A bounded number
+of smooth angular cutoffs at each index, valued in $[0,1]$,
+suffice. Each vanishes on the failure set it covers, equals one off
+arcs of total length $O(\alpha_j)$ and has derivatives of order $p$
+bounded by $C_p\alpha_j^{-p}$. For the mass test, any two failing
+directions each have more than three quarters of the same deleted
+mass nearly perpendicular to them, so they agree up to sign within
+$C\alpha_j$. Cover by arcs centred about one failing pair of antipodes,
+omitting this test if none fail. Make the zero region include the
+$\alpha_j$-neighbourhood of the failure set for each cutoff. For dyadic $Z\ge1$ let $M_Z(N)$
+be the product through $\min(j_*,\lfloor4\log Z\rfloor+j_0)$,
+where $j_0$ is a sufficiently large fixed integer. Choose $\delta_0$
+in the shell definition small for the bounded coefficients on our
+patch. Then fix $j_0$ so that both indices of each shell meeting
+$|z|\le Z$ are tested, possible by \eqref{pl:radii}. Derivatives of
+order $p$ cost at most $C_p Z^{4\sigma p}$ by the geometric series.
+Choose $\alpha$ so small that the total length removed, including
+transitions, is less than half the length of an open arc of possible
+first normals in the neighbourhood just chosen. We can pass to limits
+of all fixed cutoffs by diagonal extraction. Their exceptional arcs
+can also be taken convergent, with the same length bounds. We allow
+$H_*$ to be chosen after $\alpha$, using the same budget of arcs
+whether or not a drift test is needed.
+
+\subsection{The gain from a common time}
+
+In a good shell, in the centre and above $\sqrt l e^{2H}$ in any
+shell, Section~\ref{sec:normals} already supplies decay. We need
+one new estimate, on the remaining part of a bad shell. Write
+$x=|z|$ as before and assume the tests through $H$.
+
+For a bad $H=j+1$ and $x\le\sqrt l e^{2H}$ use two frequencies
+\[
+ (\xi_1,\xi_2)=
+ \big((kzN,zN)+O(x^{0.995})\big)/\sqrt l,
+\]
+with bounded $k\ge-1/4$, where the error is in the pair of compressed
+frequency vectors. This includes $(0,zN/\sqrt l)$. Uniformly for large $x$,
+\begin{equation}\label{pl:symbol}
+ \tau |1-\phi(\xi_1)\phi(\xi_2)|\ge c x^{1.1}.
+\end{equation}
+In fact $t\E_\pi[\widehat Y\ind_{E_H}]=c_s d_H+O(1)$ with $c_s$
+bounded above and away from zero. For $\nu_f$ this is exact without
+the error. For either tilt use $e^{\theta_s^\top Y}=1+O(|Y|)$ on
+$E_H$ and the trace bound. Also $\Pr_\pi(E_H^c)\le C e^H/t$
+and $\Pr_\pi(E_H)\ge c$. Write $D_*=\tau|1-\phi(\xi_1)\phi(\xi_2)|$.
+For independent draws $\widehat Y_1,\widehat Y_2$ put
+$p=\xi_1^\top\widehat Y_1+\xi_2^\top\widehat Y_2$. When both draws
+are retained, $|p|\le1$ by $xR_H\le\delta_0\sqrt l$ for sufficiently
+small $\delta_0$. Thus
+$|p-\sin p|\le C(1-\cos p)$ there. On the complement bound the sine
+by Cauchy using $\sin^2 p\le2(1-\cos p)$. Taking the imaginary part on
+all pairs, and dividing by $\Pr_\pi(E_H)$, gives
+\[
+ \tau|(\xi_1+\xi_2)^\top\E_\pi[\widehat Y\ind_{E_H}]|
+ \le C(D_*+\sqrt{D_*le^H}).
+\]
+The leading term on the left has magnitude at least
+$c\sqrt l\,x\alpha_H |d_H|$ by $1+k\ge3/4$ and \eqref{pl:angles}.
+The bounded mean error costs $O(\sqrt l\,x)$ and the frequency
+error at most $C\sqrt l\,x^{.995}(|d_H|+1)$.
+Since $x\ge c\sqrt l e^{H/2}$, $x^{-.005}=o(\alpha_H)$ as $x$
+increases. By \eqref{pl:mean}, increasing $H_*$ after fixing the
+angular budget, the left side is at least $c\sqrt l\,x e^{.293H}$.
+Consequently
+\[
+ D_*\ge c\min\{\sqrt l\,x e^{.293H},\ x^2e^{-.414H}\}.
+\]
+Dividing by $x^{1.1}$, the first term is at least
+$l^{.45}e^{.093H}$ since $x\le\sqrt l e^{2H}$ and the second at
+least $c l^{.45}e^{.036H}$ by the lower shell endpoint.
+This proves \eqref{pl:symbol}. Both bounds matter since the
+imaginary part can dominate at one scale and the real part at another.
+
+\subsection{A time average and a sum over gaps}
+
+Let $\mathcal I$ denote the weighted expectation
+$\tau^{-1}\sum_n\omega(n/\tau)\E_\pi$ at the trial times, with the
+smooth weight just chosen. For gaps of dyadic size $D_g\ge1$ let
+$\mathcal I_{D_g}$ denote $\tau^{-1}\sum_n\omega_1(n/D_g)\E_\pi$ after
+$n$ fresh draws of $\widehat Y/\sqrt l$ per walk from arbitrary
+starting values of $A,B'$ (the mark is already present). Here $\omega_1$ is a fixed nonnegative smooth majorant of
+$\ind_{[1,2]}$ compactly supported in $(0,\infty)$. We use $D_g\le2\tau$,
+$r=D_g/\tau$ and take $r=1$ for $\mathcal I$.
+
+Let $P$ be a nonnegative Schwartz kernel of integral one, positive
+at zero, with smooth Fourier transform supported in $[-1,1]$.
+For example square the inverse transform of a nonzero nonnegative
+even smooth bump
+supported in $[-1/2,1/2]$ and normalise. Set $P_Z(u)=ZP(Zu)$ and
+\[
+ K_Z=b_0 M_Z P_Z(g_0).
+\]
+Here and below masks are evaluated at $N(A)$, with the whole
+product taken as zero off the spatial patch. We prove
+\begin{align}
+ &\lim_{Z_0\to\infty}\limsup_{s\to\infty}
+     |\mathcal I(K_{Z_{\max}})-\mathcal I(K_{Z_0})|=0 ,
+       \label{pl:limit}\\
+ &\sum_{\substack{D_g\le2\tau\\D_g\ {\rm dyadic}}}
+      \sup_{\text{starts}}\mathcal I_{D_g}(K_{Z_b})\le C ,
+       \qquad 1\le Z_b\le\delta_0\sqrt l/R_{j_*}.
+       \label{pl:green}
+\end{align}
+All kernel scales are dyadic. These estimates serve different purposes. The first takes us from
+a Gaussian calculation at fixed resolution to the physical width of
+a hit. The second keeps the expected count of subsequent hits under
+control from every possible current position. It will suffice at
+a fixed fraction of the final resolution. The first estimate holds
+also for the kernel $u^2P(u)/\int v^2P(v)\,dv$, without positivity at zero.
+
+\paragraph{Annular estimates.}
+We give details to account for the varying normal and the order of
+summation. Consider $b_0 D e^{izg_0}$, $x=|z|$ large, where $D$ is
+a smooth angular factor (unrelated to the velocity) bounded by one, supported on angles passing
+the required tests through the current shell, with derivatives of
+order $p$ bounded by $C_p x^{0.99p}$. The factor may vary with
+the kernel scale but is kept fixed in time.
+
+On the bad portion covered by \eqref{pl:symbol} the absolute value
+of either average is at most, for every positive integer $R$,
+\begin{equation}\label{pl:osc}
+ C_R r\{x^{-R}+x^4(1+r x^{1.1})^{-R}\}.
+\end{equation}
+Indeed, for the spatial Fourier transform in $(A,B')$ the $L^1$
+norm in the $x^{0.995}$ neighbourhood of the gradient image of
+$zg_0$ on the support is $O(x^4)$ by boundedness and volume.
+Off that neighbourhood it is $O_R(x^{-R})$. To see this localise
+on boxes of side $x^{-0.99}$ by a smooth partition with bounded
+overlap. Subtract the affine phase at a support point on each box.
+In rescaled coordinates all derivatives of the amplitude and of
+the remaining phase are bounded at each fixed order since derivatives
+of $g_0$ are bounded there and $x(x^{-0.99})^2\le1$. The Fourier
+integral outside the neighbourhood for each box is thus a Schwartz
+tail beyond $x^{0.005}$ in rescaled frequency. Summing over
+$O(x^{3.96})$ boxes proves the assertion. All derivatives used here are in the compressed variables,
+so the constants are uniform even as $M_c$ diverges.
+
+At spatial frequencies $(\eta_1,\eta_2)$ the averaged characteristic
+function is bounded by
+\[
+ C_R r(1+r\tau|1-\Phi|)^{-R},\qquad
+ \Phi=\phi(\eta_1/\sqrt l)\phi(\eta_2/\sqrt l).
+\]
+Indeed the time dependence is $\Phi^n$ on fresh gaps and ordinary
+trials. With a mark at full time it is
+$\Phi^{n-1}\phi(\eta_2/\sqrt l)$, up to a fixed phase from the
+translation. Reindex before differencing, so there is no division
+by $\Phi$. Multiply the sum by $(1-\Phi)^R$ and
+take backward differences on the smooth weight, whose $R$th
+differences have absolute sum $O_R(D_g^{1-R})$ at scale $D_g$.
+Use also the trivial bound, with $D_g=\tau$ for $\mathcal I$.
+Fourier inversion and \eqref{pl:symbol} now give \eqref{pl:osc}.
+For $\mathcal I$ this decays faster than any power. For the gap
+sum the integral over large $x$ is bounded even after summing in
+$D_g$. Indeed for $r\le x^{-1.05}$ use the trivial $Cr$, with sum
+$O(x^{-1.05})$. Otherwise $r x^{1.1}>x^{0.05}$ and one can take
+$R=120$ in \eqref{pl:osc}.
+
+On all other portions condition on the first column and invert
+$b_0(A,\cdot)$ only, whose transform in $B'$ is uniformly rapidly
+decreasing in $\theta$. The tail $|\theta|>x^{\delta_*/4}$ costs
+$C_R r x^{-R}$. On the rest the modulus of the characteristic power
+is at most
+\[
+ \exp\{-c r\tau G((zN+\theta)/\sqrt l)\}.
+\]
+Thus \eqref{pl:scalar} and \eqref{pl:outer} give arbitrary power
+decay for $\mathcal I$. For gaps we only use frequencies below
+the outer range. Section~\ref{sec:pieces} supplies the summed bound,
+using \eqref{pl:piece} with fixed first column and fixed $\theta$.
+In detail, for each time and realisation of the first column
+integrate in $z$ on a piece first, restricting to the part under
+consideration. The Fourier weight in $\theta$ has uniformly bounded
+$L^1$ norm. Now take the uniform bound and average over times,
+allowing arbitrary starts at each gap scale. This order of integration
+is important since the direction depends on the first column.
+
+\paragraph{Telescoping.}
+The identity
+\begin{equation}\label{pl:tel}
+ K_Z-K_{Z/2}
+  = b_0 M_Z(P_Z-P_{Z/2})(g_0)
+       - b_0(M_{Z/2}-M_Z)P_{Z/2}(g_0)
+\end{equation}
+has a nonnegative subtracted term. For the first term invert the
+kernel difference. Its multiplier is bounded by $C x/Z$ on $x\le Z$
+and zero beyond. Below $Z^{1/10}$ this costs at most $Cr Z^{-4/5}$.
+Above that point the angular derivative bounds for the annular
+estimates hold since $Z^{4\sigma}\le x^{40\sigma}$. In summing
+the resulting integrals over dyadic $Z$ use
+$\sum_{Z\ge x}x/Z\le2$. For \eqref{pl:piece}, one may equivalently
+use $C X/Z$ for $Z\ge X$ on the whole intersecting piece. It follows
+that the $\mathcal I$ averages of first terms have uniformly
+summable tails, and that the sum of their absolute averages over
+all kernel and gap scales up to the cutoff in \eqref{pl:green}
+is bounded (also with the supremum over starts at each pair of scales).
+As the bottom kernel costs $O(r)$, dropping the subtracted terms
+proves \eqref{pl:green}.
+
+\paragraph{Loss from removing angles.}
+For \eqref{pl:limit} we must still estimate the subtracted terms.
+The support of $M_{Z/2}-M_Z$ lies on a bounded number of arcs
+of radius $C\rho$, $\rho=Z^{-4\sigma}$, from newly tested indices.
+On each contributing arc take an actual direction $m_0$ at which
+the difference is nonzero. It passes the old tests, so in particular
+those needed for $x\le1/\rho$, since $1/\rho\ll Z/2$.
+These earlier indices are available when $Z$ is large and an
+index is newly tested. Also $1/\rho$ lies below the outer range
+since $\rho^{-1}\le(L_1\sqrt l/\widehat h)^{4\sigma}$.
+
+We need the bound
+\begin{equation}\label{pl:joint}
+ \mathcal I\left(\ind_{\{|m_0^\top A|,\,|m_0^\top B'|\le C\rho\}}\right)
+        \le C'\rho^{1.1}.
+\end{equation}
+First the averaged interval probability for the second column alone
+is $O(\rho)$. Use the squared sinc majorant at bandwidth $c/\rho$
+from Section~\ref{sec:normals} and the time difference bound with
+$\Phi=\phi(zm_0/\sqrt l)$. For large $x$,
+$\tau|1-\Phi|\ge c x^{\delta_*}$ by \eqref{pl:scalar} with
+$1-|\Phi|^2\le2|1-\Phi|$ or \eqref{pl:symbol} at $k=0$.
+This makes the frequency integral bounded by choosing $R$ large.
+
+Independently, at each fixed trial time the first interval costs
+$O(\rho^{0.1})$. For $L=\log(1/\rho)$ choose an integer
+$i\in[L/4,L/2]$ with $q_{i-1}\le e^4 q_i$. Such an index exists
+for large $L$ by multiplying ratios and using \eqref{pl:q} and
+$q_0\le2$, since $1.67/2<1$. By \eqref{pl:radii}, $R_i\le C e^{-i/2}\sqrt{q_i}$.
+The scalar inequality \eqref{eq:scalar} in compressed coordinates
+gives
+\[
+ C\frac{\rho+R_i/\sqrt l}{\alpha_i\sqrt{q_i}}
+ \le C'\big(e^{-L+(.835+\sigma)L/2}+e^{-(.5-\sigma)L/4}\big)
+ \le C''\rho^{0.1}.
+\]
+It applies because $n$ or $n-1$ is comparable with $lt$, translations
+are harmless, and the proof on retained pairs with the core uses
+only the compressed radius bound. Independence at fixed time gives
+\eqref{pl:joint}.
+
+Split the multiplier of $P_{Z/2}$ by a smooth low pass equal to
+one through $Y_0=\rho^{-1.02}$ and zero beyond $2Y_0$. The low
+kernel is bounded by $C_p Y_0(1+Y_0|g_0|)^{-p}$ for every $p$ by
+rescaling. On $|g_0|\le\rho$ in the arc, boundedness on the spatial
+support gives both interval conditions in \eqref{pl:joint}. Thus
+the low part costs $O(\rho^{0.08})$, including the rapidly decreasing
+tail outside that range. On $x\ge Y_0$ the difference mask has
+derivatives of order $p$ bounded by $C_p\rho^{-p}\le C_p x^{0.99p}$.
+Its support passes the tests through the shell since $x\le Z/2$.
+The full-time annular estimates give arbitrary power decay in $Y_0$
+after integration. These errors are summable over dyadic $Z$, proving
+\eqref{pl:limit}.
+
+\subsection{From the averaged slab to a visit}
+
+For fixed $Z_0$, the limit of $\mathcal I(K_{Z_0})$ is the integral
+in the time ratio with the limiting Gaussian laws, limiting geometry
+and limiting finite mask. This follows by bounded convergence, using
+step functions in time and convergence along every convergent sequence
+of ratios. As $Z_0$ tends to infinity this integral tends to a strictly
+positive number $J_0$, the same for either normalised kernel.
+Indeed fix the first column and integrate in the second.
+The scalar $g_0$ in the limit has Gaussian density with variance
+bounded below on the support, since it sees a transverse component in
+both marked cases. In case 3 the limiting compression is projection
+onto the transverse line. Integrating a kernel of mass one gives in
+the limit the density at zero times the conditional spatial weight
+on the slice, by continuity of Gaussian conditioning. The integrals
+are uniformly bounded by the density bound and $\|b_0\|_\infty$.
+The limiting masks decrease to their product. In the neighbourhood
+where $b_0$ is positive, the first normal covers an open arc with
+positive density, also for ratios in a small interval about the
+chosen one. In the marked cases this follows by varying the first
+transverse coordinate at fixed nonzero compressed axial height.
+For example in case 3 the absolute angular derivative is $1/|A|^2$.
+Shrink the arc before choosing $\alpha$ if necessary. At the slice
+the second conditional law gives positive weight to the neighbourhood
+by the choice of targets and continuity, including a point slice for
+the marked laws. A positive length of the arc survives with every
+mask one. This proves positivity and justifies dominated convergence
+over the first vector and time.
+
+By \eqref{pl:limit}, $\mathcal I(K_{Z_{\max}})\to J_0$ and the
+same limit holds for the second normalised kernel. Fix $D_1$ with
+$D_1^2>4\int u^2P(u)\,du$. The part where
+$Z_{\max}|g_0|>D_1$ has limiting upper bound at most $J_0/4$.
+Take $L_1>4D_1/(\varepsilon c_0)$ in the original choices.
+Both $P$ and $D_1$ can be fixed before the dual list and the spatial
+weight, independently of $J_0$. Thus the remaining part enforces
+\eqref{pl:hit}. Let $V_*$ be the random sum with expectation this
+remaining average, including the factor $1/\tau$ and time weights.
+Then $\E_\pi V_*$ is bounded above and away from zero.
+
+The diagonal terms of $\E_\pi V_*^2$ cost at most
+$C(Z_{\max}/\tau)\E_\pi V_*$. This ratio tends to zero since
+$t\widehat h\to\infty$. For the other terms choose
+$Z_b=2^{-p}Z_{\max}$ for a fixed sufficiently large integer $p$
+so that $Z_b$ is within \eqref{pl:green}, by \eqref{pl:radii}, and
+$P$ is bounded below on $[-2^{-p}D_1,2^{-p}D_1]$. At a counted time
+the truncated integrand is bounded by $C K_{Z_b}$ because
+$M_{Z_{\max}}\le M_{Z_b}$. Condition on the earlier time and use
+\eqref{pl:green} on later gaps from that state. All subsequent draws
+are fresh. This bounds the off-diagonal terms by $C\E_\pi V_*$.
+Cauchy--Schwarz gives a probability bounded away from zero of at
+least one success in \eqref{pl:hit} with the spatial restrictions.
+
+Intersect now with \eqref{eq:norms} in the ordinary case and
+with \eqref{eq:paths} in case 3, at cost $o(1)$ in probability.
+In the latter case the raw heights have signs $- ,+$ and magnitudes
+of order $M,l$ respectively. The physical correction changes the
+second raw height by at most $h\varepsilon/2$, so the corrected
+collinear columns are on opposite rays also in this case. Undoing
+the correction gives a hit. Section~\ref{sec:aux} transfers the
+result to the original walks. This completes Proposition~\ref{prop:local}
+and with it the visit theorems.

@@ -1,0 +1,61 @@
+\section{Neighbourhood visits without exact containment}\label{sec:exact}
+
+For $m=d$, exact containment would force linear dependence of the
+endpoints. If the step law has a density in $\R^d$, at each positive
+time the independent endpoints are almost surely linearly independent,
+by successively conditioning on the preceding columns. For example,
+the uniform law on the unit ball gives neighbourhood visits without a
+single exact containment at positive times. There is also a lattice
+obstruction.
+
+\begin{proposition}\label{prop:exact}
+In every dimension $d\ge3$ there is a bounded symmetric aperiodic
+step law generating $\Z^d$ as a semigroup for which the hull of $d$
+endpoints contains zero only finitely often almost surely.
+\end{proposition}
+\begin{proof}
+Independently in each coordinate use the sum of two independent fair
+zero-one variables minus one. The support includes zero and the signed
+unit vectors. At time $n$ each coordinate has law
+$\operatorname{Bin}(2n,1/2)-n$, of maximum mass $O(n^{-1/2})$
+by Stirling's formula. Each site therefore has mass $O_d(n^{-d/2})$.
+By the exponential binomial tail bound, the probability that any of
+the $d$ endpoints exceeds $R=C_d\sqrt{n\log n}$ in norm is summable
+over $n\ge2$ if $C_d$ is large.
+
+We give an elementary proof of the bound we need for singular
+integer matrices, using primitive normals as in Katznelson \cite{katznelson}.
+The number of dependent ordered $d$-tuples of integer vectors of
+norm at most $R\ge1$ is
+\begin{equation}\label{eq:singular}
+ O_d\bigl(R^{d(d-1)}\log(2R)\bigr).
+\end{equation}
+Extend a maximal independent subfamily to $d-1$ independent vectors
+by adjoining standard unit vectors as needed. Their cofactor vector
+divided by the gcd of its entries is a primitive integer normal $q$
+orthogonal to the whole tuple, with $1\le|q|\le R^{d-1}$ by the
+volume bound. This includes tuples of every smaller rank.
+
+The lattice $\Gamma=\Z^d\cap q^\perp$ has covolume $|q|$.
+Indeed a vector $z\in\Z^d$ with $q^\top z=1$ completes a basis of
+$\Gamma$ to a basis of $\Z^d$ and has height $1/|q|$. The $d-1$
+short vectors above generate a sublattice of index $I$ in $\Gamma$
+with a fundamental parallelepiped of diameter at most $(d-1)R$.
+For each coset, attach these cells to its sites of norm at most $R$.
+The interiors are disjoint within that coset and the cells lie within
+radius $dR$, taking a vertex at each site. Each has volume $I|q|$.
+Summing the volume bounds over the $I$ cosets gives
+$O_d(R^{d-1}/|q|)$ choices per column. We need this estimate only
+for normals admitting such short vectors. Raise to the $d$th power
+and sum over shells $2^b\le|q|<2^{b+1}$, each with $O_d(2^{bd})$
+possible normals. This proves \eqref{eq:singular}.
+
+Independence gives an upper bound of
+$O_d(n^{-d^2/2})$ per tuple. Within the cutoff, the probability of
+dependence is therefore
+\[
+ O_d\bigl(n^{-d/2}(\log n)^{1+d(d-1)/2}\bigr).
+\]
+This is summable for $d\ge3$. The first Borel--Cantelli lemma
+proves the assertion.
+\end{proof}

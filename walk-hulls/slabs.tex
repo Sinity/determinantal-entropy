@@ -1,0 +1,245 @@
+\section{A slab at a fixed time}\label{sec:slabs}
+
+Here $m=d$ and we are in the regular case of
+Section~\ref{sec:quant}. Every shell is good. We can choose a
+hyperplane using just the first $d-1$ columns and estimate the
+last column at each time separately. The first columns have to do
+two jobs. They must span a suitable cone and they must orient the
+slab so that the last walk has a chance to enter it. All probabilities
+in this section use the independent auxiliary draws of
+Section~\ref{sec:aux}.
+
+\subsection{Choosing the first columns}
+
+Let $N$ be a unit normal to $Z_1,\ldots,Z_{d-1}$ in
+\eqref{eq:columns}. Put
+\[
+ h_0=\widehat h/\sqrt l,\quad
+ w=|\widehat W^\top N|/\sqrt l,\quad
+ \omega=\widehat W^\top N/|\widehat W^\top N|.
+\]
+Thus $N^\top Z_d=w\,\omega^\top X_n^d$. We require bounded first
+columns with least singular value bounded below and $w\ge c_0 h_0$.
+In marked trials require also a normal with transverse projection
+bounded below relative to $u=b/B_s$ for bounded marks and to $e$
+for large marks.
+
+For ordinary trials take small balls about an orthonormal basis
+perpendicular to a top left singular vector $l_0$ of $\widehat W$.
+For either marked trial write $u_0=u$ or $e$ respectively and
+choose the sign of $l_0$ so $l_0^\top u_0\ge0$. Let $p$ be the
+unit direction of the projection of $l_0$ onto $u_0^\perp$,
+arbitrary there if the projection vanishes. Set
+\[
+ N_0=(u_0+p)/\sqrt2,\qquad H_0=u_0-p .
+\]
+Then $l_0^\top N_0\ge1/\sqrt2$ and $N_0$ has transverse component
+of length $1/\sqrt2$. Let $r_2,\ldots,r_{d-1}$ be an orthonormal
+basis of $\{u_0,p\}^\perp$. Use small balls about the following
+targets, with $a=n/\tau$.
+\[
+\begin{array}{c|cc}
+ & Z_1 & Z_i\ (2\le i<d)\\ \hline
+ \text{bounded mark} & (a B_s-x)H_0 & a B_s H_0+r_i\\
+ \text{large mark} & -H_0 & r_i
+\end{array}
+\]
+They span $N_0^\perp$ with a uniform lower singular bound since
+$x=-u^\top y>4B_s$ and $B_s>\eta$ for bounded marks. In this case
+require $d_1=u^\top Z_1\le-c$ and $d_i=u^\top Z_i\ge c$
+for $2\le i<d$. In the large case impose already on the accepted
+first columns the raw height cap
+\begin{equation}\label{eq:heights}
+ |a_i|=|e^\top T_i(n)|\le C_1 l \qquad(i<d),
+\end{equation}
+using the constant of \eqref{eq:paths}. Thus for \emph{every}
+accepted tuple the compressed axial heights are
+$-1+O(l/M),O(l/M),\ldots,O(l/M)$. Fixed-radius balls alone would
+not give this conclusion.
+
+These geometric conditions hold with probability at least $p_0>0$
+for fixed sufficiently small balls and all late terms. Indeed,
+along converging subsequences all targets belong to the limiting
+supports described in Section~\ref{sec:aux}. With a bounded mark
+subtract $y$ at the first target to put all unshifted centres in
+$a b+u^\perp$. With a large mark $D_c\to P_{e_\infty}$,
+$D_c y/\sqrt l=-e\to-e_\infty$,
+and \eqref{eq:heights} costs $o(1)$ in failure probability.
+Compactness gives uniformity over the block.
+
+\paragraph{Keeping all angular tests.}
+Enumerate the nonzero lattice points in Section~\ref{sec:outer}
+by increasing length. We can fix $\alpha>0$ and $c_\lambda>0$
+so that for each fixed finite initial list, at all sufficiently
+late scales, the geometry, all tests \eqref{pl:angles} and
+\eqref{pl:dual} on that list with $A=Z_1$ hold together with
+probability at least $p_0/2$.
+
+To prove this, consider $|N^\top v'|<b'$ on the geometric conditions
+for any fixed unit vector $v'$ and small $b'>0$. Write
+$v'=\sum_{i<d}l_i Z_i+(N^\top v')N$. Some $|l_i|$ is bounded below.
+Replace that column by $v'$. The new columns are independent by
+projection onto the old span. Their normal $N'$ satisfies
+$|N'^\top Z_i|\le Cb'$ by the expansion of $v'$, and
+$\min_\pm |N'\pm N|\le Cb'$ by the singular bound. In particular
+in the marked case $N'$ still has transverse component bounded below.
+Sum over the possible replaced indices. For each fixed index
+condition on the other columns only, keeping this necessary condition
+on $N'$. Under each Gaussian limit $N'^\top Z_i$ has variance bounded
+below. Thus the event costs at most $Cb'+o(1)$ for fixed $b'$,
+uniformly by extracting convergent directions, shifts and covariance
+parameters.
+
+Use $b'=\alpha_j$ for either test at a fixed $j$. For the mass test, each draw
+in $L_j$ has $|\widehat Y|\ge R_j>0$. Thus failure forces over
+three quarters of $L_j$ by mass to have
+$|N^\top(\widehat Y/|\widehat Y|)|<\alpha_j$. Average the preceding
+estimate in this unit direction against the normalised deleted
+mass and multiply by $4/3$. For \eqref{pl:dual} failure costs
+$Cc_\lambda+o(1)$ by the Gaussian estimate on $Z_1$. In the marked
+cases directions close to $\pm u_0$ automatically pass for small
+$c_\lambda$ by the axial gap, since in the large case
+$e^\top Z_1=-1+a_1/M$. The other directions see transverse variance.
+
+Choose $\alpha$ and $\sum c_\lambda$ so small that the summed main
+terms cost less than $p_0/8$, using $\sum\alpha_j\le C\alpha$.
+Use the additive errors only on fixed finite lists of tests.
+For first failure at a large $j$, take an integer
+$i\in[\sigma j/4,\sigma j/2]$ with $q_{i-1}\le e^4q_i$. Otherwise
+multiplying the ratios contradicts $q_0\le d$ and $q_i\ge c e^{-i}$
+at the upper end for large $j$. Thus by \eqref{pl:radii},
+$R_i^2\le Ce^{-i}q_i$. For the first failure use $b'=\alpha_j$ in the replacement above,
+averaging over the deleted directions for a mass failure.
+Earlier success forces $|N'^\top v_i|\ge\alpha_i/2$ since $\alpha_j/\alpha_i\to0$.
+Keep this condition when conditioning on the other columns.
+For either test use \eqref{eq:scalar} on the omitted column to
+bound the cost by
+\[
+ C\frac{\alpha_j+R_i/\sqrt l}{\alpha_i\sqrt{q_i}}
+ \le C_\alpha\left(e^{-\sigma j+(1/2+\sigma)i}
+                        +e^{-(1/2-\sigma)i}\right).
+\]
+Its tail beyond a sufficiently large fixed index costs less than
+$p_0/8$. This proves the joint lower bound.
+
+\subsection{The last column}
+
+Fix a configuration passing the tests. For any interval of radius
+$\varepsilon w/2$ the probability for a sum of $k$ fresh projections
+$N^\top\widehat Y/\sqrt l$ to lie in it is at most
+\begin{equation}\label{eq:gaps}
+ H_k(N)=C_\varepsilon w
+ \int_{|z|\le\delta_0\sqrt l/R_{j_*}}
+       |\phi(zN/\sqrt l)|^k\,dz .
+\end{equation}
+Indeed this bandwidth is comparable to $1/w$ by \eqref{pl:radii},
+so use the squared sinc bound, covering by a bounded number of
+intervals if needed. We have
+\[
+ H_k(N)\le Cw\quad(k\ge\tau/3),\qquad
+ \sum_{1\le k\le2\tau}H_k(N)\le C\tau w.
+\]
+Use \eqref{pl:scalar} and the central bound for the first estimate.
+For the second, group $k$ dyadically, use $|\phi|^k\le e^{-kG/2}$
+and apply Section~\ref{sec:pieces} with $\theta=0$.
+
+Let $P$ have orthonormal rows spanning $N^\perp$. Choose a target
+$z_*\in N^\perp$ for the last column by
+\[
+ z_*=-\gamma Z_1-\sum_{2\le i<d}Z_i,\qquad
+ \gamma=\begin{cases}
+ 1 &\text{ordinary},\\
+ (a B_s+\sum_{2\le i<d} d_i)/(-d_1) &\text{bounded mark},\\
+ 0 &\text{large mark}.
+ \end{cases}
+\]
+In the middle case $\gamma$ is bounded above and away from zero,
+and $u^\top z_*=a B_s$. In the last case $|e^\top z_*|=O(l/M)$
+for every accepted tuple by \eqref{eq:heights}. At the limit all targets are therefore in the
+support of the limiting last column, also when the sum is empty.
+
+For each fixed $\rho>0$ a sufficiently long fixed dual list gives
+uniformly
+\begin{equation}\label{eq:slab}
+ \Pr_\pi\big(|P(Z_d-z_*)|<\rho,\ |N^\top Z_d|<\varepsilon w/2\big)
+ \ge cw .
+\end{equation}
+Suppose this fails. Take increasingly long lists and increasingly
+late configurations with the probability divided by $w$ tending to
+zero. Pass to limits for all bounded parameters, including the
+rows of $P$, the normal and the target. Write $Z_\infty$ for the
+limiting Gaussian column. Then $L=N_\infty^\top Z_\infty$ has
+positive variance, and its conditional slice at zero contains the
+limiting target in its support. In case 3 that support on the
+slice is all of $e_\infty^\perp\cap N_\infty^\perp$ by positive
+definiteness on the transverse space.
+
+For Schwartz functions $b'$ and $k'$ on $\R^{d-1}$ and $\R$,
+initially with compactly supported Fourier transforms (negative sign
+in the transform), inversion gives
+\begin{align*}
+ &w^{-1}\E_\pi[b'(PZ_d)k'(N^\top Z_d/w)]\\
+ &\quad=(2\pi)^{-d}\int
+   \widehat b'(q)\widehat k'(wz)
+   \phi\big((P^\top q+zN)/\sqrt l\big)^n\,dq\,dz\\
+ &\quad\longrightarrow
+ \left(\int_{\R} k'\right) f_L(0)
+ \E[b'(P_\infty Z_\infty)\mid L=0],
+\end{align*}
+where $f_L$ is the scalar density. Indeed weak convergence controls
+compact frequencies. For bounded $q$ take $\theta=P^\top q$
+in the central and shell estimates, giving integrable tails at
+large $|z|$. For the outer range choose $L_1$ to cover the support
+of $\widehat k'(wz)$, using $w\ge c_0h_0$. Every required dual
+test eventually holds. Section~\ref{sec:outer} gives a vanishing
+outer integral. In the limit invert first in $z$ by Gaussian decay
+for bounded $q$, then in $q$. Smooth frequency cutoffs extend the
+formula to all Schwartz tests since the absolute value on the left
+is bounded by
+$C\|b'\|_\infty\sum_{j\in\Z}\sup_{[j,j+1]}|k'|$
+by \eqref{eq:gaps}. Take bumps between zero and one supported
+strictly inside the limiting windows, one positive near $P_\infty z_{*,\infty}$ and the other near zero. Their supports fit the moving
+windows eventually. The positive limit contradicts the assumed
+vanishing ratio.
+
+\subsection{Count first, then recover the sign}
+
+Fix $\rho>0$ small enough in terms of the least singular value
+and the positive lower bound on $\gamma$ in the first two cases.
+Count the times passing the first-column conditions (including
+\eqref{eq:heights} in case 3), the corresponding fixed dual list
+and \eqref{eq:slab}, without a last-column height test.
+All tests are measurable, using ordered Gram--Schmidt and signed
+minors, and integrating the independent tie variable in the mass
+test. The count has expectation at least $c\tau h_0$. Condition
+on the entire first $d-1$ walks. The single-time probability is
+at most $Ch_0$. For a pair of times $n'<n$ with passing first
+columns reveal the last walk through $n'$ and bound the shifted
+probability on the fresh gap by $H_{n-n'}(N_n)$ for the later
+normal. Sum first over $n'$ keeping $N_n$ fixed. The second
+moment is at most $C\tau h_0(1+\tau h_0)$ by \eqref{eq:gaps}.
+Since $\tau h_0\to\infty$, Cauchy--Schwarz gives probability
+bounded below of at least one success. We may now intersect with
+\eqref{eq:norms} in case 1 or \eqref{eq:paths} in case 3.
+
+Subtract $(\omega^\top X_n^d)\omega$ from the last physical endpoint,
+a change of norm less than $\varepsilon/2$. This puts its compressed
+image in $N^\perp$ within $\rho+h_0\varepsilon/2$ of $z_*$.
+Write the corrected column as $\sum_{i<d}\xi_i Z_i$. By the
+singular value bound these coefficients are within
+$C(\rho+h_0\varepsilon/2)$ of those of $z_*$. At late scales
+all coefficients are strictly negative with the
+possible exception of the first in the large case. There
+$-3/2<\xi_i<-1/2$ for $2\le i<d$. The same linear relation
+holds before compression. The corrected height $a_d'$ differs
+from $a_d$ by at most $h\varepsilon/2$. Therefore
+\[
+ \xi_1=\frac{a_d'-\sum_{2\le i<d}\xi_i a_i}{a_1-M},
+ \qquad cl/M\le-\xi_1\le Cl/M .
+\]
+Normalising $(-\xi_1,\ldots,-\xi_{d-1},1)$ to sum one gives
+zero in the corrected hull. Undoing the correction moves this
+convex combination by less than $\varepsilon/2$.
+
+This gives the required hit. Section~\ref{sec:aux} proves the
+regular case of Proposition~\ref{prop:local}.
