@@ -10,7 +10,7 @@ In a one-dependent sequence the letters before and after any single place are in
 - **Bounded information** (Theorem 3). The same question if a bounded amount of information may cross each point between two places.
 - **Stationary bits** (Theorems 4 and 5). If each bit is a function of two neighbours in an independent sequence, the largest loss is (0.345897… + o(1))/*w* bits, and the paper describes all extremal sequences. For all stationary one-dependent bits it is at most 0.7923/(2⌊(*w* + 2)/2⌋).
 - **No loss** (Theorems 6 and 7). With three letters the loss can vanish from any prescribed *w* on and not earlier. There are sequences that need only finitely many letters and lose this property if any letters are merged.
-- **Random memory** (Theorems 8 and 9). A finite criterion says when almost every past ends with a word that erases what came before. The first such word can be arbitrarily long.
+- **Random memory** (Theorems 8 and 9). A finite criterion says when almost every past ends with a word that erases what came before. For block factors of independent sequences [Valdemar1703](https://github.com/lefttosolve2/open-math-agents/pull/276988) and [sturdy4days](https://lefttosolve.com/p/mo-16417) had such criteria before, in Lean. The first such word can be arbitrarily long.
 
 The best constant for all stationary one-dependent bits is open.
 

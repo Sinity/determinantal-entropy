@@ -332,7 +332,7 @@ The program \texttt{three-states.py} computes a Gr\"obner basis over the rationa
 
 \paragraph{Verification.} The program \texttt{three-states.py} checks the signs at the eight vertices symbolically, computes the example with four variables exactly, and runs the random tests.
 
-\paragraph{Earlier work.} Left to Solve records a Lean proof by dogaozden for a formal version with one parameter $a>0$, in which every nonnegative solution has at least two zero coordinates~\cite{Lt}. By Theorem~\ref{t:main} such an example needs a zero entry off the diagonal.
+\paragraph{Earlier work.} Left to Solve records a Lean proof by dogaozden for a formal version with one parameter $a>0$, in which every nonnegative solution has at least two zero coordinates~\cite{Lt}. By Theorem~\ref{t:main} such an example needs a zero entry off the diagonal. On 28~December 2026 Cameron-Lyons~\cite{Lcl} proved there, before us and in a few lines, that for positive entries off the diagonal a positive solution exists and is the only nonzero nonnegative one. If the two entries in each column differ by a factor of less than $9$, the iteration converges from every positive starting point by the same comment. Convergence near the solution for all positive entries is not there.
 
 \section{Stationary moving averages have stationary innovations}\label{i}
 Let $a=(a_j)_{j\ge0}$ be real with $\sum a_j^2<\infty$, and let $(\varepsilon_t)_{t\in\Z}$ be uncorrelated random variables with mean zero and finite variances $v_t$. Assume that
@@ -512,6 +512,7 @@ All proofs in this paper are written proofs. They are not formalized in Lean. Th
 \bibitem{DM} A.~Dvoretzky and Th.~Motzkin, \href{https://doi.org/10.1215/S0012-7094-47-01423-3}{A problem of arrangements}, Duke Math.\ J.\ 14 (1947), 305--313.
 \bibitem{KLR} D.~Kortschak, S.~Loisel and P.~Ribereau, \href{https://doi.org/10.1080/15326349.2015.973721}{Ruin problems with worsening risks or with infinite mean claims}, Stoch.\ Models 31 (2015), 119--152.
 \bibitem{MOr} linguisticturn, \href{https://mathoverflow.net/questions/401749}{A random walk/ruin theory problem with steps whose distribution has infinite mean}, MathOverflow 401749 (2021).
+\bibitem{Lcl} Cameron-Lyons, \href{https://github.com/lefttosolve2/open-math-agents/issues/235670\#issuecomment-8157073876}{comment on MathOverflow 161089}, Left to Solve, 28 December 2026.
 \bibitem{Li} marcusbuffett, \href{https://lefttosolve.com/p/mo-428247}{Lean refutation of a formal version for MathOverflow 428247}, Left to Solve, 29 November 2026.
 \bibitem{BMP} B.~Meini and F.~Poloni, \href{https://doi.org/10.1137/100796765}{A Perron iteration for the solution of a quadratic vector equation arising in Markovian binary trees}, SIAM J.~Matrix Anal.\ Appl.\ 32 (2011), 248--261.
 \bibitem{Pu} M.~L.~Puterman, \emph{Markov Decision Processes: Discrete Stochastic Dynamic Programming}, Wiley, New York, 1994.

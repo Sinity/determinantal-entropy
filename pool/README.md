@@ -4,7 +4,7 @@
 
 [Paper (PDF)](pool.pdf) · [LaTeX](pool.tex) · [Lean](lean/) · [Programs](programs/) · [First edition (PDF)](https://github.com/Sinity/determinantal-entropy/blob/beaae9a311db39e06457fbcba452c1a7b4f3f799/pool/pool.pdf)
 
-Draw *m* independent locations from the reference distribution, then make one discrete determinantal draw from this pool. Does the result approximate the continuous determinantal process? [MathOverflow 451077](https://mathoverflow.net/questions/451077) asked this. The law of the output, averaged over the pool, converges in total variation for three rules:
+Draw *m* independent locations from the reference distribution, then make one discrete determinantal draw from this pool. Does the result approximate the continuous determinantal process? [MathOverflow 451077](https://mathoverflow.net/questions/451077) asked this. [ckpxgfnksd-max](https://github.com/lefttosolve2/open-math-agents/issues/236227#issuecomment-7546889605) answered it first, on 9 December 2026, for the resolvent rule and kernels of norm less than one, with an error *O*(1/*m*) for bounded diagonals. The law of the output, averaged over the pool, converges in total variation for three rules:
 
 | What is known | Rule | Guarantee |
 |---|---|---|
@@ -14,7 +14,7 @@ Draw *m* independent locations from the reference distribution, then make one di
 
 The pool is drawn again in every trial. The statements assume exact arithmetic. The kernel is a positive self-adjoint trace-class contraction on an atomless standard probability space, with its spectral diagonal.
 
-The second edition has the third rule in its main theorem and a full proof for it. The main results are the same.
+The second edition has the third rule in its main theorem and a full proof for it. The third edition only adds the credit for the earlier answer. The main results are the same.
 
 ## What is verified
 

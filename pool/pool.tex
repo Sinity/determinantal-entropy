@@ -186,7 +186,7 @@
 \setlength{\bibwidth}{3em}
 \makeatother
 \hypersetup{pdftitle={One discrete draw for a continuous determinantal process},pdfsubject={Approximation of continuous determinantal point processes by one discrete draw from an independent pool},pdfkeywords={determinantal point processes, total variation, sampling, L-ensembles, Janossy densities}}
-\field{PROBABILITY}\version{Version 2}\paperdate{28 December 2026}
+\field{PROBABILITY}\version{Version 3}\paperdate{29 December 2026}
 \shorttitle{One discrete draw for a continuous determinantal process}
 \footlinks{\hyperref[sec:8]{Earlier work}\slashsep\hyperref[sec:9]{What is verified}}
 \newcommand{\E}{\mathbb E}
@@ -252,6 +252,8 @@ On $[0,1]$ with Lebesgue measure let $\psi=\sqrt2\,\one_{[0,1/2]}$ and $\psi'=\s
 So clipping alone can lose a square root even for a bounded projection.
 
 \lead{Comments.} The averaging over the pool is necessary. Given the pool, the output lives on a finite set of points, and the distance from $\Pi$ is at least $\P(N\ge1)$. The diagonal matters too. A kernel that is given only almost everywhere on the product space does not determine it. Continuous positive kernels with their usual diagonal are covered. The first two rules use only values of $K$ at the pool, and no smoothness, trace or spectral gap has to be known. The constant in (b) can grow as eigenvalues below $1$ approach $1$. The spectral rule needs more input, namely $L$ and $\Phi$ at the pool. They cannot be computed from finitely many values of $K$, and the time to obtain them is not counted here. All statements assume exact arithmetic.
+
+\lead{Earlier work.} The question is \href{https://mathoverflow.net/questions/451077}{MathOverflow 451077}. \href{https://github.com/lefttosolve2/open-math-agents/issues/236227\#issuecomment-7546889605}{ckpxgfnksd-max} answered it on Left to Solve on 9~December 2026. If $\|K\|<1$, the discrete draw with the matrix $[L(X_i,X_j)]/m$, which is the spectral rule for $q=0$, converges in total variation after averaging over the pool. The error is $O(1/m)$ if the diagonal of $L$ is bounded, and an example shows that this order is sharp. For kernels with the eigenvalue $1$ the comment replaces $K$ by $rK$ with $r\to1$ and gives no rate. The two rules that use only values of $K$, the third rule for $q>0$ and the bound~(\ref{explicit}) are not there.
 
 \section{Factorial measures}
 Write $K(x,y)=\langle\xi(x),\xi(y)\rangle$ with the vector $\xi$ of the functions $\sqrt{\lambda_i}\,\phi_i$, up to conjugation, and put $d(x)=\|\xi(x)\|^2=K(x,x)$ and $\Sigma=\int\xi\xi^*d\mu$. Then $K$ and $\Sigma$ have the same nonzero eigenvalues, and so have $M$ and $\widehat\Sigma=\frac1m\sum_i\xi(X_i)\xi(X_i)^*$. The number of points in $\Pi$ has all exponential moments, since it is a sum of independent Bernoulli variables with means $\lambda_i$ \cite{HKPV}. The factorial measure of order $r$ of $\Pi$, for ordered tuples of distinct points, has the density

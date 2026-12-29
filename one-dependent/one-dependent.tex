@@ -186,7 +186,7 @@
 \setlength{\bibwidth}{3em}
 \makeatother
 \hypersetup{pdftitle={How much memory does a one-dependent sequence need?},pdfsubject={Prediction of one-dependent sequences from a bounded number of letters},pdfkeywords={one-dependent processes, prediction, conditional entropy, Markov order, Hankel rank, two-block factors}}
-\field{PROBABILITY}\version{Version 1}\paperdate{28 December 2026}
+\field{PROBABILITY}\version{Version 1}\paperdate{29 December 2026}
 \shorttitle{How much memory does a one-dependent sequence need?}
 \footlinks{\hyperref[sec:18]{Earlier work}\slashsep\hyperref[sec:19]{What is verified}}
 \newcommand{\E}{\mathbb E}
@@ -811,7 +811,7 @@ Thus the memory length is almost surely finite, but its mean grows at least expo
 
 \lead{Finite order.} Mat\'u\v s \cite[Proposition 1 and Lemma 2]{M} finds the smallest alphabet at order one and excludes two letters at any finite order. Theorem~\ref{three} attains three letters at every positive order. We do not claim that its Hankel rank is minimal for the given order. For methods with runs see \cite{BDF,PY}. B\'eal, Gilburg, Jug\'e, Mairesse and Perrin \cite{BGJMP} recall Holland's rank criterion, prove the binomial bound and attain it with three letters, using matrices with zero entries. We ask for strict positivity, one-dependence, extremal order and loss of finite memory under every merger, and let the alphabet grow with the rank. Theorem~\ref{merge} concerns one stationary law and all its mergers. For the different quantifier over starting distributions in strong higher-order lumpability see Geiger and Temmel \cite{GT}.
 
-\lead{Memory words.} The term is due to Morvai and Weiss \cite{MW}. The \href{https://mathoverflow.net/questions/16417}{question about block factors} on MathOverflow has an \href{https://github.com/lefttosolve2/open-math-agents/blob/2cf7d72a545f8fce1cda01582753b9859a32234c/proofs/mo-16417.lean}{earlier formal treatment by sturdy4days} for finitely dependent processes of finite rank. Theorem~\ref{memory} needs no dependence assumption.
+\lead{Memory words.} The term is due to Morvai and Weiss \cite{MW}. The \href{https://mathoverflow.net/questions/16417}{question about block factors} on MathOverflow has an \href{https://github.com/lefttosolve2/open-math-agents/blob/2cf7d72a545f8fce1cda01582753b9859a32234c/proofs/mo-16417.lean}{earlier formal treatment by sturdy4days} for finitely dependent processes of finite rank. Before that, on 12~December 2026, \href{https://github.com/lefttosolve2/open-math-agents/pull/276988}{Valdemar1703} submitted a Lean proof for block factors: the memory is almost surely finite exactly if some positive word separates past and future, and this can be tested on finitely many words. Theorem~\ref{memory} needs no dependence assumption.
 
 The literature searches in December 2026 were not exhaustive, and we make no claim of priority.
 
