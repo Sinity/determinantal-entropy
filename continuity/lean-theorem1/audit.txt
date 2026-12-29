@@ -1,0 +1,177 @@
+structure Prediction.Symbol (d : ℕ) : Type
+number of parameters: 1
+fields:
+  Prediction.Symbol.f : Prediction.Torus d → ℝ
+  Prediction.Symbol.meas : Measurable self.f
+  Prediction.Symbol.nonneg : ∀ (t : Prediction.Torus d), 0 ≤ self.f t
+  Prediction.Symbol.le_one : ∀ (t : Prediction.Torus d), self.f t ≤ 1
+constructor:
+  Prediction.Symbol.mk {d : ℕ} (f : Prediction.Torus d → ℝ) (meas : Measurable f)
+    (nonneg : ∀ (t : Prediction.Torus d), 0 ≤ f t) (le_one : ∀ (t : Prediction.Torus d), f t ≤ 1) : Prediction.Symbol d
+def Prediction.Symbol.kernel : {d : ℕ} → Prediction.Symbol d → Prediction.Site d → Prediction.Site d → ℂ :=
+fun {d} s i j => UnitAddTorus.mFourierCoeff (fun t => ↑(s.f t)) (i - j)
+structure Prediction.IsDPP {V : Type} [DecidableEq V] (μ : MeasureTheory.Measure (V → Bool)) (K : V → V → ℂ) : Prop
+number of parameters: 4
+fields:
+  Prediction.IsDPP.prob : MeasureTheory.IsProbabilityMeasure μ
+  Prediction.IsDPP.minors : ∀ (S : Finset V), ↑(μ.real {ω | ∀ i ∈ S, ω i = true}) = (Matrix.of fun i j => K ↑i ↑j).det
+constructor:
+  Prediction.IsDPP.mk {V : Type} [DecidableEq V] {μ : MeasureTheory.Measure (V → Bool)} {K : V → V → ℂ}
+    (prob : MeasureTheory.IsProbabilityMeasure μ)
+    (minors : ∀ (S : Finset V), ↑(μ.real {ω | ∀ i ∈ S, ω i = true}) = (Matrix.of fun i j => K ↑i ↑j).det) :
+    Prediction.IsDPP μ K
+def Prediction.others : {d : ℕ} → (Prediction.Site d → Bool) → { i // i ≠ 0 } → Bool :=
+fun {d} ω i => ω ↑i
+def Prediction.bit : {d : ℕ} → (Prediction.Site d → Bool) → ℝ :=
+fun {d} => {ω | ω 0 = true}.indicator 1
+structure Prediction.IsVersion {d : ℕ} (μ : MeasureTheory.Measure (Prediction.Site d → Bool))
+  (G : ({ i // i ≠ 0 } → Bool) → ℝ) : Prop
+number of parameters: 3
+fields:
+  Prediction.IsVersion.meas : Measurable G
+  Prediction.IsVersion.ae_eq : (fun ω => G (Prediction.others ω)) =ᵐ[μ]
+      μ[Prediction.bit | MeasurableSpace.comap Prediction.others inferInstance]
+constructor:
+  Prediction.IsVersion.mk {d : ℕ} {μ : MeasureTheory.Measure (Prediction.Site d → Bool)}
+    {G : ({ i // i ≠ 0 } → Bool) → ℝ} (meas : Measurable G)
+    (ae_eq :
+      (fun ω => G (Prediction.others ω)) =ᵐ[μ]
+        μ[Prediction.bit | MeasurableSpace.comap Prediction.others inferInstance]) :
+    Prediction.IsVersion μ G
+def Prediction.trig : {d : ℕ} → (Prediction.Site d →₀ ℂ) → Prediction.Torus d → ℂ :=
+fun {d} c t => c.sum fun k a => a * (UnitAddTorus.mFourier k) t
+def Prediction.Integrability : {d : ℕ} → Prediction.Symbol d → Prop :=
+fun {d} s =>
+  ∃ c,
+    c ≠ 0 ∧
+      ∫⁻ (t : Prediction.Torus d), ENNReal.ofReal (‖Prediction.trig c t‖ ^ 2) / ENNReal.ofReal (s.f t * (1 - s.f t)) < ⊤
+def Prediction.Theorem1 : Prop :=
+∀ (d : ℕ) (s : Prediction.Symbol d),
+  ¬s.f =ᵐ[MeasureTheory.volume] 0 →
+    ¬s.f =ᵐ[MeasureTheory.volume] 1 →
+      ∀ (μ : MeasureTheory.Measure (Prediction.Site d → Bool)),
+        Prediction.IsDPP μ s.kernel →
+          ((∃ G,
+                Prediction.IsVersion μ G ∧
+                  ∀ᵐ (y : { i // i ≠ 0 } → Bool) ∂MeasureTheory.Measure.map Prediction.others μ, ContinuousAt G y) ↔
+              Prediction.Integrability s) ∧
+            (Prediction.Integrability s →
+              ∀ (G : ({ i // i ≠ 0 } → Bool) → ℝ),
+                Prediction.IsVersion μ G →
+                  ∀ᵐ (y : { i // i ≠ 0 } → Bool) ∂MeasureTheory.Measure.map Prediction.others μ, 0 < G y ∧ G y < 1)
+@Prediction.volume_eq : ∀ {d : ℕ}, MeasureTheory.volume = MeasureTheory.Measure.pi fun x => AddCircle.haarAddCircle
+@Prediction.trig_zero_iff : ∀ {d : ℕ} {c : Prediction.Site d →₀ ℂ},
+  (∀ (t : Prediction.Torus d), Prediction.trig c t = 0) ↔ c = 0
+Prediction.theorem1 : Prediction.Theorem1
+@Prediction.prediction : ∀ {d : ℕ} (s : Prediction.Symbol d),
+  ¬s.f =ᵐ[MeasureTheory.volume] 0 →
+    ¬s.f =ᵐ[MeasureTheory.volume] 1 →
+      ∀ {μ : MeasureTheory.Measure (Prediction.Site d → Bool)},
+        Prediction.IsDPP μ s.kernel →
+          ((∃ G,
+                Prediction.IsVersion μ G ∧
+                  ∀ᵐ (y : { i // i ≠ 0 } → Bool) ∂MeasureTheory.Measure.map Prediction.others μ, ContinuousAt G y) ↔
+              Prediction.Integrability s) ∧
+            (Prediction.Integrability s →
+              ∀ (G : ({ i // i ≠ 0 } → Bool) → ℝ),
+                Prediction.IsVersion μ G →
+                  ∀ᵐ (y : { i // i ≠ 0 } → Bool) ∂MeasureTheory.Measure.map Prediction.others μ, 0 < G y ∧ G y < 1)
+@Prediction.necessity : ∀ {d : ℕ} {s : Prediction.Symbol d},
+  ¬s.f =ᵐ[MeasureTheory.volume] 0 →
+    ¬s.f =ᵐ[MeasureTheory.volume] 1 →
+      ∀ {μ : MeasureTheory.Measure (Prediction.Site d → Bool)},
+        Prediction.IsDPP μ s.kernel →
+          (∃ G,
+              Prediction.IsVersion μ G ∧
+                ∀ᵐ (y : { i // i ≠ 0 } → Bool) ∂MeasureTheory.Measure.map Prediction.others μ, ContinuousAt G y) →
+            Prediction.Integrability s
+@Prediction.sufficiency : ∀ {d : ℕ} {s : Prediction.Symbol d},
+  ¬s.f =ᵐ[MeasureTheory.volume] 0 →
+    ¬s.f =ᵐ[MeasureTheory.volume] 1 →
+      ∀ {μ : MeasureTheory.Measure (Prediction.Site d → Bool)},
+        Prediction.IsDPP μ s.kernel →
+          Prediction.Integrability s →
+            ∃ G,
+              Prediction.IsVersion μ G ∧
+                ∀ᵐ (y : { i // i ≠ 0 } → Bool) ∂MeasureTheory.Measure.map Prediction.others μ, ContinuousAt G y
+@Prediction.finite_range : ∀ {d : ℕ} (s : Prediction.Symbol d),
+  ¬s.f =ᵐ[MeasureTheory.volume] 0 →
+    ¬s.f =ᵐ[MeasureTheory.volume] 1 →
+      ∀ {c : Prediction.Site d →₀ ℂ},
+        (∀ᵐ (t : Prediction.Torus d), Prediction.trig c t = ↑(s.f t)) →
+          ∀ {μ : MeasureTheory.Measure (Prediction.Site d → Bool)},
+            Prediction.IsDPP μ s.kernel →
+              Prediction.Integrability s ∧
+                ∃ G,
+                  Prediction.IsVersion μ G ∧
+                    ∀ᵐ (y : { i // i ≠ 0 } → Bool) ∂MeasureTheory.Measure.map Prediction.others μ, ContinuousAt G y
+@Prediction.integrability_iff : ∀ {d : ℕ} {s : Prediction.Symbol d},
+  Prediction.Integrability s ↔ Prediction.Plus s ∧ Prediction.Plus s.dual
+@Prediction.Symbol.exists_unique : ∀ {d : ℕ} (s : Prediction.Symbol d), ∃! μ, Prediction.IsDPP μ s.kernel
+@Prediction.Symbol.stationary : ∀ {d : ℕ} (s : Prediction.Symbol d)
+  {μ : MeasureTheory.Measure (Prediction.Site d → Bool)},
+  Prediction.IsDPP μ s.kernel → ∀ (a : Prediction.Site d), MeasureTheory.Measure.map (Prediction.shift a) μ = μ
+@Prediction.Symbol.swap_dpp : ∀ {d : ℕ} (s : Prediction.Symbol d)
+  {μ : MeasureTheory.Measure (Prediction.Site d → Bool)},
+  Prediction.IsDPP μ s.kernel → Prediction.IsDPP (MeasureTheory.Measure.map Prediction.swap μ) s.dual.kernel
+@Prediction.Symbol.strict : ∀ {d : ℕ} (s : Prediction.Symbol d) {μ : MeasureTheory.Measure (Prediction.Site d → Bool)},
+  Prediction.IsDPP μ s.kernel →
+    ¬s.f =ᵐ[MeasureTheory.volume] 0 → ¬s.f =ᵐ[MeasureTheory.volume] 1 → Prediction.Strict μ s.kernel
+@Prediction.Symbol.lower_bound : ∀ {d : ℕ} (s : Prediction.Symbol d)
+  {μ : MeasureTheory.Measure (Prediction.Site d → Bool)},
+  Prediction.Strict μ s.kernel →
+    (∀ᵐ (t : Prediction.Torus d), 0 < s.f t) →
+      ∀ {c : Prediction.Site d →₀ ℂ},
+        c 0 = 1 →
+          ∀ {w : ↥(Prediction.L2 d)},
+            (↑↑w =ᵐ[MeasureTheory.volume] fun t => ↑(s.wt t) * Prediction.trig c t) →
+              ∀ {F : Finset (Prediction.Site d)},
+                0 ∉ F →
+                  ∀ {x : Prediction.Site d → Bool},
+                    (∀ (k : Prediction.Site d), c k ≠ 0 → k ≠ 0 → k ∈ F ∧ x k = false) →
+                      1 / (1 + ‖w‖ ^ 2) ≤ Prediction.given μ F x {0}
+@Prediction.Symbol.word_small : ∀ {d : ℕ} {s : Prediction.Symbol d}
+  {μ : MeasureTheory.Measure (Prediction.Site d → Bool)},
+  Prediction.Strict μ s.kernel →
+    ¬Prediction.Plus s →
+      ∀ (S : Finset (Prediction.Site d)),
+        0 ∉ S →
+          ∀ (x : Prediction.Site d → Bool) {ε : ℝ},
+            0 < ε → ∃ E, Disjoint S E ∧ 0 ∉ E ∧ Prediction.given μ (S ∪ E) (Prediction.fill E x) {0} < ε
+@Prediction.Symbol.box_bounds : ∀ {d : ℕ} {s : Prediction.Symbol d},
+  (∀ᵐ (t : Prediction.Torus d), 0 < s.f t ∧ s.f t < 1) →
+    Prediction.Plus s →
+      ∀ {ε : ℝ},
+        0 < ε →
+          ∃ N₀,
+            ∀ N ≥ N₀,
+              ∀ (B : Set (Prediction.Site d)),
+                (∀ (A : Finset (Prediction.Site d)),
+                    (∀ j ∈ Prediction.box N, j ∉ B → j ∈ A) →
+                      (1 - ε) * ↑(Prediction.box N).card - ↑A.card ≤
+                        ∑ j ∈ Prediction.box N, (1 - Metric.infDist (Prediction.chr j) ↑(s.weighted B) ^ 2)) ∧
+                  ∀ (U : Finset (Prediction.Site d)),
+                    (∀ j ∈ U, j ∈ Prediction.box N ∧ j ∈ B ∧ ¬s.Usable B j) → ↑U.card ≤ ε * ↑(Prediction.box N).card
+@Prediction.ae_good : ∀ {d : ℕ} {s : Prediction.Symbol d} {μ : MeasureTheory.Measure (Prediction.Site d → Bool)},
+  Prediction.IsDPP μ s.kernel → Prediction.Integrability s → ∀ᵐ (ω : Prediction.Site d → Bool) ∂μ, Prediction.Good s ω
+@Prediction.Good.agree : ∀ {d : ℕ} {s : Prediction.Symbol d},
+  (∀ᵐ (t : Prediction.Torus d), 0 < s.f t ∧ s.f t < 1) →
+    ∀ {ω : Prediction.Site d → Bool},
+      Prediction.Good s ω →
+        ∀ {w v : ↥(Prediction.L2 d)},
+          s.Adm (Prediction.others ω) w →
+            s.dual.Adm (Prediction.swap (Prediction.others ω)) v →
+              1 - Prediction.lo s.dual (Prediction.swap (Prediction.others ω)) ≤ Prediction.lo s (Prediction.others ω)
+'Prediction.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prediction.prediction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prediction.necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prediction.sufficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prediction.finite_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prediction.integrability_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prediction.trig_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prediction.Symbol.exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prediction.Symbol.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prediction.Symbol.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prediction.Symbol.box_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prediction.ae_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Prediction.Good.agree' depends on axioms: [propext, Classical.choice, Quot.sound]

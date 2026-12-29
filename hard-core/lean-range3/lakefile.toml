@@ -1,0 +1,29 @@
+name = "density30"
+defaultTargets = ["Density30", "Range2"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
+
+# New files.
+[[lean_lib]]
+name = "Density30"
+globs = ["Density30", "Density30.+"]
+
+# Taken from public/determinantal-entropy, not edited by hand, see range2/SOURCES.md.
+[[lean_lib]]
+name = "Range2"
+srcDir = "range2"
+roots = [
+  "Kernel", "Law", "Thinning", "Boundaries", "Data34", "Dimensions", "Fast", "Value",
+  "Scan", "Sound34", "Chunks", "Certificate34", "RunCaps", "Shapes", "Terminal", "Exclusion",
+  "MixedEvents", "RealEmbed", "MixedLaw", "Process34", "Supremum34",
+  "Renewal.Process", "Renewal.Moments", "Renewal.Necessity",
+  "IntPanelBasic", "IntPanelData", "ShiftData", "ShiftModel", "ShiftCoordinates",
+  "ShiftPowers", "ShiftIdentity", "ShiftPanelData", "IntShift", "IntShiftLink",
+  "IntPanelRays", "IntPanelCheck", "IntPanelFrames", "IntPanelRow0", "IntPanelRows1To14",
+  "IntPanelRows15To28", "IntPanelAll", "IntPanel", "FiveWitness", "WindowLawDefs",
+  "GapRealization", "ConeShift", "FiveAction", "PowerShift", "DirectModel", "DirectShift",
+  "DirectLift", "WindowLaw", "Bounds"]
+moreLeanArgs = ["-s131072"]
