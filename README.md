@@ -34,6 +34,9 @@ walks with a common centred step at the same time. It finds how heavy the tails 
 convex hull of their positions to escape from zero, up to a constant in the exponent.
 A companion on [deterministic coordinate erasures](coordinate-erasures/) ([PDF](coordinate-erasures/paper.pdf))
 finds the exact constant for one method of constructing such walks. Both have written proofs only.
+[The cost of deleting bonds in planar percolation](bond-deletion/) ([PDF](bond-deletion/deletion.pdf)) asks how much
+the threshold of the square grid rises when an independent random process deletes edges, no two of which share a vertex.
+Its theorems have written proofs. [Lean](bond-deletion/lean/) checks only finite steps.
 Eighteen earlier papers in this repository are now part of these seven. They are listed [below](#earlier-papers), and their files stay in place.
 
 ## Proof status

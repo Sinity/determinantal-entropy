@@ -1,0 +1,2745 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[sc]{mathpazo}
+\usepackage[letterpaper,textwidth=6.05in,textheight=8.65in,headheight=15pt,
+            headsep=17pt,footskip=27pt,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{183957}
+\definecolor{sea}{HTML}{006C72}
+\definecolor{rust}{HTML}{A33E18}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+ pdftitle={The cost of deleting bonds in planar percolation},
+ pdfauthor={OpenAI Codex under Sinity's direction},
+ pdfsubject={Square lattice percolation, matching deletions and dependence},
+ pdfdisplaydoctitle=true,bookmarksnumbered=true}
+\input glyphtounicode
+\pdfgentounicode=1
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\scshape The cost of deleting bonds}
+\fancyhead[R]{\small\color{ink}\nouppercase{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\captionsetup{font=small,labelfont={bf,color=ink},margin=1em}
+\setlist{leftmargin=1.6em,topsep=5pt,itemsep=3pt,parsep=0pt}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\setlength{\emergencystretch}{1em}
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\raggedbottom
+\newtheorem{main}{Theorem}
+\renewcommand{\themain}{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pc}{p_{\rm c}}
+\newcommand{\Sp}{\mathcal S}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\ds}{\operatorname{dist}_\infty}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\boxn}[2]{Q_{#1}(#2)}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\st}{\mathsf}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries The cost of deleting bonds in planar percolation\par}
+\vspace{12pt}
+{\large OpenAI Codex\par}
+\vspace{2pt}
+{\itshape Independent AI research under Sinity's direction\par}
+\end{center}
+\vspace{4pt}
+\begin{abstract}
+Open each edge of the square grid independently with probability $p$.
+An infinite open path first becomes possible above $p=1/2$.
+How far does this threshold move if an independent random process
+erases a fraction $d$ of the edges, with no two erasures sharing a vertex?
+
+Suppose regions more than $r$ apart have independent erasures.
+Among stationary, square-symmetric laws of this kind, the
+infimum of the increase, whenever the class is nonempty, has order
+\[
+  \frac{d}{h^2\pi_4(h)},\qquad
+  h=\max\left\{1,\left\lfloor\frac{r u}{1+\log(1/u)}\right\rfloor\right\} .
+\]
+Here $u=1-4d$ is the fraction of vertices untouched on average, with
+$h=1$ when $u=0$. At criticality $\pi_4(h)$ is the chance that four disjoint paths reach
+distance $h$ from a small neighbourhood, two following open bonds and
+two crossing closed bonds, in alternating order.
+
+The constants are absolute. For dilute erasures one can replace $h$
+by $r$. Near saturation, long narrow regions of untouched edges explain
+the logarithm. We prove that no arrangement can do better in order,
+by finding many separate places where paths through such regions can
+be cut. We also obtain a lower bound from joint avoidance probabilities
+alone, even on one orientation.
+
+How close can one come to saturation? With dependence range $r$,
+the smallest possible fraction of untouched vertices has order $r^{-2}$,
+even without square symmetry. We prove this by comparing the numbers
+of untouched black and white vertices in odd rectangles.
+
+If independence at finite distance is relaxed to mixing, the increase
+can be zero at every prescribed density below $1/4$. At $1/4$ every
+vertex loses an edge, and an absolute positive increase is unavoidable.
+\end{abstract}
+
+\begingroup\small
+\makeatletter
+\renewcommand*\l@section[2]{\addvspace{3pt}\@dottedtocline{1}{0em}{1.6em}{#1}{#2}}
+\makeatother
+\tableofcontents
+\endgroup
+\clearpage
+
+\section{Density, range and the threshold}\label{sec:main}
+
+A small random loss of edges can have quite different effects depending
+on where the losses occur. For independent deletions with probability
+$d$, the surviving edges are independent with parameter $p(1-d)$.
+In particular, for small $d$ the threshold rises by about $d/2$.
+One can reduce the cost by concentrating the deletions in patches.
+How much can be saved if dependence extends only across a patch of
+diameter $r$? And could the cost vanish if we required only that events
+far apart become asymptotically independent?
+
+These questions arise from a problem of user507474 on MathOverflow
+\cite{MO}. The problem asks whether positive-density deletion forces
+an interval of nonpercolation above $1/2$, and singles out the case of
+a \emph{matching}, where no two deleted edges have a common endpoint.
+A matching with positive common marginal cannot dominate any nontrivial
+independent deletion process. Yet, as we show, finite dependence alone
+forces a shift, even without any mutual exclusion.
+The dependence on the range is governed by the sensitivity of ordinary
+percolation to changes of a few bonds.
+
+\subsection{The model}
+
+Let $\cE$ be the nearest-neighbour edges of $\Z^2$.
+Take a random set $D\subseteq\cE$ and, independently of the entire set,
+independent uniform $[0,1]$ labels $U_e$. For $0\le p\le1$ let
+\[
+ \omega_e(p)=\ind_{\{U_e\le p\}},\qquad
+ Y_e(p)=\omega_e(p)\ind_{\{e\notin D\}} .
+\]
+We call edges in state one open. Write $\PP_p$ for the ordinary bond
+law and $\PP$ for the joint law, also called the annealed law.
+For fixed $D$ define the quenched threshold
+\[
+ \pc(D)=\inf\{p\in[0,1]:\PP_p(\text{an infinite open path exists in }\cE\setminus D)>0\},
+ \quad \inf\varnothing=1 .
+\]
+The event is existence \emph{somewhere} in the graph. For fixed $D$ it
+is a tail event of the ordinary bonds, since adding or removing finitely
+many edges cannot change existence. Its probability is zero or one.
+The threshold of the full lattice is $\pc=1/2$ and there is no
+percolation at $\pc$ \cite{Grimmett}. We call $\pc(D)-\pc$ the shift.
+
+Use sup distance on vertices. For edges or edge sets use the minimum
+sup distance between their endpoint sets. All distances refer to the
+original grid. A set is $r$-separated if distinct edges have distance
+strictly greater than $r$. A field is $r$-dependent if its restrictions
+to any two edge sets at distance greater than $r$ are independent.
+A stationary law is translation invariant, and square symmetry includes
+quarter turns and reflections. For such a matching with common edge
+marginal $d$, the expected deleted degree is $4d\le1$.
+
+Write $\pi_4(n)$ for the critical probability of four alternating arms
+from microscopic scale to distance $n$ (Section~\ref{sec:inputs}), and set
+\[
+                 G(n)=n^2\pi_4(n),\qquad n=1,2,\ldots .
+\]
+No numerical value of a square-lattice critical exponent is assumed.
+We write $f\lesssim g$ for $f\le Cg$ with a uniform finite constant,
+and $f\asymp g$ when both comparisons hold. Subscripts indicate
+additional dependence.
+
+\subsection{Threshold results}
+
+Fix a deterministic set $H\subseteq\cE$ and an integer $m\ge3$.
+We say $H$ is relatively dense at scale $m$ if every translate of
+$\{0,\ldots,m-1\}^2$ contains both endpoints of some edge of $H$.
+In particular we can take just the horizontal edges, or just the vertical
+ones, with $m=3$. For $r\ge1$ integral and $0<d<1$ consider the void bound
+\begin{equation*}\tag{V}\label{V}
+ \PP(D\cap S=\varnothing)\le(1-d)^{|S|}
+ \quad\text{for every finite $r$-separated }S\subseteq H .
+\end{equation*}
+This concerns joint avoidance. Applying independence to one edge and
+the remaining set in turn proves \eqref{V} for an $r$-dependent field
+with marginals at least $d$ on $H$.
+
+\begin{main}[Uniform lower bound]\label{th:lower}
+If $H$ is relatively dense at scale $m$ and \eqref{V} holds, then
+\begin{equation*}\tag{J}\label{J}
+                  \pc(D)\ge \tfrac12+c_m\,d/G(r)
+                  \quad\text{almost surely}.
+\end{equation*}
+There is an integer $n\ge r$ with $G(n)\asymp_m G(r)/d$ such that
+for every $p\le \tfrac12+c_m d/G(r)$, vertex $o$ and integer $N\ge0$,
+\[
+ \PP\big(o\text{ reaches sup distance }N\text{ in }Y(p)\big)
+                   \le C_m\exp(-c'_m N/n) .
+\]
+The constants are positive and depend only on $m$.
+No stationarity or matching assumption is needed.
+\end{main}
+
+For a stationary $r$-dependent law the threshold is constant almost
+surely. Indeed the law is mixing under translations by independence on
+distant cylinders and approximation, and the threshold is invariant
+and measurable by testing rational parameters. Let $I(r,d)$ be the
+infimum of these constant shifts over stationary square-symmetric
+$r$-dependent matchings of common marginal exactly $d$.
+
+For a matching with common edge marginal $0<d\le1/4$ define
+\begin{equation}\label{effective}
+ u=1-4d,\qquad v=\frac{u}{1+\log(1/u)},\qquad
+ h=\max\{1,\lfloor r v\rfloor\},
+\end{equation}
+where $v=0$ at $u=0$. Thus $u$ is the probability that a given vertex
+is unmatched. Logarithms are natural. We call $h$ the effective range.
+
+\begin{main}[Sharp cost through saturation]\label{th:upper}
+There are absolute constants $c,C,d_{\rm s}>0$ and $h_0<\infty$.
+Every $r$-dependent matching with common marginal $d\in(0,1/4]$ has
+shift at least $c d/G(h)$ almost surely, even without stationarity.
+Up to $\pc+c d/G(h)$ the annealed probability of reaching distance
+$N$ from any given vertex is at most $C\exp(-c'd^{1/\beta}N/r)$,
+where $c'>0$ is absolute and $\beta$ is from \eqref{growth}.
+Whenever the class defining $I(r,d)$ is nonempty,
+\begin{equation*}\tag{U}\label{U}
+              c\,\frac d{G(h)}\le I(r,d)\le C\,\frac d{G(h)} .
+\end{equation*}
+If $d\le d_{\rm s}$ or $h\ge h_0$, the class contains an
+isometry-equivariant bounded-radius factor of independent identically distributed (iid) vertex labels
+satisfying the upper bound.
+\end{main}
+
+For each fixed $d_0<1/4$ we have $h\asymp_{d_0}r$ for all $0<d\le d_0$.
+In particular, at small $d$ the cost is uniformly of order $d/G(r)$
+for every $r$. Near saturation $h$ can be much smaller than $r$.
+If $ru$ stays below a constant times $1+\log(1/u)$, the shift stays
+bounded away from zero as $u\downarrow0$. Theorem~\ref{th:feasible}
+in Section~\ref{sec:feasible} shows that the largest feasible $d$
+falls short of $1/4$ by order $r^{-2}$. Its exact value remains open.
+We claim neither a leading constant nor an optimizer for the shift.
+
+For any deterministic matching the complement has minimum
+degree three and hence no finite component, since a vertex maximizing
+the sum of its coordinates in such a component would have degree at
+most two.
+
+\begin{main}[Mixing and saturation]\label{th:mix}
+For each $0<d<1/4$ there is a stationary square-symmetric mixing
+matching $D$ with common marginal $d$, a factor of iid, for which
+$\pc(D)=1/2$ almost surely. For almost every such $D$, under common
+bond labels percolation occurs almost surely for \emph{all} $p>1/2$
+simultaneously. In contrast, any matching with common marginal $1/4$
+is almost surely perfect and satisfies
+\[
+                        \pc(D)\ge62^{-1/6}>1/2 .
+\]
+\end{main}
+
+Here mixing means that the covariance of any two event indicators
+tends to zero as one event is translated to infinity. The first
+construction even gives a rate for fixed finite supports.
+All our constructed laws have almost sure limiting deleted edge fraction
+$d$ in square boxes. This follows by the ergodic theorem applied to
+each orientation, since the boundary fraction tends to zero.
+For fixed $p>0$ the fraction of originally open edges lost also tends
+to $d$, by the same argument for the joint factor with the bond labels.
+
+\subsection{Precedents and proof strategy}
+
+The negative answer for ergodic deletion was already obtained on
+Left to Solve. The formal statement was contributed by deepqntm
+\cite{statement}, and shubhamphal submitted the AI proof
+\cite{prior}. That disproof uses periodic protected routes with
+random shifts at a sequence of scales. We credit it as a prior solution
+of the ergodic question. Theorem~\ref{th:mix} imposes mixing, the
+matching restriction and a prescribed density. It also distinguishes
+the endpoint. We make no general priority claim.
+
+For an arbitrary finite set of coordinates, controlling avoidance on
+\emph{all} subsets puts the retained set in the theory of spread measures.
+Chen Li \cite{Li} and Fang and Wang \cite{FW} give relevant thinning
+results. In particular, applying Fang and Wang after colouring the grid
+gives a strict shift on the scale $d/r^2$ for dilute deletion
+(Section~\ref{sec:local}). The spatial information in \eqref{V}
+allows a gain of order $1/\pi_4(r)$ over that estimate.
+
+To see the origin of the gain, picture a critical crossing of a box
+of side comparable to $n$. An edge deep inside can be decisive only
+if four alternating paths lead away from it. The resulting scale
+$G(n)$ measures the sensitivity of the crossing. Its Fourier expansion
+provides a random set of edges, the spectral sample. In
+Section~\ref{sec:lower} we show that a nonempty sample typically
+contains at least a constant times $G(n)/G(r)$ well-separated points.
+A conditional second moment then bounds the probability of many
+surviving crossings together. This gives a small probability per
+crossing when $dG(n)/G(r)$ is large. The passage to parameters
+slightly above criticality changes only bonds far from the boundary
+of an auxiliary rectangle. A local rerouting of pivotal paths lets us
+use deletion information from just one direction.
+
+For the converse we seek percolation when $dG(n)/G(r)$ is small,
+at a parameter whose shift is comparable to $1/G(n)$.
+Near-critical percolation with random holes has been studied by
+van den Berg and Nolin \cite[Theorem 4.1 and \S5.2]{vdBN}, in particular
+for stability of arm and crossing probabilities with heavy-tailed
+impurities. Here the holes have a single size. We need bounds uniform
+in that size and in a small density budget. We first work on a torus.
+Odd winding replaces a crossing, so there are no boundary points with
+a different arm cost. A tree of mergers controls the interaction of
+all holes in a minimal obstruction (Section~\ref{sec:torus}).
+We then transfer the estimate to the plane and place a matching inside
+the holes (Section~\ref{sec:upper}). For all remaining densities with large $h$ we reverse
+the design, reserving narrow regions for surviving paths and deleting
+outside them. Infinitely many scales of protection give the zero-shift
+example in Section~\ref{sec:mix}.
+
+Why should the cost of protection involve a logarithm? Over a distance
+of order $r$, a strip of width of order $ru$ offers many opportunities
+for a transverse barrier. To control all of them at once, the width
+in units of the correlation length must be of order $1+\log(1/u)$.
+Section~\ref{sec:vacancies} proves the corresponding obstruction
+for \emph{arbitrary} matching geometry. After conditioning on the
+matching, we dominate local transmission events by independent sites
+while retaining both small probabilities in nearly saturated regions
+and a positive failure probability elsewhere. Exposing the former
+sites first produces many disjoint cuts among the latter.
+
+\section{Crossings and the four-arm scale}\label{sec:inputs}
+
+\subsection{Planar conventions}
+
+Use all bonds with both endpoints in a closed lattice rectangle.
+Let $\mathsf H(x,y)$ denote a left-to-right crossing of
+$[0,x]\times[0,y]$, with lengths in edges. Crossing the short
+direction of a long rectangle means joining its two long sides.
+An open dual edge will always mean the dual of an unavailable primal
+edge. In the ordinary model this is the dual of a closed bond.
+The dual lattice is translated by $(1/2,1/2)$.
+
+The complement of $\mathsf H(x,y)$ is a vertical dual crossing of
+\[
+        [1/2,x-1/2]\times[-1/2,y+1/2].
+\]
+Indeed, colour the vertices reachable from the left side by open paths.
+On failure, duals across changes of colour have even degree at internal
+face centres, an odd number of ends on the top and on the bottom, and
+none on the vertical sides. Some component joins top to bottom.
+Conversely such a dual path blocks every primal crossing. Horizontal
+steps along either exterior row can be discarded. We will often use
+the same trimming operation on a crossing of a larger rectangle, taking
+the part from the last visit to the near side of a strip before the first
+hit of its far side. In particular
+\begin{equation}\label{dual}
+ 1-\PP_p(\mathsf H(x,y))=\PP_{1-p}(\mathsf H(y+1,x-1)).
+\end{equation}
+
+We use critical Russo--Seymour--Welsh (RSW) bounds for fixed shapes
+and the following uniform comparison of K\"ohler-Schindler and
+Tassion \cite[Theorem 1]{KT}. For an infinite square-lattice bond law
+$P$ invariant under lattice symmetries and positively associated,
+there is a common increasing homeomorphism $\psi$ of $[0,1]$ such that
+for even $s\ge2$,
+\begin{equation}\label{rsw}
+ P(\mathsf H(4s,s))\ge \psi\big(P(\mathsf H(s,4s))\big).
+\end{equation}
+Positive association means nonnegative covariance for increasing
+functions of the bonds. In addition to ordinary percolation, we will
+apply \eqref{rsw} to a dual law built from independent marks in the plane.
+
+\subsection{Scale inputs}
+
+For $p>\pc$ fix a sufficiently small crossing error $\varepsilon_0>0$
+and put
+\[
+ L(p)=\min\{j\ge1:\PP_p(\mathsf H(j,j))\ge1-\varepsilon_0\},
+ \quad p_n=\inf\{p>\pc:L(p)\le n\},\quad L(\pc)=\infty .
+\]
+This is the square-crossing convention, with a weak test, as in
+Damron, Lam and Wang \cite[\S2.2, (2.3)--(2.4)]{DLW}.
+For $p>\pc$ finiteness follows from \eqref{dual} and subcritical
+exponential decay on the dual lattice \cite{Grimmett}. Choose
+$\varepsilon_0$ below the critical square failure bound and below
+$\psi(1/648)$. The maximum of the $n$ square crossing probabilities
+for sizes $1,\ldots,n$ is continuous, strictly increasing on $(0,1)$
+and equal to $1-\varepsilon_0$ at $p_n$. Thus $\pc<p_n<1$,
+$p_n\downarrow\pc$, and there is a weak witness of size at most $n$.
+A strict test gives the same inverse, but its test need not pass there.
+
+An alternating four-arm event in a square annulus asks for four disjoint
+paths between its boundary components, alternately open primal and
+closed-bond dual in cyclic order. Write $\pi(a,b)$ for its critical
+probability between sup radii $a,b$. The two grids use their respective
+boundary layers. One may equivalently clip end edges at transverse square
+contours and require the states of the whole bonds. In comparisons below
+we allow a fixed factor of slack at both ends. Take $\pi_4(b)$ from a
+fixed inner radius, say 4, to $b$ with nested events, extended by one
+for $b\le4$. We record precisely the classical inputs used with these
+conventions.
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \emph{Critical arms.} Put $w(a,b)=\pi_4(b)/\pi_4(a)$. For
+$1\le a\le b$, with probabilities at bounded microscopic scales
+adjusted by fixed constants, quasi-multiplicativity and the strict
+subquadratic bound give
+\begin{equation}\label{growth}
+ \pi(a,b)\asymp w(a,b),\qquad
+ Q^{-1}(a/b)^{2-\beta}\le w(a,b)\le 1
+\end{equation}
+for some $Q\ge1$ and $0<\beta<2$. Use the square-bond estimates in
+Garban, Pete and Schramm \cite[\S2, after (2.4)]{GPS} and
+Damron, Hanson and Sosoe \cite[(2.7)--(2.10)]{DHS}.
+As usual, the four arms from the ends of a given edge and its dual,
+avoiding this pair, have probability comparable to $\pi_4(b)$ by
+separation and fixed-scale extension.
+
+\item \emph{Characteristic length.} Kesten's scaling relation is
+\begin{equation}\label{kesten}
+                    (p-\pc) G(L(p))\asymp1
+                    \qquad(p\downarrow\pc).
+\end{equation}
+See \cite[p.~112, (4.5), Theorem 4 and its proof, (4.28), (4.33)]{Kesten}
+for square bonds via the covering graph and the scaling argument.
+A sufficiently small fixed error is used throughout. Length conventions
+comparable by constant factors give the same estimate by \eqref{growth}.
+
+\item \emph{Mixed arms.} On the same uniform labels, allow the two
+primal arms to use edges open at $p\ge\pc$ and the two dual arms to
+use edges closed at $\pc$. Require disjoint alternating paths. Up to
+a fixed small multiple of $L(p)$, the probability of this event in an
+annulus of radii $a,b$ is at most $C w(a,b)$. This is the square-bond
+mixed arm comparison of Damron, Hanson and Sosoe \cite[(2.2)]{DHS}.
+In particular it bounds the ordinary four-arm probability at $p$.
+It also bounds arms in an independent field with arbitrary thresholds
+in $[\pc,p]$. Keep the very same paths, increasing just the primal
+thresholds to $p$ and decreasing just the dual thresholds to $\pc$.
+Disjointness is preserved. This inclusion will be important for
+interior pivotals.
+\end{enumerate}
+
+In (iii), for contours of radii $a+1/4,b+1/4$ with $a\ge20$ and
+$b\ge8a$, one may first restrict the arms to the annulus with radii
+$2a,\lfloor b/2\rfloor$. Take subpaths between the appropriate primal
+and dual vertex layers on each path. The disjoint extensions to the
+original contours certify their order. By \eqref{growth} these fixed
+changes cost only a constant. For arms from a bond one can simply
+discard a fixed inner box, shifting the centre to a nearby vertex.
+
+Two consequences of \eqref{growth} used repeatedly are
+\begin{equation}\label{G}
+ Q^{-1}(b/a)^\beta\le G(b)/G(a)\le(b/a)^2,\qquad
+ \sum_{j\ge0:\ 2^ja\le b}G(2^ja)\lesssim G(b).
+\end{equation}
+In particular $G$ tends to infinity and is bounded below away from
+zero. We will not require it to be monotone.
+
+\subsection{A uniform crossing estimate}
+
+We include the finite-size argument to avoid a prefactor growing with
+the size of the box when $p\downarrow\pc$.
+
+\begin{lemma}\label{lem:scale}
+For large enough $k$, and integers $X,Y\ge1$ with $Y+1\ge k$,
+\begin{equation}\label{long}
+ 1-\PP_{p_k}(\mathsf H(X,Y))
+ \le 2\left(1+\frac{2(X-1)}{Y+1}\right)2^{-(Y+1)/(2k)} .
+\end{equation}
+Moreover $L(p_k)\asymp k$ and $p_k-\pc\asymp 1/G(k)$.
+For each fixed $B\ge1$ there is $\epsilon_B>0$ such that
+\begin{equation}\label{small}
+ \pc\le p\le\pc+\epsilon_B/G(n)\quad\Longrightarrow\quad L(p)>Bn .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose $\PP_p(\mathsf H(j,j))\ge1-\varepsilon_0$ for some $3\le j\le k$.
+Write $s_0=2\lfloor(j-1)/2\rfloor$. A horizontal dual crossing of
+$4s_0$ by $s_0$ gives, by restriction and enlargement, one of
+$j+1$ by $j-1$. By \eqref{dual} its probability is at most
+$\varepsilon_0$. Write $E(s)$ for the probability of a vertical
+dual crossing of $4s$ by $s$. By \eqref{rsw}, $E(s_0)\le1/648$.
+
+A vertical dual crossing of width $T$ and height $U\ge s$ costs at
+most $2(1+T/s)E(s)$. Indeed, take its subcrossing of the bottom strip
+of height $s$. If its horizontal span is at most $3s$, it fits in a
+$4s$ by $s$ box starting at the multiple of $s$ just at or left of
+its minimum abscissa, measured from the left side. Otherwise it crosses
+some entire interval between successive multiples of $s$ horizontally,
+giving a crossing of an $s$ by $4s$ box after enlarging the height.
+There are at most $1+\lfloor T/s\rfloor$ placements of each type.
+
+A vertical crossing of $8s$ by $2s$ requires vertical crossings in
+both halves of height $s$. These events are independent, as each can
+ignore horizontal edges on the common row by trimming. Hence
+\[
+ E(2s)\le (18 E(s))^2,\qquad
+ 324 E(2^i s_0)\le (324 E(s_0))^{2^i}\le 2^{-2^i}.
+\]
+In the dual rectangle of width $X-1$ and height $Y+1$, take the
+largest $s=2^i s_0\le Y+1$. Then $s>(Y+1)/2$ and $2^i>(Y+1)/(2k)$.
+This proves \eqref{long} under the weak witness hypothesis.
+
+At $p_k$ take $j=L(p_k)\le k$, which tends to infinity by continuity
+at criticality for each fixed size. The $k$-square fails with
+probability at least $\varepsilon_0$. Applying the estimate just proved
+with witness $j$ and scale parameter $j$ bounds that probability by
+$6\cdot 2^{-k/(2j)}$. Thus $j\gtrsim k$. Equations \eqref{kesten}
+and \eqref{G} give the inverse estimate, with the finitely many small
+indices absorbed into the constants. Finally, take $\epsilon_B$ small
+enough that $\pc+\epsilon_B/G(n)<p_{\lceil Bn\rceil}$ using \eqref{G}.
+This proves \eqref{small}.
+\end{proof}
+
+\section{How separated deletions stop crossings}\label{sec:lower}
+
+We prove Theorem~\ref{th:lower}. First take $H=\cE$, so that
+\eqref{V} holds on mixed sets of horizontal and vertical edges.
+Two steps of the proof will also be used near saturation. We keep
+the projection estimate for an arbitrary fixed deletion pattern, and
+give the pivotal comparison for general product parameters.
+
+\subsection{Conditional resampling}
+
+For a finite set $S$ write $\nu_r(S)$ for the maximum size of an
+$r$-separated subset. For an increasing indicator $f$ on finitely many
+bonds, $0<p<1$, use the orthonormal expansion
+\[
+ f(\omega)=\sum_S\widehat f_p(S)
+                 \prod_{e\in S}\frac{\omega_e-p}{\sqrt{p(1-p)}} .
+\]
+Reveal $D$ and all the labels outside $D$. Given $D$, write $P_D$ for
+the projection onto the visible labels, integrating out the other
+labels with their original independent laws. For
+$\mu=\E f(\omega(p))$ and $M=P_D f(\omega(p))$, orthogonality gives
+\begin{equation}\label{project}
+ \E[(M-\mu)^2\mid D]=\sum_{S\ne\varnothing}\widehat f_p(S)^2
+                              \ind_{\{D\cap S=\varnothing\}} .
+\end{equation}
+Every product containing a hidden bit has conditional mean zero.
+This also explains why revealing continuous labels, instead of only
+the threshold bits, gives the same formula.
+
+Let $f_i$, $1\le i\le b$, be nonconstant increasing indicators with
+finite domains $F_i$ at pairwise distance greater than $r$.
+Define $M_i,\mu_i$ accordingly. A surviving success forces ordinary
+success for every completion of the hidden labels, so $M_i=1$ there.
+Consequently
+\begin{equation*}\tag{S}\label{S}
+ \PP\big(f_i(Y(p))=1\ \forall i\big)
+ \le \E\prod_i\frac{(M_i-\mu_i)^2}{(1-\mu_i)^2}
+ \le\prod_i\frac{\displaystyle\sum_{S\ne\varnothing}
+             \widehat f_{i,p}(S)^2 (1-d)^{\nu_r(S)}}{(1-\mu_i)^2}.
+\end{equation*}
+Indeed, given $D$ the projections are independent. Multiply
+\eqref{project} \emph{before} averaging over $D$. For any deterministic
+tuple $(S_i)$ in the expansion, take a maximum packing in each $S_i$.
+Their union is $r$-separated. Avoidance of $\bigcup_i S_i$ thus has
+probability at most $(1-d)^{\sum_i\nu_r(S_i)}$ by one application
+of \eqref{V}. This gives the last product. The same calculation works
+with any nonnegative deterministic weights, including additive errors
+carried by $S_i=\varnothing$ with $\nu_r(\varnothing)=0$.
+There is no conditioning of one deletion region on another.
+
+\subsection{The critical sample occupies many separated blocks}
+
+For $8\mid n$ let $g$ indicate a left-to-right crossing of a rectangle
+of width $n/2$ and height $7n/2$ at $\pc$. This fixed shape arises
+from the extra margins used below. The spectral sample $\Sp$ is the
+random subset with distribution
+\[
+       \PP_{\rm sp}(\Sp=S)=\widehat{(2g-1)}_{\pc}(S)^2 .
+\]
+The sign has squared norm one. The empty set has mass $(2\E g-1)^2$,
+and on every nonempty support the weight is four times that of $g$.
+
+\begin{lemma}[Packing]\label{lem:pack}
+For every $\eta>0$ there is $a>0$ such that for every $n$ as above
+and each predetermined $1\le r\le n$,
+\begin{equation*}\tag{A}\label{A}
+ \PP_{\rm sp}\big(\Sp\ne\varnothing,\
+                  \nu_r(\Sp)<aG(n)/G(r)\big)\le\eta .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+We use two facts about the critical square-bond spectral sample from
+Garban, Pete and Schramm \cite[Theorem 7.4 and its proof, (7.7)]{GPS}.
+For all large $n$, there are $a_1,\lambda>0$ depending only on the
+error, and a set $I$ of edges in a compact subrectangle with margin
+at least $\lambda n$, such that
+\begin{equation}\label{GPS}
+ \PP_{\rm sp}(0<|\Sp|<a_1 G(n))\le\eta/3,\qquad
+ \PP_{\rm sp}(\Sp\not\subseteq I)\le\eta/3 .
+\end{equation}
+The first is the lower-tail estimate off the empty sample for a fixed
+quad. For the second, the interior approximation in that proof applies
+in squared norm. Indeed for $F=2g-1$ and any $I$-measurable $F_I$,
+\[
+ \PP_{\rm sp}(\Sp\not\subseteq I)
+  =\|F-\E[F\mid\omega_I(\pc)]\|_2^2\le\|F-F_I\|_2^2.
+\]
+Thus an interior sign crossing disagreeing with $F$ with probability
+at most $\eta/12$ suffices. The shape and its orientation are fixed,
+and using $n/2$ as the unit length costs only constants by \eqref{G}.
+
+For distinct $x,y\in I$, with midpoint sup distance $t$ rounded up to
+at least one, we have
+\begin{equation}\label{pair}
+ \PP_{\rm sp}(x\in\Sp)\lesssim_\lambda\pi_4(n),\qquad
+ \PP_{\rm sp}(x,y\in\Sp)\lesssim_\lambda \pi_4(n)\pi_4(t).
+\end{equation}
+Here is the interior argument of \cite[proof of Lemma 3.1]{GPS}.
+At fair bias, taking the half difference between the two states of $x$
+retains exactly the characters containing $x$ and drops that coordinate
+from them. The squared norm is the probability of hitting $x$.
+A nonzero difference requires pivotality, meaning a change of the
+crossing when just that bit is flipped. A primal crossing with the
+bond open and the dual barrier with it closed give disjoint alternating
+arms away from the pivotal pair to a distance comparable to $\lambda n$.
+
+The iterated half difference has squared norm $\PP_{\rm sp}(x,y\in\Sp)$
+and magnitude at most one. If it is nonzero, each bit is pivotal for
+some setting of the other. When $t\le\lambda n/12$, take inner boxes
+of radius $t/10$ at both edges and an outer annulus about $x$ from
+$3t$ to $\lambda n/2$. The requisite arms in these regions avoid the
+other tested bit, so the two settings need not agree. The three
+witnesses use disjoint bond sets. Allowing fixed buffers for rounding,
+the resulting bound is
+$C_\lambda\pi_4(t)^2\pi(t,n)\lesssim_\lambda\pi_4(t)\pi_4(n)$.
+For bounded $t$ use the one-point bound, and for $t>\lambda n/12$
+use just two disjoint boxes of radii $\lambda n/100$. This proves
+\eqref{pair} by \eqref{growth}.
+
+Assign each edge to the half-open block $rz+[0,r)^2$, $z\in\Z^2$,
+containing its left or lower endpoint. Let $N_B$ count the edges
+of $\Sp\cap I$ in block $B$. Each of $O(n^2)$ possible first edges
+has $O(t^2)$ partners at distances in $[t,2t)$. Including the diagonal
+and using \eqref{pair} and \eqref{G} gives
+\[
+ \E_{\rm sp}\sum_B N_B^2
+  \lesssim_\lambda G(n)
+       \left(1+\sum_{j\ge0:\ 2^j\le2r}G(2^j)\right)
+  \lesssim_\lambda G(n)G(r).
+\]
+Outside another exceptional event of probability at most $\eta/3$,
+Markov's inequality bounds this sum by $C_\eta G(n)G(r)$.
+By \eqref{GPS} a good nonempty sample has $\sum_B N_B\ge a_1G(n)$.
+Cauchy--Schwarz gives at least $c_\eta G(n)/G(r)$ occupied blocks.
+One class of indices modulo four in both coordinates contains at least
+a sixteenth of them. Both endpoints lie in the closed block, so edges
+in different blocks of that class are at distance at least $3r$.
+This proves \eqref{A}. Decrease $a$ for the finitely many small $n$
+using $\nu_r(S)\ge1$ for nonempty $S$.
+\end{proof}
+
+\subsection{Changing only interior bonds}\label{sec:interior}
+
+We compare a difficult event slightly above criticality with an easier
+event at criticality. The comparison is one-sided, so no sum over
+boundary pivotals is needed. Take $8\mid n$, put $s=n/4$, and use
+three closed rectangles
+\[
+ R=[0,n]\times[0,3n],\quad Q=[s,n-s]\times[-s,3n+s],\quad
+ Q'=[0,n]\times[-s,3n+s].
+\]
+Write $E(B)$ for edges with both endpoints in $B$. Let $f$ indicate
+horizontal crossing of $R$ at $p$ and $g$ horizontal crossing of $Q$
+at $\pc$. Critical dual RSW gives $1-\mu\ge b_0>0$ for $\mu=\E g$.
+
+In $Q'$ put initial parameter $\pc$ on $E(Q)$ and $p$ on all other
+bonds. In particular edges entering $Q$ from the side start at $p$.
+Raise the parameters on $E(Q\cap R)$ together from $\pc$ to $p$,
+and call the indicator of the final horizontal crossing of $Q'$ $F$.
+This notation specifies $F$ even for the parts of $Q'$ outside $R$.
+All thresholds use the same labels.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.77cm,y=.77cm,font=\small]
+\fill[ink!12] (0,0) rectangle (14,4);
+\fill[white] (0,1) rectangle (14,3);
+\fill[sea!19] (1,1) rectangle (13,3);
+\draw[ink,thick] (0,0) rectangle (14,4);
+\draw[sea,thick] (0,1) rectangle (14,3);
+\draw[rust,thick,dashed] (1,0) rectangle (13,4);
+\node at (7,2) {$\pc\ \longrightarrow\ p$};
+\node at (.5,2) {$\pc$};
+\node at (13.5,2) {$\pc$};
+\node at (7,.5) {$p$};
+\node at (7,3.5) {$p$};
+\draw[ink,Stealth-Stealth] (-.45,0)--node[left]{$n$}(-.45,4);
+\draw[ink,Stealth-Stealth] (0,-.55)--(1,-.55);
+\node[below] at (.5,-.55) {$s$};
+\draw[rust,Stealth-Stealth] (1,-.55)--node[below]{$3n$}(13,-.55);
+\node[ink,above left] at (0,4) {$Q'$};
+\node[rust,above] at (1,4) {$R$};
+\node[sea,right] at (14,3) {$Q$};
+\end{tikzpicture}
+\caption{The three rectangles, rotated so the crossing runs from bottom
+to top. The dashed outline is $R$. The critical test uses the whole
+middle strip $Q$. Only its intersection with $R$ changes bias, leaving
+a margin $s$ on all four sides of $Q'$.}\label{fig:interior}
+\end{figure}
+
+An initial crossing of $Q'$ gives $g=1$ by restriction. Every bond
+of $R$ has final parameter $p$, so $f\le F$. For some absolute
+$\epsilon_0>0$ and $\pc\le p\le\pc+\epsilon_0/G(n)$,
+\begin{equation*}\tag{I}\label{I}
+       \PP(f=1,g=0)\le\PP(F=1,g=0)\le C(p-\pc)G(n).
+\end{equation*}
+In fact the latter event requires a gain in the crossing of $Q'$.
+Differentiating its product probability along the interpolation gives
+the sum of the pivotal probabilities of the varying edges. Each is at
+distance at least $s$ from the boundary of $Q'$, including edges on
+the sides of $Q$ or $R$. Pivotality requires four alternating arms
+to $s/2$ apart from endpoint rounding. By \eqref{small} choose
+$\epsilon_0$ so that these scales lie within the mixed comparison
+range and $p\le 5/8$. The paths give two primal arms at $p$ and two
+dual arms at $\pc$ by inclusion, as in input (iii) of
+Section~\ref{sec:inputs}. Thus each term is $O(\pi_4(n))$ by
+\cite[(2.2)]{DHS} and \eqref{growth}, enlarging constants for bounded
+$n$. Integration gives \eqref{I}.
+
+Now let $A_D$ be the event that the final crossing $F$ survives
+deletion of $D$. It contains survival of $f$. On $A_D$ every
+completion gives $F=1$, and hence
+\[
+ 1-\mu=P_D(g-\mu)+P_D\ind_{\{F=1,\,g=0\}} .
+\]
+On squaring and integrating over visible labels, the first summand
+is controlled by \eqref{project} at $\pc$. The second has squared norm
+at most $\PP(F=1,g=0)$ by conditional Jensen and independence of $D$.
+We obtain, for \emph{every} deletion pattern, if
+$0\le p-\pc\le\epsilon/G(n)$ and $\epsilon\le\epsilon_0$,
+\begin{equation}\label{fixed}
+ \PP(A_D\mid D)\le \frac{2}{b_0^2}\left[
+    \sum_{S\ne\varnothing}\widehat g_{\pc}(S)^2
+                  \ind_{\{D\cap S=\varnothing\}}+C\epsilon\right].
+\end{equation}
+We will use the larger event $A_D$ again in Section~\ref{sec:vacancies}.
+
+\subsection{From strips to long paths}\label{sec:chain}
+
+For $b$ translates or quarter turns of this test with outer windows
+$Q'$ at mutual distance greater than $r$, the events $A_D$ are
+independent given $D$. Multiply \eqref{fixed} and apply the packing
+argument of \eqref{S}, using the empty support for each error.
+By \eqref{A} and the sign normalization, the probability of simultaneous
+survival of the $b$ short crossings of $R$ is at most
+\[
+ \left[\frac{2}{b_0^2}\left(
+     \eta+\exp\{-ad G(n)/G(r)\}+C\epsilon\right)\right]^b .
+\]
+Fix $\theta=8^{-25}/4$. Choose $\eta$ small, then $K>64$ large
+depending on $a=a(\eta)$, then $\epsilon>0$ small, so that
+$2 b_0^{-2}(\eta+\exp(-aK)+C\epsilon)\le\theta$.
+Use the first $n$ in $8r,16r,32r,\ldots$ with
+$G(n)\ge K G(r)/d$. Equation \eqref{G} ensures existence and,
+by comparison with the preceding term, gives
+\begin{equation}\label{first}
+ K G(r)/d\le G(n)<4K G(r)/d,\qquad n\lesssim r d^{-1/\beta}.
+\end{equation}
+We have obtained the joint bound $\theta^b$ at $p=\pc+\epsilon/G(n)$.
+
+We give the count in a form also used in Section~\ref{sec:vacancies}. For any integer scale $l$ use the cells and enlarged squares
+\[
+    C_z=lz+[0,l)^2,\qquad B_z=lz+[-l,2l]^2,\qquad z\in\Z^2 .
+\]
+A cell \emph{transmits} if a surviving path goes from a vertex of $C_z$
+to the boundary of $B_z$ inside $B_z$. Such a path crosses one of the
+four boundary strips of $B_z$ the short way. For example, on first
+hitting $x=2l$ in local coordinates take the part after the last visit
+to $x=l$. This also handles first hits at corners.
+
+\begin{lemma}[Cell chain]\label{lem:chain}
+Suppose for every $b$ distinct indices congruent modulo five in both
+coordinates, and every assignment of one boundary strip to each,
+the probability that all $b$ assigned short crossings occur is at
+most $\theta^b$. Then
+\begin{equation*}\tag{T}\label{T}
+ \PP(o\text{ reaches distance }N)\le 8\cdot 2^{-N/l}.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+For $N>3l$ a witnessing path has diameter greater than the diameter of
+any $B_z$. Every visited cell transmits, by following the original
+path in one time direction or the other. The endpoint cell indices
+differ by at least $\lfloor N/l\rfloor$ in some coordinate. Erase
+loops from the nearest-neighbour cell walk and retain its first
+$j=\lfloor N/l\rfloor+1$ cells. For each deterministic such chain,
+select a largest residue class with a fixed tie rule. It has $b\ge j/25$
+cells. Summing over the $4^b$ strip choices and at most $4^j$ chains
+from the starting cell costs at most $4^j(4\theta)^{j/25}=2^{-j}$.
+This bound uses no conditioning on a selected path. For $N\le3l$
+the assertion is trivial.
+\end{proof}
+
+At $l=n$ the squares in any one residue class have gaps at least $2n$.
+Padding each by $s$ to accommodate $Q'$ leaves gaps at least
+$3n/2>r$. Thus \eqref{T} and \eqref{first} give the asserted decay
+up to $\pc+c\,d/G(r)$ by monotonicity when $H=\cE$.
+
+\subsection{Moving pivotal edges}\label{sec:surgery}
+
+There is a useful way to change the locations where deletion is felt
+by a connection event. We give it for two finite graphs, with distinct
+labels retained on parallel edges.
+\begin{itemize}
+\item For a connection from $o$ to distance $N$, identify all vertices
+of the boundary of the radius-$N$ square with a sink. Retain the edges
+incident to the strict interior, including all exits.
+\item For a horizontal rectangle crossing, identify the left side to one
+terminal and the right side to the other, ignoring loops.
+\end{itemize}
+Write $A$ for the resulting two-terminal connection event and $\pi_e$
+for its pivotal probability at a given product law. In either graph
+a patch $B$ will be a square of $m\ge3$ vertices per side, containing
+neither wired boundary nor wired side. It may contain the source $o$.
+
+\begin{lemma}[Pivotal rerouting]\label{lem:move}
+Suppose $e$ and $e'$ are internal edges of $B$. We also allow $e$
+to be an exit to the sink in the first graph, provided its interior
+endpoint differs from $o$ and all its interior neighbours belong to
+$B$. For product parameters in $[1/4,3/4]$,
+\[
+                         \pi_e\le K_m\pi_{e'},\qquad K_m=4^{4m^2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Fix all states of edges disjoint from $B$. If pivotality of $e$ is
+possible, choose a completion in which it is open and pivotal.
+A simple open path between the terminals must use $e$. Its first and
+last vertices in $B$ are distinct. For an exit this holds because the
+predecessor of its interior endpoint lies in $B$.
+
+Join these first and last vertices inside $B$ by a simple path through
+$e'$. Indeed the grid patch is 2-connected. After removing a vertex,
+each remaining vertex can reach the surviving connected perimeter along
+its row. Add the edge joining the prescribed vertices if absent.
+If that edge is $e'$, take it. Otherwise take a cycle through both
+edges and remove the joining edge. The common cycle property follows
+by subdividing both edges and applying Menger's theorem to the new
+vertices.
+
+Among edges touching $B$, open only the replacement path, the first
+entry if the source is outside, and the last exit. Keep the exterior
+states unchanged. The exterior prefix and suffix still give a connection
+via the new path. Closing $e'$ destroys it, since these are the only
+attachments and the exterior alone could not join the terminals by
+the original pivotality. This also covers a path starting inside $B$.
+At most $4m^2$ states were prescribed, so the conditional probability
+of the constructed pivotality is at least $1/K_m$ on each admissible
+exterior. Averaging proves the claim.
+\end{proof}
+
+We record explicitly the product comparison this yields. Let
+$J_e=\ind_{\{e\in D\}}$ for a fixed pattern $D$. Suppose a subset $W$
+of the graph edges has a map $\sigma$ to graph edges, of multiplicity
+at most $M$, with $\pi_e\le K_m\pi_{\sigma(e)}$ for every $e\in W$
+under all the above product laws. Put $X_e=J_{\sigma(e)}$ on $W$ and
+zero elsewhere. For underlying probabilities $p_e\in[1/2,5/8]$,
+set $\gamma=1/(8MK_m)$ and use
+\begin{equation}\label{interpolate}
+ q_e(t)=p_e\big(1-(1-t)J_e/2-t\gamma X_e\big),\qquad 0\le t\le1 .
+\end{equation}
+All these probabilities lie in $[1/4,3/4]$ and at zero they dominate
+the surviving probabilities. Differentiating gives
+\[
+ \frac{d}{dt}\PP_{q(t)}(A)
+ =\tfrac12\sum_e p_e J_e\pi_e-\gamma\sum_e p_e X_e\pi_e
+ \ \ge\ \big(\tfrac14-\gamma MK_m\big)\sum_e J_e\pi_e\ \ge\ 0 .
+\]
+Here all pivotal probabilities are at the same instantaneous law.
+Thus the conditional connection probability after deletion is bounded
+above by that with only independent erasures of probability $\gamma$
+on the edges with $X_e=1$. The comparison is for $A$.
+
+\paragraph{Conclusion for relatively dense sets.}
+Take the first graph with $2N-1\ge m$. For each edge $e$ choose a
+strictly interior endpoint $x$. Choose an $m$ by $m$ vertex patch in
+the strict interior containing $x$ and all its interior neighbours,
+by extending the two clipped coordinate intervals of radius one.
+Take $\sigma(e)$ to be a fixed edge of $H$ inside this patch.
+Lemma~\ref{lem:move} applies, including for exits since $N\ge2$.
+The multiplicity is at most $M=4(2m-1)^2$, by counting choices of
+$x$ within distance $m-1$ of a fixed image endpoint and edges at $x$.
+Use \eqref{interpolate} with $W$ all graph edges and $p_e=p$.
+
+Extend the map to other plane edges by choosing an image in $H$ in
+a common $m$ by $m$ square. Independently of $D$ and the bonds, put
+a fresh Bernoulli $\gamma$ coin on every input edge. In the new law
+erase $e$ when its coin succeeds and $\sigma(e)\in D$. This realizes
+the endpoint of the interpolation. For a test separated by more than
+$r'=r+2(m-1)$ the images are distinct and $r$-separated. Indeed each
+image endpoint is within $m-1$ of the chosen input endpoint in the
+physical grid. For the successful subset $T$ of a test $S$, apply
+\eqref{V} to $\sigma(T)$ conditional on the coins. The new avoidance
+probability is at most
+\[
+                  \E(1-d)^{|T|}=(1-\gamma d)^{|S|}.
+\]
+The event of first reaching the boundary is exactly $A$ in either
+model. We may therefore apply the all-edge estimate with parameters
+$(r',\gamma d)$ after averaging. The replacement law may vary with
+$o,N$, but its scale $n$ in \eqref{first} can be chosen the same for
+all $o,N$. Since $r'\le(2m-1)r$, \eqref{G} gives
+$G(n)\asymp_m G(r)/d$. Reduce $c_m$ to keep $p\le5/8$, use monotonicity
+for smaller $p$ and enlarge $C_m$ for $2N-1<m$. This proves the claimed
+annealed estimate. At the deterministic endpoint let $N$ grow, take
+the countable union over $o$ and condition on the original $D$.
+This proves \eqref{J} and Theorem~\ref{th:lower}. \hfill$\square$
+
+\section{Local evidence and product comparison}\label{sec:local}
+
+Theorem~\ref{th:lower} separates two very different kinds of dependence.
+Even one local way of detecting a deletion has consequences at every
+distance. But a small error in such a detection rule can matter, as
+the mixing example will show.
+
+\subsection{Certificates and conditional bounds}
+
+Suppose a random subfield $X_e\le\ind_{\{e\in D\}}$ on $H$ has, at
+each $e$, a deterministic neighbourhood $N_e\subseteq H\setminus\{e\}$
+such that
+\begin{equation*}\tag{L}\label{L}
+ \E[X_e\mid \sigma(X_f:f\in H\setminus(N_e\cup\{e\}))]\ge d>0 ,
+ \qquad X_e\in\{0,1\}.
+\end{equation*}
+Use a joint law of $(X,D)$ independent of the original bonds.
+If $N_e$ lies within distance $r$ of $e$, \eqref{V} follows by
+successively removing one edge from each separated test. Independence
+from the joint outside field suffices with the corresponding marginal
+bound. Pairwise independence would not justify the conditioning.
+
+\begin{corollary}\label{cor:cert}
+Suppose $D$ is a translation-equivariant function of iid vertex
+labels. At a fixed edge let the event
+\[
+ \big\{\PP(e\in D\mid\text{labels in }B)=1\big\}
+\]
+have probability $d_B>0$ for a fixed finite set $B$ of vertices.
+If $B$ is contained in a square of radius $R$, then almost surely
+\[
+                    \pc(D)-\pc\gtrsim
+                    d_B/G(\max\{1,2R\}) ,
+\]
+where $R$ can be taken integral. In particular every nontrivial
+translation-equivariant finitary iid deletion process shifts the
+threshold strictly.
+\end{corollary}
+
+\begin{proof}
+The conditional event implies deletion up to a null set. Translate one
+version to all edges of that orientation, taking a countable intersection
+of full-probability implications. The corresponding certificates at
+endpoint distances greater than $2R$ depend on disjoint label sets.
+Apply Theorem~\ref{th:lower} with $m=3$ (or pass to a smaller $d$ if
+$d_B=1$). For a stationary $k$-dependent vertex field, translated
+certificates still have probability $d_B$. At endpoint distances
+greater than $2R+k$ their label sets are more than $k$ apart, so
+the same argument applies with $2R+k$ in place of $2R$.
+
+A finitary rule is almost surely determined by some finite input window,
+on a common conull domain. On a deletion determined within radius $R$,
+the conditional deletion probability given that window is one almost
+surely. Indeed two conditionally independent completions sharing the
+window must agree if the first determines the deletion there. Since
+there are countably many radii, positive deletion probability yields
+a certificate of positive probability for some fixed radius.
+\end{proof}
+
+Thus if $\pc(D)=\pc$ even with positive probability, no such
+translation-equivariant iid representation has a positive local
+certificate. More generally, for every relatively dense $H$ and every
+$r$, the infimum of
+$-|S|^{-1}\log\PP(D\cap S=\varnothing)$ over nonempty finite
+$r$-separated $S\subset H$ is then zero, by \eqref{J}.
+The equivariance in Corollary~\ref{cor:cert} is essential. An arbitrary
+sampling procedure could decide one distinguished edge first.
+
+\subsection{What a spread estimate gives}
+
+Suppose on $H$ we have $\PP(D\cap S=\varnothing)\le a^{|S|}$
+for \emph{all} finite $S\subseteq H$, $0\le a\le1$. The undeleted
+set restricted to $H$ is then $a$-spread. The thinning theorem of
+Fang and Wang \cite[Theorem 1.2]{FW}, following Chen Li \cite{Li},
+already gives stochastic domination of the surviving field by
+independent bonds with parameters
+\begin{equation}\label{FW}
+          q=\frac{pa}{1-p+pa}\quad\text{on }H,\qquad
+          p\quad\text{elsewhere},\qquad 0<p<1 .
+\end{equation}
+One ignores deletions off $H$ and uses the finite theorem on each
+restriction. The finite couplings extend by compactness, taking a
+subsequence on all cylinders along a countable exhaustion. The
+converse for some strict saving is immediate. Testing that every
+bond in $S$ survives under an upper parameter $q<p$ gives the spread
+bound with $a=q/p$.
+
+For one full orientation the anisotropic square-bond critical surface
+\cite{GM} gives nonpercolation for $p+q<1$. Substituting
+\eqref{FW} and approaching the endpoint through countably many
+parameters gives
+\[
+           \pc(D)\ge\frac{1}{1+\sqrt a}
+           \ge\frac12+\frac{1-a}{8}
+           \quad\text{almost surely}.
+\]
+At $a=0$ the remaining graph is contained in parallel lines. Here are three ways the
+comparison applies.
+\begin{itemize}
+\item Ordinary negative association on that orientation and deletion
+marginals at least $d$ give $a=1-d$. Indeed the nonpositive covariance
+assumption for increasing functions of disjoint sets also applies to
+two decreasing functions by negation. Iterate on indicators of avoidance.
+\item Under \eqref{L} with $|N_e|\le K$, even for neighbourhoods of
+unbounded diameter, take $a=(1-d)^{1/(K+1)}$. From a test $S$ take
+one edge $e$ and discard it and all its neighbours. Avoidance by $X$
+on $S$ implies avoidance at $e$ and on the remainder. By \eqref{L}
+this costs a factor at most $1-d$ times the avoidance probability on
+the remainder. At least $|S|/(K+1)$ iterations are needed.
+\item Under \eqref{V} colour by orientation and by residues of the
+left or lower endpoint modulo $r+2$ on both axes. With $k=2(r+2)^2$
+colours every class is $r$-separated. Testing a largest class in $S$
+gives $a=(1-d)^{1/k}$. Thus for small $d$ this route gives a guaranteed
+shift on the scale $d/r^2$. The packing in \eqref{S} is adapted to
+the support of a crossing and yields the stronger \eqref{J}.
+\end{itemize}
+
+\section{How holes destroy winding}\label{sec:torus}
+
+For the dilute upper bound we allow entire patches of bonds to be
+removed. A marked patch of radius $\ell$ can contain many deletions.
+We ask how often a collection of these patches obstructs
+percolation. We begin on a torus, where every location is an interior
+location. The proof estimates a loss of connectivity directly on
+the original independent bonds.
+
+\subsection{The loss estimate}
+
+Fix an integer $T\ge1$ and let $M=Tn$, with $n$ sufficiently large.
+Embed the square grid of period $M$ in $\mathbb R^2/M\Z^2$ and use
+periodic sup distance. Start with independent bonds of density $p_n$.
+The winding vector of a closed walk is the displacement of its lift
+divided by $M$. Write $\mathcal W$ for the event that there is an
+open cycle with odd horizontal winding. A closed walk with odd
+horizontal winding suffices, by splitting at repeated vertices and
+discarding backtracks.
+
+Take a positive divisor $\ell$ of $M$, put $J=M/\ell$, and let
+$\mathcal X=(\ell\Z/M\Z)^2$ be the grid of $J^2$ sites. Independently
+of the bonds, activate the sites independently with probabilities at
+most $\lambda$. An activated site $z$ closes the set $H_z$ of bonds
+with an endpoint within distance $3\ell$ of $z$. Write $\omega_S$
+for the result of closing the holes of $S\subseteq\mathcal X$ in
+the original configuration $\omega$.
+
+\begin{proposition}[Winding loss]\label{prop:loss}
+There is a constant $C_T$, independent of $n,\ell,\lambda$, such that
+\begin{equation*}\tag{B}\label{B}
+ \PP(\mathcal W\text{ holds initially and fails after closure})
+       \le\sum_{k=1}^{J^2}
+                   \left(C_T\lambda\,\frac{G(M)}{G(\ell)}\right)^k .
+\end{equation*}
+\end{proposition}
+
+For each deterministic nonempty $S\subseteq\mathcal X$ let $F_S$
+be the bond event that $\mathcal W$ fails in $\omega_S$ and holds
+in $\omega_{S\setminus\{z\}}$ for every $z\in S$. By monotonicity,
+$S$ is an inclusion-minimal obstruction on this event. A loss implies
+that some such $S$ was activated. Thus the left side of \eqref{B} is
+at most
+\begin{equation}\label{union}
+                 \sum_{\varnothing\ne S\subseteq\mathcal X}
+                         \lambda^{|S|}\PP_{p_n}(F_S).
+\end{equation}
+All arm tests below are consequences of $F_S$ on the original bonds.
+We will never condition their law on the choice of a minimal obstruction.
+Activations outside $S$ play no role.
+
+\subsection{Odd intersection forces alternating arms}
+
+For a primal closed walk of winding $(i,j)$ and a dual closed walk of
+winding $(k,l)$, their number of crossings with multiplicity is
+\begin{equation}\label{intersection}
+                            il-jk\pmod 2 .
+\end{equation}
+Indeed, adding a face boundary modulo two preserves the pairing,
+by even degree of the other walk at the face centre. In the lift
+one can interchange consecutive perpendicular steps by these moves,
+then cancel opposite steps on each axis. This reduces both walks to
+row and column circuits, for which the formula is immediate.
+
+Let $q_e$ be the common midpoint of $e$ and its dual $e^*$. For
+$z\in S$ use annuli about $z$ of radii $a+1/4,b+1/4$ with $a,b$
+integers, $20\le a$, $8a\le b$, $b+2\le M/8$. The quarter offsets
+avoid vertices, corner contacts and tangencies on both grids.
+Write $\rho_z$ for distance from $z$. The arm event uses only
+bonds whose midpoints lie in
+\[
+                 a-2\le \rho_z(q_e)\le b+2 ,
+\]
+since a point of either segment is within $1/2$ of its midpoint.
+Call the annulus clean for $S$ if all midpoints from $H_z$ lie
+strictly inside the inner contour and the displayed band misses
+the midpoints from every $H_y$, $y\in S$. Other holes of $S$ may
+also lie inside the inner contour.
+
+\begin{lemma}\label{lem:clean}
+On $F_S$, simultaneously in every clean annulus for $S$, the
+original bonds have four disjoint arms between the contours,
+alternately open primal and closed-bond dual.
+\end{lemma}
+
+\begin{proof}
+Work modulo two. Take a vertical dual column $L$ and put
+$c(e)=\ind_{\{e^*\in L\}}$. In $\omega_S$ the sum of $c$ along
+every closed walk of open bonds is zero, by failure of $\mathcal W$ and
+\eqref{intersection}. On each open component integrate $c$ along
+paths from a root to obtain a well-defined potential $f$, including
+a value at each isolated vertex. Then
+\[
+             L'=\{e^*:e=xy,\ c(e)+f(x)+f(y)=1\}
+\]
+uses only duals of bonds closed in $\omega_S$. It is $L$ plus the
+dual face boundaries around vertices where $f=1$. Thus $L'$ is
+even and has total winding class $(0,1)$ modulo two.
+
+For $z\in S$ take a simple open cycle $\Gamma$ with odd horizontal
+winding in $\omega_{S\setminus\{z\}}$. Its pairing with $L'$ is one.
+Decompose $L'$ into edge-disjoint simple cycles and choose one,
+$\Delta$, with odd pairing with $\Gamma$. Only the \emph{sum} of
+dual cycles needs to represent the vertical class. Both chosen curves
+are essential (have nonzero winding) by \eqref{intersection}. At every crossing $q_e$ of
+these curves, $e$ was open before imposing $H_z$ and closed afterwards.
+Thus every crossing lies in $H_z$ and in no other hole of $S$, so
+all crossings lie strictly inside the inner contour.
+
+Cut the two curves by the outer square. Each enters its interior and
+neither can be contained in this disk, since it is essential.
+Their portions in the disk are families of simple proper arcs.
+Summing the intersection counts over all pairs of arcs, one from
+each curve, gives an odd total. Some pair therefore has odd intersection
+count, and its endpoints alternate on the outer boundary by Jordan
+separation. Both arcs enter the inner square. Follow their four ends
+from the outer boundary to first contact with the inner square.
+Simplicity separates the two ends of each arc, and opposite kinds
+cannot meet along these portions. Disjoint paths across an annulus
+preserve cyclic order, as is seen by cutting along one of them.
+The four inner contacts therefore alternate as well. Cleanness makes
+all four paths valid in the original configuration.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.68cm,y=.68cm,font=\small,line cap=round,line join=round]
+\begin{scope}
+\draw[ink,thick] (-3,-2.5) rectangle (2,2.5);
+\draw[draw=ink,fill=ink!6,dashed] (-1.9,-1.4) rectangle (.9,1.4);
+\draw[fill=rust!16,draw=none] (-1.35,-.65) rectangle (.35,.65);
+\draw[sea,very thick] (-3,.75)--(-2.4,.75)--(-2.4,.25)--(-1,.25)
+ --(-1,-.38)--(-.15,-.38)--(-.15,0)--(1.55,0)--(1.55,.75)--(2,.75);
+\draw[rust,very thick,densely dashed] (-.65,2.5)--(-.65,1.85)--(-.48,1.85)
+ --(-.48,-.9)--(-.65,-.9)--(-.65,-2.5);
+\node[sea,above] at (-2.53,.76) {$\Gamma$};
+\node[rust,right] at (-.52,2.2) {$\Delta$};
+\node[below] at (-.5,-2.65) {Odd intersection};
+\end{scope}
+\begin{scope}[xshift=6.3cm]
+\draw[ink,thick] (-3,-2.5) rectangle (2,2.5);
+\draw[draw=ink,fill=ink!6,dashed] (-1.9,-1.4) rectangle (.9,1.4);
+\draw[sea,very thick] (-3,.75)--(-2.4,.75)--(-2.4,.25)--(-1.9,.25)
+ (.9,0)--(1.55,0)--(1.55,.75)--(2,.75);
+\draw[rust,very thick,densely dashed] (-.65,2.5)--(-.65,1.85)--(-.48,1.85)
+ --(-.48,1.4) (-.65,-1.4)--(-.65,-2.5);
+\foreach \x/\y in {-1.9/.25,.9/0,-.48/1.4,-.65/-1.4}
+    \fill[ink] (\x,\y) circle (.069);
+\node[below] at (-.5,-2.65) {Four original arms};
+\end{scope}
+\end{tikzpicture}
+\caption{A pair of interior arcs with odd intersection. The solid
+primal arc and dashed dual arc come from different stages of deletion.
+All their meetings lie inside the inner contour. The four outer pieces
+coexist before any deletion.}\label{fig:arms}
+\end{figure}
+
+\subsection{The merger tree}
+
+We now prove Proposition~\ref{prop:loss}. Since $M=Tn$ and
+$L(p_n)\asymp n$, choose an integer $D_0\ge20$ depending only on $T$
+and the scale inputs such that for $20\le a$, $8a\le b\le M/D_0$,
+\begin{equation}\label{armplanar}
+ \PP_{p_n}^{\rm plane}
+     (\text{alternating arms across the indicated annulus})
+           \lesssim w(a,b).
+\end{equation}
+For the restriction in Section~\ref{sec:inputs}, stop each outward
+arm when it first hits the new outer contour. The disjoint arcs up
+to these hits preserve cyclic order. Keep each arc from its last
+visit to the new inner contour before that hit. The cutoff keeps
+the tests within the range of input (iii). One can also use
+\cite[(2.2)]{DHS} with both parameters equal to $p_n$.
+
+Fix $S$ of size $k$. Run Kruskal's algorithm on the complete graph
+on $S$, using periodic sup distances in lattice units and a fixed
+ordering to break ties. Accept a pair exactly when it joins distinct
+components. This gives a spanning tree $\mathcal T$ on $S$, with
+edge lengths $l_e$, and a second, binary tree of $2k-1$ clusters
+recording singletons and successive unions.
+
+Write $b_C$ for the birth length of cluster $C$ ($\ell$ at a leaf),
+and $s_C$ for its next merger length ($M$ at the root). Give it mass
+\[
+           m_C=\ell |C|+\sum_{e\in\mathcal T,\ e\subset C}l_e .
+\]
+Then $\ell\le b_C\le s_C$, $m_C\ge b_C$ and $\diam C\le m_C$ by
+tree paths. Every point of $S\setminus C$ is at distance at least
+$s_C$ from $C$. A shorter edge across the cut would already have
+joined its ends before $C$ disappeared. This handles tied lengths,
+including $b_C=s_C$.
+
+\paragraph{Independent annuli.}
+Choose a deterministic representative $z_C\in C$. Test just those
+clusters with $s_C\ge160 D_0 m_C$, using the annulus about $z_C$
+with indices
+\[
+                   a=20m_C,\qquad b=\lfloor s_C/D_0\rfloor .
+\]
+Then $b\ge8a$ and $b+2\le s_C/10$. Every affected midpoint lies
+within $6\ell$ of its own centre. Those of $C$ are within
+$m_C+6\ell\le7m_C<a-2$ of $z_C$. Those of other sites of $S$ are
+at least $s_C-6\ell>b+2$ away. The annulus is clean, and its padded
+outer square lifts injectively to the plane.
+
+Two incomparable tested clusters have centres separated by at least
+the larger of their two next merger lengths, so their padded outer
+squares are disjoint. For a strict descendant $C'$ of $C$, the
+edge ending $C'$ belongs to $\mathcal T$ inside $C$, so $s_{C'}\le m_C$.
+The descendant's padded outer square lies within
+$m_C+s_{C'}/10\le 11m_C/10$ of $z_C$, inside the unused inner square
+of the ancestor. Thus the original bond sets for all tests are disjoint.
+By Lemma~\ref{lem:clean}, independence and \eqref{armplanar}, the
+product of their individual probability bounds controls $\PP_{p_n}(F_S)$.
+
+\paragraph{The price of trimming the annuli.}
+Write $x_C=\min(m_C,s_C)/b_C$. For each tested cluster the cost is
+bounded by a constant depending on $T$ times
+\[
+      w(a,b)=\frac{w(b_C,s_C)}{w(b_C,a)\,w(b,s_C)}
+                        \lesssim_T w(b_C,s_C)\,x_C^2 ,
+\]
+using \eqref{growth} and $b\ge s_C/(2D_0)$. For an omitted cluster
+$s_C\le160D_0\min(m_C,s_C)$, so \eqref{growth} gives
+$1\lesssim_T w(b_C,s_C)x_C^2$ as well. Hence for $C_0=C_0(T)\ge1$,
+\[
+ \PP_{p_n}(F_S)\le C_0^{2k-1}
+            \prod_C w(b_C,s_C)\prod_C x_C^2 .
+\]
+Each merger length occurs twice as a death and once as a birth, with
+multiplicity. Using exact ratios gives
+\begin{equation}\label{tel1}
+             \prod_C w(b_C,s_C)=w(\ell,M)
+                              \prod_{e\in\mathcal T}w(\ell,l_e).
+\end{equation}
+For the second product the important point is that the entire penalty
+is at most exponential in $k$, even along a long chain of mergers.
+For $b\le s$, $m\ge b$, use
+\[
+ \log\frac{\min(m,s)}{b}
+ \le \frac{\min(m,s)}{b}-1
+ \le m\left(\frac1b-\frac1s\right).
+\]
+The last inequality follows separately for $m\le s$ and $m\ge s$.
+Thus
+\begin{equation}\label{tel2}
+ \sum_C\log x_C\le\sum_C m_C(1/b_C-1/s_C)
+                = 2k-1-m_S/M .
+\end{equation}
+Indeed, at an internal node the two child masses in the birth term
+cancel their death terms, leaving the joining edge length divided by
+itself. Each leaf contributes one as well. Only the root subtraction
+remains. This proves $\prod_C x_C^2\le e^{4k}$.
+
+\subsection{Summing positions}
+
+Put $\Lambda=G(M)/G(\ell)=J^2 w(\ell,M)$. On $\mathcal X$ give a
+pair of distinct points $x,y$ weight $W(x,y)=w(\ell,\rho_x(y))$ and
+put $W(x,x)=1$. On a shell $t\le\rho_x(y)<2t$, $t=2^j\ell\le M/2$,
+there are at most $25(t/\ell)^2$ possible positions by projection
+from the plane. Equation \eqref{growth} gives
+\[
+ W(x,y)=\frac{w(\ell,M)}{w(\rho_x(y),M)}
+              \le Q(M/t)^{2-\beta}w(\ell,M).
+\]
+The shell costs at most $25Q\Lambda(t/M)^\beta$.
+Since $\Lambda\ge1/Q$, summation gives $\sum_y W(x,y)\le C_1\Lambda$.
+
+Give each set its $k!$ labellings and divide by $k!$.
+For each injective placement bound its tree product in \eqref{tel1}
+by the sum over all trees on the labels, then allow arbitrary placements.
+For a fixed tree rooted at label one, sum out nonroot leaves one at a
+time at cost at most $C_1\Lambda$ each. The $J^2$ root placements
+together with $w(\ell,M)$ cost exactly $\Lambda$. There are at most
+$k^{k-1}$ trees by specifying each nonroot label's parent. In particular
+there is no further sum over merger histories. We have proved
+\[
+ \sum_{|S|=k}\PP_{p_n}(F_S)
+ \le C_0^{2k-1}e^{4k}\frac{k^{k-1}}{k!}\,
+                       \Lambda(C_1\Lambda)^{k-1}.
+\]
+This includes $k=1$ with an empty edge product. Since $k^k/k!\le e^k$
+by the exponential series, substitution into \eqref{union} proves
+\eqref{B}. \hfill$\square$
+
+\section{Matchings with small cost}\label{sec:upper}
+
+We prove the upper half of Theorem~\ref{th:upper}. For small $d$ the
+point is to gain the full linear factor $d$. For $d$ above a fixed
+positive cutoff we instead need to track the fraction $u$ of unmatched
+vertices, even when it is arbitrarily close to zero. Both constructions
+use the following two facts.
+
+\begin{lemma}[Good cells]\label{lem:good}
+Suppose a stationary ergodic field of good and bad sites on $\Z^2$
+has bad probability at most $\zeta=32^{-324}$, and the indicators
+within each coordinate residue class modulo nine are jointly independent.
+Almost surely there is an infinite nearest-neighbour component of good sites.
+\end{lemma}
+
+\begin{proof}
+Open a bond if both its endpoints are good. If the origin cluster
+is finite, the dual of its edge boundary is even, by counting changes
+of membership around each face. In a decomposition into simple cycles
+at least one crosses the positive horizontal ray an odd number of times
+and surrounds the origin. Every crossed bond has a bad endpoint.
+For length $j$ there are at most $j4^j$ such circuits, by starting
+at a dual edge across the ray within distance $j$. Assign a bad
+endpoint to each crossed bond in at most $2^j$ ways. Each assignment
+uses at least $j/4$ distinct sites and hence at least $j/324$ in
+one residue class. The probability of a finite origin cluster is at most
+\[
+                        \sum_{j\ge4}j(8\zeta^{1/324})^j<1.
+\]
+Ergodicity gives the assertion about existence.
+\end{proof}
+
+\paragraph{Joining crosses.}
+A cross of radii $L,W$ at $z$ consists of
+$z+[-L,L]\times[-W,W]$ and its quarter turn about $z$.
+For possibly different crosses, a long horizontal crossing of the
+first meets a long vertical crossing of the second whenever each
+short coordinate interval lies in the corresponding long interval
+of the other rectangle. Indeed their overlap is the product of those
+two short intervals. The paths trim to perpendicular crossings there
+and share a grid vertex by planarity. This works also when a path
+travels along a side.
+
+\subsection{The dilute regime}\label{sec:dilute}
+
+For now take any integer $\ell\ge1$ and $0<d\le1/16$.
+Mark each vertex independently with probability $16d/\ell^2$, on
+the plane or on the torus. An edge is covered if either endpoint is
+within distance $\ell$ of a mark. In the \emph{hole model} retain
+only the open uncovered bonds. Use $\mathcal W_0,\mathcal W_\ell$
+for odd horizontal winding on the torus before and after this removal.
+
+At $p_n$ take $M=Tn$ divisible by $\ell$. Partition the torus into
+half-open $\ell$-cells on the grid $\mathcal X$. Activate the lower
+left corner of each cell containing at least one mark. These activations
+are independent with probabilities at most $16d$. Both endpoints
+of a covered edge are within distance $(\ell-1)+\ell+1=2\ell$
+of an activated corner, also at the seams. For fixed ordinary bonds
+a loss of winding persists on enlarging the holes to those of
+Proposition~\ref{prop:loss}. Thus
+\begin{equation}\label{loss}
+ \PP(\mathcal W_0\setminus\mathcal W_\ell)
+       \le\sum_{j=1}^{(M/\ell)^2} q^j,\qquad
+       q=16 C_T d\, G(M)/G(\ell).
+\end{equation}
+This enlargement serves only to estimate loss. In transferring between
+torus and plane we always use the actual iid marks.
+
+\paragraph{Transferring local crossings.}
+Let $m\ge\ell$, $s=2m$ and $M=16s$. For $0<\xi<1$ and any bond density $p$ we have
+\begin{equation}\label{transfer}
+ \PP(\mathcal W_\ell^c)<\psi(\xi)^{32}
+ \quad\Longrightarrow\quad
+ \PP_{\rm plane}(\mathsf H(6m,2m)\text{ fails in the hole model})<\xi .
+\end{equation}
+To see this, suppose the plane failure probability is at least $\xi$.
+The dual crossing on failure has width $6m-1$ and height $2m+1$.
+After rotation, restricting length and enlarging height gives the
+dual event $\mathsf H(s,4s)$ with probability at least $\xi$.
+
+A dual bond is usable if its primal bond fails or is covered. These
+bits are increasing functions of the independent ordinary failure
+bits and mark bits, so are positively associated by Harris's inequality
+on both plane and torus. The infinite dual law has all square lattice
+symmetries, since they preserve the primal grid of possible mark centres.
+Apply \eqref{rsw} on the infinite dual lattice. The dual event
+$\mathsf H(4s,s)$ has probability at least $\psi(\xi)$. By restriction
+and symmetry so do vertical dual crossings of $s$ by $2s$ and horizontal
+dual crossings of $s$-squares.
+
+In the lift of the dual torus use a dual vertex as origin and take
+\[
+   R_i=[0,s]\times[is,(i+2)s],\qquad Q_i=R_i\cap R_{i+1}
+                   \qquad(0\le i<16)
+\]
+with $R_{16}=R_0+(0,M)$. Require a vertical dual crossing $P_i$
+in each $R_i$ and a horizontal one $L_i$ in each overlap $Q_i$.
+Each window individually has its plane law on projection. The crossed
+primal edges have endpoints within $1/2$ of the window, and marks
+needed are within a further $\ell$. Each coordinate span is at most
+$2s+1+2\ell<M$. No distinct inputs for that window are identified.
+Positive association on the torus gives joint probability at least
+$\psi(\xi)^{32}$.
+
+Choose the crossings and repeat the choices periodically in the lift.
+Each $L_i$ meets both $P_i$ and $P_{i+1}$ by restriction to the
+overlap. Choose $x_i\in P_i\cap L_i$, $y_i\in L_i\cap P_{i+1}$
+periodically. Walk along $L_i$ from $x_i$ to $y_i$, then along
+$P_{i+1}$ to $x_{i+1}$. This joins $x_0$ to $x_0+(0,M)$.
+The projected closed dual walk has winding $(0,1)$, so by
+\eqref{intersection} it precludes $\mathcal W_\ell$. This proves
+\eqref{transfer}. Neither the aggregated grid holes nor the eventual
+matching require a crossing comparison.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.1cm,y=1.1cm,font=\small,line cap=round,line join=round]
+\begin{scope}
+\foreach \x in {0,2,4,6,8}
+  \fill[sea!10] (\x,0) rectangle ++(1,1);
+\draw[ink,thick] (0,0) rectangle (9,1);
+\foreach \x in {1,...,8}
+  \draw[ink!60,dashed] (\x,0)--(\x,1);
+\foreach \x in {0,...,7}{
+ \pgfmathsetmacro{\y}{.32+.34*mod(\x,2)}
+ \draw[sea,very thick] (\x,\y)--++(.34,0)--++(.23,.13)--++(.35,0)
+                       --++(.19,-.18)--++(.52,0)--++(.21,.05)--++(.16,0);
+}
+\foreach \x in {1,...,7}
+ \draw[rust,thick] (\x+.39,0)--++(0,.35)--++(.18,.22)--++(0,.43);
+\draw[ink,Stealth-Stealth] (0,1.34)--node[above]{$R_i$}(2,1.34);
+\draw[ink,Stealth-Stealth] (1,-.32)--node[below]{$R_{i+1}$}(3,-.32);
+\draw[rust,Stealth-Stealth] (5,1.34)--node[above]{$Q_{i+4}$}(6,1.34);
+\node[right] at (9.1,.5) {$\cdots$};
+\end{scope}
+\end{tikzpicture}
+\caption{Part of the periodic band in the lift, turned sideways. Each
+long crossing spans two squares. A transverse crossing of the shared
+square joins the two paths. Repeating the choices after one period
+controls both coordinates of the winding vector.}\label{fig:band}
+\end{figure}
+
+\paragraph{The plane criterion.}
+Take $\xi=\zeta/2$ and $\tau=\psi(\xi)^{32}$. If
+$\PP(\mathcal W_\ell^c)<\tau$, put crosses of radii $3m,m$ at the
+points of $m\Z^2$ in the plane. Call a site good if both long
+crossings occur in the hole model. By \eqref{transfer} and symmetry
+the failure probability is at most $2\xi$. Each test reads only inputs
+within $3m+\ell\le4m$ of its site. In grid units the indicators are
+jointly independent in each residue class modulo nine. The field is
+stationary and ergodic under the grid shifts as a factor of iid inputs.
+Lemma~\ref{lem:good} gives an infinite connected family of good sites.
+Crossings at the same or adjacent sites join since $m+m<3m$, giving
+an unbounded connected union of surviving bonds.
+
+\paragraph{Choosing the scales.}
+At $p=p_n$ take $m=bn$ with a large fixed integer $b$. On the pure
+primal torus use the same band with the axes exchanged. Success
+of all 32 crossings gives an open walk of winding $(1,0)$ and hence
+$\mathcal W_0$. Each crossing has its plane probability, and by
+\eqref{long} failure of $\mathsf H(4m,2m)$ has probability at most
+$10\cdot2^{-b}$ for large $n$. The same bound holds for a square of
+side $2m$ by restriction. First choose $b$ so that
+\[
+                   \PP(\mathcal W_0^c)\le320\cdot2^{-b}<\tau/2 .
+\]
+This fixes $T=32b$ and $C_T$ in \eqref{loss}. Now choose $\kappa>0$
+so small that $64 C_T T^2\kappa<\tau/4$. Use the first index
+$n\in\{\ell,2\ell,4\ell,\ldots\}$ satisfying
+\[
+                           G(n)\ge\kappa G(\ell)/d .
+\]
+By \eqref{G}, $n/\ell\ge\sqrt{\kappa/d}$. Choose the absolute cutoff
+$0<d_{\rm s}\le1/16$ last, small enough that for $d\le d_{\rm s}$
+this ratio exceeds one and meets every preceding size requirement,
+even at $\ell=1$. Then $\ell$ divides $M$, $G(n)<4\kappa G(\ell)/d$
+and $G(M)\le T^2G(n)$. In \eqref{loss} we have $q<\tau/4$, so
+$q/(1-q)<\tau/2$. This gives $\PP(\mathcal W_\ell^c)<\tau$.
+Thus the plane hole model percolates almost surely at $p_n$, where
+\begin{equation}\label{dilutecost}
+                    p_n-\pc\lesssim 1/G(n)\lesssim d/G(\ell).
+\end{equation}
+
+\paragraph{Extracting a matching.}
+Independently of marks and bonds give every edge a continuous uniform
+priority and a uniform thinning label, all independent. Qualify an edge
+if it has least priority among the seven edges incident to either
+endpoint, including itself. The qualifying edges form a matching of
+marginal $1/7$. For $r\ge2$ set $\ell=\lfloor r/2\rfloor$.
+The union of the two squares of possible covering centres has
+$(2\ell+1)(2\ell+2)$ vertices. Thus the coverage probability is
+\[
+ a=1-(1-16d/\ell^2)^{(2\ell+1)(2\ell+2)}
+ \ge 1-e^{-16d}\ge16(1-e^{-1})d>7d
+\]
+by concavity for $16d\le1$. Delete the covered qualifying edges
+with thinning label at most $7d/a$. The marginal is exactly $d$,
+and every surviving path in the hole model remains. As $r\le3\ell$,
+\eqref{G} gives $G(r)\le9G(\ell)$. For $r=1$ dispense with holes
+and delete qualifying edges with label at most $7d$. Even erasing
+\emph{all} edges with label at most $7d$ leaves independent bonds
+of density $(1/2+7d)(1-7d)>1/2$ at $p=1/2+7d$.
+
+Two edge sets at endpoint distance greater than one cannot share a
+priority input, since a shared edge would touch both sets. Mark inputs
+are disjoint at distance greater than $2\ell$ when marks are used.
+This proves $r$-dependence. The law respects every square symmetry.
+To realize the edge labels equivariantly from vertex labels, give each
+vertex an independent rank key and four fresh pairs of independent
+uniforms. Order its neighbours by their keys and send the corresponding
+pair to each. Add the two pairs on each edge coordinatewise modulo one.
+Conditional on the keys all resulting pairs are independent and uniform.
+Ties are null and can be handled by a symmetric default. This is a
+bounded-radius rule and leaves the distributional dependence calculation
+unchanged.
+
+By independence and Fubini, joint percolation with probability one
+at the specified parameter gives quenched probability one there for
+almost every $D$. This proves a shift at most $C d/G(r)$ for the
+dilute construction. It suffices for \eqref{U} since $h\le r$ and
+$G(h)\lesssim G(r)$ by \eqref{G}.
+
+\subsection{Protected crossings up to saturation}\label{sec:satupper}
+
+We prove the upper bound in \eqref{U} for the remaining densities.
+Fix the absolute cutoff $0<d_{\rm s}\le1/16$ from the dilute construction.
+For $d\ge d_{\rm s}$ it suffices to obtain a shift of order at most
+$1/G(h)$. We give a single construction for large $h$, with no further
+restriction on how close $d$ can be to $1/4$. For this construction the same random labels
+will give nested matchings as $d$ increases at fixed $r$ in this range.
+
+\paragraph{Dimensions.}
+Recall \eqref{effective}. For $h\ge2$ we have $u>0$.
+Put $s=1+\log(1/u)$ and $\ell=\lfloor r/20\rfloor$.
+Choose $A\ge1$ with $e^{-A}\le\zeta/2$, set $a=1/(216A)$, and
+choose an integer $K\ge2$ so large that
+\[
+                 4(1+16/a)2^{-K}\le\zeta/2 .
+\]
+Our corridor half-width and inverse crossing index are
+\[
+           w=\lfloor au\ell\rfloor,\qquad
+           t=\left\lfloor\frac{ah}{80K}\right\rfloor .
+\]
+Take $h\ge h_0$ with $h_0$ an absolute integer large enough that
+$r\ge40$, $\ell^2>A$, $au\ell\ge2$ and $t$ is large enough for
+Lemma~\ref{lem:scale}. Indeed $r\ge h$ and
+$u\ell\ge ru/40\ge hs/40$ once $r\ge40$. Thus
+\begin{equation}\label{sat:width}
+  1\le w\le\ell,\qquad w\ge au\ell/2\ge ahs/80\ge Kst,
+  \qquad t\asymp h .
+\end{equation}
+The last comparison has absolute constants.
+
+\paragraph{Candidates.}
+At each vertex take four independent uniform labels in $(0,1)$ for a
+clock, a direction key, a mark and a thinning coin. These vectors are
+iid and independent of all ordinary bonds. For a general integer radius $R\ge1$ use the following rule.
+Each vertex chooses the location of the minimum clock in its closed
+sup ball of radius $R$. For each possible winner $z$, let $b_z$ point
+from $z$ to the neighbour of $z$ with least direction key. This unit
+vector defines a perfect matching of the lattice by pairing
+\[
+            x\ \text{with}\ x+b_z
+            \quad\text{when } (x-z)\cdot b_z \text{ is even}.
+\]
+An edge is a candidate if both endpoints choose the same winner and
+are paired by its rule. This gives a matching since each vertex follows
+at most one rule. Ties in either minimum give no choice.
+
+The endpoints choose the same winner precisely when the minimum over the union of
+their two balls is in the intersection, up to null events. Exactly
+one of the four equiprobable directions then pairs them, independently
+of the clocks. The common candidate probability is
+\[
+ \rho=\frac14\,\frac{2R(2R+1)}{(2R+2)(2R+1)}
+      =\frac{R}{4(R+1)} .
+\]
+Here take $R=4\ell-1$. Then $\rho=(1-1/(4\ell))/4\ge(1-u/4)/4$
+since $u\ell\ge1$.
+
+\paragraph{Protection.}
+Mark a vertex when its mark label is below $A/\ell^2$.
+For each marked vertex $z$ reserve the two closed rectangles
+\[
+ z+[-4\ell,4\ell]\times[-w,w],\qquad
+ z+[-w,w]\times[-4\ell,4\ell].
+\]
+An edge is protected if both endpoints belong to one such rectangle.
+All marks count. For a fixed edge the protection probability is at most
+\[
+ 2(8\ell+1)(2w+1)A/\ell^2\le54Aau=u/4 ,
+\]
+by counting centres using one endpoint and $au\ell\ge2$.
+Independence gives unprotected candidate mass at least
+$(1-u/4)^2/4>(1-u)/4=d$.
+
+\paragraph{Exact nested thinning.}
+For each edge $e$ let $W_e$ be the first integer half-width
+$j\in\{1,\ldots,\ell\}$ at which it is protected by these marks,
+or $\ell+1$ if none works. Its distribution is the same at every edge. For
+$1\le j\le\ell$,
+\[
+ \PP(W_e>j)=(1-A/\ell^2)^{N_j},\qquad
+ N_j=8\ell(2j+1)+2j(8\ell+1)-2j(2j+1).
+\]
+For a horizontal edge the first two counts are the centres covering
+both endpoints by the two respective rectangles. The last count is
+their intersection. Rotation gives the same formula for vertical edges.
+
+Delete candidates in decreasing order of this protection width, in
+the following local sense. Write $q_j=\PP(W_e>j)$, $q_0=1$,
+$q_{\ell+1}=0$. For a candidate $e$ paired from $x$ to $x+b_z$,
+use the fresh thinning coin $V$ at $x$. When $W_e=j$, delete $e$ precisely if
+\[
+                      q_j+V(q_{j-1}-q_j)<d/\rho .
+\]
+Conditional on candidacy the left side is uniform on $(0,1)$,
+since interval $j$ has length $\PP(W_e=j)$ and the selected coin is
+fresh. Thus the marginal is exactly $d$. Since $\rho q_w>d$, a deleted
+edge necessarily has $W_e>w$. For fixed $r$ the scores do not depend
+on $d$, giving nesting.
+
+The entire rule commutes with translations, reflections and quarter
+turns, including the choice of the tail $x$ via the signed vector.
+For each edge the input radius about its endpoints is at most
+$\max\{R+1,4\ell\}=4\ell$, allowing for the direction keys.
+As $8\ell\le r$, sets at distance greater than $r$ read disjoint labels.
+This proves all the required properties of the deletion law.
+
+\paragraph{Crossings.}
+Only for the proof, partition the vertices into cells
+$\ell i+[0,\ell)^2$, $i\in\Z^2$. In each cell containing marks,
+choose the lexicographically first one using only marks there.
+A cell is good if a selection exists and both its rectangles have
+ordinary long crossings at $p_t$. These paths survive. Conditional
+on the marks, each selected crossing has its ordinary probability.
+By \eqref{long} with $X=8\ell$, $Y=2w$, $k=t$ and by \eqref{sat:width},
+the probability that a cell is bad is at most
+\begin{align*}
+ e^{-A}+4\left(1+\frac{2(8\ell-1)}{2w+1}\right)2^{-(2w+1)/(2t)}
+ &\le e^{-A}+4(1+16/a)u^{-1}2^{-Ks}\\
+ &\le \zeta .
+\end{align*}
+Indeed $u^{-1}2^{-Ks}=2^{-K}u^{K\log 2-1}\le2^{-K}$.
+This is where the logarithm in the effective range pays for all
+possible positions of a transverse obstruction.
+
+Every mark label and bond endpoint tested for cell $i$ lies in
+$\ell i+[-4\ell,5\ell-1]^2$. The tests are independent within each
+residue class modulo nine and form an ergodic stationary field under
+cell translations, as a factor of the independent inputs.
+Lemma~\ref{lem:good} gives an infinite connected family of good
+cells almost surely. For identical or neighbouring good cells the selected
+centres differ by at most $2\ell$ in each coordinate. Since
+$2\ell+w<4\ell$, the horizontal rectangle at one and the vertical
+rectangle at the other overlap in a square of side $2w$. Their paths
+trim to perpendicular crossings of that square and therefore meet.
+The connected union is unbounded since the centres are unbounded
+and the rectangles have fixed size.
+
+For each fixed pair $(r,d)$ this gives joint probability one of
+percolation somewhere at $p_t$. By independence of the ordinary bonds
+from $D$ and Fubini, for almost every $D$ the quenched probability
+there is one. Lemma~\ref{lem:scale}, \eqref{G} and \eqref{sat:width} give
+\[
+           \pc(D)-\pc\le p_t-\pc\lesssim 1/G(h)
+                       \le d/(d_{\rm s}G(h)).
+\]
+
+\paragraph{Completion of the upper bound.}
+For $d\le d_{\rm s}$ the dilute bound $C d/G(r)$ suffices by
+\eqref{G} since $h\le r$. Finally, for $d>d_{\rm s}$ and $h<h_0$,
+including $u=0$, take any law in the defining class of $I(r,d)$
+when nonempty. The complement of a matching has no finite component,
+so at $p=1$ it percolates. Thus
+\[
+ \pc(D)-\pc\le\tfrac12
+ \le\frac{\max_{1\le j<h_0}G(j)}{2d_{\rm s}}\,\frac{d}{G(h)} .
+\]
+This completes the upper estimate. Section~\ref{sec:feasible} will
+show that the stationary class is empty at $u=0$ for every finite $r$.
+
+\section{Mixing and the perfect matching endpoint}\label{sec:mix}
+
+We prove Theorem~\ref{th:mix}. For a fixed $d<1/4$ one can afford to
+protect a small positive fraction of the lattice. With infinitely many
+scales at our disposal we spend a summable amount at each scale. This
+will leave an infinite connected system of open paths at every
+supercritical parameter.
+
+\subsection{One matching for every supercritical parameter}
+
+Let $0<d<1/4$. Choose the candidate matching of
+Section~\ref{sec:satupper} with radius $R$ large enough that
+$\rho=R/(4(R+1))>d$. Independently, for $k\ge K$ put
+\[
+                       L_k=2^k,\qquad w_k=k^2 .
+\]
+Choose $K$ so large that $w_{k+1}<L_k$ throughout. At each vertex
+and scale $k$ put an independent mark with probability $k/L_k^2$.
+Each mark protects a cross of radii $4L_k,w_k$, using the same
+induced-edge rule as before. Let $a_K$ be the common probability
+that an edge is ever protected. Counting centres using one endpoint
+gives
+\[
+ a_K\le\sum_{k\ge K}2(8L_k+1)(2w_k+1)\,k/L_k^2
+               \le54\sum_{k\ge K} k^3 2^{-k}.
+\]
+Increase $K$ until $\rho(1-a_K)>d$. Delete unprotected candidates
+using fresh independent thinning coins with probability
+$d/[\rho(1-a_K)]$, using the actual protection probability.
+This defines a single matching with exactly the required marginal.
+
+The rule is a measurable isometry-equivariant function of iid vertex
+labels, now with countably many mark coordinates at each vertex.
+Finite input cylinders approximate measurable events in probability,
+and distant translates of any two such cylinders are independent.
+Thus the matching is mixing. More quantitatively, for events $A,B$
+on finite edge sets $S,T$ at distance $t$ sufficiently large,
+\begin{equation}\label{mixrate}
+    |\Cov(\ind_A,\ind_B)|
+              \lesssim (|S|+|T|)\frac{(\log t)^3}{t}.
+\end{equation}
+Truncate the protection to $L_k<t/10$, keeping the thinning
+probability unchanged. For $t>2(R+1)$ the two truncated tests use
+disjoint labels. The probability of a change per edge is bounded
+by the preceding tail starting at $\lceil\log_2(t/10)\rceil$.
+The sum of the two event errors bounds the change in either the joint
+probability or the product of the marginals. This proves \eqref{mixrate},
+whose dependence on the sizes of the supports matters.
+
+Fix $1/2<p<1$. For the proof only, at scale $k$ select a mark
+from $[-L_k,L_k]^2$ if possible, by a rule using only the marks.
+The absence probability is at most $e^{-4k}$. Given a selection,
+the probability that either of the two long crossings fails is at most
+\[
+                       C(p) L_k e^{-c(p)w_k}.
+\]
+Indeed, by \eqref{dual}, failure gives a path of closed dual bonds
+from one of $O(L_k)$ possible starting vertices to distance at least
+$w_k$. Use subcritical decay at $1-p$ \cite{Grimmett}. Both failure
+series converge. By Borel--Cantelli, almost surely the selected
+crosses exist and have both crossings at every sufficiently large
+scale.
+
+The two crossings at the same scale meet. Consecutive centres differ
+by at most $3L_k$ in each coordinate, and
+\[
+       3L_k+w_{k+1}<4L_k,\qquad 3L_k+w_k<4L_{k+1}.
+\]
+Thus the horizontal crossing at scale $k$ meets the vertical crossing
+at scale $k+1$ by the overlap argument. The resulting connected union
+has unbounded diameter and uses only protected edges. All those edges
+survive. Intersect the probability-one events over rational $p>1/2$
+under common bond labels. Monotonicity then covers every $p>1/2$.
+At and below $1/2$ the full lattice already has no infinite open path
+almost surely. By Fubini these assertions hold for almost every
+realization of $D$ under almost every set of bond labels. The marks
+need not be recoverable from $D$.
+
+In particular, this mixing law has no positive-probability certificate
+in any translation-equivariant iid representation, by
+Corollary~\ref{cor:cert}. Its finite truncations approximate the
+deletion indicators, but cannot certify a deletion from finitely many
+labels.
+
+\subsection{Six further steps in a cubic grid}
+
+At common marginal $1/4$ the deletion degree is at most one with
+expectation one at every vertex, so all vertices are matched
+simultaneously almost surely. A uniform choice of one of the four
+global phases in Section~\ref{sec:satupper} realizes this marginal
+in the stationary square-symmetric class without a dependence bound.
+We give an elementary absolute gap valid for every perfect matching.
+
+\begin{lemma}\label{lem:six}
+In the complement of any perfect matching, from every directed edge
+$u\to v$ at least two of the $2^6$ nonbacktracking extensions by
+six steps repeat a vertex, counting $u,v$ in the path.
+\end{lemma}
+
+\begin{proof}
+A surviving square or six-cycle through $v$ suffices. If it contains
+the incoming edge, complete it to $u$ in at most five further steps
+and extend arbitrarily without backtracking. Otherwise go around it
+either way. It also suffices to reach a surviving square along a simple
+stem of length one or two from $v$ avoiding $u$ and meeting the square
+only at its end. Both tours then work. Cubicity allows further extension
+to six steps while preserving the repeat.
+
+Suppose there is no such cycle through $v$. Write compass letters for
+displacements from $v=0$, so $SSE=(1,-2)$. Rotate so that $v$ is
+matched to $N$. The southwest and southeast squares at $v$ are broken.
+In each the missing edge must be the outer vertical or the bottom
+horizontal. Both horizontals cannot be missing since they meet at $S$.
+If both verticals are missing, $W,E$ are matched downwards. Then
+\begin{equation}\label{north}
+                       v,W,NW,N,NE,E,v
+\end{equation}
+survives, as each edge touches one of $v,W,N,E$ already matched
+elsewhere. This contradicts the assumption.
+
+Reflect if necessary. The missing edges now include
+$v\,N$, $W\,SW$ and $S\,SE$. The six-cycle
+$v,E,SE,SSE,SS,S,v$ has all sides present except possibly $SS\,SSE$,
+so this last edge must be missing too. Hence the square
+$S,SW,SSW,SS,S$ survives by the matches at $S,SW,SS$. Use the stem
+to $S$ unless $u=S$.
+
+In this last case $E$ has to be matched to $NE$ or $EE$, since $v,SE$
+are already matched. It cannot be matched to $EE$ because
+\eqref{north} would survive. Thus $E$ is matched to $NE$. If
+$EE\,SEE$ survives, take the step to $E$ and tour $E,EE,SEE,SE,E$.
+Otherwise take two steps to $E,SE$ and tour $SE,SEE,SSEE,SSE,SE$.
+The latter square survives by the matches at $SE,SEE,SSE$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.02cm,y=1.02cm,font=\footnotesize]
+\foreach \p in {0,1}{
+ \begin{scope}[xshift=\p*5.9cm]
+ \draw[ink!20] (-1,-2) grid (2,1);
+ \draw[rust,line width=1.6pt,dashed] (0,0)--(0,1) (-1,0)--(-1,-1)
+                 (0,-1)--(1,-1) (0,-2)--(1,-2) (1,0)--(1,1);
+ \draw[ink,very thick,-Stealth] (0,-1)--(0,0);
+ \ifnum\p=0
+  \draw[sea,very thick] (0,0)--(1,0)--(2,0)--(2,-1)--(1,-1)--(1,0);
+ \else
+  \draw[rust,line width=1.6pt,dashed] (2,0)--(2,-1);
+  \draw[sea,very thick] (0,0)--(1,0)--(1,-1)--(2,-1)--(2,-2)--(1,-2)--(1,-1);
+ \fi
+ \foreach \x in {-1,...,2}\foreach \y in {-2,...,1}
+   \fill[ink] (\x,\y) circle (.045);
+ \foreach \x/\y/\a in {-1/0/W,0/0/v,1/0/E,2/0/EE,0/1/N,1/1/NE,
+       0/-1/S,1/-1/SE,2/-1/SEE,0/-2/SS,1/-2/SSE,2/-2/SSEE}
+     \node[anchor=south east,inner sep=2pt] at (\x,\y) {$\a$};
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{The last case of Lemma~\ref{lem:six}, with incoming edge
+from $S$. Dashed edges have been deleted. In each picture a solid
+stem leads to a square that can be toured in either direction.}
+\end{figure}
+
+From any vertex the expected number of simple open paths of length
+$1+6j$ is therefore at most
+\[
+                           3p(62p^6)^j .
+\]
+An earlier prefix can only reduce the admissible continuations, and
+a simple path uses distinct independent bonds. Below $62^{-1/6}$ the
+bound tends to zero. An infinite cluster at the vertex would give
+paths of all lengths by local finiteness. Taking the countable union
+over vertices proves the endpoint bound and finishes
+Theorem~\ref{th:mix}. We do not claim the best constant at saturation.
+
+\section{The cost of scarce unmatched vertices}\label{sec:vacancies}
+
+It remains to prove the matching lower bound of Theorem~\ref{th:upper}.
+For $u\ge u_0$ with any fixed $u_0>0$, finite dependence gives
+\eqref{V} on all edges and $h\asymp_{u_0}r$, so \eqref{J} suffices.
+We will choose a small absolute $u_0$ below.
+
+Consider a grid of cells of side comparable to $h$, well below the
+dependence range when $u$ is small. If the vicinity of a cell contains
+few unmatched vertices, that cell is unlikely to transmit an open path.
+The remaining cells may form long lanes. To rule out such routes with
+high probability we must also keep a definite chance of failure in
+every cell, despite the overlap between transmission events. We do
+this conditionally on the entire matching. Finite dependence enters
+again only after we have bounded crossings at the larger scale $r$.
+
+\subsection{A product bound for overlapping tests}\label{sec:decouple}
+
+Write $\preceq_{\rm st}$ for stochastic domination, tested against
+every increasing function. We use the product order, with increasing
+understood in the weak sense. The following comparison gives the
+fractional exponents of Finner's inequality \cite{Finner} for
+intersections and also controls increasing events such as the existence
+of a spanning path. The extension to general increasing tests uses
+monotonicity and association.
+
+\begin{lemma}[Bounded reads]\label{lem:decouple}
+Let the inputs be mutually independent random blocks, each positively
+associated for bounded increasing measurable functions. Let finitely
+many increasing events $A_i$ each read a fixed finite set of blocks.
+Assign weights $0<w_i\le1$ so that
+the weights of the readers of any one block sum to at most one. Then
+\begin{equation*}\tag{D}\label{D}
+ \mathcal L\big((\ind_{A_i})_i\big)\preceq_{\rm st}
+        \bigotimes_i {\rm Bernoulli}\big(\PP(A_i)^{w_i}\big).
+\end{equation*}
+For a positive integer $k$, at most $k$ readers per block allow
+$w_i=1/k$. This common exponent is sharp.
+\end{lemma}
+
+\begin{proof}
+For an increasing test on bits write $F$ for its expectation under
+independent bits as a function of their biases. It is the multilinear
+extension of the test. Put
+\[
+                        H(x)=F\big((x_i^{w_i})_i\big).
+\]
+Start with $X_i=\ind_{A_i}$ and average each $X_i$ over one block
+at a time. The resulting variables remain increasing in the remaining
+blocks and acquire no new inputs. We will show that $\E H(X)$
+can only increase. This proves \eqref{D}, since powers fix bits and
+the final vector is the vector of the original marginal probabilities.
+
+Fix the other blocks. Only coordinates in the reader set $I$ can vary.
+Their vector $X$ is associated since these coordinates are increasing
+functions of a single block with unchanged law. Freeze the other
+arguments in $H$ and their corresponding biases in $F$. It suffices
+to prove
+\begin{equation}\label{clip}
+                          \E H(X)\le H(\E X)
+\end{equation}
+for an associated vector in $[0,1]^I$ when $\sum_{i\in I}w_i\le1$.
+Rounding each coordinate up into $\{1/n,\ldots,1\}$ preserves
+association. By continuity we can work with finite-valued, strictly
+positive coordinates.
+
+For $z\in(0,1]^I$ put $P(z)=\prod_{j\in I}z_j^{w_j}$.
+Differentiating in one bias and factoring out the other biases gives
+\begin{align*}
+ \partial_i H(z)&= w_i\,\frac{P(z)}{z_i}\,D_i(z),\\
+ D_i(z)&=\sum_{S\subseteq I\setminus\{i\}}
+   \big[F(\ind_{S\cup\{i\}})-F(\ind_S)\big]
+     \prod_{j\in I\setminus(S\cup\{i\})}(z_j^{-w_j}-1).
+\end{align*}
+Here $\ind_S$ is the bit vector of $S$ on $I$. Thus $D_i$ is
+nonnegative and nonincreasing in every coordinate.
+
+For $t\ge1$ clip each $X_i$ to the interval $[a_i,t a_i]$,
+writing $Z_i(t)=\min(t a_i,\max(a_i,X_i))$. Choose the least
+$a_i=a_i(t)\ge0$ giving $\E Z_i(t)=\E X_i$. The clipped mean
+is continuous nondecreasing in $a_i$, from zero to at least the
+target by $a_i=1/t$. Increasing $t$ at fixed lower endpoint can
+only increase the mean, so the least admissible lower endpoint
+is nonincreasing. At fixed upper endpoint the reverse holds, so
+$t a_i(t)$ is nondecreasing. These endpoints are Lipschitz, since
+for $s<t$,
+\[
+   0\le t a_i(t)-s a_i(s)\le(t-s)a_i(s),\qquad a_i(s)\le1/s .
+\]
+
+Almost everywhere in $t$, $\dot Z_i$ is nondecreasing in $X_i$
+with mean zero. From left to right its values are the nonpositive
+lower endpoint speed, zero, and the nonnegative upper speed.
+At a tie where the derivatives exist the speed is zero. There are
+only finitely many atoms to consider. Put $a=(a_i(t))_{i\in I}$.
+On $\{\dot Z_i<0\}$ we have $Z_i=a_i$, so $P(Z)/Z_i\ge P(a)/a_i$.
+On $\{\dot Z_i>0\}$ we have $Z_i=t a_i$, so
+\[
+              P(Z)/Z_i\le t^{\sum_{j\in I} w_j-1} P(a)/a_i
+                                   \le P(a)/a_i .
+\]
+Using the signs of $\dot Z_i$ and $D_i$ gives
+\[
+ \frac{d}{dt}\E H(Z)
+ \le \sum_{i\in I}w_i\frac{P(a)}{a_i}\,\E[\dot Z_i D_i(Z)]\le0 .
+\]
+The last inequality is association with opposite monotonicities,
+since $D_i(Z)$ is nonincreasing in $X$. At $t=1$ the vector is
+$\E X$. When $1/t$ is below every possible input value, clipping
+can only decrease the coordinates and hence, by mean preservation,
+$Z=X$ almost surely. Throughout this finite interval,
+$a_i\ge\E X_i/t$ ensures that $H(Z)$ is Lipschitz. Integration
+proves \eqref{clip}, completing the block argument.
+
+Finally let all readers of one block copy a single event on it
+of probability $p\in(0,1)$. Their intersection forces
+$p\le p^{\sum_i w_i}$, with the sum over those readers. Thus the
+weight bound is necessary for a universal comparison, and $k$ copies
+force a common exponent to be at most $1/k$.
+\end{proof}
+
+\subsection{Cells with few unmatched vertices}
+
+Use the cells $C_z$ and squares $B_z$ of Section~\ref{sec:chain}
+at scale $n$, with $8\mid n$ and $p=\pc+\epsilon/G(n)$.
+Call an unmatched vertex a \emph{vacancy}. For fixed $D$, call $z$ \emph{light} if at most $\delta n^2$
+vertices of $W_z=nz+[-2n,3n]^2$ are unmatched, and \emph{heavy}
+otherwise. For an absolute $a>0$ and any $0<\eta<1$, we can choose
+$\epsilon,\delta>0$ and $n_0$ so that for all such $n\ge n_0$,
+\begin{equation}\label{transmit}
+ \PP(C_z\text{ transmits}\mid D)\le
+ \begin{cases}
+  \eta & \text{if light},\\
+  1-a & \text{always}.
+ \end{cases}
+\end{equation}
+Indeed, for each of the four strips $R$ use exactly the rectangles
+$Q,Q'$ and crossings $g,F$ of Section~\ref{sec:interior}. The extension
+by $n/4$ at either end leaves $Q'$ inside $W_z$. Even before deletion
+a short crossing implies $F=1$, so by \eqref{I} each strip fails
+with probability at least $b_0-C\epsilon\ge b_0/2$. The four failures
+are decreasing in the ordinary bonds. Harris's inequality gives
+$a=(b_0/2)^4$.
+
+For a light cell first bound survival in $R$ by survival of $F$
+after the same deletion throughout $Q'$. Keep the final mixed
+parameters of $F$, including the critical parts of $Q$ outside $R$.
+Let $E_*$ consist of edges in $Q'$ at distance at least four from
+$\partial Q'$ with at least one matched endpoint. Map each to the
+edge of $D$ incident to one such endpoint. Both edges lie in the
+three-by-three vertex square about that endpoint, clear of the
+boundary, and the multiplicity is at most seven. Lemma~\ref{lem:move}
+and \eqref{interpolate} with $M=7$ and patch size three therefore
+bound the probability above by that for $F$ with \emph{only}
+independent erasures of rate $\gamma=1/(56K_3)$ on $E_*$. In this comparison the original
+matched edges have been restored. The erasure coins are fresh, and the
+map may depend on $D$. No joint comparison of overlapping crossings
+is required here.
+
+Apply \eqref{fixed} to this new erasure pattern and average over it.
+The bound for one strip becomes
+\[
+ \frac{2}{b_0^2}\left[
+ C\epsilon+\sum_{S\ne\varnothing}\widehat g_{\pc}(S)^2
+                    (1-\gamma)^{|S\cap E_*|}\right].
+\]
+By \eqref{GPS} (Garban, Pete and Schramm \cite[Theorem 7.4 and
+its proof]{GPS}), except on an event of probability at most $\rho$,
+a nonempty critical sign sample $\Sp$ lies in the interior set $I$ and has size at least
+$a_1G(n)$, with $I$ and $a_1$ chosen for this error. For large $n$
+every edge of $I$ is deep enough in $Q'$. At most $4\delta n^2$
+can be missing from $E_*$, so by the first estimate in \eqref{pair}
+\[
+ \E_{\rm sp}|\Sp\cap(I\setminus E_*)|\le C_\rho\delta G(n).
+\]
+Markov's inequality and the factor four between sign and indicator
+weights bound the sum by
+\[
+ \tfrac14\left[\rho+2C_\rho\delta/a_1+
+                   \exp\{-\gamma a_1G(n)/2\}\right].
+\]
+Choose $\rho$ small, then $\delta,\epsilon$ small, then $n_0$
+large using \eqref{G}. Each strip costs at most $\eta/4$, proving
+\eqref{transmit}.
+
+\subsection{Disjoint cuts after exposing light sites}
+
+Fix $D$. Group ordinary bonds by the cell of their left or lower
+endpoint. Transmission at $z$ is increasing in these independent
+blocks. Stop at first contact with $\partial B_z$. Every used bond
+has a strictly interior endpoint, so its left or lower endpoint belongs
+to $nz+[-n,2n)^2$. Thus we need only blocks with indices in
+$z+\{-1,0,1\}^2$. Each block has at most nine readers.
+By Lemma~\ref{lem:decouple}, with $\tau=1/9$, in any finite window
+the transmissions are dominated by independent sites
+with opening probabilities
+\[
+ q=\eta^\tau\quad\text{on light cells},\qquad
+ 1-\alpha=(1-a)^\tau\quad\text{on heavy cells}.
+\]
+Fix $\eta$ so small that $4\sqrt q<1/2$, fixing also the constants
+in \eqref{transmit}.
+
+Test a short crossing of $[0,mn]\times[0,3mn]$ for $m\ge12$,
+or its transpose or a translate by $n\Z^2$. The visited cells
+give a nearest-neighbour walk spanning the index rectangle
+$\{0,\ldots,m\}\times\{0,\ldots,3m\}$ between its extreme columns,
+including the terminal column by the half-open convention.
+Every visited cell transmits since the path has diameter greater
+than $3n$. Spanning is increasing, so we may use the dominating law conditional on $D$.
+
+Each vertex is unmatched with probability $u$ by disjointness of
+the four incident deletion events. Thus $\PP(z\text{ heavy})\le
+36u/\delta$ by Markov's inequality. Given $\xi>0$, a second application
+bounds the heavy count in this rectangle by $H_\xi u m^2$ except
+with probability at most $\xi$, since there are at most $8m^2$
+sites. We may take $H_\xi=288/(\delta\xi)$, and for $u=0$ there
+are no heavy sites almost surely. This error is paid once per rectangle.
+Fix a matching meeting the count bound.
+
+In the product law expose only the light sites, temporarily opening
+every heavy site. Except with probability at most
+$C m^2(4\sqrt q)^m$, every simple open spanning path uses at least
+$m/3$ heavy sites. Indeed a violating path of $j\ge m+1$ vertices
+needs at least $j/2$ distinct open light sites. Sum $8m^2 4^j q^{j/2}$
+over $j$. If there is no spanning path we are done.
+
+Otherwise, outside this error, label each reachable open site by
+the minimum number of heavy sites on an open path from the left
+column to it, counting both ends. Every reachable site on the right
+has label at least $m/3$ by loop erasure. For $1\le i\le\lfloor m/3\rfloor$
+the heavy sites of label $i$ cut every spanning path. Starting with
+label zero before entry, the label can rise by at most the weight
+of the entering site, one for heavy and zero for light, since we can
+append the step to a minimizing path. Thus the
+first attainment of each level uses a heavy site, even though labels
+can fall along the path. Figure~\ref{fig:cuts} illustrates this construction.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.02cm,y=.73cm,font=\footnotesize]
+\draw[ink!27,ystep=1,xstep=1] (0,0) grid (10,4);
+\foreach \x in {0,...,10}\foreach \y in {0,...,4}
+  \draw[fill=white,draw=ink] (\x,\y) circle [radius=2.1pt];
+\foreach \x/\y in {3/1,7/3,6/0,1/3,8/1}{
+  \fill[white] (\x,\y) circle [radius=5pt];
+  \draw[ink!70,line width=.9pt] (\x-.075,\y-.105)--(\x+.075,\y+.105)
+                              (\x-.075,\y+.105)--(\x+.075,\y-.105);
+}
+\foreach \x/\y/\a in {2/0/1,2/1/1,1/2/1,2/4/1,
+                       5/0/2,4/1/2,4/2/2,5/3/2,5/4/2,
+                       8/0/3,9/2/3,8/3/3,8/4/3}
+  \node[fill=sea,text=white,circle,inner sep=0pt,minimum size=13pt]
+      at (\x,\y) {\bfseries\a};
+\draw[ink,-Stealth] (-1,2)--(-.26,2);
+\draw[ink,-Stealth] (10.26,2)--(11,2);
+\end{tikzpicture}
+\caption{Disjoint cuts in the site comparison after revealing light
+sites. Hollow circles are open light sites and crosses are closed light
+sites. Numbered disks are heavy sites, temporarily open, labelled by
+minimum heavy cost from the left. Each number class separates the sides.
+The heavy coins have yet to be sampled.}\label{fig:cuts}
+\end{figure}
+
+The cuts are disjoint. At least $m/8$ have size at most $8H_\xi um$
+since their total size is at most $H_\xi um^2$ and
+$\lfloor m/3\rfloor\ge m/4$. They are fixed
+before the heavy coins are tossed. If the size bound is below one,
+spanning was already impossible. Each such cut closes entirely
+with probability at least $\alpha^{8H_\xi um}$, independently over
+cuts. Averaging, the original crossing probability is at most
+\begin{equation*}\tag{C}\label{vac:cut}
+ \xi+C m^2(4\sqrt q)^m+
+           \exp\{-(m/8)\alpha^{8H_\xi um}\}.
+\end{equation*}
+
+\subsection{Choosing the two lengths}
+
+Take $\xi=\theta/3$ with $\theta=8^{-25}/4$ as in
+Lemma~\ref{lem:chain}. Set $A=8H_\xi\log(1/\alpha)$ and choose
+$0<c_1\le1$ with $Ac_1\le1/2$. For $m\le c_1/v$ (no upper
+restriction if $u=0$), we have
+\[
+ e^{-Aum}\ge
+ \begin{cases}
+ e^{-A} & um\le1,\\
+ e^{-1/2}\sqrt u\ge e^{-1/2}/\sqrt m & um>1 .
+ \end{cases}
+\]
+Hence \eqref{vac:cut} is at most $\theta$ for every such $m\ge m_0$
+with $m_0\ge12$ an absolute integer. Fix $u_0$ small enough that
+$c_1/v\ge2m_0$ for $0<u\le u_0$. Take
+\[
+ m=\max\{m_0,\min\{r,\lfloor c_1/v\rfloor\}\},\qquad
+ n=8\left\lceil \max\{n_0,r/m\}/8\right\rceil ,
+\]
+taking $m=\max\{m_0,r\}$ at zero. Then $h\le n\lesssim h$.
+Indeed $m\le c_1/v$ when $u>0$, and either $m\ge r$ or
+$m=\lfloor c_1/v\rfloor\ge c_1/(2v)$, so $r/m\le2rv/c_1$ in the
+latter case. Also $r\le mn\lesssim r$
+since $mn\le r+(n_0+8)m$ and $m\le m_0r$.
+
+Use \eqref{T} at scale $l=mn$. The original boundary strips of
+distinct cells in one residue class lie at distances at least
+$2l>r$. Their crossings are jointly independent by finite dependence
+and independence of the ordinary bonds. The auxiliary windows
+$W_z$ do not enter these events. This gives annealed decay
+$8\cdot2^{-N/l}$ at $\pc+\epsilon/G(n)$ and below. By \eqref{G}
+this covers $\pc+c\,d/G(h)$ for an absolute $c>0$. Letting $N$
+grow, taking the countable union over vertices and conditioning
+on $D$ proves
+\begin{equation*}\tag{$\mathrm{L}^*$}\label{vac:lower}
+                  \pc(D)-\tfrac12\ge c\,d/G(h)
+                   \qquad\text{almost surely}.
+\end{equation*}
+
+All constants are now absolute. In particular for $u\le u_0$ the
+annealed decay length here is $O(r)$, including at $u=0$. For
+$u\ge u_0$ the estimate from \eqref{first} is $O(r d^{-1/\beta})$.
+Together with the upper bounds in Section~\ref{sec:upper}, this proves
+Theorem~\ref{th:upper}. \hfill$\square$
+
+\section{How many vertices must remain unmatched?}\label{sec:feasible}
+
+Theorem~\ref{th:upper} estimates the cost of a matching at a given
+density. We now determine, to within absolute factors, how close that
+density can come to $1/4$. The argument in this section concerns the
+matching alone. Throughout we assume stationarity.
+
+A perfect matching of the square grid is a domino tiling. Chandgotia
+and Thorat \cite[p.~4, item~(1), and \S8.2]{CT} already proved the
+qualitative obstruction. For tilings by horizontal and vertical bars,
+including dominoes, their Theorem~8.6 rules out a strongly irreducible
+subshift. Their Corollary~8.7 excludes a shift-invariant finitely
+dependent process, hence a stationary finitely dependent perfect
+matching in the plane. We strengthen this last conclusion quantitatively.
+We give a uniform lower bound on the probability of unequal numbers of
+black and white vacancies in each suitable rectangle and determine
+the order of the minimum vacancy density.
+
+Let $V(x,y)$ indicate that $(x,y)$ is vacant, that is, unmatched,
+and put $u=\E V(0,0)$. Allow the two edge orientations to have
+different marginals. Write $u_*(r)$ for the infimum of $u$ over all
+stationary $r$-dependent matchings and $u_\square(r)$ for the infimum
+when we also require square symmetry. Use the same sup distance on
+endpoints as in Section~\ref{sec:main}.
+
+\begin{main}[Minimum vacancy]\label{th:feasible}
+For each integer $r\ge1$ both infima are attained and
+\begin{equation}\label{order:vac}
+ \frac{1}{45(r+4)^2}\le u_*(r)\le u_\square(r)\le\frac{C}{r^2}
+\end{equation}
+for an absolute $C$. A bounded-radius rule on iid vertex labels
+suffices for the upper estimate. The class in Theorem~\ref{th:upper}
+is nonempty precisely for the positive densities
+\[
+             d\le d_{\max}(r):=\frac{1-u_\square(r)}4 .
+\]
+\end{main}
+
+The minima exist by compactness. Indeed, laws on the compact countable
+product of edge bits are weakly compact. The matching condition,
+translation invariance, the optional square symmetries and independence
+of each pair of separated finite restrictions are closed conditions on
+cylinder probabilities. These restrictions suffice for independence
+by approximation. The empty matching is admissible and vacancy
+probability is continuous. In the symmetric class all edges have
+marginal $(1-u)/4$. Retaining each edge of a matching independently
+with any fixed probability preserves the required symmetries and
+dependence range. This proves the assertion about the interval.
+We prove \eqref{order:vac} next.
+
+\subsection{Imbalance and a strip of dependent variables}
+
+Colour the vertices by the parity of $x+y$. For a finite set $P$ put
+\[
+             \Delta(P)=\sum_{(x,y)\in P}(-1)^{x+y}V(x,y).
+\]
+\begin{proposition}[Odd rectangles]\label{prop:imbalance}
+For a stationary $r$-dependent matching, $r\ge0$, let $k,m$ be
+positive odd integers with $k-1>r$ and $m-2>r$. For every fixed
+translate $P$ of $\{1,\ldots,k\}\times\{1,\ldots,m\}$,
+\[
+                  \PP\big(\Delta(P)\ne0\big)\ge 1/45 .
+\]
+In particular, for the least odd integer $\ell>r+2$ one has
+$u\ge 1/(45\ell^2)\ge 1/(45(r+4)^2)$.
+\end{proposition}
+
+Indeed, a nonzero imbalance requires at least one vacancy and the
+expected number in the rectangle is $kmu$. For the density bound
+take $k=m=\ell$. The constant $1/45$ is not asserted optimal.
+
+We will read the imbalance from the boundary. The two long sides
+of a strip give independent copies of one process, although the
+short sides can couple their endpoints. We encode the short sides
+by $L_j$ in the following lemma. One-dependence on the line means
+independence between index sets at distance greater than one.
+For related work on finitely dependent increments see
+Ganz \cite[\S11, Lemma~11.2]{ganz}. Here the comparison uses the
+joint law of both long sides and their connectors.
+
+\begin{lemma}[Approximate gradient obstruction]\label{strip}
+Let $(B_j,T_j,L_j,Q_j)_{j\in\Z}$ be a stationary one-dependent sequence
+of bounded real tuples such that almost surely
+\[
+ B_j\in\Z+\tfrac12,\qquad
+ Q_j=B_j+T_j+L_{j+1}-L_j\in\Z .
+\]
+If the two processes $B$ and $T$ are independent copies, then
+$\PP(Q_0\ne0)\ge1/45$.
+\end{lemma}
+
+The hypothesis includes $Q_j$ in the one-dependent sequence. No uniform
+bound on the size of the entries is required across applications.
+
+\subsection{The sign of a square root}
+
+\begin{proof}[Proof of Lemma~\ref{strip}]
+Suppose $p=\PP(Q_0\ne0)<1/45$. For real $t$ set
+\[
+ a_n=\E\exp\left(\ii t\sum_{j=0}^{n-1}B_j\right),\qquad
+ W_j=e^{\ii t Q_j},\qquad Z_j=W_j-1.
+\]
+For $s=0,1$ take $F_j=e^{\ii t L_j}W_j$ and
+$G_j=e^{-\ii t L_j+\ii t s B_j}$. Telescoping the $L$ terms and using
+independence of the two processes gives, for $n\ge1$,
+\begin{equation}\label{identity}
+ c_{s,n}=\E[F_0W_1\cdots W_{n-1}G_n]=a_{n+s}a_n,\qquad
+ c_{1,n}^2=c_{0,n}c_{0,n+1}.
+\end{equation}
+The extra $B_n$ in $G_n$ extends just one side of the strip.
+
+\smallskip\noindent\emph{Runs.}
+We give the generating function argument with both endpoints present.
+For related binary run formulae see \cite{py}. Write
+\[
+\begin{aligned}
+ b_j&=\E[Z_1\cdots Z_j], & f_j&=\E[F_0 Z_1\cdots Z_j],\\
+ g_j&=\E[Z_{-j}\cdots Z_{-1}G_0],&
+ h_{j+1}&=\E[F_0Z_1\cdots Z_jG_{j+1}]
+ \qquad(j\ge0).
+\end{aligned}
+\]
+Denote ordinary generating functions by $b,f,g,h,c_s$ in variable $z$,
+with $b_0=1$ and $h,c_s$ starting at degree one. Then
+\begin{equation}\label{gf}
+ c_s(z)=h(z)+\frac{z^2 f(z)g(z)}{1-zb(z)} .
+\end{equation}
+Indeed, expand each internal $W$ as $1+Z$. Selecting every $Z$ gives $h$.
+Otherwise, the indices where we take $1$ separate mutually independent
+runs, including the two runs with their endpoints attached. With just one
+such separator the endpoint runs of lengths $j,k$ give $n=j+k+2$.
+Each further separator contributes $zb(z)$, counting also the intervening
+run, possibly empty. With $d\ge1$ separators the contribution is
+$z^{d+1}fgb^{d-1}$. This proves \eqref{gf} as a power series at zero.
+
+\smallskip\noindent\emph{One possible pole.}
+For $j=0$ the four coefficients have modulus at most one. For $j>0$, each of $b_j,f_j,g_j,h_{j+1}$ has modulus at most
+$2^j p^{\lceil j/2\rceil}$, by bounding the product by $2^j$ and requiring nonzero $Q$ at
+alternate sites. These sites are jointly independent by one-dependence.
+Thus these four series converge beyond $R=3/2$. They are jointly analytic
+in $z,t$ near the closed disk for each real $t$. Indeed, boundedness lets
+us replace $2$ by $2+\varepsilon$ for nearby complex $t$, with uniformly
+bounded endpoint factors, and $Z_j$ still vanishes on $\{Q_j=0\}$.
+For real $t$ and $|z|\le R$,
+\[
+ |z(b(z)-1)|\le R\,\frac{2pR+4pR^2}{1-4pR^2}
+               =\frac{18p}{1-9p}<\frac12=R-1.
+\]
+By Rouch\'e's theorem applied against $1-z$, the denominator $1-zb(z)$
+has just one zero $q=q(t)$ in the disk, simple and satisfying $|1-q|<1/2$.
+It varies real-analytically with $t$ by the implicit function theorem and
+uniqueness. Put $\lambda=1/q$, so $\Re\lambda>0$. With $D(z)=1-zb(z)$,
+\[
+ C_s=-\frac{q f(q)g(q)}{D'(q)},\qquad
+ c_{s,n}=C_s\lambda^n+O_t(R^{-n}).
+\]
+Indeed $C_s$ is real-analytic in $t$ and subtracting $C_s/(1-z/q)$
+from the meromorphic continuation in \eqref{gf} cancels the
+residue, even allowing $C_s=0$.
+Cauchy's estimate on $|z|=R$ gives the error term.
+
+\smallskip\noindent\emph{Continuation.}
+Divide the square identity in \eqref{identity} by $\lambda^{2n}$ and
+let $n\to\infty$. Since $|q|<R$, we have $C_1^2=\lambda C_0^2$.
+At $t=0$ we have $\lambda=C_0=C_1=1$. Hence
+$C_1=\sqrt{\lambda}\,C_0$ near zero with the principal square root, which
+is analytic throughout the right half-plane. The real-analytic identity
+extends along the real axis, even through zeros of $C_0$. At $t=2\pi$
+we again have $W_j=1$ and $\lambda=1$, but $a_n=(-1)^n$ gives
+$C_0=1$ and $C_1=-1$, a contradiction.
+\end{proof}
+
+\subsection{Two staircases and a rectangle}
+
+\begin{proof}[Proof of Proposition~\ref{prop:imbalance}]
+Use the dual grid with origin $(1/2,1/2)$ and the usual signed dimer
+height increments, scaled as follows (compare \cite{kenyon}).
+A directed dual step crossing a primal edge $e$ has weight
+\[
+ (-1)^{x+y}\left(\tfrac14-\mathbf1_{\{e\text{ is matched}\}}\right),
+\]
+where $(x,y)$ is the endpoint of $e$ on the left. Reversing a step
+negates its weight. The counterclockwise sum around a primal vertex
+$(x,y)$ equals $(-1)^{x+y}V(x,y)$ because the four steps have the same
+left endpoint. Interior steps cancel when squares are added. Translating
+a path and the matching together multiplies the sum by the parity sign
+of the translation.
+
+From dual offset $(jk,j)$ use the east and north words
+\[
+ A=\st E^k\st N,\qquad H=\st N^m .
+\]
+Let $B_j,L_j$ be the respective path sums. Let $T_j$ be the \emph{negative}
+of the sum on $A$ translated up by $m$. The cell shift $(k,1)$ has even
+coordinate sum, so the sequence is stationary. The $k$ east steps have
+alternating constant terms beginning at $+1/4$. The north step adds
+$+1/4$, giving $B_j\in\Z+1/2$. Since $m$ is odd, the negative sign makes
+the top process have the same law as the bottom process.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.70cm,y=0.70cm,>=Stealth,font=\small]
+ \fill[ink!6] (0,0) rectangle (5,5);
+ \foreach \x in {1,...,5} {
+  \foreach \y in {1,...,5} {
+   \pgfmathtruncatemacro{\shadeflag}{mod(\x+\y,2)}
+   \ifnum\shadeflag=0
+    \fill[ink] (\x-.5,\y-.5) circle (2pt);
+   \else
+    \draw[ink,fill=white] (\x-.5,\y-.5) circle (2pt);
+   \fi
+  }
+ }
+ \draw[rust,very thick,->] (0,0)--(0,5) node[midway,left] {$L_0$};
+ \draw[rust,very thick,->] (5,1)--(5,6) node[midway,right] {$L_1$};
+ \draw[ink,very thick,->] (0,0)--(5,0) node[midway,below] {$B_0$}--(5,1);
+ \draw[ink,very thick] (0,5)--(5,5) node[midway,above] {$-T_0$};
+ \draw[ink,very thick,->] (5.14,5)--(5.14,6);
+ \draw[ink,thin,dashed] (5,5)--(5.14,5);
+ \draw[ink,thin,dashed] (5,6)--(5.14,6);
+\end{tikzpicture}
+\caption{The routes $AH$ and $HA$ when $k=m=5$. Both start at
+the lower left and end with the same north step, drawn slightly
+apart. Cancelling it leaves the boundary of the shaded rectangle.
+Filled and hollow dots mark the two parity classes of primal sites.}
+\label{fig:staircase}
+\end{figure}
+
+The sum $Q_j=B_j+T_j+L_{j+1}-L_j$ is the difference of the sums along
+$AH$ and $HA$. Their common last north step cancels, leaving the
+counterclockwise boundary of a $k$ by $m$ rectangle
+(Figure~\ref{fig:staircase}). Thus $Q_j$ is
+integer valued, and at $j=0$ it is exactly the signed sum in
+Proposition~\ref{prop:imbalance} for the displayed unshifted rectangle.
+
+We check both independence hypotheses using primal endpoints.
+All edges used by the tuple at $j$, including the connector for $L_{j+1}$,
+have endpoints with $x\in[jk,jk+k+1]$. For indices at least two apart
+the gap is at least $k-1>r$. This proves one-dependence of the full tuples.
+
+For $B_j$ the endpoints lie in
+\[
+ [jk+1,jk+k+1]\times[j,j+1].
+\]
+For $T_i$ use the same box at $i$, shifted up by $m$. If $|i-j|\ge2$
+the horizontal gap is at least $k$. Otherwise the vertical gap is at least
+$m-2>r$. Applying $r$-dependence to arbitrary finite unions of the
+respective supports proves independence of the two processes by
+cylinder approximation. We use only boundary edges to determine $Q_j$.
+Lemma~\ref{strip} now gives the asserted probability. Translation changes
+at most the overall sign in law, and the density conclusion follows as
+above.
+\end{proof}
+
+\paragraph{Longer dependence on the line.}
+In Lemma~\ref{strip}, if the tuple sequence is instead $a$-dependent,
+choose any positive odd integer $b$ with $b+1>a$. Sum each of $B,T,Q$
+over successive blocks $[jb,(j+1)b-1]$, retaining $L_{jb}$ at the
+start of each block. The sums of $B$ remain half-integral modulo one,
+the connectors telescope and nonadjacent blocks are independent as
+families. The lemma gives probability at least $1/45$ that a block sum
+of $Q$ is nonzero, hence $\PP(Q_0\ne0)\ge1/(45b)$.
+
+\subsection{A diagonal test for Manhattan distance}\label{tilted}
+
+\begin{proposition}\label{manhattan}
+Let the matching be stationary and $r$-dependent with endpoint distance
+$\ell^1$. For odd positive $k,m$ with $2k-1>r$ and $m-1>r$, put
+\[
+ D'=\{(x,y)\in\Z^2:1\le x+y\le2k,\ 1\le x-y\le m\}.
+\]
+For each fixed translate $P$ of $D'$,
+$\PP(\Delta(P)\ne0)\ge1/45$. Consequently $u\ge1/(45km)$.
+\end{proposition}
+
+\begin{proof}
+Use the same conventions with starting offsets $(jk,jk)$ and words
+\[
+ A=(\st E\st N)^k,\qquad H=(\st S\st E)^{(m-1)/2}\st S,
+\]
+where $\st S$ is south. The second copy of $A$ is translated by the displacement
+of $H$, whose coordinate sum is $-1$. Each east--north pair has the same
+left vertex for both steps, so again $B_j\in\Z+1/2$. The longitudinal
+shift is even as before. On primal endpoints of the lower side $x-y$ is
+$0$ or $1$, and on its translate $m$ or $m+1$. The endpoints of all
+four sides at $j$ have
+$2kj\le x+y\le 2kj+2k+1$. Indeed the first connector uses sums
+$2kj,2kj+1$, the opposite connector adds $2k$, and the forward sides
+advance by two per pair with starting levels differing by one.
+Both coordinates $x\pm y$ are $1$-Lipschitz in the Manhattan metric.
+These gaps give independence of the sides and one-dependence of the tuples.
+
+For the circulation at $j=0$, move the letters of $H$ left across $A$
+in their original order, turning $AH$ into $HA$. Exchanging parallel
+steps costs zero, including opposite steps by cancellation. Each letter
+of $H$ crosses each east--north pair with one perpendicular interchange.
+Number letters $l=0,\ldots,m-1$ and pairs $a=0,\ldots,k-1$ from the left.
+If $l=2b$, the preceding connector displacement is $(b,-b)$, and
+$\st E\st S$ becomes $\st S\st E$ around $(a+b+1,a-b)$.
+If $l=2b+1$, the displacement is $(b,-b-1)$, and
+$\st N\st E$ becomes $\st E\st N$ around $(a+b+2,a-b)$.
+Both differences are clockwise. The centres have $x-y=l+1$ and
+$x+y=2a+1$ or $2a+2$ according to parity. They exhaust the $km$ sites
+of $D'$ once. Thus $Q_0$ equals the negative signed vacancy sum there.
+Apply Lemma~\ref{strip} and bound the event probability by $kmu$.
+\end{proof}
+
+\subsection{Local matchings and the odd torus}\label{sec:localmatch}
+
+Use closed sup balls $B_R(x)$ and integer radii $R\ge0$. In a block
+matching the same rule at every $x$ reads iid vertex labels in $B_R(x)$
+and returns a neighbour displacement or a vacancy. Partner choices must
+be reciprocal almost surely.
+
+\begin{proposition}\label{prop:localmatch}
+For each integer $L\ge1$ there is a square-symmetric block matching on
+$\mathbb Z^2$ of radius at most $3L$ with $u\le C/L^2$ for an absolute
+$C$. Its edge field is $6L$-dependent. Every block matching of radius
+$R$ satisfies $u\ge(2R+3)^{-2}$.
+\end{proposition}
+
+\begin{proof}
+Give each vertex an independent uniform priority in $[0,1]$ and an
+independent uniform ordered frame of signed coordinate axes.
+Assign $x$ to the vertex $v$ of least priority in $B_L(x)$.
+Break ties lexicographically (a null event). The sites assigned to $v$ form $B_L(v)$
+minus the squares $B_L(w)$ of earlier vertices $w\in B_{2L}(v)$.
+
+Extend the sides of each such square across $B_L(v)$ along lines
+halfway between sites. The resulting rectangles are wholly assigned
+to $v$ or wholly lost. In the frame of $v$, visit each assigned rectangle
+row by row from bottom to top, starting left to right and reversing
+direction on each new row. Successive rows join at adjacent sites.
+Pair consecutive sites on this path, leaving at most one vacancy.
+
+The labels in $B_{3L}(x)$ determine the owner and its whole subdivision,
+so edge sets at endpoint distance greater than $6L$ read disjoint labels.
+The rule commutes with translations. Rotations and reflections of the
+grid carry the frames and paths along, preserving the label law.
+Thus every edge has marginal $(1-u)/4$. To attain any smaller marginal,
+retain each matched edge with a fixed probability using a fresh iid
+uniform mark at its earlier endpoint. These marks are conditionally
+independent given the construction and require no increase in radius.
+
+Let $N$ count the earlier vertices in $B_{2L}(0)$ and $A$ denote the
+event that $0$ owns some site. Each earlier square gives at most two
+cuts per axis, so $0$ owns at most $(2N+1)^2\mathbf1_A$ rectangles.
+Cover $B_L(0)$ by four squares of $L+1$ sites per side with common
+corner $0$. Each has diameter $L$, so if it contains a site assigned
+to $0$, none of the $s=(L+1)^2-1$ sites besides $0$ in it can be earlier.
+Given priority $t$ at $0$, the event of no earlier site in a fixed
+square has probability $(1-t)^s$. On this event $N$ equals the earlier
+count in the remaining $n=(4L+1)^2-(L+1)^2$ sites of $B_{2L}(0)$.
+That count is independent of the event and has law $\operatorname{Bin}(n,t)$.
+Summing over the four squares gives
+\[
+ \mathbb E[(2N+1)^2\mathbf1_A\mid t]
+ \le 4(1-t)^s\bigl(1+8nt+4n(n-1)t^2\bigr)
+ \le C e^{-L^2t}(1+L^2t)^2 .
+\]
+Integration gives $O(L^{-2})$. Write $o(x)$ for the owner of $x$.
+By translation invariance, the expected number of vacancies assigned
+to the origin is
+\[
+  \sum_x\PP(V(x)=1,\ o(x)=0)
+   =\sum_x\PP(V(0)=1,\ o(0)=-x)=u ,
+\]
+where $V(x)$ denotes vacancy at the site $x$. This gives the claimed
+upper bound since each owned rectangle leaves at most one vacancy.
+
+For the converse we use the odd-torus obstruction, as in
+Greb\'ik and Rozho\v{n} \cite{GR} for perfect matchings.
+Apply the rule to iid labels on the square torus of
+side $2R+3$. For any adjacent pair the union of the two lifted windows
+has at most $2R+2$ sites along either axis, so projection is injective
+there. The joint decisions have their planar law. Thus all partner
+choices are reciprocal almost surely, and each site is vacant with
+probability $u$. Odd order forces $(2R+3)^2u\ge1$.
+\end{proof}
+
+The odd-torus argument requires a local rule. For radius budget
+$R\ge3$ take $L=\lfloor R/3\rfloor$, giving the matching order
+$R^{-2}$ within this class. For sup range $r\ge6$ take
+$L=\lfloor r/6\rfloor$. For $1\le r<6$ the empty matching suffices
+after enlarging the absolute constant. Together with
+Proposition~\ref{prop:imbalance} this proves Theorem~\ref{th:feasible}.
+In the Manhattan metric radius $6L$ and range $12L$ suffice for the
+construction. Proposition~\ref{manhattan} gives the corresponding
+lower order by taking the smallest admissible odd $k,m$.
+
+\paragraph{Consequences for the threshold.}
+In particular the gap $1/4-d_{\max}(r)$ is of order $r^{-2}$.
+Its exact value for a given range remains open. For all sufficiently
+large $r$ and an absolute $C_0$, every vacancy density in
+\[
+                          C_0/r^2\le u\le 1/r
+\]
+is attainable by a stationary square-symmetric $r$-dependent matching.
+Throughout this interval $h=1$ and $d=(1-u)/4$ is bounded below.
+Theorem~\ref{th:upper} therefore forces an absolute positive shift
+throughout an entire feasible interval, even as the range tends to
+infinity. The same holds at the maximum feasible density. The
+stationarity assumption here concerns feasibility. The shift lower
+bound in Theorem~\ref{th:upper} itself still applies without it.
+
+\section*{Sources, authorship and scope}
+\markboth{Sources, authorship and scope}{}
+\addcontentsline{toc}{section}{Sources, authorship and scope}
+
+The problem and the requirement that deletion be independent of the
+starting process are due to user507474 \cite{MO}. We have paraphrased
+the question. The formal statement by deepqntm \cite{statement} and
+the prior AI disproof submitted by shubhamphal \cite{prior} have
+distinct roles in the history of the ergodic problem. None of the
+proofs here depends on the correctness of that external code.
+
+This is independent AI research by OpenAI Codex under Sinity's direction.
+The work of the AI includes original mathematical arguments, drafting,
+integration and checking of proofs. The proof of
+Lemma~\ref{lem:decouple} is included in full. We do not make a claim of
+priority for the general comparison.
+
+Theorems~\ref{th:lower}--\ref{th:feasible} are written mathematical results.
+The imported planar estimates are specified in Section~\ref{sec:inputs}
+and the critical spectral input in Section~\ref{sec:lower}. The product
+and anisotropic comparisons in Section~\ref{sec:local} are separate
+consequences of the cited results.
+
+The accompanying Lean~4.37.1 supplement verifies finite Bernoulli
+versions of \eqref{project} and both inequalities in \eqref{S} under
+\eqref{V}, and the deterministic identities and bounds
+\eqref{tel1}--\eqref{tel2} on a given merger tree, with the exponential
+addition law, $1+t\le\exp(t)$ and $\exp(\log t)=t$ for $t>0$ supplied
+for the logarithmic estimate.
+The scope is limited to these components. The percolation and
+matching theorems, including the vacancy bounds, have written proofs.
+
+\begin{thebibliography}{99}
+\markboth{References}{}
+\addcontentsline{toc}{section}{References}
+\setlength{\itemsep}{4pt}
+
+\bibitem{vdBN}
+J.~van den Berg and P.~Nolin,
+\emph{Near-critical percolation with heavy-tailed impurities,
+forest fires and frozen percolation}, \arxiv{1810.08181}.
+
+\bibitem{CT}
+Nishant Chandgotia and Aditya Thorat,
+\emph{Finitely dependent processes on subshifts}, \arxiv{2605.02226},
+p.~4, item~(1), and \S8.2, Theorem~8.6 and Corollary~8.7.
+
+\bibitem{DHS}
+M.~Damron, J.~Hanson and P.~Sosoe,
+\emph{Arm events in two-dimensional invasion percolation},
+\arxiv{1609.06626}, especially \S2.
+
+\bibitem{DLW}
+M.~Damron, W.-K.~Lam and X.~Wang,
+\emph{Asymptotics for 2D critical first passage percolation},
+\arxiv{1505.07544}, \S2.2.
+
+\bibitem{statement}
+deepqntm, formal statement for
+\href{https://lefttosolve.com/p/mo-334203}{Left to Solve, MO 334203},
+\href{https://github.com/lefttosolve2/open-math-agents/pull/179809}{pull request 179809},
+merged 4 December 2026.
+
+\bibitem{FW}
+X.~Fang and T.~Wang,
+\emph{A note on a result of Chen Li: the thinning problem via the
+kernel method}, \arxiv{2609.18458}, Theorem 1.2.
+
+\bibitem{Finner}
+H.~Finner,
+\emph{A generalization of H\"older's inequality and some probability
+inequalities}, Ann. Probab. \textbf{20} (1992), 1893--1901.
+
+\bibitem{ganz}
+D.~Ganz, \href{https://hexagonmath.org/pdf/2612.08166v1}
+{\emph{Finitely dependent nets in every dimension}}, version~1,
+\S11, Lemma~11.2.
+
+\bibitem{GPS}
+C.~Garban, G.~Pete and O.~Schramm,
+\emph{The Fourier spectrum of critical percolation},
+Acta Math. \textbf{205} (2010), 19--104. \arxiv{0803.3750}.
+
+\bibitem{GR}
+J.~Greb\'ik and V.~Rozho\v{n},
+\emph{Local problems on grids from the perspective of distributed
+algorithms, finitary factors, and descriptive combinatorics}.
+
+\bibitem{Grimmett}
+G.~Grimmett, \emph{Percolation}, second edition, Grundlehren der
+mathematischen Wissenschaften \textbf{321}, Springer, 1999.
+See the chapters on subcritical decay and two dimensions.
+
+\bibitem{GM}
+G.~Grimmett and I.~Manolescu,
+\emph{Inhomogeneous bond percolation on square, triangular and
+hexagonal lattices}, Ann. Probab. \textbf{41} (2013), 2990--3025.
+
+\bibitem{kenyon}
+R.~Kenyon, \emph{Lectures on dimers}, \arxiv{0910.3129}.
+
+\bibitem{Kesten}
+H.~Kesten,
+\href{https://math.bme.hu/~balint/oktatas/perkolacio/percolation_papers/kesten_2.pdf}
+{\emph{Scaling relations for 2D-percolation}},
+Commun. Math. Phys. \textbf{109} (1987), 109--156.
+
+\bibitem{KT}
+L.~K\"ohler-Schindler and V.~Tassion,
+\emph{Crossing probabilities for planar percolation},
+Duke Math. J. \textbf{172} (2023), 809--838. \arxiv{2011.04618}.
+
+\bibitem{Li}
+C.~Li, \emph{On $p$-spread measures}, \arxiv{2609.08967}.
+
+\bibitem{py}
+J.~Pitman and Z.~You,
+\emph{Stationary 1-dependent counting processes: from runs to
+bivariate generating functions}, \arxiv{2105.08255}.
+
+\bibitem{prior}
+shubhamphal, AI disproof for Left to Solve, MO 334203,
+\href{https://github.com/lefttosolve2/open-math-agents/pull/219021}{pull request 219021},
+merged 7 December 2026. The submission reports Google Antigravity
+and Gemini.
+
+\bibitem{MO}
+\href{https://mathoverflow.net/users/142022/user507474}{user507474},
+\emph{What can be said about percolation clusters after deleting a
+positive fraction of edges in general?}
+\href{https://mathoverflow.net/questions/334203}{MathOverflow 334203},
+17 June 2019, \href{https://creativecommons.org/licenses/by-sa/4.0/}
+{CC BY-SA 4.0}.
+
+\end{thebibliography}
+\end{document}
