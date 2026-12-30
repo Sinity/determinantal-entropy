@@ -23,7 +23,12 @@ The result is about sequences of numbers. It gives no construction of a matching
 
 ## Proof status and credits
 
-All proofs are **written proofs**. There is no formal verification. Separate AI sessions reviewed the whole paper and the
+The [Lean proof](lean/) establishes Proposition 2 and the lower bound for every feasible rate under the bound B.
+The construction, attainment and the sharp exponent have written proofs in this edition.
+Anthropic Claude formalized the lower bound. OpenAI Codex compared its statements with the paper and prepared the Lean edition.
+The PDF predates this formalization.
+
+Separate AI sessions reviewed the whole paper and the
 construction in it. There was no human review, and we make no claim of priority. Sinity directed the research. OpenAI Codex
 contributed to the construction, proofs, checks and writing.
 

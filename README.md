@@ -40,7 +40,8 @@ Its theorems have written proofs. Lean checks only [finite steps](bond-deletion/
 [domination lemma for finite inputs](bond-deletion/read-product/).
 [The sharp power for long-run variance on the half-integer lattice](long-run-variance/) ([PDF](long-run-variance/variance.pdf))
 asks how slowly the variance of a sum can grow for a stationary one-dependent sequence of half-integers, and finds the
-order up to logarithms. Its proofs are written.
+order up to logarithms. [Lean](long-run-variance/lean/) proves Proposition 2 and the lower bound for bounded sequences.
+The matching power up to logarithms has a written proof.
 Eighteen earlier papers in this repository are now part of these seven. They are listed [below](#earlier-papers), and their files stay in place.
 
 ## Proof status
