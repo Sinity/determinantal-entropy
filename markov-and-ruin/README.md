@@ -2,7 +2,7 @@
 
 **Sinity · 29 December 2026 · Research preprint**
 
-[Paper (PDF)](markov-and-ruin.pdf) · [LaTeX](markov-and-ruin.tex) · [Programs](programs/)
+[Paper (PDF)](markov-and-ruin.pdf) · [LaTeX](markov-and-ruin.tex) · [Lean proofs](lean/) · [Programs](programs/)
 
 The paper treats four questions from MathOverflow on Markov chains and random sequences. The four parts can be read independently.
 
@@ -15,7 +15,9 @@ Open: whether the iteration of Section 3 converges from every positive starting 
 
 ## Proof status
 
-**All theorems have written proofs. There is no Lean proof here.** The example with four variables in Section 3 rests on an exact Gröbner basis computation. No other proof depends on a program. A separate AI session of the same model family derived all proofs again and tested the results with programs of its own. Its corrections are included. There was no human review, and we make no claim of priority.
+All theorems have written proofs. The [Lean directory](lean/) formalizes the core result in each of the four sections: the merged-chain bounds, the three-variable positive fixed point and its local convergence, the stationarity and recovery theorem for moving averages, and the survival bound, certain ruin and exponential moment. Its README states the exact scope; the sharp ruin asymptotics, conditional selection result and four-variable example are not formalized. The paper predates this formalization.
+
+The example with four variables in Section 3 rests on an exact Gröbner basis computation. No other written proof depends on a program. A separate AI session of the same model family derived all written proofs again and tested the results with programs of its own. Its corrections are included. There was no human review, and we make no claim of priority.
 
 ## Reproduce
 
