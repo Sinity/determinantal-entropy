@@ -12,17 +12,7 @@ def WaveJet (m : ℕ) (B : ℝ) (f : Wave) :=
 theorem jet_coeff {m : ℕ} {B : ℝ} {f : Wave} (h : WaveJet m B f) (j : ℤ) :
     (freqSize j)^m * ‖coeff j f‖ ≤ B := by
   obtain ⟨g,rfl,d,b,c⟩ := h
-  by_cases a : |(j:ℝ)| ≤ 1
-  · rw [freqSize,max_eq_left a,one_pow,one_mul]
-    exact (coeff_norm _ j).trans b
-  rw [freqSize,max_eq_right (not_le.mp a).le]
-  have e (i : ℕ) (hi : i ≤ m) : |(j:ℝ)|^i * ‖coeff j (g 0)‖ ≤ ‖coeff j (g i)‖ := by
-    induction i with
-    | zero => simp
-    | succ i ih =>
-      rw [pow_succ',mul_assoc]
-      exact (mul_le_mul_of_nonneg_left (ih (by omega)) (abs_nonneg _)).trans (deriv_norm (d i hi) j)
-  exact (e m le_rfl).trans ((coeff_norm _ j).trans c)
+  exact Campaign.UnitCircle.decay_all g d b c j
 
 def productWave {m : ℕ} (A : ℤ → ℝ) (θ u : Fin m → ℝ) :=
   ∏ i, series (fun k => twist (θ i) (onOdd A) k * phase (u i*((k:ℝ)/2)))

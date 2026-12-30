@@ -17,8 +17,10 @@ From this directory, with Lean 4.37.1 and the Mathlib revision in `lake-manifest
 
 ```sh
 lake exe cache get
-lake build LongRunVariance.VarianceMain
+lake build LongRunVariance
 ```
+
+Lake fetches [Campaign v1.0.0](https://github.com/Sinity/lean-campaign/tree/4fe2050bd9913b259b02b8d1ae2651702e8300f1) at a fixed commit. The periodic integral and Fourier decay arguments use its Strip and Fourier modules. The [first formal edition](https://github.com/Sinity/determinantal-entropy/tree/f5e36a1eba70f3342f01fa817852efcee137fef7/long-run-variance/lean) includes the earlier local proofs. The theorem statements and manuscript are unchanged.
 
 The author build checked the main module with Lean and the pinned dependencies. The [axiom reports](axioms.txt) list only `propext`, `Classical.choice` and `Quot.sound`. An independent AI session compared the statement with Theorem 1. This covers attainment for sufficiently large B. The discussion of smaller budgets and historical claims are outside the comparison.
 
