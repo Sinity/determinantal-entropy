@@ -15,7 +15,7 @@ with two states, and about dependent sequences.
 
 There are also papers on
 [one discrete draw for a continuous determinantal process](pool/) and
-[order statistics that preserve a determinantal law](extraction/). A paper on
+[order statistics that preserve a determinantal law](extraction/). The [Lean proof](extraction/lean/) classifies every selection of ranks. A paper on
 [merged Markov chains, a Markov-like system, moving averages and ruin](markov-and-ruin/)
 treats four questions that are not about determinantal processes. Its proofs are written.
 A paper on [two independent copies of a Markov chain](two-copies/) finds the spectral gap of the pair
@@ -40,8 +40,7 @@ Its theorems have written proofs. Lean checks only [finite steps](bond-deletion/
 [domination lemma for finite inputs](bond-deletion/read-product/).
 [The sharp power for long-run variance on the half-integer lattice](long-run-variance/) ([PDF](long-run-variance/variance.pdf))
 asks how slowly the variance of a sum can grow for a stationary one-dependent sequence of half-integers, and finds the
-order up to logarithms. [Lean](long-run-variance/lean/) proves Proposition 2 and the lower bound for bounded sequences.
-The matching power up to logarithms has a written proof.
+order up to logarithms. [Lean](long-run-variance/lean/) proves Theorem 1 and Proposition 2, including attainment for large bounds and the sharp exponent.
 Eighteen earlier papers in this repository are now part of these seven. They are listed [below](#earlier-papers), and their files stay in place.
 
 ## Proof status

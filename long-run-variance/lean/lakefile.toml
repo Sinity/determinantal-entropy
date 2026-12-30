@@ -1,6 +1,7 @@
 name = "LongRunVariance"
 version = "1.0.0"
 defaultTargets = ["LongRunVariance"]
+allowNonModules = true
 
 [leanOptions]
 weak.linter.unusedSectionVars = false

@@ -8,4 +8,4 @@ Sort an N-point orthogonal polynomial ensemble on an interval and retain a fixed
 
 Run `python3 -IB check.py` from this directory. The exact calculations cover all three pairs of ranks at N = 3 with uniform weight on (0, 1), ten collision exponents and triangular differences of orders 5, 10 and 20. Run `pdflatex -halt-on-error extraction.tex` three times with TeX Live 2025 to rebuild the PDF.
 
-Written proof, no Lean verification of this classification. AI systems developed and checked the arguments under Sinity’s direction. No human peer review or priority claim. Text under CC BY 4.0, code under Apache 2.0.
+The [Lean proof](lean/) establishes the selecting-ranks classification for every rank mask. OpenAI Codex formalized the result and an independent AI session compared the statement with the paper. The PDF predates the formalization. AI systems developed and checked the arguments under Sinity’s direction. No human peer review or priority claim. Text under CC BY 4.0, code under Apache 2.0.

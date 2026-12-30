@@ -23,10 +23,7 @@ The result is about sequences of numbers. It gives no construction of a matching
 
 ## Proof status and credits
 
-The [Lean proof](lean/) establishes Proposition 2 and the lower bound for every feasible rate under the bound B.
-The construction, attainment and the sharp exponent have written proofs in this edition.
-Anthropic Claude formalized the lower bound. OpenAI Codex compared its statements with the paper and prepared the Lean edition.
-The PDF predates this formalization.
+The [Lean proof](lean/) establishes Theorem 1 and Proposition 2. Anthropic Claude formalized the lower bound. OpenAI Codex formalized the construction, attainment and limiting exponent. Independent AI sessions compared the statements with the paper. The PDF predates these proofs.
 
 Separate AI sessions reviewed the whole paper and the
 construction in it. There was no human review, and we make no claim of priority. Sinity directed the research. OpenAI Codex
